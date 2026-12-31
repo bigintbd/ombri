@@ -205,7 +205,7 @@ To start a new screen, copy `src/html/pages/starter.html`, add its item to `src/
 
 - **The release ZIP** has the full source, the built template in `dist/`, this README with its screenshots, the changelog and the licence. Unzip it and open `dist/index.html`, or run the commands above to build from the source.
 - **GitHub:** the repository will be at [github.com/bigintbd/ombri](https://github.com/bigintbd/ombri), with each version's files under Releases.
-- **npm and CDN:** an npm package is planned but not published yet, so `npm install ombri` and the jsDelivr and unpkg addresses don't work yet. `package.json` stays `private` until then.
+- **npm and CDN:** an npm package is planned but not published yet, so `npm install @biginteger/ombri` and the jsDelivr and unpkg addresses don't work yet. `package.json` stays `private` until then.
 
 `npm run release` writes the release files into `releases/`: `ombri-<version>.zip` (the built template with this README, the changelog and the licence), `ombri-<version>-site.zip` (the demo site alone, for a web server), `ombri-<version>-docs.zip` (the documentation site alone) and `ombri-<version>-source.zip` (the repository). [`RELEASING.md`](RELEASING.md) has the steps.
 

@@ -1,5 +1,5 @@
 {
-  "name": "ombri",
+  "name": "@biginteger/ombri",
   "version": "1.0.0",
   "description": "Ombri: a free, open-source admin dashboard template on Bootstrap 5.3, with one seed colour, four colour schemes and a live customizer.",
   "license": "MIT",

@@ -26,13 +26,13 @@
           <thead><tr><th scope="col">Way</th><th scope="col">What you get</th></tr></thead>
           <tbody>
             <tr><td>The release file</td><td><code>ombri-&lt;version&gt;.zip</code>: the built template, the licence and the changelog. Unzip it and open any page</td></tr>
-            <tr><td>npm</td><td><code>npm install ombri</code>, then use <code>ombri/dist/…</code> in your own build, or <code>ombri/scss/…</code> to compile the styles with your own changes</td></tr>
+            <tr><td>npm</td><td><code>npm install @biginteger/ombri</code>, then use <code>@biginteger/ombri/dist/…</code> in your own build, or <code>@biginteger/ombri/scss/…</code> to compile the styles with your own changes</td></tr>
             <tr><td>A CDN</td><td>jsDelivr or unpkg serve the npm package as it is, so the four shared files can come from there</td></tr>
           </tbody>
         </table></div>
         <!-- @code {"lang": "html"} -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ombri@1/dist/css/ombri.min.css">
-        <script src="https://cdn.jsdelivr.net/npm/ombri@1/dist/js/ombri.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@biginteger/ombri@1/dist/css/ombri.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/@biginteger/ombri@1/dist/js/ombri.min.js"></script>
         <!-- /@code -->
         <p>jsDelivr also serves any tagged GitHub release, with no npm step: <code>https://cdn.jsdelivr.net/gh/bigintbd/ombri@v1.0.0/dist/css/ombri.min.css</code>.</p>
         <p>The npm package and the npm CDN addresses work once Ombri is published there. <code>npm run release</code> builds, checks the package (its name, version, licence, entry files and that every page's files exist) and writes the zip to <code>releases/</code>.</p>
