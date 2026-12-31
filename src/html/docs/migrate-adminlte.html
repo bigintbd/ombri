@@ -1,0 +1,74 @@
+<!--page {"file": "migrate-adminlte.html", "title": "Moving from AdminLTE · Ombri docs", "description": "Move an AdminLTE 3 or 4 app to Ombri: the shell, the sidebar, cards, small boxes, dark mode and each plugin, with what replaces it.", "current": "doc-migrate"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Moving from AdminLTE</h1>
+        <p class="doc-lead">AdminLTE and Ombri both sit on Bootstrap 5.3, so your forms, tables, buttons and grid move across as they are. What changes is the shell around them, a few AdminLTE components and the plugins, which Ombri replaces with its own code.</p>
+
+        <h2 id="plan">A plan that works page by page</h2>
+        <ol>
+          <li>Build the shell once: copy <code>src/html/pages/starter.html</code>, and write your sidebar into <code>src/html/menu.json</code> in place of AdminLTE's treeview markup.</li>
+          <li>Move one page at a time into <code>src/html/pages/</code>. Bootstrap markup inside AdminLTE's <code>.app-content</code> goes inside Ombri's page as it is.</li>
+          <li>Swap the AdminLTE components in the table below for Ombri's, then each plugin for its Ombri part. A plugin you can't swap yet can stay: <a href="integrations.html">Libraries you already use</a> gives the common ones Ombri's look.</li>
+          <li>Move page styles and scripts into <code>src/scss/pages/&lt;page&gt;.scss</code> and <code>src/js/pages/&lt;page&gt;.js</code>, then run <code>npm run build</code> and <code>npm run lint</code>.</li>
+        </ol>
+
+        <h2 id="shell">The shell</h2>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">AdminLTE 4</th><th scope="col">AdminLTE 3</th><th scope="col">Ombri</th></tr></thead>
+          <tbody>
+            <tr><td><code>.app-wrapper</code></td><td><code>.wrapper</code></td><td><code>.app</code>, written by the layout</td></tr>
+            <tr><td><code>.app-sidebar</code></td><td><code>.main-sidebar</code></td><td><code>.side</code>, written from <code>menu.json</code></td></tr>
+            <tr><td><code>.app-header</code></td><td><code>.main-header</code></td><td><code>.top</code>, in the layout</td></tr>
+            <tr><td><code>.app-main</code>, <code>.app-content</code></td><td><code>.content-wrapper</code></td><td><code>.main</code>; your page goes where the layout says <code>@content</code></td></tr>
+            <tr><td><code>.app-content-header</code></td><td><code>.content-header</code></td><td><code>section.head</code> with the title, breadcrumbs and actions</td></tr>
+            <tr><td><code>.app-footer</code></td><td><code>.main-footer</code></td><td><code>.foot</code>, in the layout</td></tr>
+            <tr><td><code>data-lte-toggle="sidebar"</code></td><td><code>data-widget="pushmenu"</code></td><td>Built in: the menu button, and the Sidebar setting (full, icon rail, opens on hover)</td></tr>
+            <tr><td><code>data-lte-toggle="treeview"</code></td><td><code>data-widget="treeview"</code></td><td>Built in: groups in <code>menu.json</code> open and close, with flyouts on the icon rail</td></tr>
+            <tr><td><code>SidebarSearch</code> plugin</td><td>—</td><td>The command palette: Ctrl+K, or <code>/</code>, searches every page and action</td></tr>
+            <tr><td><code>data-bs-theme="dark"</code></td><td><code>.dark-mode</code></td><td><code>Ombri.settings.set('scheme', 'dark')</code>, or the customizer; four schemes, saved per browser</td></tr>
+            <tr><td><code>.layout-fixed</code>, <code>.fixed-header</code>, <code>.sidebar-mini</code></td><td>The same</td><td>Settings: <code>header</code>, <code>sidebar</code>, <code>layout</code>, <code>width</code>; fixed per page with <code>"fixed"</code> in front matter</td></tr>
+          </tbody>
+        </table></div>
+        <p>A sidebar entry in <code>menu.json</code> looks like this; children make a group, three levels at most:</p>
+        <!-- @code {"lang": "js"} -->
+        { "id": "app-orders", "label": "Orders", "icon": "receipt", "href": "orders.html" }
+        <!-- /@code -->
+
+        <h2 id="components">Components</h2>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">AdminLTE</th><th scope="col">Ombri</th></tr></thead>
+          <tbody>
+            <tr><td><code>.small-box</code>, <code>.info-box</code></td><td>Stat cards: <code>Ombri.stats(host, items)</code> with a figure, change and sparkline; see <a href="cards.html">Cards and lists</a></td></tr>
+            <tr><td><code>.card-outline.card-primary</code></td><td><code>.card.card-top-accent</code> (a coloured top edge), or <code>.card-tint-*</code> and <code>.card-solid-*</code></td></tr>
+            <tr><td>Card tools: <code>data-lte-toggle="card-collapse"</code>, <code>card-maximize</code>, <code>card-remove</code></td><td><code>data-card="collapse"</code>, <code>"full"</code>, <code>"remove"</code>, and <code>"refresh"</code></td></tr>
+            <tr><td><code>.callout.callout-info</code></td><td><code>.callout</code>, <code>.callout-warning</code>, <code>.callout-danger</code></td></tr>
+            <tr><td><code>.direct-chat</code></td><td>The Chat app page</td></tr>
+            <tr><td><code>.timeline</code></td><td><code>.tl</code>; see the timeline on Lists and accordions</td></tr>
+            <tr><td><code>.user-block</code>, <code>.widget-user</code></td><td>Rich rows and profile cards, with illustrated avatars (<code>.av</code>)</td></tr>
+            <tr><td><code>.text-bg-primary</code> and the other variants</td><td>The same classes work; Ombri's role names read better: <code>.text-bg-accent</code>, <code>.btn-positive</code>, <code>.alert-caution</code></td></tr>
+            <tr><td>Extra colours (<code>.bg-navy</code>, <code>.bg-teal</code>…)</td><td>The seed colour and the six chart colours, <code>--ch-1</code> to <code>--ch-6</code>; see <a href="colours.html">Colours and helpers</a></td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="plugins">Plugins</h2>
+        <p>Ombri has its own part for each plugin AdminLTE recommends, so most pages lose every third-party script.</p>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Plugin</th><th scope="col">Ombri</th></tr></thead>
+          <tbody>
+            <tr><td>DataTables, Tabulator</td><td><code>Ombri.table</code>: search, filters, sorting, selection, paging, inline editing, grouping, tree rows, virtual scrolling, server paging, saved views, spreadsheet keys, CSV, Excel and PDF export; see <a href="tables.html">Data tables</a></td></tr>
+            <tr><td>Select2, Tom Select</td><td><code>data-combo</code> on a select, <code>data-tags</code> for tags</td></tr>
+            <tr><td>Summernote, Quill</td><td><code>data-editor</code></td></tr>
+            <tr><td>Chart.js, ApexCharts</td><td><code>Ombri.viz</code>: 20 chart kinds with zoom, export and live data; see <a href="charts.html">Charts</a></td></tr>
+            <tr><td>SortableJS</td><td><code>data-sortable</code>, with keyboard moves</td></tr>
+            <tr><td>Bootstrap Dual Listbox</td><td><code>data-transfer</code></td></tr>
+            <tr><td>Flatpickr, daterangepicker</td><td>Native date and time fields, and <code>Ombri.dateRange</code> for ranges</td></tr>
+            <tr><td>Inputmask</td><td><code>data-mask</code></td></tr>
+            <tr><td>bs-stepper</td><td><code>data-wizard</code></td></tr>
+            <tr><td>Dropzone</td><td><code>data-dropzone</code></td></tr>
+            <tr><td>SweetAlert2, Toastr</td><td>Bootstrap modals in Ombri's look, and <code>Ombri.toast(message, { undo })</code></td></tr>
+            <tr><td>jsTree</td><td><code>data-tree</code></td></tr>
+            <tr><td>FullCalendar</td><td>The Calendar app page; or keep FullCalendar with <a href="integrations.html#fullcalendar">the vendors sheet</a></td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="scripts">Scripts</h2>
+        <p>AdminLTE 4's script runs on <code>DOMContentLoaded</code>; Ombri's runs where it is loaded, at the end of <code>&lt;body&gt;</code>, so your page script, loaded after it, can use <code>window.Ombri</code> straight away. Markup your script adds later needs <code>Ombri.enhance(element)</code> once to switch on its data attributes. There is no jQuery in either.</p>

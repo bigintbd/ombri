@@ -1,0 +1,41 @@
+// Status tags and change figures.
+.st {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-tag);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.dl {
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.dl.up {
+  color: var(--good);
+}
+
+.dl.down {
+  color: var(--bad);
+}
+
+.tr .st {
+  justify-self: start;
+}
+
+[dir="rtl"] .dl {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[data-figures="sans"] .dl {
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}

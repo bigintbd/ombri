@@ -1,0 +1,90 @@
+<!--page {"file": "ticket.html", "title": "Ticket · Ombri", "description": "Ombri admin template: one support ticket with its conversation, a reply or internal note composer with saved replies and help answers, send-and-set status, ticket properties, the customer with their orders and other tickets, suggested answers and the customer's rating.", "current": "app-tickets", "crumbs": [["Northwind", "index.html"], ["Tickets", "tickets.html"], ["Ticket", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="tvSubj">Ticket</h1><p id="tvSub">From a customer</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="tickets.html"><svg class="ico-sm flip-rtl" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All tickets</span></a>
+        <div class="btn-group" role="group" aria-label="Other tickets">
+          <a class="btn btn-neutral btn-sm btn-icon" id="tvPrev" href="tickets.html" aria-label="Newer ticket" data-bs-toggle="tooltip" data-bs-title="Newer ticket"><svg class="ico-sm flip-rtl" aria-hidden="true"><use href="#i-chevron-left"/></svg></a>
+          <a class="btn btn-neutral btn-sm btn-icon" id="tvNext" href="tickets.html" aria-label="Older ticket" data-bs-toggle="tooltip" data-bs-title="Older ticket"><svg class="ico-sm flip-rtl" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" id="tvSolve"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg><span id="tvSolveT">Solve</span></button>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-8 tv-main">
+        <article class="card rv" aria-labelledby="tvConvH">
+          <div class="c-h">
+            <div><h2 id="tvConvH">Conversation</h2><p id="tvConvN">3 messages</p></div>
+            <div class="end" id="tvBadges"></div>
+          </div>
+          <ol class="tv-thread list-unstyled" id="tvThread" aria-live="polite"></ol>
+
+          <form class="tv-compose" id="tvForm" novalidate>
+            <div class="tv-modes" role="radiogroup" aria-label="Write a">
+              <span class="chip-pick"><input type="radio" name="tvMode" id="tvM1" value="reply" checked><label for="tvM1"><svg class="ico-sm" aria-hidden="true"><use href="#i-reply"/></svg>Reply to customer</label></span>
+              <span class="chip-pick"><input type="radio" name="tvMode" id="tvM2" value="note"><label for="tvM2"><svg class="ico-sm" aria-hidden="true"><use href="#i-lock"/></svg>Internal note</label></span>
+            </div>
+            <p class="tv-to" id="tvTo">To the customer by email</p>
+            <label class="visually-hidden" for="tvText">Message</label>
+            <textarea class="form-control" id="tvText" rows="4" data-autosize data-max-rows="12" maxlength="4000" placeholder="Write your reply" aria-describedby="tvTextErr tvTo"></textarea>
+            <p class="invalid-feedback" id="tvTextErr">Write something before you send it.</p>
+            <div class="tv-compose-f">
+              <div class="tv-tools">
+                <div class="dropdown">
+                  <button type="button" class="btn btn-light btn-sm" data-bs-toggle="dropdown" aria-expanded="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-message-square-text"/></svg>Saved replies</button>
+                  <ul class="dropdown-menu" id="tvSaved"></ul>
+                </div>
+                <button type="button" class="btn btn-light btn-sm btn-icon" id="tvAttach" aria-label="Attach a file" data-bs-toggle="tooltip" data-bs-title="Attach a file"><svg class="ico-sm" aria-hidden="true"><use href="#i-paperclip"/></svg></button>
+                <input type="file" id="tvFile" class="visually-hidden" tabindex="-1" aria-hidden="true">
+                <span class="tv-file" id="tvFileName"></span>
+              </div>
+              <div class="tv-send">
+                <label class="visually-hidden" for="tvAfter">Then set the ticket to</label>
+                <select class="form-select form-select-sm" id="tvAfter">
+                  <option value="pending">Then: waiting on customer</option>
+                  <option value="open">Then: keep open</option>
+                  <option value="solved">Then: solved</option>
+                </select>
+                <button type="submit" class="btn btn-accent btn-sm" id="tvSend"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg><span id="tvSendT">Send</span></button>
+              </div>
+            </div>
+          </form>
+        </article>
+        <article class="card rv" aria-labelledby="tvAnsH">
+          <div class="c-h"><div><h2 id="tvAnsH">Suggested answers</h2><p>From the help answers, for this group</p></div></div>
+          <ul class="tv-ans list-unstyled mb-0" id="tvAns"></ul>
+        </article>
+      </div>
+
+      <div class="col-12 col-xl-4 tv-side">
+        <article class="card rv" aria-labelledby="tvPropH">
+          <div class="c-h"><div><h2 id="tvPropH">Ticket</h2><p id="tvClock">Reply due</p></div></div>
+          <div class="tv-props">
+            <div><label class="form-label" for="tvStatus">Status</label><select class="form-select form-select-sm" id="tvStatus"></select></div>
+            <div><label class="form-label" for="tvPri">Priority</label><select class="form-select form-select-sm" id="tvPri"></select></div>
+            <div><label class="form-label" for="tvGroup">Group</label><select class="form-select form-select-sm" id="tvGroup"></select></div>
+            <div><label class="form-label" for="tvAgent">Agent</label><select class="form-select form-select-sm" id="tvAgent"><option value="">Nobody yet</option></select></div>
+          </div>
+          <h3 class="side-h"><label for="tvTagIn">Tags</label></h3>
+          <div class="tags" data-tags data-max="5" data-suggest="Missing parcel|Wrong item|Damaged|Refund|Late delivery|VIP" data-placeholder="Add a tag" id="tvTags">
+            <ul class="tag-list"></ul>
+            <input class="tag-in" id="tvTagIn" type="text" list="tvTagHints" autocomplete="off">
+            <input type="hidden" name="tags" value="">
+            <span class="tag-live visually-hidden" aria-live="polite"></span>
+          </div>
+          <datalist id="tvTagHints"><option value="Missing parcel"></option><option value="Wrong item"></option><option value="Damaged"></option><option value="Refund"></option><option value="Late delivery"></option><option value="VIP"></option></datalist>
+        </article>
+
+        <article class="card rv" aria-labelledby="tvCustH">
+          <div class="c-h"><div><h2 id="tvCustH">Customer</h2></div></div>
+          <div class="rec tv-cust" id="tvCust"></div>
+          <ul class="contact-list" id="tvCustContact"></ul>
+          <dl class="ent-figs tv-figs" id="tvCustFigs"></dl>
+          <div id="tvOrder"></div>
+          <h3 class="side-h">Other tickets</h3>
+          <ul class="tv-other list-unstyled mb-0" id="tvOther"></ul>
+        </article>
+
+      </div>
+    </div>

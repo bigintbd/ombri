@@ -1,0 +1,1 @@
+.err-card.err-detail{margin-top:32px;display:grid;gap:10px}.err-detail div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}.err-detail dt{color:var(--muted);font-size:calc(13px*var(--ts));font-weight:600}.err-detail dd{margin:0;font-size:calc(13px*var(--ts));font-weight:600}

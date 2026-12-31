@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Cards · Ombri</title>
+<meta name="description" content="Ombri admin template: cards with headers and footers, pictures, side-by-side and overlay layouts, stat cards, profile and pricing cards, tinted and solid colours, tabs in a card and a carousel.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/ui-cards.min.css">
+</head>
+<body>
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#content" data-i18n="shell.skip">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Main navigation" data-i18n-attr="aria-label:shell.sideLabel">
+    <div class="brand"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></div>
+    <nav class="nav-scroll" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <div class="grp" data-i18n="nav.group.dashboards">Dashboards</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span class="lbl" data-i18n="nav.dash-ecommerce">E-commerce</span></a></li><li class="ni"><a href="analytics.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-line"/></svg><span class="lbl" data-i18n="nav.dash-analytics">Analytics</span></a></li><li class="ni"><a href="crm.html"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg><span class="lbl" data-i18n="nav.dash-crm">CRM</span></a></li><li class="ni"><a href="dashboard-projects.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.dash-projects">Projects</span></a></li><li class="ni"><a href="dashboard-finance.html"><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span class="lbl" data-i18n="nav.dash-finance">Finance</span><span class="new" data-i18n="nav.tag.new">New</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.apps">Apps</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span class="lbl" data-i18n="nav.app-shop">E-commerce</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="products.html"><span class="lbl" data-i18n="nav.app-products">Products</span></a></li><li class="ni"><a href="orders.html"><span class="lbl" data-i18n="nav.app-orders">Orders</span></a></li><li class="ni"><a href="customers.html"><span class="lbl" data-i18n="nav.app-customers">Customers</span></a></li><li class="ni"><a href="categories.html"><span class="lbl" data-i18n="nav.app-categories">Categories</span></a></li><li class="ni"><a href="cart.html"><span class="lbl" data-i18n="nav.app-cart">Shopping cart</span></a></li></ul></div></li><li class="ni"><a href="invoices.html"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span class="lbl" data-i18n="nav.app-invoices">Invoices</span></a></li><li class="ni"><a href="subscriptions.html"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span class="lbl" data-i18n="nav.app-subscriptions">Subscriptions</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.app-projects">Projects</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="projects.html"><span class="lbl" data-i18n="nav.app-project-list">Projects</span></a></li><li class="ni"><a href="tasks.html"><span class="lbl" data-i18n="nav.app-tasks">Tasks</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-contact"/></svg><span class="lbl" data-i18n="nav.app-crm">CRM</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="contacts.html"><span class="lbl" data-i18n="nav.app-contacts">Contacts</span></a></li><li class="ni"><a href="companies.html"><span class="lbl" data-i18n="nav.app-companies">Companies</span></a></li><li class="ni"><a href="deals.html"><span class="lbl" data-i18n="nav.app-deals">Deals</span></a></li><li class="ni"><a href="leads.html"><span class="lbl" data-i18n="nav.app-leads">Leads</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg><span class="lbl" data-i18n="nav.app-support">Support</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tickets.html"><span class="lbl" data-i18n="nav.app-tickets">Tickets</span></a></li></ul></div></li><li class="ni"><a href="email.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl" data-i18n="nav.app-email">Email</span><span class="cnt">12</span></a></li><li class="ni"><a href="chat.html"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg><span class="lbl" data-i18n="nav.app-chat">Chat</span></a></li><li class="ni"><a href="calendar.html"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="lbl" data-i18n="nav.app-calendar">Calendar</span></a></li><li class="ni"><a href="kanban.html"><svg class="ico" aria-hidden="true"><use href="#i-square-kanban"/></svg><span class="lbl" data-i18n="nav.app-kanban">Kanban</span></a></li><li class="ni"><a href="file-manager.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="lbl" data-i18n="nav.app-files">File manager</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span class="lbl" data-i18n="nav.app-users">Users</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="users.html"><span class="lbl" data-i18n="nav.app-user-list">User list</span></a></li><li class="ni"><a href="user.html"><span class="lbl" data-i18n="nav.app-user">User details</span></a></li><li class="ni"><a href="roles.html"><span class="lbl" data-i18n="nav.app-roles">Roles and permissions</span></a></li></ul></div></li></ul>
+      <div class="grp" data-i18n="nav.group.pages">Pages</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="lbl" data-i18n="nav.pg-auth">Auth</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signin">Sign in</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-sign-in.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-sign-in-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-register">Register</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-register.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-register-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-register-steps.html"><span class="lbl" data-i18n="nav.pg-signup-steps">Sign up in steps</span></a></li><li class="ni"><a href="onboarding.html"><span class="lbl" data-i18n="nav.pg-onboarding">Welcome steps</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-verify">Verify email</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-verify.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-verify-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-forgot">Forgot password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-forgot.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-forgot-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-reset">Reset password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-reset.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-reset-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-2fa">Two-step check</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-two-step.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-two-step-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-lock.html"><span class="lbl" data-i18n="nav.pg-lock">Lock screen</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signed-out">Signed out</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-signed-out.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-signed-out-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span class="lbl" data-i18n="nav.pg-errors">Errors</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="error-400.html"><span class="lbl" data-i18n="nav.pg-400">400 Bad request</span></a></li><li class="ni"><a href="error-401.html"><span class="lbl" data-i18n="nav.pg-401">401 Sign in needed</span></a></li><li class="ni"><a href="error-404.html"><span class="lbl" data-i18n="nav.pg-404">404 Not found</span></a></li><li class="ni"><a href="error-403.html"><span class="lbl" data-i18n="nav.pg-403">403 No access</span></a></li><li class="ni"><a href="error-500.html"><span class="lbl" data-i18n="nav.pg-500">500 Server error</span></a></li><li class="ni"><a href="maintenance.html"><span class="lbl" data-i18n="nav.pg-maint">Maintenance</span></a></li><li class="ni"><a href="coming-soon.html"><span class="lbl" data-i18n="nav.pg-soon">Coming soon</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-layout-template"/></svg><span class="lbl" data-i18n="nav.pg-layouts">Layouts</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="layout-sidebar.html"><span class="lbl" data-i18n="nav.pg-layout-sidebar">Sidebar</span></a></li><li class="ni"><a href="layout-top.html"><span class="lbl" data-i18n="nav.pg-layout-top">Top menu</span></a></li><li class="ni"><a href="layout-detached.html"><span class="lbl" data-i18n="nav.pg-layout-detached">Detached</span></a></li><li class="ni"><a href="layout-rail.html"><span class="lbl" data-i18n="nav.pg-layout-rail">Icon rail</span></a></li><li class="ni"><a href="layout-hover.html"><span class="lbl" data-i18n="nav.pg-layout-hover">Opens on hover</span></a></li><li class="ni"><a href="layout-boxed.html"><span class="lbl" data-i18n="nav.pg-layout-boxed">Boxed</span></a></li><li class="ni"><a href="layout-sticky.html"><span class="lbl" data-i18n="nav.pg-layout-sticky">Sticky top bar</span></a></li><li class="ni"><a href="layout-rtl.html"><span class="lbl" data-i18n="nav.pg-layout-rtl">Right to left</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl" data-i18n="nav.pg-front">Front pages</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="landing.html"><span class="lbl" data-i18n="nav.pg-landing">Landing page</span></a></li><li class="ni"><a href="checkout.html"><span class="lbl" data-i18n="nav.pg-checkout">Checkout</span></a></li><li class="ni"><a href="help.html"><span class="lbl" data-i18n="nav.pg-help">Help centre</span></a></li></ul></div></li><li class="ni"><a href="profile.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="lbl" data-i18n="nav.pg-profile">Profile</span></a></li><li class="ni"><a href="settings.html"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span class="lbl" data-i18n="nav.pg-settings">Settings</span></a></li><li class="ni"><a href="search.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl" data-i18n="nav.pg-search">Search results</span></a></li><li class="ni"><a href="notifications.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="lbl" data-i18n="nav.pg-notifications">Notifications</span></a></li><li class="ni"><a href="timeline.html"><svg class="ico" aria-hidden="true"><use href="#i-git-commit-vertical"/></svg><span class="lbl" data-i18n="nav.pg-timeline">Timeline</span></a></li><li class="ni"><a href="activity.html"><svg class="ico" aria-hidden="true"><use href="#i-rss"/></svg><span class="lbl" data-i18n="nav.pg-activity">Activity feed</span></a></li><li class="ni"><a href="gallery.html"><svg class="ico" aria-hidden="true"><use href="#i-images"/></svg><span class="lbl" data-i18n="nav.pg-gallery">Gallery</span></a></li><li class="ni"><a href="pricing.html"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span class="lbl" data-i18n="nav.pg-pricing">Pricing</span></a></li><li class="ni"><a href="faq.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-help"/></svg><span class="lbl" data-i18n="nav.pg-faq">FAQ</span></a></li><li class="ni"><a href="legal.html"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span class="lbl" data-i18n="nav.pg-legal">Terms and privacy</span></a></li><li class="ni"><a href="starter.html"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="lbl" data-i18n="nav.pg-starter">Starter page</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.ui">UI</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl" data-i18n="nav.ui-foundations">Foundations</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="ui-typography.html"><span class="lbl" data-i18n="nav.ui-typography">Typography</span></a></li><li class="ni"><a href="ui-colours.html"><span class="lbl" data-i18n="nav.ui-colours">Colours</span></a></li></ul></div></li><li class="ni open has-cur"><button type="button" aria-expanded="true"><svg class="ico" aria-hidden="true"><use href="#i-component"/></svg><span class="lbl" data-i18n="nav.ui-kit">Components</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="components.html"><span class="lbl" data-i18n="nav.ui-components">Overview</span></a></li><li class="ni"><a href="ui-buttons.html"><span class="lbl" data-i18n="nav.ui-buttons">Buttons</span></a></li><li class="ni"><a href="ui-badges.html"><span class="lbl" data-i18n="nav.ui-badges">Badges and avatars</span></a></li><li class="ni"><a href="ui-alerts.html"><span class="lbl" data-i18n="nav.ui-alerts">Alerts and toasts</span></a></li><li class="ni"><a href="ui-cards.html" class="cur" aria-current="page"><span class="lbl" data-i18n="nav.ui-cards">Cards</span></a></li><li class="ni"><a href="ui-carousel.html"><span class="lbl" data-i18n="nav.ui-carousel">Carousel</span></a></li><li class="ni"><a href="ui-navs.html"><span class="lbl" data-i18n="nav.ui-navs">Tabs and navigation</span></a></li><li class="ni"><a href="ui-overlays.html"><span class="lbl" data-i18n="nav.ui-overlays">Modals and menus</span></a></li><li class="ni"><a href="ui-lists.html"><span class="lbl" data-i18n="nav.ui-lists">Lists and accordions</span></a></li><li class="ni"><a href="ui-progress.html"><span class="lbl" data-i18n="nav.ui-progress">Progress and loading</span></a></li><li class="ni"><a href="ui-media.html"><span class="lbl" data-i18n="nav.ui-media">Images and video</span></a></li></ul></div></li><li class="ni"><a href="widgets.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl" data-i18n="nav.ui-widgets">Widgets</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl" data-i18n="nav.ui-forms">Forms</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="forms-elements.html"><span class="lbl" data-i18n="nav.ui-form-elements">Form elements</span></a></li><li class="ni"><a href="forms-advanced.html"><span class="lbl" data-i18n="nav.ui-form-advanced">Advanced inputs</span></a></li><li class="ni"><a href="forms-layouts.html"><span class="lbl" data-i18n="nav.ui-form-layouts">Form layouts</span></a></li><li class="ni"><a href="forms-validation.html"><span class="lbl" data-i18n="nav.ui-form-validation">Validation</span></a></li><li class="ni"><a href="forms-wizard.html"><span class="lbl" data-i18n="nav.ui-form-wizard">Wizard</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl" data-i18n="nav.ui-tables">Tables</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tables-basic.html"><span class="lbl" data-i18n="nav.ui-table-basic">Basic tables</span></a></li><li class="ni"><a href="tables-data.html"><span class="lbl" data-i18n="nav.ui-table-data">Advance Table</span></a></li></ul></div></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-pie"/></svg><span class="lbl" data-i18n="nav.ui-charts">Charts</span></a></li><li class="ni"><a href="maps.html"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="lbl" data-i18n="nav.ui-maps">Maps</span></a></li><li class="ni"><a href="icons.html"><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg><span class="lbl" data-i18n="nav.ui-icons">Icons</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main" data-content-lang="en">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu" data-i18n-attr="aria-label:top.menu;data-tip:top.menuTip"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri home" data-i18n-attr="aria-label:top.home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="top.search">Search or jump to…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <button type="button" class="ib top-opt" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <div class="dropdown top-lang">
+        <button type="button" class="ib" id="langBtn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language" data-tip="Language" data-i18n-attr="aria-label:top.language;data-tip:top.language"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg></button>
+        <div class="dropdown-menu dropdown-menu-end pop pop-lang" role="menu" aria-labelledby="langBtn" id="langMenu"></div>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="msgBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Messages" data-tip="Messages" data-i18n-attr="aria-label:top.messages;data-tip:top.messages"><svg class="ico" aria-hidden="true"><use href="#i-message-square"/></svg><span class="dot" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="msgTitle">
+          <div class="pop-h"><h2 id="msgTitle" class="pop-title" data-i18n="top.messages">Messages</h2><span class="pop-c" id="msgCount"></span><button type="button" class="pop-ib" aria-label="New message" title="New message" data-i18n-attr="aria-label:top.newMessage;title:top.newMessage"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-pen"/></svg></button></div>
+          <div class="pop-list" id="msgList"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="chat.html"><span data-i18n="top.openChat">Open chat</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="noteBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications" data-tip="Notifications" data-i18n-attr="data-tip:top.notifications"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="pip" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="noteTitle">
+          <div class="pop-h"><h2 id="noteTitle" class="pop-title" data-i18n="top.notifications">Notifications</h2><span class="pop-c" id="noteCount"></span><button type="button" class="pop-link" id="noteAll"><svg class="ico-sm" aria-hidden="true"><use href="#i-check-check"/></svg><span data-i18n="top.markAllRead">Mark all read</span></button></div>
+          <div class="pop-seg" role="group" aria-label="Show" data-i18n-attr="aria-label:top.show"><button type="button" aria-pressed="true" data-f="all" data-i18n="top.all">All</button><button type="button" aria-pressed="false" data-f="unread" data-i18n="top.unread">Unread</button></div>
+          <div class="pop-list" id="noteList" aria-live="polite"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="settings.html#notifications"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings-2"/></svg><span data-i18n="top.notificationSettings">Notification settings</span></a><a class="dropdown-item pop-more" href="notifications.html"><span data-i18n="top.viewAll">View all</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown top-me">
+        <button type="button" class="me-chip" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden" data-i18n="top.accountMenu">Account menu:</span><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="me-chip-t"><b>Alex Morgan</b><small data-i18n="top.owner">Owner</small></span><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="dropdown-menu pop pop-me dropdown-menu-end">
+        <div class="pop-h pop-who"><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="pop-who-t"><b class="pop-title">Alex Morgan</b><small>alex@northwind.example</small></span><span class="pop-c" data-i18n="top.owner">Owner</span></div>
+        <div class="pop-list">
+          <a class="dropdown-item pop-i" href="profile.html"><span class="fi tone-1" data-shape="cookie"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg></span><span class="txt"><b data-i18n="top.profile">Profile</b><small data-i18n="top.profileText">Your details and activity</small></span></a>
+          <a class="dropdown-item pop-i" href="settings.html"><span class="fi tone-2" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="txt"><b data-i18n="top.accountSettings">Account settings</b><small data-i18n="top.accountSettingsText">Password, sign-in and alerts</small></span></a>
+          <button type="button" class="dropdown-item pop-i" data-customizer-open><span class="fi tone-3" data-shape="clover"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="txt"><b data-i18n="top.customize">Customize</b><small data-i18n="top.customizeText">Colours, layout and type</small></span></button>
+          <button type="button" class="dropdown-item pop-i" data-theme-toggle><span class="fi tone-4" data-shape="soft"><svg class="ico-sm" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="txt"><b data-theme-label>Dark mode</b><small data-i18n="top.themeText">Switch between light and dark</small></span></button>
+          <a class="dropdown-item pop-i" href="faq.html"><span class="fi tone-5" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-help"/></svg></span><span class="txt"><b data-i18n="top.help">Help and docs</b><small data-i18n="top.helpText">Guides, answers and contact</small></span></a>
+        </div>
+        <div class="pop-f"><a class="dropdown-item pop-more pop-danger" href="auth-signed-out.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-log-out"/></svg><span data-i18n="top.signOut">Sign out</span></a></div>
+      </div>
+      </div>
+    </header>
+
+    <div class="skip-to" id="content" tabindex="-1"></div>
+    <section class="head rv">
+      <div><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Northwind</a></li><li><a href="components.html">UI</a></li><li><a href="components.html">Components</a></li><li><span aria-current="page">Cards</span></li></ol></nav><h1>Cards</h1><p>The building block of every dashboard, in many shapes</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#basic">Basic</a><a href="#media">With a picture</a><a href="#stats">Stat cards</a><a href="#people">Profile and pricing</a><a href="#colours">Colours</a><a href="#tabbed">Tabs and menus</a><a href="#carousel">Carousel</a><a href="#actions">Card actions</a><a href="#dashboard">Drag cards into place</a>
+    </nav>
+
+    <div class="row bento" id="basic">
+      <div class="col-12 col-md-6 col-xl-4 rv"><div class="card h-100">
+        <div class="card-header">Card header</div>
+        <div class="card-body"><h2 class="card-title">Winter collection</h2><p class="card-subtitle mb-2">Live since Dec 1</p><p class="card-text">142 products, 9,310 views this month and a 4.2% conversion rate.</p><a href="ui-cards.html#basic" class="btn btn-accent btn-sm">Open collection</a></div>
+        <div class="card-footer">Updated 2 hours ago</div>
+      </div></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><div class="card h-100">
+        <div class="card-body"><h2 class="card-title">Card with a list</h2><p class="card-text">A flush list group inside a card.</p></div>
+        <ul class="list-group list-group-flush"><li class="list-group-item d-flex justify-content-between">Linen tote<span class="num">$32</span></li><li class="list-group-item d-flex justify-content-between">Wool throw<span class="num">$64</span></li><li class="list-group-item d-flex justify-content-between">Arc desk lamp<span class="num">$119</span></li></ul>
+        <div class="card-body"><a href="ui-cards.html#basic" class="card-link">See all 142</a></div>
+      </div></div>
+      <div class="col-12 col-xl-4 rv"><div class="card h-100 text-center">
+        <div class="card-body d-grid justify-items-center gap-2">
+          <span class="empty-i mx-auto" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-rocket"/></svg></span>
+          <h2 class="card-title mb-0">Centred card</h2>
+          <p class="card-text">For a single message and one clear action.</p>
+          <div><button type="button" class="btn btn-accent btn-sm">Get started</button></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="row bento" id="media">
+      <div class="col-12 col-md-6 col-xl-3 rv"><div class="card h-100">
+        <div class="card-media" aria-hidden="true"><svg class="pic sw-sand" viewBox="0 0 120 120"><ellipse class="sh" cx="60" cy="101" rx="34" ry="5"/><ellipse class="k" cx="60" cy="99" rx="15" ry="3.5"/><path class="smd" d="M60 97V42"/><ellipse class="fl" cx="60" cy="44" rx="14" ry="3" opacity=".8"/><path class="o" d="M41 43l7-24h24l7 24z"/><path class="d" d="M41 43h38l-1 3H42z"/></svg></div>
+        <div class="card-body"><h2 class="card-title">Arc floor lamp</h2><p class="card-text">Brass, with a linen shade.</p><div class="d-flex justify-content-between align-items-center"><b class="num">$189.00</b><button type="button" class="btn btn-soft-accent btn-sm">Add to order</button></div></div>
+      </div></div>
+      <div class="col-12 col-md-6 col-xl-3 rv"><div class="card h-100 card-over">
+        <div class="card-media m2" aria-hidden="true"><svg class="pic sw-rose" viewBox="0 0 120 120"><ellipse class="sh" cx="60" cy="101" rx="34" ry="5"/><rect class="d" x="26" y="70" width="68" height="22" rx="8"/><rect class="o" x="28" y="50" width="64" height="24" rx="8"/><path class="sl" d="M36 58h48M36 66h48"/><path class="sd" d="M30 92v6M38 92v6M46 92v6M54 92v6M62 92v6M70 92v6M78 92v6M86 92v6"/></svg></div>
+        <div class="card-body"><h2 class="card-title">Living room edit</h2><p class="card-text mb-0">24 pieces, picked for winter.</p></div>
+      </div></div>
+      <div class="col-12 col-xl-6 rv"><div class="card h-100 card-h">
+        <div class="card-media m3" aria-hidden="true"><svg class="pic sw-moss" viewBox="0 0 120 120"><ellipse class="sh" cx="60" cy="101" rx="34" ry="5"/><rect class="d" x="62" y="42" width="26" height="36" rx="5"/><path class="sd" d="M88 50c9 0 9 18 0 18"/><rect class="o" x="32" y="54" width="32" height="42" rx="6"/><path class="so" d="M64 62c11 0 11 22 0 22"/><ellipse class="d" cx="48" cy="57" rx="13" ry="3"/><rect class="l" x="38" y="66" width="6" height="22" rx="3"/></svg></div>
+        <div class="card-body"><span class="badge badge-soft-positive mb-2">Best seller</span><h2 class="card-title">Stoneware mug set</h2><p class="card-text">Four mugs glazed by hand in Stoke-on-Trent. Dishwasher safe.</p><div class="d-flex gap-2"><button type="button" class="btn btn-accent btn-sm">Edit product</button><button type="button" class="btn btn-outline-neutral btn-sm">View in store</button></div></div>
+      </div></div>
+    </div>
+
+    <div class="row bento" id="stats">
+      <div class="col-12 col-sm-6 col-xl-3 rv"><div class="card kit-stat">
+        <span class="kit-stat-i tone-4" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-wallet"/></svg></span>
+        <div><p class="kit-stat-l">Revenue</p><b class="kit-stat-v">$48,290</b><span class="dl up">12.4%</span></div>
+      </div></div>
+      <div class="col-12 col-sm-6 col-xl-3 rv"><div class="card kit-stat">
+        <span class="kit-stat-i tone-2" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-shopping-bag"/></svg></span>
+        <div><p class="kit-stat-l">Orders</p><b class="kit-stat-v">1,284</b><span class="dl up">6.1%</span></div>
+      </div></div>
+      <div class="col-12 col-sm-6 col-xl-3 rv"><div class="card kit-stat">
+        <div class="w-100"><p class="kit-stat-l">Storage used</p><b class="kit-stat-v">72%</b><div class="progress progress-sm mt-2" role="progressbar" aria-label="Storage used" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar w-p70"></div></div><small class="kit-stat-s">36 of 50 GB</small></div>
+      </div></div>
+      <div class="col-12 col-sm-6 col-xl-3 rv"><div class="card kit-stat">
+        <div class="cring is-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" data-meter="86" aria-label="Goal reached, 86%"><span>86%</span></div>
+        <div><p class="kit-stat-l">Monthly goal</p><b class="kit-stat-v">$86k</b><small class="kit-stat-s">of $100k</small></div>
+      </div></div>
+    </div>
+
+    <div class="row bento" id="people">
+      <div class="col-12 col-md-6 col-xl-4 rv"><div class="card h-100 kit-profile">
+        <div class="card-media" aria-hidden="true"></div>
+        <div class="card-body text-center">
+          <span class="av av-xxl tone-4 is-round kit-profile-av" aria-hidden="true">AM</span>
+          <h2 class="card-title mt-2 mb-0">Alex Morgan</h2>
+          <p class="card-text">Owner, Northwind Home</p>
+          <dl class="kit-profile-n"><div><dt>Orders</dt><dd>1,284</dd></div><div><dt>Rating</dt><dd>4.9</dd></div><div><dt>Team</dt><dd>12</dd></div></dl>
+          <div class="d-flex gap-2 justify-content-center"><button type="button" class="btn btn-accent btn-sm">Message</button><button type="button" class="btn btn-outline-neutral btn-sm">Profile</button></div>
+        </div>
+      </div></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><div class="card h-100 kit-price">
+        <div class="card-body">
+          <p class="kit-price-n">Growth</p>
+          <p class="kit-price-p"><b>$29</b> a month</p>
+          <p class="card-text">For stores selling every day.</p>
+          <ul class="kit-ticks"><li>Three stores</li><li>Every report</li><li>Five team members</li><li>Priority email support</li></ul>
+          <button type="button" class="btn btn-accent w-100">Choose Growth</button>
+        </div>
+      </div></div>
+      <div class="col-12 col-xl-4 rv"><div class="card h-100 card-top-accent">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2 mb-2"><span class="av-wrap av-on"><span class="av tone-1 is-round" aria-hidden="true">PN</span></span><div><b>Priya Nair</b><small class="d-block text-body-secondary">Sydney, 5 orders</small></div><span class="badge badge-soft-caution ms-auto">VIP</span></div>
+          <p class="card-text">“The cushions are even softer than the photos. Delivery was a day early, too.”</p>
+          <div class="kit-stars" role="img" aria-label="Rated 5 out of 5"><span aria-hidden="true">★★★★★</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="row bento" id="colours">
+      <div class="col-12 col-sm-6 col-xl-3 rv"><div class="card h-100 card-tint-accent"><div class="card-body"><h2 class="card-title">Tinted</h2><p class="card-text mb-0"><code>.card-tint-accent</code> and the other roles.</p></div></div></div>
+      <div class="col-12 col-sm-6 col-xl-3 rv"><div class="card h-100 card-tint-positive"><div class="card-body"><h2 class="card-title">All good</h2><p class="card-text mb-0">Every order shipped today.</p></div></div></div>
+      <div class="col-12 col-sm-6 col-xl-3 rv"><div class="card h-100 card-solid-accent"><div class="card-body"><h2 class="card-title">Solid</h2><p class="card-text mb-0"><code>.card-solid-accent</code> for a highlight.</p></div></div></div>
+      <div class="col-12 col-sm-6 col-xl-3 rv"><div class="card h-100 card-top-caution"><div class="card-body"><h2 class="card-title">Coloured edge</h2><p class="card-text mb-0"><code>.card-top-caution</code> marks a card quietly.</p></div></div></div>
+    </div>
+
+    <div class="row bento" id="tabbed">
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="h-tabbed">
+        <div class="c-h"><div><h2 id="h-tabbed">Tabs in a card</h2><p>The tabs sit in the card’s header</p></div>
+          <ul class="nav nav-seg end" id="kitTabs" role="tablist">
+            <li class="nav-item" role="none"><button class="nav-link active" id="ktA" data-bs-toggle="tab" data-bs-target="#kpA" type="button" role="tab" aria-controls="kpA" aria-selected="true">Today</button></li>
+            <li class="nav-item" role="none"><button class="nav-link" id="ktB" data-bs-toggle="tab" data-bs-target="#kpB" type="button" role="tab" aria-controls="kpB" aria-selected="false">Week</button></li>
+            <li class="nav-item" role="none"><button class="nav-link" id="ktC" data-bs-toggle="tab" data-bs-target="#kpC" type="button" role="tab" aria-controls="kpC" aria-selected="false">Month</button></li>
+          </ul>
+        </div>
+        <div class="tab-content mt-3">
+          <div class="tab-pane fade show active" id="kpA" role="tabpanel" aria-labelledby="ktA" tabindex="0"><dl class="dlist"><dt>Orders</dt><dd>42</dd><dt>Revenue</dt><dd>$3,180</dd><dt>Visitors</dt><dd>1,920</dd></dl></div>
+          <div class="tab-pane fade" id="kpB" role="tabpanel" aria-labelledby="ktB" tabindex="0"><dl class="dlist"><dt>Orders</dt><dd>288</dd><dt>Revenue</dt><dd>$21,400</dd><dt>Visitors</dt><dd>13,610</dd></dl></div>
+          <div class="tab-pane fade" id="kpC" role="tabpanel" aria-labelledby="ktC" tabindex="0"><dl class="dlist"><dt>Orders</dt><dd>1,284</dd><dt>Revenue</dt><dd>$48,290</dd><dt>Visitors</dt><dd>58,020</dd></dl></div>
+        </div>
+      </article></div>
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="h-menu-card">
+        <div class="c-h"><div><h2 id="h-menu-card">A card with a menu</h2><p>Actions for the whole card</p></div>
+          <div class="end dropdown"><button type="button" class="btn btn-light btn-icon btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Card actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button><ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Refresh</button></li><li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download CSV</button></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye-off"/></svg>Hide card</button></li></ul></div>
+        </div>
+        <ul class="tl mt-3">
+          <li><span class="tl-t">09:41</span><span class="tl-d" aria-hidden="true"></span><span><b>Order NW-1042 paid</b><small>$247.00 by card</small></span></li>
+          <li><span class="tl-t">09:38</span><span class="tl-d" aria-hidden="true"></span><span><b>Price of Arc lamp changed</b><small>Mia Reyes, $179 to $189</small></span></li>
+          <li class="now"><span class="tl-t">09:30</span><span class="tl-d" aria-hidden="true"></span><span><b>Stock synced from Rotterdam</b><small>142 products updated</small></span></li>
+        </ul>
+      </article></div>
+    </div>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card" id="carousel" aria-labelledby="h-carousel">
+        <div class="c-h"><div><h2 id="h-carousel">Carousel</h2><p><code>.carousel</code> with indicators and controls</p></div></div>
+        <div id="kitCarousel" class="carousel slide mt-3" data-bs-ride="false">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#kitCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#kitCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#kitCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><div class="cp-slide s1"><b>Winter sale</b><span>Up to 30% off throws and candles</span></div></div>
+            <div class="carousel-item"><div class="cp-slide s2"><b>New: Arc desk lamp</b><span>Warm light in three finishes</span></div></div>
+            <div class="carousel-item"><div class="cp-slide s3"><b>Free delivery</b><span>On every order over $60</span></div></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#kitCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous slide</span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#kitCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next slide</span></button>
+        </div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" id="actions" aria-labelledby="h-act1">
+        <div class="c-h"><div><h2 id="h-act1">Card actions</h2><p>Fold, refresh, full screen and remove</p></div><div class="end c-acts"><button type="button" class="c-act" data-card="collapse" aria-controls="fold1" aria-label="Fold Card actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><button type="button" class="c-act" data-card="refresh" aria-label="Refresh Card actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button><button type="button" class="c-act" data-card="full" aria-label="Full screen" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-maximize-2"/></svg></button><button type="button" class="c-act" data-card="remove" aria-label="Remove Card actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
+        <div class="card-fold" id="fold1"><ul class="list-group list-group-flush kit-rich"><li class="list-group-item"><span class="kit-rich-t"><b>Orders today</b><small>64 so far, 8 more than yesterday</small></span></li><li class="list-group-item"><span class="kit-rich-t"><b>Average basket</b><small>$66.88</small></span></li><li class="list-group-item"><span class="kit-rich-t"><b>Returns</b><small>3 waiting for a label</small></span></li></ul></div>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="h-act2">
+        <div class="c-h"><div><h2 id="h-act2">Low stock</h2><p>Remove it, then press Undo in the message</p></div><div class="end c-acts"><button type="button" class="c-act" data-card="collapse" aria-controls="fold2" aria-label="Fold Low stock"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><button type="button" class="c-act" data-card="refresh" aria-label="Refresh Low stock"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button><button type="button" class="c-act" data-card="full" aria-label="Full screen" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-maximize-2"/></svg></button><button type="button" class="c-act" data-card="remove" aria-label="Remove Low stock"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
+        <div class="card-fold" id="fold2"><ul class="list-group list-group-flush kit-rich"><li class="list-group-item"><span class="kit-rich-t"><b>Arc floor lamp</b><small>4 left in Leeds</small></span></li><li class="list-group-item"><span class="kit-rich-t"><b>Rattan basket</b><small>5 left</small></span></li><li class="list-group-item"><span class="kit-rich-t"><b>Glass carafe</b><small>Out of stock</small></span></li></ul></div>
+      </article></div>
+
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="h-act3">
+        <div class="c-h"><div><h2 id="h-act3">Team notes</h2><p>Full screen reads long text; Escape closes it</p></div><div class="end c-acts"><button type="button" class="c-act" data-card="collapse" aria-controls="fold3" aria-label="Fold Team notes"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><button type="button" class="c-act" data-card="refresh" aria-label="Refresh Team notes"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button><button type="button" class="c-act" data-card="full" aria-label="Full screen" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-maximize-2"/></svg></button><button type="button" class="c-act" data-card="remove" aria-label="Remove Team notes"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
+        <div class="card-fold" id="fold3"><p class="kit-note">The December sale ends on the 31st. Gift wrap stays free until the 24th, and orders placed after 2 PM on the 23rd ship in January. Mia is on leave from the 27th; Leo covers refunds.</p></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="dashboard" aria-labelledby="h-dash">
+        <div class="c-h"><div><h2 id="h-dash">Drag cards into place</h2><p>Arrange the tiles of a dashboard: drag a tile by its grip, or focus the grip and use the arrow keys</p></div>
+          <div class="end"><button type="button" class="btn btn-sm btn-outline-neutral" id="tileReset"><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Reset layout</button></div></div>
+        <p class="visually-hidden" id="tileHint">Up and down arrows move the tile one place.</p>
+        <ul class="kit-tiles mt-3" data-sortable aria-label="Dashboard tiles" id="tiles"><li class="kit-tile" data-sort-name="Revenue today"><div class="kit-tile-h"><span class="av tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-wallet"/></svg></span><span>Revenue today</span><button type="button" data-sort-grip aria-label="Move Revenue today" aria-describedby="tileHint"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b class="tn">$4,280</b><small>+12% on yesterday</small></li><li class="kit-tile" data-sort-name="Orders"><div class="kit-tile-h"><span class="av tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-package"/></svg></span><span>Orders</span><button type="button" data-sort-grip aria-label="Move Orders" aria-describedby="tileHint"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b class="tn">64</b><small>+8 on yesterday</small></li><li class="kit-tile" data-sort-name="Visitors"><div class="kit-tile-h"><span class="av tone-3" data-shape="cookie" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-users"/></svg></span><span>Visitors</span><button type="button" data-sort-grip aria-label="Move Visitors" aria-describedby="tileHint"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b class="tn">2,914</b><small>+4% on yesterday</small></li><li class="kit-tile" data-sort-name="Conversion"><div class="kit-tile-h"><span class="av tone-4" data-shape="cookie" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-zap"/></svg></span><span>Conversion</span><button type="button" data-sort-grip aria-label="Move Conversion" aria-describedby="tileHint"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b class="tn">2.2%</b><small>+0.3 pt on yesterday</small></li><li class="kit-tile" data-sort-name="Refunds"><div class="kit-tile-h"><span class="av tone-5" data-shape="cookie" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg></span><span>Refunds</span><button type="button" data-sort-grip aria-label="Move Refunds" aria-describedby="tileHint"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b class="tn">3</b><small>−1 on yesterday</small></li><li class="kit-tile" data-sort-name="Stock alerts"><div class="kit-tile-h"><span class="av tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-triangle-alert"/></svg></span><span>Stock alerts</span><button type="button" data-sort-grip aria-label="Move Stock alerts" aria-describedby="tileHint"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b class="tn">7</b><small>+2 on yesterday</small></li></ul>
+      </article></div>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t" data-i18n="foot.text">© 2026 Big Integer. Free and open source under the MIT licence. All figures are sample data.</span>
+      <nav aria-label="Footer" data-i18n-attr="aria-label:foot.label"><a href="https://documentation.bigintbd.com/ombri/" data-i18n="foot.docs">Docs</a><a href="faq.html" data-i18n="foot.help">Help</a><a href="legal.html" data-i18n="foot.terms">Terms</a><a href="legal.html#privacy" data-i18n="foot.privacy">Privacy</a><a href="https://github.com/bigintbd/ombri" data-i18n="foot.github">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-i18n-attr="aria-label:cz.tabLabel"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t" data-i18n="cz.tab">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+<script src="js/ombri-bs.min.js"></script>
+<script src="js/pages/ui-cards.min.js"></script>
+</body>
+</html>

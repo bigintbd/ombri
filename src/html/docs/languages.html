@@ -1,0 +1,71 @@
+<!--page {"file": "languages.html", "title": "Languages and right to left · Ombri docs", "description": "Ombri's interface comes in English, Spanish, French, German, Arabic and Bangla, turns right to left for Arabic, and takes new languages as one file of words.", "current": "doc-languages"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Languages and right to left</h1>
+        <p class="doc-lead">The shell speaks six languages: the sidebar, top bar, footer, customizer, command palette, toasts and every data table. Arabic turns the whole layout right to left. A new language is one file of words.</p>
+
+        <h2 id="choose">Choosing a language</h2>
+        <p>People pick a language from the <b>Language</b> menu in the top bar. The choice is saved with the other settings, so it follows them to every page and every open tab, and the words are fetched before the page draws its menus. From a script:</p>
+        <!-- @code {"lang": "js"} -->
+        Ombri.i18n.use('ar');                 // saves it, turns the page right to left, shows the words
+        Ombri.settings.set('lang', 'fr');     // the same, from the settings API
+        Ombri.i18n.lang();                    // 'fr'
+        <!-- /@code -->
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Languages</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Language</th><th scope="col">Direction</th></tr></thead>
+          <tbody>
+            <tr><td><code>en</code></td><td>English, built into <code>js/ombri.min.js</code></td><td>Left to right</td></tr>
+            <tr><td><code>es</code></td><td>Español</td><td>Left to right</td></tr>
+            <tr><td><code>fr</code></td><td>Français</td><td>Left to right</td></tr>
+            <tr><td><code>de</code></td><td>Deutsch</td><td>Left to right</td></tr>
+            <tr><td><code>ar</code></td><td>العربية</td><td>Right to left</td></tr>
+            <tr><td><code>bn</code></td><td>বাংলা</td><td>Left to right</td></tr>
+          </tbody>
+        </table></div>
+        <p>Choosing a language sets the direction that goes with it. The direction stays a setting of its own afterwards (Customize, Layout, Direction), so a page can stay right to left in English for testing.</p>
+
+        <h2 id="markup">Words in the markup</h2>
+        <p>The English stays in the HTML, so a page reads right before any script runs. Two attributes name the words to use in other languages:</p>
+        <!-- @code {"lang": "html"} -->
+        <span data-i18n="top.search">Search or jump to…</span>
+        <button type="button" aria-label="Messages" data-i18n-attr="aria-label:top.messages;data-tip:top.messages">…</button>
+        <!-- /@code -->
+        <p><code>data-i18n</code> replaces the element's text, so put it on a <code>span</code> beside an icon rather than on the button that holds both. <code>data-i18n-attr</code> takes <code>attribute:key</code> pairs, separated by semicolons. The sidebar's labels get their keys from <code>menu.json</code> when the pages are built: <code>nav.&lt;id&gt;</code> for an item and <code>nav.group.&lt;name&gt;</code> for a group heading.</p>
+
+        <h2 id="script">Words in scripts</h2>
+        <p>A script that writes text uses <code>t(key, vars)</code>, and draws again when the language changes:</p>
+        <!-- @code {"lang": "js"} -->
+        const { t, num } = Ombri.i18n;
+        badge.textContent = t('dt.selected', { n: num(picked.length) });   // "3 selected", "3 seleccionadas"
+        document.addEventListener('ombri:lang', redraw);                    // detail: { lang, dir }
+        <!-- /@code -->
+        <p><code>{name}</code> in a text is filled from <code>vars</code>. When <code>vars.n</code> is 1, the key with <code>.one</code> on the end is used if there is one, so <code>"{n} rows"</code> and <code>"{n} row"</code> both read right. <code>num(n)</code> writes a number with the language's separators and the digits 0 to 9. A key the language lacks shows in English, and a key English lacks shows as the key itself.</p>
+
+        <h2 id="files">The language files</h2>
+        <p>Each language is one flat file of keys and words in <code>src/i18n/</code>. The build writes every language but English to <code>js/i18n/&lt;code&gt;.min.js</code>, loaded only when someone picks it. It also checks every key written in the pages and scripts against <code>en.json</code>, and stops on one it can't find, and on a key in another language that English doesn't have.</p>
+        <!-- @code {"lang": "json"} -->
+        {
+          "top.search": "Buscar o ir a…",
+          "dt.selected": "{n} seleccionadas",
+          "dt.selected.one": "{n} seleccionada"
+        }
+        <!-- /@code -->
+
+        <h2 id="add">Adding a language</h2>
+        <ol>
+          <li>Copy <code>src/i18n/en.json</code> to <code>src/i18n/&lt;code&gt;.json</code> and translate the words. Keep every <code>{name}</code> as it is.</li>
+          <li>Add the language to <code>LANGUAGES</code> in <code>src/js/core/i18n.js</code>, with its own name and its direction, and to the <code>lang</code> setting's values in <code>src/js/ombri-settings.js</code>.</li>
+          <li>Build. The language shows in the menu, and the build lists the keys still in English.</li>
+        </ol>
+        <p>A page can also add words at run time, for example from a server: <code>Ombri.i18n.add('it', words)</code>, then <code>Ombri.i18n.use('it')</code> once <code>it</code> is in <code>LANGUAGES</code>.</p>
+
+        <h2 id="content">What stays in the page's language</h2>
+        <p>The words translated are the template's own: the shell, the components and their messages. A page's content (its headings, the sample orders and people) is yours to translate the same way, with <code>data-i18n</code> in its markup and <code>t()</code> in its script. These docs stay in English: their pages carry <code>data-lang-fixed</code> on <code>&lt;html&gt;</code>, which keeps the saved language from reaching them.</p>
+
+        <h2 id="rtl">Right to left</h2>
+        <p>Every part of Ombri is laid out with logical properties (<code>margin-inline-start</code>, <code>inset-inline-end</code>), so the layout mirrors itself when <code>&lt;html dir="rtl"&gt;</code>. Icons that point (arrows, chevrons) turn round, charts keep their axes left to right as numbers read, and keyboard arrows in sliders, tabs and tables follow the reading direction. Use the same properties in your own styles, and the page follows.</p>
+        <p>Pointing icons turn round by name: an <code>&lt;svg&gt;</code> that uses one of the icons <code>arrow-left</code>, <code>arrow-right</code>, <code>chevron-left</code>, <code>chevron-right</code>, <code>chevrons-left</code>, <code>chevrons-right</code>, <code>reply</code>, <code>reply-all</code>, <code>forward</code>, <code>send</code>, <code>send-horizontal</code>, <code>undo</code>, <code>undo-2</code>, <code>redo</code>, <code>redo-2</code> or <code>panel-left</code> is mirrored with <code>scale</code>, so a rotation of your own still adds to it. Add <code>class="flip-rtl"</code> to turn any other icon or element round. Arrows that show a value going up or down (trend arrows) keep their way, and so do the earlier and later buttons on a chart, as the chart reads left to right.</p>
+        <h3 id="english-content">English text in a right-to-left page</h3>
+        <p>The demo pages' own text is English. In a right-to-left page an English sentence would show its full stop at the wrong end (<q>.Paid in full</q>) and a phone number would read backwards. <code>data-content-lang="en"</code> on <code>&lt;main&gt;</code> (on <code>&lt;body&gt;</code> in the blank layout) marks that content: when the page turns right to left, each element whose text starts in English gets <code>.bidi-ltr</code>, so its words read left to right while it still lines up the page's way, and a phone number gets <code>.bidi-num</code>. Text added later (table rows, messages) is marked as it arrives. The top bar and the footer are translated, so they are left alone, as are code, form fields, editors, anything with its own <code>dir</code>, and a label beside its own icon, so the icon keeps its side.</p>
+        <p>Take <code>data-content-lang</code> off once your pages' own text is in a right-to-left language. A single element that should read left to right can have <code>dir="ltr"</code> or be wrapped in <code>&lt;bdi&gt;</code>, as anywhere on the web.</p>
+        <p>Ombri's own typeface covers Latin letters. Arabic and Bangla use the reader's system fonts, which read well at the same sizes.</p>

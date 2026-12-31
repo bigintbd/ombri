@@ -1,0 +1,66 @@
+<!--page {"file": "tasks.html", "title": "Tasks · Ombri", "description": "Ombri admin template: every task across the projects, grouped by when it is due, with a quick add, ticking off, filters by person, project and priority, a side sheet to change any task, open work by project and the most pressing tasks.", "current": "app-tasks", "crumbs": [["Northwind", "index.html"], ["Projects", "projects.html"], ["Tasks", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Tasks</h1><p>Everything on the team’s list, by when it is due</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="projects.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl-md">Projects</span></a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-8 rv"><article class="card" aria-labelledby="tkH">
+        <div class="c-h">
+          <div><h2 id="tkH">All tasks</h2><p class="app-count" id="tkCount" aria-live="polite">50 tasks</p></div>
+          <div class="end">
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="tkMine"><label class="form-check-label" for="tkMine">Only mine</label></div>
+          </div>
+        </div>
+        <form class="tsk-add" id="tkAdd" novalidate>
+          <label class="visually-hidden" for="tkAddT">New task</label>
+          <input type="text" class="form-control" id="tkAddT" placeholder="Add a task and press Enter" maxlength="120" autocomplete="off" aria-describedby="tkAddHint">
+          <label class="visually-hidden" for="tkAddP">Project</label>
+          <select class="form-select" id="tkAddP"></select>
+          <label class="visually-hidden" for="tkAddD">Due</label>
+          <select class="form-select" id="tkAddD">
+            <option value="0">Today</option>
+            <option value="1">Tomorrow</option>
+            <option value="7" selected>In a week</option>
+            <option value="14">In two weeks</option>
+          </select>
+          <button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add</button>
+          <p class="visually-hidden" id="tkAddHint">The task goes to you, in To do.</p>
+        </form>
+        <div class="app-tools" role="search" aria-label="Find tasks">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search tasks</span><input class="form-control" type="search" id="tkQ" placeholder="Search tasks" autocomplete="off"></label>
+          <label class="visually-hidden" for="tkProj">Project</label>
+          <select class="form-select" id="tkProj"><option value="">Every project</option></select>
+          <label class="visually-hidden" for="tkWho">Person</label>
+          <select class="form-select" id="tkWho"><option value="">Everyone</option></select>
+          <label class="visually-hidden" for="tkPri">Priority</label>
+          <select class="form-select" id="tkPri"><option value="">Any priority</option></select>
+          <div class="end">
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="tkDone"><label class="form-check-label" for="tkDone">Show done</label></div>
+          </div>
+        </div>
+        <div class="tsk-groups" id="tkGroups"></div>
+        <div class="empty" id="tkNone" hidden>
+          <span class="empty-pic" data-scene="sprout"></span><b>Nothing to do here</b>
+          <p>No task matches. Try another person, project or word.</p>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-4 tsk-side">
+        <article class="card rv" aria-labelledby="tkFocusH">
+          <div class="c-h"><div><h2 id="tkFocusH">Most pressing</h2><p>Urgent or late, nearest first</p></div></div>
+          <ol class="dated" id="tkFocus"></ol>
+        </article>
+        <article class="card rv" aria-labelledby="tkByH">
+          <div class="c-h"><div><h2 id="tkByH">Open work by project</h2><p id="tkBySub">Tasks still to finish</p></div></div>
+          <div class="vbox vbox-sm" id="tkBy"></div>
+          <ul class="vlist" id="tkByL"></ul>
+        </article>
+        <article class="card rv" aria-labelledby="tkWeekH">
+          <div class="c-h"><div><h2 id="tkWeekH">Finished each week</h2><p>Tasks done across the team</p></div></div>
+          <div class="vbox vbox-sm" id="tkWeek"></div>
+        </article>
+      </div>
+    </div>

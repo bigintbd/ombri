@@ -1,0 +1,76 @@
+// Accordion: Bootstrap's .accordion as separate rounded tiles with a turning chevron.
+
+.accordion {
+  --bs-accordion-color: var(--ink);
+  --bs-accordion-bg: var(--surface);
+  --bs-accordion-border-width: 0;
+  --bs-accordion-border-radius: var(--r-ctl);
+  --bs-accordion-inner-border-radius: var(--r-ctl);
+  --bs-accordion-btn-padding-x: 18px;
+  --bs-accordion-btn-padding-y: 14px;
+  --bs-accordion-btn-color: var(--ink);
+  --bs-accordion-btn-bg: transparent;
+  --bs-accordion-btn-focus-box-shadow: inset 0 0 0 2px var(--pri);
+  --bs-accordion-body-padding-x: 18px;
+  --bs-accordion-body-padding-y: 0;
+  --bs-accordion-active-color: var(--ink);
+  --bs-accordion-active-bg: transparent;
+
+  display: grid;
+  gap: 8px;
+}
+
+.accordion-item {
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.accordion-item:has(.accordion-button:not(.collapsed)) {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.accordion-button {
+  border-radius: var(--r-ctl);
+  font-size: calc(14px * var(--ts));
+  font-weight: 650;
+}
+
+.accordion-button:not(.collapsed) {
+  box-shadow: none;
+}
+
+// the chevron is a mask, so it takes the text colour; it turns half a circle when the item opens
+.accordion-button::after {
+  width: 18px;
+  height: 18px;
+  background: currentcolor;
+  mask: var(--mask-down) center / 18px no-repeat;
+  transition: transform 0.35s var(--spring);
+}
+
+.accordion-button:not(.collapsed)::after {
+  background: currentcolor;
+  transform: rotate(-180deg);
+}
+
+.accordion-body {
+  padding-bottom: 16px;
+  color: var(--ink-2);
+}
+
+.accordion-flush {
+  gap: 0;
+}
+
+.accordion-flush .accordion-item {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.accordion-flush .accordion-item:has(.accordion-button:not(.collapsed)) {
+  box-shadow: inset 0 -1px 0 var(--line);
+}

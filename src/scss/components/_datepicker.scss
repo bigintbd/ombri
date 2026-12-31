@@ -1,0 +1,344 @@
+// Date and time pickers (Ombri.picker): Ombri's panel in place of the browser's own calendar and clock.
+// The fields stay the browser's inputs; only their icon and the panel they open are drawn here.
+@use "../abstracts" as *;
+
+$cal: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cpath d='M16 2v4M8 2v4M3 10h18'/%3E%3C/svg%3E";
+$clock: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E";
+
+// the field's own icon, in Ombri's line and colour (Chrome, Edge, Safari; Firefox draws its own)
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-calendar-picker-indicator {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin-inline-start: 6px;
+  background: var(--muted);
+  mask: url($cal) center / 16px no-repeat;
+  opacity: 1;
+  cursor: pointer;
+}
+
+input[type="time"]::-webkit-calendar-picker-indicator {
+  mask-image: url($clock);
+}
+
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"]):hover::-webkit-calendar-picker-indicator,
+input:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"]
+  )[aria-expanded="true"]::-webkit-calendar-picker-indicator {
+  background: var(--pri);
+}
+
+// the parts of the date the field shows, in the page's figures
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"]) {
+  font-variant-numeric: tabular-nums;
+}
+
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-text {
+  color: var(--muted);
+  padding: 0 1px;
+}
+
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-year-field:focus,
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-month-field:focus,
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-day-field:focus,
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-week-field:focus,
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-hour-field:focus,
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-minute-field:focus,
+input:is([type="date"], [type="datetime-local"], [type="month"], [type="week"], [type="time"])::-webkit-datetime-edit-ampm-field:focus {
+  border-radius: 4px;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+/* ---------- the panel ---------- */
+
+.dp-pop {
+  position: fixed;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 40px -12px shadow(0.28);
+  font-size: calc(14px * var(--ts));
+  opacity: 0;
+}
+
+.dp-pop.show {
+  opacity: 1;
+  animation: pop 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dp-body {
+  display: flex;
+  min-height: 0;
+}
+
+.dp-cal {
+  width: 292px;
+  padding: 12px 12px 8px;
+}
+
+.dp-nav {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.dp-nav .ib {
+  width: 36px;
+  height: 36px;
+}
+
+.dp-nav .ib:hover {
+  background: var(--s1);
+}
+
+.dp-title {
+  justify-self: center;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-row);
+  background: none;
+  color: var(--ink);
+  font-size: calc(14px * var(--ts));
+  font-weight: 700;
+  line-height: 32px;
+}
+
+button.dp-title:hover {
+  background: var(--s1);
+}
+
+.dp-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.dp-days {
+  display: grid;
+  gap: 2px;
+}
+
+.dp-days.has-wk .dp-row {
+  grid-template-columns: 28px repeat(7, minmax(0, 1fr));
+}
+
+.dp-w {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+}
+
+.dp-wk {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: calc(11px * var(--ts));
+}
+
+.dp-d,
+.dp-m,
+.dp-t {
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dp-d {
+  height: 36px;
+  font-family: var(--mono);
+  font-size: calc(13px * var(--ts));
+}
+
+.dp-d.is-out {
+  color: var(--muted);
+}
+
+.dp-d:hover:not(:disabled),
+.dp-m:hover:not(:disabled),
+.dp-t:hover {
+  background: var(--s1);
+}
+
+.dp-d.is-today,
+.dp-m.is-today {
+  box-shadow: inset 0 0 0 1px var(--pri);
+}
+
+.dp-d.is-sel,
+.dp-m.is-sel,
+.dp-t.is-sel {
+  background: var(--pri);
+  color: var(--on-pri);
+  font-weight: 700;
+}
+
+.dp-d:disabled,
+.dp-m:disabled {
+  color: var(--muted);
+  opacity: 0.4;
+  cursor: default;
+}
+
+.dp-d:focus-visible,
+.dp-m:focus-visible,
+.dp-t:focus-visible,
+.dp-title:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 1px;
+}
+
+// the week picker: the row under the pointer, and the chosen one, read as one strip
+.dp-week .dp-row:not(.dp-head):hover .dp-d:not(:disabled) {
+  background: var(--s1);
+}
+
+.dp-week .dp-row.is-sel .dp-d {
+  border-radius: 0;
+}
+
+.dp-week .dp-row.is-sel .dp-d:nth-child(2) {
+  border-start-start-radius: var(--r-row);
+  border-end-start-radius: var(--r-row);
+}
+
+.dp-week .dp-row.is-sel .dp-d:last-child {
+  border-start-end-radius: var(--r-row);
+  border-end-end-radius: var(--r-row);
+}
+
+.dp-wk.is-sel {
+  color: var(--pri);
+  font-weight: 700;
+}
+
+.dp-grid12 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.dp-m {
+  height: 44px;
+  font-weight: 600;
+}
+
+// times: one list in the field's steps
+.dp-times {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 132px;
+  max-height: 300px;
+  padding: 8px 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.dp-cal + .dp-times {
+  max-height: none;
+  height: 0;
+  min-height: 100%;
+  border-inline-start: 1px solid var(--line);
+}
+
+.dp-datetime-local .dp-body {
+  height: 330px;
+}
+
+.dp-t {
+  flex: none;
+  height: 34px;
+  padding: 0 12px;
+  font-size: calc(13px * var(--ts));
+  text-align: start;
+}
+
+.dp-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.dp-foot .dp-clear {
+  margin-inline-end: auto;
+}
+
+// on phones the panel rises from the bottom of the screen
+.dp-pop.is-sheet {
+  inset: auto 12px 12px;
+  width: auto;
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  border-radius: var(--r-card);
+}
+
+.dp-pop.is-sheet .dp-body {
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.dp-pop.is-sheet .dp-cal {
+  width: auto;
+}
+
+.dp-pop.is-sheet .dp-times {
+  width: auto;
+  max-height: 240px;
+}
+
+.dp-pop.is-sheet .dp-cal + .dp-times {
+  height: auto;
+  min-height: 0;
+  max-height: 180px;
+  border-inline-start: 0;
+  border-top: 1px solid var(--line);
+}
+
+.dp-datetime-local.is-sheet .dp-body {
+  height: auto;
+}
+
+.dp-pop.is-sheet .dp-d {
+  height: 42px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-pop.show {
+    animation: none;
+  }
+}
+
+// a field that already shows a calendar or clock at its start (.field-i) needs no second one at its end
+.field-i input::-webkit-calendar-picker-indicator {
+  display: none;
+}

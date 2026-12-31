@@ -1,0 +1,660 @@
+// Field add-ons (components/fields.js and plain CSS): a leading icon inside a field, the character count,
+// a range with its value and fill, the − + stepper, a two-handle range, the file drop area, choice tiles,
+// colour swatches, star rating and the segmented control.
+@use "../abstracts" as *;
+
+// ---------- An icon inside the start of a field ----------
+.field-i {
+  position: relative;
+}
+
+.field-i > .ico-sm {
+  position: absolute;
+  top: calc((var(--fi-h, 40px) - 16px) / 2);
+  inset-inline-start: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.field-i > .form-control,
+.field-i > .form-select {
+  padding-inline-start: 40px;
+}
+
+.field-i:has(.form-control-lg) {
+  --fi-h: 48px;
+}
+
+.field-i:has(.form-control-sm) {
+  --fi-h: 32px;
+}
+
+// ---------- Character count under a text area ----------
+.count {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.count.near {
+  color: color-mix(in oklch, var(--warn) 85%, var(--ink));
+  font-weight: 600;
+}
+
+.count.over {
+  color: color-mix(in oklch, var(--err) 85%, var(--ink));
+  font-weight: 700;
+}
+
+// ---------- A range with its value beside it, filled up to the thumb ----------
+.range-out {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.range-out output {
+  min-width: 4ch;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.form-range[data-range-out]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, var(--pri) var(--fill, 0%), var(--s2) var(--fill, 0%));
+}
+
+.form-range[data-range-out]::-moz-range-track {
+  background: linear-gradient(to right, var(--pri) var(--fill, 0%), var(--s2) var(--fill, 0%));
+}
+
+[dir="rtl"] .form-range[data-range-out]::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--pri) var(--fill, 0%), var(--s2) var(--fill, 0%));
+}
+
+[dir="rtl"] .form-range[data-range-out]::-moz-range-track {
+  background: linear-gradient(to left, var(--pri) var(--fill, 0%), var(--s2) var(--fill, 0%));
+}
+
+// step names under a range
+.range-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// ---------- − and + around a number ----------
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-ctl);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  background: var(--surface);
+}
+
+.stepper:focus-within {
+  box-shadow: inset 0 0 0 2px var(--pri);
+}
+
+.stepper button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.stepper button:hover:not(:disabled) {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.stepper button:disabled {
+  color: color-mix(in oklch, var(--muted) 50%, transparent);
+}
+
+.stepper input {
+  width: 4.5ch;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+  outline: 0;
+}
+
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+// ---------- Two handles on one track ----------
+.dual {
+  --lo: 0%;
+  --hi: 100%;
+
+  position: relative;
+  height: 24px;
+  margin-bottom: 36px; // room for the two values under the track
+}
+
+.dual::before,
+.dual::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  height: 6px;
+  border-radius: 99px;
+}
+
+.dual::before {
+  inset-inline: 0;
+  background: var(--s2);
+}
+
+.dual::after {
+  inset-inline-start: var(--lo);
+  inset-inline-end: calc(100% - var(--hi));
+  background: var(--pri);
+}
+
+.dual .form-range {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: transparent;
+}
+
+.dual .form-range::-webkit-slider-runnable-track {
+  background: transparent;
+}
+
+.dual .form-range::-moz-range-track {
+  background: transparent;
+}
+
+.dual .form-range::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.dual .form-range::-moz-range-thumb {
+  pointer-events: auto;
+}
+
+.dual-out {
+  position: absolute;
+  top: 32px;
+  inset-inline: 0;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- File drop area ----------
+.dz {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 28px 20px;
+  border: 1.5px dashed var(--field-line);
+  border-radius: var(--r-card);
+  background: color-mix(in oklch, var(--pri-c) 18%, var(--surface));
+  text-align: center;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.dz.over,
+.dz:focus-within {
+  border-color: var(--pri);
+  background: color-mix(in oklch, var(--pri-c) 40%, var(--surface));
+}
+
+.dz-mark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.dz b {
+  font-size: calc(15px * var(--ts));
+}
+
+.dz small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// the real file input covers the area, so a click or a drop anywhere lands on it
+.dz input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dz-pick {
+  color: var(--pri);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dz-list {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dz-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 10px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.dz-i {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--pri);
+}
+
+.dz-t {
+  flex: 1 1 auto;
+  display: grid;
+  line-height: 1.3;
+}
+
+.dz-t b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: calc(13px * var(--ts));
+}
+
+.dz-t small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.dz-x {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--muted);
+}
+
+.dz-x:hover {
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+  color: var(--bad);
+}
+
+// ---------- Choice tiles: a radio or checkbox drawn as a card ----------
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tiles legend {
+  float: none;
+}
+
+.tile {
+  position: relative;
+}
+
+.tile input {
+  position: absolute;
+  top: 16px;
+  inset-inline-end: 16px;
+  margin: 0;
+}
+
+.tile label {
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  padding-inline-end: 44px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.tile label:hover {
+  box-shadow: inset 0 0 0 1px var(--pri);
+}
+
+.tile input:checked + label {
+  background: color-mix(in oklch, var(--pri-c) 30%, var(--surface));
+  box-shadow: inset 0 0 0 2px var(--pri);
+}
+
+.tile input:focus-visible + label {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.tile-i {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.tile-t {
+  display: grid;
+  gap: 2px;
+}
+
+.tile-t b {
+  font-size: calc(15px * var(--ts));
+}
+
+.tile-t small {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.tile-price {
+  margin-top: 6px;
+  font-size: calc(22px * var(--ts));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.tile-price small {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+// ---------- Rows of switches with a line of help each ----------
+.sw-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sw-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sw-row:last-child {
+  border-bottom: 0;
+}
+
+.sw-row label {
+  display: grid;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.sw-row label b {
+  font-size: calc(14px * var(--ts));
+}
+
+.sw-row label small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.sw-row .form-switch {
+  flex: none;
+  margin: 0;
+  padding-inline-start: 2.5em;
+}
+
+// ---------- Rows of a label and a stepper (.num-rows > .num-row) ----------
+.num-rows {
+  display: grid;
+  gap: 12px;
+}
+
+.num-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.num-row label {
+  display: grid;
+  line-height: 1.35;
+}
+
+.num-row label small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// ---------- Colour swatches (radios) ----------
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.swatches legend {
+  float: none;
+}
+
+.swatch {
+  position: relative;
+}
+
+.swatch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.swatch label {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgba($black, 0.12);
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+
+.swatch input:checked + label {
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 5px var(--sw);
+}
+
+.swatch input:focus-visible + label {
+  outline: 2px solid var(--pri);
+  outline-offset: 6px;
+}
+
+.swatch label .ico-sm {
+  color: $white;
+  opacity: 0;
+}
+
+.swatch input:checked + label .ico-sm {
+  opacity: 1;
+}
+
+// ---------- Star rating (radios, highest first so CSS can light the ones before the choice) ----------
+// the star is a filled mask, so it takes the label's colour
+$star: "data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3e%3cpath d='M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z'/%3e%3c/svg%3e";
+
+.rating {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rating legend {
+  float: none;
+}
+
+.rating input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rating label {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: color-mix(in oklch, var(--muted) 45%, var(--surface));
+  cursor: pointer;
+  transition:
+    color 0.12s,
+    scale 0.15s;
+}
+
+.rating label::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  background: currentcolor;
+  mask: url($star) center / contain no-repeat;
+}
+
+.rating input:checked ~ label,
+.rating label:hover,
+.rating label:hover ~ label {
+  color: var(--warn);
+}
+
+.rating label:hover {
+  scale: 1.12;
+}
+
+.rating input:focus-visible + label {
+  outline: 2px solid var(--pri);
+  border-radius: var(--r-row);
+}
+
+// ---------- Segmented control: radios in one pill track ----------
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.seg input {
+  position: absolute;
+  opacity: 0;
+}
+
+.seg label {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 99px;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.seg input:checked + label {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px #{shadow(0.12)},
+    0 4px 10px -6px #{shadow(0.3)};
+}
+
+.seg input:focus-visible + label {
+  outline: 2px solid var(--pri);
+  outline-offset: 1px;
+}
+
+// a smaller segmented control for tool rows
+.seg-sm label {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: calc(12px * var(--ts));
+}
+
+.seg-save {
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--ok-c);
+  color: color-mix(in oklch, var(--ok) 70%, var(--ink));
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+}
+
+// swatch colours: the chart palette, so they follow the seed colour
+@for $k from 1 through 6 {
+  .sw-#{$k} {
+    --sw: var(--ch-#{$k});
+  }
+}

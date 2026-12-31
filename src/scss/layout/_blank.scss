@@ -1,0 +1,355 @@
+// Blank layout (layout-blank.html): pages without the sidebar and top bar, such as sign-in, error,
+// maintenance and coming-soon pages. Shared parts of the error-style pages live here; a page's own
+// parts live in pages/<page>.scss.
+@use "../abstracts" as *;
+
+// ---------- Error-style pages: a bar, the message in the middle, a footer ----------
+.err-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 20px;
+  padding-inline-end: calc(var(--cz-w) + 12px); // the customizer tab's gutter
+  isolation: isolate;
+  overflow: clip;
+  position: relative;
+}
+
+@include up(lg) {
+  .err-page {
+    padding: 20px 40px 24px;
+    padding-inline-end: calc(var(--cz-w) + 32px);
+  }
+}
+
+// soft colour in two corners, so the page isn't a flat sheet
+.err-page::before {
+  @include corner-tint;
+}
+
+.blank-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.blank-home {
+  gap: 6px;
+}
+
+.err {
+  flex: 1 1 auto;
+  width: min(720px, 100%);
+  margin-inline: auto;
+  padding-block: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+// The code: two digits with a turning bloom for the zero (or the bloom alone)
+.err-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.6vw, 26px);
+  margin-bottom: 24px;
+  color: var(--ink);
+  font-size: clamp(96px, 22vw, 180px);
+  font-weight: 750;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  font-variation-settings:
+    "wdth" 100,
+    "opsz" 144;
+}
+
+.err-solo {
+  margin-bottom: 32px;
+}
+
+.err-o {
+  --o-bg: var(--pri-c);
+  --o-ink: var(--on-pri-c);
+  --pic: var(--pri);
+
+  position: relative;
+  width: 0.8em;
+  height: 0.8em;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--o-ink);
+}
+
+.err-o-warn {
+  --o-bg: var(--warn-c);
+  --o-ink: var(--on-warn-c);
+  --pic: var(--warn);
+}
+
+.err-o-bad {
+  --o-bg: var(--err-c);
+  --o-ink: var(--err);
+  --pic: var(--err);
+}
+
+.err-o-lg {
+  width: clamp(120px, 30vw, 168px);
+  height: clamp(120px, 30vw, 168px);
+}
+
+.err-bloom {
+  position: absolute;
+  inset: 0;
+  background: var(--o-bg);
+  animation: spin 40s linear infinite;
+  transition: clip-path 0.7s var(--spring);
+}
+
+.err-o .ico {
+  position: relative;
+  width: 38%;
+  height: 38%;
+}
+
+// the page's scene drawing (core/scenes.js) sits in the bloom, a little larger than it, like an object on a mat
+.err-pic {
+  position: relative;
+  width: 86%;
+  height: 86%;
+  display: grid;
+}
+
+.err-pic > .pic {
+  width: 100%;
+  height: 100%;
+}
+
+.err-o::after {
+  // a thin orbit just outside the bloom
+  content: "";
+  position: absolute;
+  inset: -10%;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in oklch, var(--o-ink) 35%, transparent);
+  animation: spin 60s linear infinite reverse;
+}
+
+.err-eyebrow {
+  margin: 0 0 8px;
+  color: var(--pri);
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.err h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 48;
+}
+
+.err-sub {
+  max-width: 52ch;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: calc(16px * var(--ts));
+}
+
+.err-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.err-acts .btn,
+.err-notify .btn,
+.err-search .btn {
+  gap: 8px;
+}
+
+// A search or email field with its button on one line (stacked on narrow phones)
+.err-search,
+.err-notify {
+  position: relative;
+  width: min(480px, 100%);
+  margin-bottom: 20px;
+  display: flex;
+  gap: 8px;
+}
+
+.err-notify {
+  margin: 28px 0 0;
+}
+
+.err-search > .ico-sm {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.err-search .form-control,
+.err-notify .form-control {
+  flex: 1 1 auto;
+  min-height: 44px;
+}
+
+.err-search .form-control {
+  padding-inline-start: 40px;
+}
+
+.err-search .btn,
+.err-notify .btn {
+  flex: none;
+  min-height: 44px;
+}
+
+@media (max-width: 419.98px) {
+  .err-notify {
+    flex-direction: column;
+  }
+}
+
+// Popular pages under the message
+.err-links {
+  width: 100%;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  text-align: start;
+}
+
+@media (min-width: 520px) {
+  .err-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.err-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    box-shadow 0.2s,
+    translate 0.2s;
+}
+
+.err-link:hover {
+  translate: 0 -2px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklch, var(--pri) 40%, var(--line)),
+    0 10px 24px -14px #{shadow(0.4)};
+}
+
+.err-li {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.err-lt {
+  display: grid;
+  flex: 1 1 auto;
+  line-height: 1.3;
+}
+
+.err-lt small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.err-la {
+  color: var(--muted);
+  transition: translate 0.2s;
+}
+
+.err-link:hover .err-la {
+  translate: 4px 0;
+}
+
+[dir="rtl"] .err-link:hover .err-la {
+  translate: -4px 0;
+}
+
+// A card under the message: who is signed in, service status, upgrade progress
+.err-card {
+  width: min(480px, 100%);
+  margin-top: 32px;
+  text-align: start;
+}
+
+.err-sub + .err-card {
+  margin-top: 0;
+}
+
+.err-card:not(.err-health, .mt-run) {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.err-card .av {
+  width: 40px;
+  height: 40px;
+}
+
+.err-ct {
+  display: grid;
+  flex: 1 1 auto;
+  line-height: 1.35;
+}
+
+.err-ct small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  overflow-wrap: anywhere;
+}
+
+.err-card h2 {
+  margin: 0;
+  font-size: calc(15px * var(--ts));
+  font-weight: 700;
+}
+
+.blank-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.blank-foot nav {
+  display: flex;
+  gap: 16px;
+}
+
+.blank-foot a:hover {
+  color: var(--ink);
+}
+
+// ---------- The bar's brand mark and theme button on blank pages ----------
+.blank-bar .ib,
+.auth-top .ib,
+.lock-bar .ib {
+  flex: none;
+}

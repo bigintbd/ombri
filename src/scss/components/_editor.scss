@@ -1,0 +1,126 @@
+// Small text editor: a toolbar over an editable area.
+@use "../abstracts" as *;
+
+.ed {
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  overflow: hidden;
+}
+
+.ed:focus-within {
+  box-shadow: inset 0 0 0 2px var(--pri);
+}
+
+.ed-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+  background: var(--s1);
+}
+
+.ed-bar button {
+  min-width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: calc(13px * var(--ts));
+}
+
+.ed-bar button:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.ed-bar button[aria-pressed="true"] {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.ed-bar button:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: -2px;
+}
+
+.ed-sep {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--line);
+}
+
+.ed-area {
+  position: relative;
+  min-height: 160px;
+  max-height: 360px;
+  padding: 12px 14px;
+  overflow-y: auto;
+  color: var(--ink);
+  font-size: calc(14px * var(--ts));
+  line-height: 1.6;
+  outline: none;
+}
+
+.ed-area > :first-child {
+  margin-top: 0;
+}
+
+.ed-area > :last-child {
+  margin-bottom: 0;
+}
+
+.ed-area h3 {
+  font-size: calc(17px * var(--ts));
+  font-weight: 700;
+}
+
+.ed-area blockquote {
+  margin: 8px 0;
+  padding-inline-start: 12px;
+  border-inline-start: 3px solid var(--pri);
+  color: var(--ink-2);
+}
+
+.ed-area a {
+  color: var(--pri);
+  text-decoration: underline;
+}
+
+.ed-area.is-empty::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  inset-inline-start: 14px;
+  top: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.ed-link {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--s1);
+}
+
+.ed-link .form-control {
+  flex: 1;
+}
+
+.ed-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}

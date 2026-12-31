@@ -1,0 +1,244 @@
+.ty-scale {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ty-scale li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ty-scale li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.ty-scale li > :first-child {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ty-scale small {
+  flex: none;
+  display: grid;
+  justify-items: end;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.ty-scale small b {
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+@media (max-width: 767.98px) {
+  .ty-display li {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .ty-display small {
+    order: -1;
+    display: flex;
+    gap: 8px;
+  }
+}
+.ty-body {
+  margin-top: 12px;
+}
+
+.ty-inline {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 16px 0 0;
+}
+
+.ty-inline dt {
+  font-weight: 400;
+}
+
+.ty-inline dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.ty-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 20px;
+}
+
+.ty-lists :is(ul, ol) {
+  margin: 8px 0 0;
+}
+
+.ty-dl {
+  margin: 10px 0 0;
+}
+
+.ty-dl dd {
+  margin-bottom: 8px;
+}
+
+.ty-pull {
+  position: relative;
+  margin: 8px 0 0;
+  padding: 20px 20px 18px;
+  border-radius: var(--r-ctl);
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.ty-pull > .ico {
+  width: 28px;
+  height: 28px;
+  opacity: 0.55;
+}
+
+.ty-pull blockquote {
+  margin: 8px 0 14px;
+  font-size: calc(19px * var(--ts));
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" 86, "opsz" 32;
+}
+
+.ty-pull blockquote p {
+  margin: 0;
+}
+
+.ty-pull figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ty-pull figcaption > span:last-child {
+  display: grid;
+  line-height: 1.3;
+}
+
+.ty-pull figcaption small {
+  opacity: 0.8;
+}
+
+.ty-figs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.ty-nums {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(18px * var(--ts));
+  font-weight: 600;
+  text-align: end;
+}
+
+.ty-nums li {
+  padding: 4px 10px;
+  white-space: nowrap;
+  border-radius: var(--r-row);
+}
+
+.ty-nums li:nth-child(odd) {
+  background: var(--s1);
+}
+
+.ty-table {
+  margin-top: 8px;
+}
+
+.ty-try {
+  --ty-wght: 700;
+  --ty-wdth: 72;
+  --ty-size: 44px;
+  display: block;
+  width: 100%;
+  min-height: 2.6em;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  color: var(--ink);
+  font-size: calc(var(--ty-size) * var(--ts));
+  font-weight: var(--ty-wght);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variation-settings: "wdth" var(--ty-wdth);
+  overflow-wrap: anywhere;
+  outline: 0;
+  resize: none;
+  field-sizing: content;
+  transition: box-shadow 0.2s;
+}
+
+.ty-try:focus-visible {
+  box-shadow: 0 0 0 2px var(--pri);
+}
+
+.ty-axes {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.ty-axes .form-label {
+  margin: 0;
+}
+
+.ty-axes output {
+  min-width: 6ch;
+}
+
+.ty-css {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+[dir=rtl] .ty-css {
+  padding: 8px 12px 8px 8px;
+}
+
+.ty-css code {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+  overflow-wrap: anywhere;
+}
+
+.ty-help {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 24px;
+}
+
+.ty-help .cp-h {
+  margin-bottom: 10px;
+}
+
+.ty-box {
+  padding: 6px 10px;
+  border-radius: var(--r-row);
+  background: var(--s1);
+}

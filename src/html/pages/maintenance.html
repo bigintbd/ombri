@@ -1,0 +1,26 @@
+<!--page {"file": "maintenance.html", "layout": "blank", "title": "Down for maintenance · Ombri", "description": "Ombri is down for planned maintenance and will be back soon.", "about": "Down for planned maintenance, with a field to be told when it is back"} -->
+<div class="err-page">
+  <!-- @include blank-bar -->
+  <main class="err" id="main" tabindex="-1">
+    <div class="err-code err-solo rv" aria-hidden="true"><span class="err-o err-o-lg"><span class="err-bloom" data-shape="cookie" data-hover="flower"></span><span class="err-pic" data-scene="toolbox"></span></span></div>
+    <p class="err-eyebrow">Planned maintenance</p>
+    <h1>We’re tuning things up</h1>
+    <p class="err-sub">Ombri is getting faster dashboards and a new export engine. We expect to be back by 14:00 UTC.</p>
+    <section class="card err-card mt-run" aria-labelledby="runTitle">
+      <div class="mt-head"><h2 id="runTitle">Upgrade progress</h2><b>68%</b></div>
+      <div class="progress" role="progressbar" aria-labelledby="runTitle" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar mt-bar"></div></div>
+      <ol class="mt-steps">
+        <li class="is-done"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Database moved</li>
+        <li class="is-done"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Search index rebuilt</li>
+        <li class="is-now"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Dashboards updating<span class="visually-hidden"> (in progress)</span></li>
+        <li><svg class="ico-sm" aria-hidden="true"><use href="#i-circle"/></svg>Exports switched on</li>
+      </ol>
+    </section>
+    <form class="err-notify" novalidate data-validate data-done-toast="Done. We’ll email you when Ombri is back (sample)">
+      <label class="visually-hidden" for="notifyEmail">Email</label>
+      <input class="form-control" type="email" id="notifyEmail" name="email" autocomplete="email" placeholder="you@company.com" required>
+      <button class="btn btn-accent" type="submit"><svg class="ico-sm" aria-hidden="true"><use href="#i-bell"/></svg>Email me when it’s back</button>
+    </form>
+  </main>
+  <!-- @include blank-foot -->
+</div>

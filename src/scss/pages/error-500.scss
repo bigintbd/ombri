@@ -1,0 +1,74 @@
+// 500 page (error-500.html): the service status list and the copyable reference.
+@use "../abstracts" as *;
+
+.err-svc {
+  margin: 12px 0 16px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.err-svc li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: calc(14px * var(--ts));
+}
+
+.err-svc b {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+.err-svc li span:last-child {
+  color: var(--muted);
+}
+
+.err-dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.err-dot.is-ok {
+  background: var(--ok);
+}
+
+.err-dot.is-slow {
+  background: var(--warn);
+}
+
+.err-dot.is-down {
+  background: var(--err);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--err) 50%, transparent);
+  animation: err-ping 1.8s ease-out infinite;
+}
+
+@keyframes err-ping {
+  to {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.err-ref {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.err-ref code {
+  color: var(--ink);
+  font-size: calc(13px * var(--ts));
+}
+
+.err-ref .btn {
+  gap: 6px;
+}

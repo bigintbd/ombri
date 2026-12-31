@@ -1,0 +1,404 @@
+// Top bar: menu button, search, icon buttons with tooltips, breadcrumbs, account chip, sticky header.
+@use "../abstracts" as *;
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+}
+
+.ib {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink-2);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.ib:hover {
+  background: var(--s2);
+}
+
+.ib .pip {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--bad);
+  color: var(--on-bad);
+  font-size: calc(12px * var(--ts));
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.search {
+  flex: 1;
+  max-width: 480px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 0;
+  padding-inline: 14px 8px;
+  border: 0;
+  border-radius: var(--r-card);
+
+  // a well in the top bar's band, so it stands out from the band as the band does from the page
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px transparent;
+  color: var(--muted);
+  transition:
+    box-shadow 0.15s,
+    color 0.15s;
+  text-align: start;
+  font-size: calc(14px * var(--ts));
+}
+
+.search span {
+  flex: 1;
+}
+
+.search kbd + kbd {
+  margin-inline-start: -4px;
+}
+
+.search kbd {
+  min-width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 6px;
+  border-radius: var(--r-tag);
+  background: var(--s2);
+  box-shadow: inset 0 -1px 0 var(--line);
+  color: var(--ink-2);
+  font: 600 calc(12px * var(--ts)) var(--mono);
+}
+
+.top .grow {
+  flex: 1;
+}
+
+.ib[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translate(-50%, -3px);
+  padding: 4px 8px;
+  border-radius: var(--r-row);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.12s,
+    transform 0.12s;
+}
+
+// the tip shows for a mouse and the keyboard; a tap leaves :hover stuck on a touch screen, so it never
+// shows for a finger
+.ib[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0.35s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ib[data-tip]:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: 0.35s;
+  }
+}
+
+.top .grow ~ * .ib[data-tip]::after,
+.top .grow ~ .ib[data-tip]::after {
+  left: auto;
+  inset-inline-end: 0;
+  transform: translateY(-3px);
+}
+
+.top .grow ~ * .ib[data-tip]:is(:hover, :focus-visible)::after,
+.top .grow ~ .ib[data-tip]:is(:hover, :focus-visible)::after {
+  transform: none;
+}
+
+.ib[aria-expanded="true"] {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.ib[aria-expanded="true"]::after {
+  display: none;
+}
+
+.ib .dot {
+  position: absolute;
+  top: 9px;
+  inset-inline-end: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--pri);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.ib .pip:empty,
+.ib .dot[hidden] {
+  display: none;
+}
+
+.top-brand {
+  display: none;
+}
+
+.top-brand {
+  align-items: center;
+  padding: 0 4px;
+}
+
+.search:hover {
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--field-line);
+}
+
+.search:focus-visible {
+  outline-offset: 2px;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  font-size: calc(13px * var(--ts));
+  color: var(--muted);
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.crumbs li + li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline: 2px 4px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  opacity: 0.6;
+}
+
+[dir="rtl"] .crumbs li + li::before {
+  transform: rotate(-135deg);
+}
+
+.crumbs a {
+  color: var(--muted);
+  border-radius: var(--r-tag);
+  transition: color 0.15s;
+}
+
+.crumbs a:hover {
+  color: var(--ink);
+}
+
+.crumbs [aria-current] {
+  color: var(--ink-2);
+  font-weight: 550;
+}
+
+@include down(lg) {
+  .top-brand {
+    display: inline-flex;
+  }
+
+  .head .crumbs {
+    display: none;
+  }
+}
+
+@include phone {
+  .top {
+    gap: 4px;
+  }
+
+  .top-opt {
+    display: none;
+  }
+}
+
+.top-me {
+  display: block;
+  margin-inline-start: 4px;
+}
+
+.top-me .av {
+  background: var(--ter-c);
+  color: var(--on-ter-c);
+}
+
+[dir="rtl"] .search kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+// The top bar sits on its own band, in the surface colour with a hairline under it, so it reads apart from
+// the page below in every scheme, light and dark. The band runs the content column's full width, up to the
+// window's top edge (.main clips it at the sides). The detached layout draws its own panel instead, and the
+// glass look its own glass (layout/_layouts.scss, layout/_glass.scss).
+// The band is drawn by ::before behind the bar's own content (isolation keeps it inside the bar). That makes the
+// bar a stacking context, so it takes a layer of its own (36): its menus then open above the page's cards and
+// charts and above the customizer tab (35), and the phone scrim (40) and drawer (50) still cover it.
+html:not([data-nav="glass"]) .main > .top {
+  position: relative;
+  z-index: 36;
+  isolation: isolate;
+  min-height: 56px;
+  height: auto;
+  margin-block: -12px -6px;
+}
+
+html:not([data-nav="glass"]) .main > .top::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -100vw;
+  background: var(--top-bg, var(--surface));
+  box-shadow: 0 1px 0 var(--line);
+}
+
+html:not([data-nav="glass"])[data-header="sticky"] .top {
+  position: sticky;
+  top: 0;
+  z-index: 36;
+}
+
+// a sticky bar lets the page show faintly through as it scrolls under, and deepens its line once scrolled
+html:not([data-nav="glass"])[data-header="sticky"] .top::before {
+  background: color-mix(in oklch, var(--top-bg, var(--surface)) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+  transition: box-shadow 0.2s;
+}
+
+html.scrolled:not([data-nav="glass"])[data-header="sticky"] .top::before {
+  box-shadow:
+    0 1px 0 var(--line),
+    0 8px 24px -18px shadow(0.4);
+}
+
+@include down(lg) {
+  html:not([data-nav="glass"]) .main > .top {
+    margin-block-start: -8px;
+  }
+
+  // icon-only search button: the label stays for screen readers
+  .search span {
+    @include visually-hidden;
+  }
+
+  .search kbd {
+    display: none;
+  }
+
+  .search {
+    flex: 0 0 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--r-ctl);
+  }
+}
+
+// Account chip at the right end of the top bar
+.me-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 10px 0 4px;
+  padding-inline: 4px 10px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.me-chip:hover,
+.me-chip[aria-expanded="true"] {
+  background: var(--s2);
+}
+
+.me-chip .av {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: calc(12px * var(--ts));
+}
+
+.me-chip-t b {
+  display: block;
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.me-chip-t small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  line-height: 1.2;
+}
+
+.me-chip > .ico-sm {
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.me-chip[aria-expanded="true"] > .ico-sm {
+  transform: rotate(180deg);
+}
+
+@include down(xl) {
+  .me-chip-t,
+  .me-chip > .ico-sm {
+    display: none;
+  }
+
+  .me-chip {
+    padding: 0 2px;
+  }
+}
+
+// The top bar stays still while the page changes (base/_motion.scss, motion between views). The name is set
+// only during a change of page, because a named element paints as its own layer and its menus could fall behind the page
+:active-view-transition .top {
+  view-transition-name: ombri-top;
+}

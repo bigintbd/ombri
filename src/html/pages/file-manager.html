@@ -1,0 +1,126 @@
+<!--page {"file": "file-manager.html", "title": "File manager · Ombri", "description": "Ombri admin template: a file manager with folders and a folder tree, grid and list views, search and sorting, multiple selection by mouse, touch and keyboard, drag and drop to move and to upload, rename, star, share links, trash with restore, a details panel and storage by kind.", "current": "app-files", "crumbs": [["Northwind", "index.html"], ["File manager", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>File manager</h1><p>The Northwind team's shared drive</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-neutral btn-sm" id="fNewOn"><svg class="ico-sm" aria-hidden="true"><use href="#i-folder-plus"/></svg>New folder</button>
+        <button type="button" class="btn btn-accent btn-sm" id="fUpOn"><svg class="ico-sm" aria-hidden="true"><use href="#i-upload"/></svg>Upload</button>
+        <label class="visually-hidden" for="fUp">Files to upload</label>
+        <input class="visually-hidden" type="file" id="fUp" multiple tabindex="-1">
+      </div>
+    </section>
+
+    <div class="app-split fm rv" id="fm" data-look="grid">
+      <nav class="fm-nav offcanvas-xl offcanvas-start" id="fNav" tabindex="-1" aria-label="Places and folders">
+        <div class="offcanvas-header"><h2 class="offcanvas-title">Places</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#fNav" aria-label="Close"></button></div>
+        <div class="offcanvas-body">
+          <ul class="fm-places" id="fPlaces"></ul>
+          <h2 class="side-h mt-3" id="fTreeH">Folders</h2>
+          <ul class="fm-tree" id="fTree" role="tree" aria-labelledby="fTreeH"></ul>
+          <div class="fm-store" id="fStore"></div>
+        </div>
+      </nav>
+
+      <section class="app-pane fm-main" data-pane="list" aria-labelledby="fH">
+        <div class="fm-head">
+          <button type="button" class="btn btn-light btn-icon btn-sm d-xl-none" data-bs-toggle="offcanvas" data-bs-target="#fNav" aria-controls="fNav" aria-label="Show places and folders"><svg class="ico-sm" aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <div class="fm-where">
+            <nav aria-label="Folder path"><ol class="fm-path" id="fPath"></ol></nav>
+            <div class="fm-title"><h2 id="fH">My files</h2><small id="fCount" aria-live="polite"></small></div>
+          </div>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="fInfoOn" aria-pressed="false" aria-controls="fInfo" aria-label="Details" data-tip="Details"><svg class="ico-sm" aria-hidden="true"><use href="#i-info"/></svg></button>
+        </div>
+
+        <div class="fm-bar">
+        <div class="fm-tools">
+          <div class="fm-find" role="search" aria-label="Files"><label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search all files</span><input class="form-control form-control-sm" type="search" id="fQ" placeholder="Search all files" autocomplete="off" aria-keyshortcuts="/"></label></div>
+          <div class="app-chips" id="fKinds" role="group" aria-label="Show kinds"></div>
+          <span class="grow"></span>
+          <label class="visually-hidden" for="fSort">Order</label>
+          <select class="form-select form-select-sm" id="fSort"><option value="name">Name</option><option value="mod">Last changed</option><option value="size">Size</option><option value="kind">Kind</option></select>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="fDir" aria-label="Order: A to Z, smallest or oldest first" data-tip="Reverse the order"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up-down"/></svg></button>
+          <div class="view-sw" role="group" aria-label="View">
+            <button type="button" data-view="grid" aria-pressed="false" aria-label="Grid" data-tip="Grid"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg></button>
+            <button type="button" data-view="list" aria-pressed="true" aria-label="List" data-tip="List"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+
+        <div class="fm-bulk" id="fBulk" hidden>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="fNone" aria-label="Clear the selection" data-tip="Clear the selection"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+          <span class="fm-bulk-n" id="fPicked"></span>
+          <span class="fm-bulk-acts" id="fBulkActs">
+            <button type="button" class="btn btn-light btn-sm" data-do="download"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-md">Download</span></button>
+            <button type="button" class="btn btn-light btn-sm" data-do="move"><svg class="ico-sm" aria-hidden="true"><use href="#i-folder-input"/></svg><span class="lbl-md">Move</span></button>
+            <button type="button" class="btn btn-light btn-sm" data-do="star"><svg class="ico-sm" aria-hidden="true"><use href="#i-star"/></svg><span class="lbl-md" id="fStarL">Star</span></button>
+            <button type="button" class="btn btn-light btn-sm" data-do="rename"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg><span class="lbl-md">Rename</span></button>
+            <button type="button" class="btn btn-light btn-sm" data-do="restore" hidden><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span class="lbl-md">Restore</span></button>
+            <button type="button" class="btn btn-light btn-sm fm-danger" data-do="trash"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg><span class="lbl-md" id="fTrashL">Delete</span></button>
+          </span>
+        </div>
+        </div>
+
+        <div class="app-scroll fm-body" id="fBody" data-context-menu="fCtx">
+          <div class="fm-cols" id="fCols" aria-hidden="true"><span>Name</span><span>Owner</span><span>Last changed</span><span>Size</span></div>
+          <!-- [html-validate-disable-next prefer-native-element: files with pictures, picked many at a time, need the ARIA listbox pattern] -->
+          <ul class="fm-items" id="fItems" role="listbox" aria-multiselectable="true" aria-labelledby="fH" aria-describedby="fHelp"></ul>
+          <div class="fm-empty" id="fEmpty" hidden></div>
+          <div class="fm-drop" id="fDrop" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-cloud-upload"/></svg><b id="fDropT">Drop to upload</b></div>
+        </div>
+        <p class="visually-hidden" id="fHelp">Arrow keys move, Space selects, Shift with an arrow selects a run, Enter opens, F2 renames, Delete moves to the trash, Backspace goes up a folder. Control and A selects everything.</p>
+
+        <div class="fm-ups" id="fUps" hidden>
+          <div class="fm-ups-h"><b id="fUpsH">Uploading</b><button type="button" class="btn btn-light btn-icon btn-sm" id="fUpsX" aria-label="Hide uploads"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+          <ul class="fm-ups-l" id="fUpsL"></ul>
+        </div>
+      </section>
+
+      <aside class="fm-info" id="fInfo" hidden aria-labelledby="fInfoH">
+        <div class="fm-info-h"><h2 id="fInfoH">Details</h2><button type="button" class="btn btn-light btn-icon btn-sm" id="fInfoX" aria-label="Close details"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+        <div class="fm-info-b app-scroll" id="fInfoB"></div>
+      </aside>
+    </div>
+
+    <div class="dropdown-menu ctx-menu" id="fCtx" role="menu" aria-label="File actions" hidden>
+      <div class="ctx-for" aria-hidden="true"></div>
+      <button type="button" class="dropdown-item" role="menuitem" data-ctx="open"><svg class="ico-sm" aria-hidden="true"><use href="#i-external-link"/></svg>Open<kbd>Enter</kbd></button>
+      <button type="button" class="dropdown-item" role="menuitem" data-ctx="rename"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Rename<kbd>F2</kbd></button>
+      <button type="button" class="dropdown-item" role="menuitem" data-ctx="star"><svg class="ico-sm" aria-hidden="true"><use href="#i-star"/></svg>Star or unstar</button>
+      <button type="button" class="dropdown-item" role="menuitem" data-ctx="move"><svg class="ico-sm" aria-hidden="true"><use href="#i-folder-input"/></svg>Move to</button>
+      <button type="button" class="dropdown-item" role="menuitem" data-ctx="copy"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Make a copy</button>
+      <button type="button" class="dropdown-item" role="menuitem" data-ctx="link"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg>Copy link</button>
+      <button type="button" class="dropdown-item" role="menuitem" data-ctx="download"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
+      <div class="dropdown-divider" role="separator"></div>
+      <button type="button" class="dropdown-item" role="menuitem" data-ctx="newfolder"><svg class="ico-sm" aria-hidden="true"><use href="#i-folder-plus"/></svg>New folder</button>
+      <button type="button" class="dropdown-item danger" role="menuitem" data-ctx="trash"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete<kbd>Del</kbd></button>
+    </div>
+
+    <div class="modal fade" id="fName" tabindex="-1" aria-labelledby="fNameH" role="dialog"><div class="modal-dialog modal-dialog-centered modal-sm"><form class="modal-content" id="fNameForm" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="fNameH">New folder</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <label class="form-label" for="fNameIn">Name</label>
+        <input class="form-control" type="text" id="fNameIn" required maxlength="80" autocomplete="off" aria-describedby="fNameErr">
+        <div class="invalid-feedback" id="fNameErr">Give it a name.</div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent" id="fNameGo">Make the folder</button></div>
+    </form></div></div>
+
+    <div class="modal fade" id="fMove" tabindex="-1" aria-labelledby="fMoveH" role="dialog"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><form class="modal-content" id="fMoveForm">
+      <div class="modal-header"><h2 class="modal-title h5" id="fMoveH">Move to</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><fieldset><legend class="form-label" id="fMoveSay"></legend><div class="fm-pick" id="fMoveL"></div></fieldset></div>
+      <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Move here</button></div>
+    </form></div></div>
+
+    <div class="modal fade" id="fPrev" tabindex="-1" aria-labelledby="fPrevH" role="dialog"><div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5 text-truncate" id="fPrevH">Preview</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body fm-prev" id="fPrevB"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-light btn-icon me-auto" id="fPrevBack" aria-label="Previous file" data-tip="Previous file"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+        <button type="button" class="btn btn-light btn-icon" id="fPrevNext" aria-label="Next file" data-tip="Next file"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        <button type="button" class="btn btn-neutral" id="fPrevSave"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
+      </div>
+    </div></div></div>
+
+    <div class="modal fade" id="fEmptyAsk" tabindex="-1" aria-labelledby="fEmptyAskH" role="dialog"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="fEmptyAskH">Delete for good?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><p class="m-0" id="fEmptySay"></p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Keep them</button><button type="button" class="btn btn-critical" id="fEmptyGo">Delete for good</button></div>
+    </div></div></div>

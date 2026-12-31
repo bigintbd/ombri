@@ -1,0 +1,27 @@
+<div class="auth-box rv">
+  <span class="auth-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-smartphone"/></svg></span>
+  <h1>Enter your code</h1>
+  <p class="auth-sub">We texted a 6-digit code to the phone ending in <b class="tn">4821</b>. In this sample, any 6 digits work.</p>
+  <form class="auth-form" novalidate data-validate data-next="index.html" data-busy="Checking…">
+    <fieldset class="otp" data-otp>
+      <legend class="form-label">6-digit code</legend>
+      <div class="otp-row">
+        <input class="form-control otp-i" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" required aria-label="Digit 1 of 6" name="d1">
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 2 of 6" name="d2">
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 3 of 6" name="d3">
+        <span class="otp-gap" aria-hidden="true"></span>
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 4 of 6" name="d4">
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 5 of 6" name="d5">
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 6 of 6" name="d6">
+      </div>
+      <div class="invalid-feedback">Enter all 6 digits.</div>
+    </fieldset>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="trust" name="trust">
+      <label class="form-check-label" for="trust">Don’t ask again on this device for 30 days</label>
+    </div>
+    <button class="btn btn-accent btn-lg auth-go" type="submit"><span>Verify and continue</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+  </form>
+  <p class="auth-alt">Didn’t get it? <button type="button" class="auth-link" data-resend="30" data-resend-say="A new code is on its way">Send a new code</button></p>
+  <p class="auth-alt"><button type="button" class="auth-link" data-toast="Backup codes are a sample: connect your own provider">Use a backup code instead</button></p>
+</div>

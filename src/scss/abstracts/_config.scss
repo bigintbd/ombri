@@ -1,0 +1,18 @@
+// Shared build settings: read by Ombri's partials (through abstracts) and by the Bootstrap build (vendor/bootstrap.scss).
+// Bootstrap's own breakpoints, with xl moved to 1280px so its grid matches Ombri's laptop layout.
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1280px,
+  xxl: 1400px,
+) !default;
+
+// Phones: below Bootstrap's md, Ombri stacks cards and hides secondary columns at 640px
+$phone-max: 640px !default;
+
+// Fixed colours that are not theme tokens (theme colours are CSS custom properties in tokens/)
+$white: #fff !default;
+$black: #000 !default;
+$grey-500: #888 !default;

@@ -1,0 +1,27 @@
+<div class="auth-box rv">
+  <span class="auth-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-log-in"/></svg></span>
+  <h1>Welcome back</h1>
+  <p class="auth-sub">Sign in to the Northwind workspace.</p>
+  <!-- @include sso {"verb": "Sign in with", "or": "or sign in with email"} -->
+  <form class="auth-form" novalidate data-validate data-next="index.html" data-busy="Signing in…">
+    <div>
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control" type="email" id="email" name="email" autocomplete="email" required value="alex@northwind.example" aria-describedby="emailErr">
+      <div class="invalid-feedback" id="emailErr">Enter an email address like name@company.com.</div>
+    </div>
+    <div>
+      <div class="auth-lab"><label class="form-label" for="password">Password</label><a href="auth-forgot{{v}}.html">Forgot password?</a></div>
+      <div class="pw">
+        <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required minlength="8" value="ombri-demo" aria-describedby="passwordErr">
+        <button type="button" class="pw-eye" data-pw-toggle="password" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        <div class="invalid-feedback" id="passwordErr">Enter your password: 8 characters or more.</div>
+      </div>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="remember" name="remember" checked>
+      <label class="form-check-label" for="remember">Keep me signed in on this device</label>
+    </div>
+    <button class="btn btn-accent btn-lg auth-go" type="submit"><span>Sign in</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+  </form>
+  <p class="auth-alt">New to Ombri? <a href="auth-register{{v}}.html">Create an account</a></p>
+</div>

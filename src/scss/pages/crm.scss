@@ -1,0 +1,498 @@
+// CRM dashboard only.
+@use "../abstracts" as *;
+
+.prob {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prob .bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--s1);
+  overflow: hidden;
+  min-width: 32px;
+}
+
+.prob .bar span {
+  width: var(--w);
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pri);
+}
+
+.prob .num {
+  width: 36px;
+  text-align: end;
+  font-size: calc(12px * var(--ts));
+}
+
+.st.lead {
+  background: var(--s2);
+  color: var(--ink-2);
+}
+
+.st.qual {
+  background: var(--info-c);
+  color: var(--on-info-c);
+}
+
+.st.prop {
+  background: var(--qua-c);
+  color: var(--on-qua-c);
+}
+
+.st.nego {
+  background: var(--warn-c);
+  color: var(--on-warn-c);
+}
+
+.st.close {
+  background: var(--ok-c);
+  color: var(--on-ok-c);
+}
+
+.stages {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.stages-bar {
+  display: flex;
+  gap: 4px;
+  height: 20px;
+}
+
+.stages-bar i {
+  flex: var(--share) 1 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: 10px;
+  border-radius: var(--r-row);
+  background: var(--on-hero);
+  color: var(--hero);
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.stages-bar i:nth-child(1) {
+  opacity: 0.42;
+}
+
+.stages-bar i:nth-child(2) {
+  opacity: 0.56;
+}
+
+.stages-bar i:nth-child(3) {
+  opacity: 0.7;
+}
+
+.stages-bar i:nth-child(4) {
+  opacity: 0.84;
+}
+
+.stages-lab {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: calc(12px * var(--ts));
+  font-weight: 550;
+  opacity: 0.8;
+}
+
+.stages-lab span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stages-lab b {
+  display: block;
+  font-size: calc(14px * var(--ts));
+  font-weight: 600;
+  opacity: 1;
+}
+
+.stages-lab {
+  opacity: 1;
+}
+
+.stages-lab span {
+  opacity: 0.85;
+}
+
+.stages-lab span b {
+  opacity: 1;
+}
+
+.funnel {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 2px;
+}
+
+.funnel li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.funnel .fb {
+  width: var(--w);
+  min-width: 172px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 14px;
+  border-radius: var(--r-ctl);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  transition: width 0.9s var(--spring);
+}
+
+.funnel .fb b {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.funnel .cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+  font-weight: 600;
+}
+
+.funnel .cv .ico-sm {
+  width: 12px;
+  height: 12px;
+}
+
+.funnel-f {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: calc(13px * var(--ts));
+  color: var(--muted);
+}
+
+.funnel-f b {
+  color: var(--ink);
+  font-family: var(--mono);
+  letter-spacing: -0.03em;
+}
+
+.tasks {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 2px;
+}
+
+.tasks li {
+  display: grid;
+  grid-template-columns: 22px 32px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 6px;
+  border-radius: var(--r-ctl);
+  font-size: calc(14px * var(--ts));
+  transition:
+    background 0.2s,
+    opacity 0.3s;
+}
+
+.tasks li:hover {
+  background: var(--s1);
+}
+
+.tasks input {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px var(--field-line);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.tasks input::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border: solid var(--on-pri);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg) translate(1px, -1px) scale(0);
+  transition: transform 0.25s var(--spring);
+}
+
+.tasks input:checked {
+  background: var(--pri);
+  box-shadow: none;
+}
+
+.tasks input:checked::after {
+  transform: rotate(-45deg) translate(1px, -1px) scale(1);
+}
+
+.tasks input:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.tasks .ti {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+
+.tasks b {
+  display: block;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tasks small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tasks .tm {
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: -0.02em;
+}
+
+.tasks li.done b {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.tasks-n {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.rank {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+}
+
+.rank li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1.4fr) minmax(0, 1fr) 64px 92px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 4px;
+  border-top: 1px solid var(--line);
+  font-size: calc(14px * var(--ts));
+}
+
+.rank li:first-child {
+  border-top: 0;
+}
+
+.rank .n {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: calc(12px * var(--ts));
+}
+
+.rank li:first-child .n {
+  color: var(--pri);
+}
+
+.rank .q {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rank .q small {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.rank .q small .tn {
+  white-space: nowrap;
+}
+
+.rank .q .bar {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--s1);
+  overflow: hidden;
+  position: relative;
+}
+
+.rank .q .bar span {
+  width: var(--w);
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pri);
+}
+
+.rank .q .bar.over span {
+  background: var(--good);
+}
+
+.rank .num {
+  text-align: end;
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.rank .dw {
+  text-align: end;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+[dir="rtl"] :is(.funnel .fb b, .rank .num, .tasks .tm, .stages-bar i) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[data-figures="sans"] :is(.funnel .fb b, .rank .num, .tasks .tm, .stages-bar i) {
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
+
+@include phone {
+  .rank li {
+    grid-template-columns: 20px minmax(0, 1fr) 92px;
+  }
+
+  .rank li > :nth-child(3),
+  .rank li > :nth-child(4) {
+    display: none;
+  }
+}
+
+.tasks label {
+  min-width: 0;
+  cursor: pointer;
+}
+
+#deals {
+  --cols: minmax(0, 1.8fr) minmax(0, 1.1fr) 100px 92px 120px;
+  --cols-sm: minmax(0, 1fr) 88px;
+}
+
+.stages-lab span {
+  flex: var(--share) 1 0;
+}
+
+// funnel stages, from cold to won
+.fn-1 {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.fn-2 {
+  background: var(--info-c);
+  color: var(--on-info-c);
+}
+
+.fn-3 {
+  background: var(--qua-c);
+  color: var(--on-qua-c);
+}
+
+.fn-4 {
+  background: var(--warn-c);
+  color: var(--on-warn-c);
+}
+
+.fn-5 {
+  background: var(--ok-c);
+  color: var(--on-ok-c);
+}
+
+// ---------- Win rate: won and lost under the gauge ----------
+.crm-wl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.crm-wl > div {
+  padding: 12px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.crm-wl small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.crm-wl b {
+  display: block;
+  font-size: calc(16px * var(--ts));
+  font-weight: 700;
+}
+
+.crm-wl :is(b, span) {
+  // a figure and its word read in their own order in RTL too
+  unicode-bidi: plaintext;
+}
+
+.crm-wl span {
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- All deals: the chance column ----------
+.crm-ch {
+  display: inline-grid;
+  grid-template-columns: 72px auto;
+  align-items: center;
+  gap: 8px;
+}

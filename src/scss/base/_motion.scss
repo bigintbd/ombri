@@ -1,0 +1,133 @@
+// Entrance animation, motion between views, and reduced motion.
+.rv {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.ready .rv {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s,
+    transform 0.8s var(--spring);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+// ---------- Motion between views ----------
+// Moving from page to page: the sidebar and the top bar stay put while the page itself crossfades and rises
+// a little (cross-document view transitions; browsers without them just open the next page)
+@view-transition {
+  navigation: auto;
+}
+
+// (the sidebar and the top bar take a view-transition-name in their own sheets during the change, so they stay put)
+::view-transition-old(root) {
+  animation: 0.18s ease-out both view-out;
+}
+
+::view-transition-new(root) {
+  animation: 0.32s var(--spring) both view-in;
+}
+
+@keyframes view-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+// A tab panel coming in: a short rise and fade, so a switch reads as a change of view
+.tab-content > .tab-pane.active,
+.tab-pane.fade.show {
+  animation: 0.32s var(--spring) backwards view-in;
+}
+
+// Lists that scripts redraw (a search, a filter, a sort, the next page): the items come in one after
+// another, the first few a step apart, so the change can be followed. Add .v-list to any such list.
+.v-list > * {
+  animation: 0.36s var(--spring) backwards v-item;
+  animation-delay: calc(var(--vi, 12) * 22ms);
+}
+
+@for $k from 1 through 12 {
+  .v-list > :nth-child(#{$k}) {
+    --vi: #{$k - 1};
+  }
+}
+
+@keyframes v-item {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+html[data-motion="reduced"]::view-transition-group(*),
+html[data-motion="reduced"]::view-transition-old(*),
+html[data-motion="reduced"]::view-transition-new(*) {
+  animation: none;
+}
+
+[data-motion="reduced"] *,
+[data-motion="reduced"] *::before,
+[data-motion="reduced"] *::after {
+  /* stylelint-disable declaration-no-important -- the reduced-motion setting must win over every component's own animation */
+  animation: none !important;
+  transition: none !important;
+  /* stylelint-enable declaration-no-important */
+}
+
+// Bootstrap scrolls smoothly unless the system asks for less motion; Ombri's own setting asks too
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+// While a colour, size or shape setting applies (ombri-settings.js sets data-switching for two frames),
+// nothing transitions, so the switch is instant
+[data-switching] *,
+[data-switching] *::before,
+[data-switching] *::after {
+  /* stylelint-disable declaration-no-important -- a setting switch must win over every component's own transition */
+  transition: none !important;
+  /* stylelint-enable declaration-no-important */
+}
+
+[data-motion="reduced"] .rv {
+  opacity: 1;
+  transform: none;
+}
+
+// a growing spinner starts at no size, so with its animation off it shows as a still dot
+[data-motion="reduced"] .spinner-grow {
+  opacity: 0.75;
+  transform: none;
+}
+
+// Entrance order: the hero first, then the KPI tiles, then the cards in reading order
+.bento > :first-child {
+  --i: 1;
+}
+
+@for $k from 1 through 4 {
+  .kgrid > :nth-child(#{$k}) {
+    --i: #{$k + 1};
+  }
+}
+
+@for $k from 3 through 12 {
+  .bento > :nth-child(#{$k}) {
+    --i: #{$k + 3};
+  }
+}

@@ -1,0 +1,277 @@
+<!--page {"file": "tables-basic.html", "title": "Basic tables · Ombri", "description": "Ombri admin template: Bootstrap tables in Ombri's look: totals, avatars, groups, striped, header styles, colours, row heights, rich cells, nesting, a fixed header and rows that turn into cards on phones.", "current": "ui-table-basic", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Tables", "tables-basic.html"], ["Basic tables", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Basic tables</h1><p>Plain Bootstrap table markup, in Ombri’s look</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Tables on this page">
+      <a href="#invoices">Invoices with totals</a><a href="#products">Products</a><a href="#team">Team</a><a href="#rates">Compact and bordered</a><a href="#grouped">Grouped rows</a><a href="#wide">Fixed first column</a><a href="#striped">Striped</a><a href="#heads">Header styles</a><a href="#tones">Colours</a><a href="#sizes">Row heights</a><a href="#projects">Rich cells</a><a href="#align">Alignment and nesting</a><a href="#scroll">Fixed header</a><a href="#stack">Cards on phones</a>
+    </nav>
+
+    <div class="row bento">
+      <!-- Invoices -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="invoices" aria-labelledby="h-invoices">
+        <div class="c-h"><div><h2 id="h-invoices">Invoices with totals</h2><p><code>.table</code> with a footer, status tags and figures on the end</p></div><div class="end"><a class="btn btn-sm btn-soft-accent" href="invoices.html">View all</a></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-labelledby="h-invoices">
+          <table class="table">
+            <caption class="visually-hidden">Invoices sent in December</caption>
+            <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col" class="text-end">Amount</th></tr></thead>
+            <tbody>
+              <tr><td class="tn">INV-2041</td><td><span class="dt-who"><span class="av tone-1" data-shape="clover" aria-hidden="true">HH</span><span><b>Halcyon Health</b><small>billing@halcyon.example</small></span></span></td><td>Dec 18</td><td><span class="badge rounded-pill badge-soft-positive">Paid</span></td><td class="num">$12,800.00</td></tr>
+              <tr><td class="tn">INV-2040</td><td><span class="dt-who"><span class="av tone-2" data-shape="flower" aria-hidden="true">BF</span><span><b>Brightline Freight</b><small>ap@brightline.example</small></span></span></td><td>Dec 28</td><td><span class="badge rounded-pill badge-soft-caution">Due in 6 days</span></td><td class="num">$4,350.00</td></tr>
+              <tr><td class="tn">INV-2039</td><td><span class="dt-who"><span class="av tone-3" data-shape="cookie" aria-hidden="true">QC</span><span><b>Quill &amp; Co.</b><small>hello@quill.example</small></span></span></td><td>Jan 4</td><td><span class="badge rounded-pill badge-soft-note">Sent</span></td><td class="num">$2,120.00</td></tr>
+              <tr><td class="tn">INV-2038</td><td><span class="dt-who"><span class="av tone-4" data-shape="clover" aria-hidden="true">NB</span><span><b>Northgate Bank</b><small>finance@northgate.example</small></span></span></td><td>Dec 10</td><td><span class="badge rounded-pill badge-soft-critical">Overdue 12 days</span></td><td class="num">$21,400.00</td></tr>
+              <tr><td class="tn">INV-2037</td><td><span class="dt-who"><span class="av tone-5" data-shape="flower" aria-hidden="true">LS</span><span><b>Larkspur Studio</b><small>studio@larkspur.example</small></span></span></td><td>Dec 2</td><td><span class="badge rounded-pill badge-soft-positive">Paid</span></td><td class="num">$980.00</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row" colspan="4">Paid</th><td class="num">$13,780.00</td></tr>
+              <tr><th scope="row" colspan="4">Still to come in</th><td class="num">$27,870.00</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Products -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="products" aria-labelledby="h-products">
+        <div class="c-h"><div><h2 id="h-products">Products</h2><p><code>.table-hover</code> with pictures and a stock bar</p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-labelledby="h-products">
+          <table class="table table-hover">
+            <caption class="visually-hidden">Stock of best-selling products</caption>
+            <thead><tr><th scope="col">Product</th><th scope="col">Stock</th><th scope="col" class="text-end">Price</th></tr></thead>
+            <tbody>
+              <tr><td><span class="dt-who"><span class="thumb tone-4" aria-hidden="true"><svg class="ico-sm"><use href="#i-lamp"/></svg></span><span><b>Arc floor lamp</b><small>NW-1042</small></span></span></td><td><span class="t-stock"><span class="progress" role="progressbar" aria-label="Arc floor lamp stock" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar t-w82"></span></span><span class="tn">82</span></span></td><td class="num">$189.00</td></tr>
+              <tr><td><span class="dt-who"><span class="thumb tone-2" aria-hidden="true"><svg class="ico-sm"><use href="#i-coffee"/></svg></span><span><b>Stoneware mug set</b><small>NW-2210</small></span></span></td><td><span class="t-stock"><span class="progress" role="progressbar" aria-label="Stoneware mug set stock" aria-valuenow="46" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar t-w46"></span></span><span class="tn">46</span></span></td><td class="num">$42.00</td></tr>
+              <tr><td><span class="dt-who"><span class="thumb tone-3" aria-hidden="true"><svg class="ico-sm"><use href="#i-sofa"/></svg></span><span><b>Linen throw</b><small>NW-3318</small></span></span></td><td><span class="t-stock is-low"><span class="progress" role="progressbar" aria-label="Linen throw stock" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar t-w12"></span></span><span class="tn">12 left</span></span></td><td class="num">$64.00</td></tr>
+              <tr><td><span class="dt-who"><span class="thumb tone-1" aria-hidden="true"><svg class="ico-sm"><use href="#i-flower-2"/></svg></span><span><b>Ceramic vase</b><small>NW-4102</small></span></span></td><td><span class="t-stock"><span class="progress" role="progressbar" aria-label="Ceramic vase stock" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar t-w64"></span></span><span class="tn">64</span></span></td><td class="num">$36.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Team -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="team" aria-labelledby="h-team">
+        <div class="c-h"><div><h2 id="h-team">Team</h2><p>Avatars, roles, a switch and a menu on each row</p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-labelledby="h-team">
+          <table class="table">
+            <caption class="visually-hidden">Team members and their access</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Last active</th><th scope="col">Access</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+            <tbody>
+              <tr><td><span class="dt-who"><span class="av tone-4" data-shape="clover" aria-hidden="true">AM</span><span><b>Alex Morgan</b><small>alex@northwind.example</small></span></span></td><td>Owner</td><td>Now</td><td><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="tbA1" checked disabled aria-label="Alex Morgan can sign in (owners always can)"></div></td><td class="dt-act"><span class="t-you">You</span></td></tr>
+              <tr><td><span class="dt-who"><span class="av tone-1" data-shape="flower" aria-hidden="true">MR</span><span><b>Mia Reyes</b><small>mia@northwind.example</small></span></span></td><td>Manager</td><td>12 min ago</td><td><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="tbA2" checked aria-label="Mia Reyes can sign in"></div></td><td class="dt-act"><div class="dropdown"><button type="button" class="dt-more" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Mia Reyes"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button><div class="dropdown-menu dropdown-menu-end pop dt-menu"><a class="dropdown-item" href="users.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-cog"/></svg>Change role</a><button type="button" class="dropdown-item danger" data-toast="Mia Reyes removed from this sample table"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-minus"/></svg>Remove</button></div></div></td></tr>
+              <tr><td><span class="dt-who"><span class="av tone-2" data-shape="cookie" aria-hidden="true">LK</span><span><b>Leo Kim</b><small>leo@northwind.example</small></span></span></td><td>Buyer</td><td>Yesterday</td><td><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="tbA3" checked aria-label="Leo Kim can sign in"></div></td><td class="dt-act"><div class="dropdown"><button type="button" class="dt-more" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Leo Kim"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button><div class="dropdown-menu dropdown-menu-end pop dt-menu"><a class="dropdown-item" href="users.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-cog"/></svg>Change role</a><button type="button" class="dropdown-item danger" data-toast="Leo Kim removed from this sample table"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-minus"/></svg>Remove</button></div></div></td></tr>
+              <tr><td><span class="dt-who"><span class="av tone-3" data-shape="clover" aria-hidden="true">JL</span><span><b>Jordan Lee</b><small>jordan@northwind.example</small></span></span></td><td>Support agent</td><td>3 days ago</td><td><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="tbA4" aria-label="Jordan Lee can sign in"></div></td><td class="dt-act"><div class="dropdown"><button type="button" class="dt-more" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Actions for Jordan Lee"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button><div class="dropdown-menu dropdown-menu-end pop dt-menu"><a class="dropdown-item" href="users.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-cog"/></svg>Change role</a><button type="button" class="dropdown-item danger" data-toast="Jordan Lee removed from this sample table"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-minus"/></svg>Remove</button></div></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Compact and bordered -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="rates" aria-labelledby="h-rates">
+        <div class="c-h"><div><h2 id="h-rates">Compact and bordered</h2><p><code>.table-sm</code>, <code>.table-bordered</code> and row headers</p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-labelledby="h-rates">
+          <table class="table table-sm table-bordered">
+            <caption class="visually-hidden">Shipping prices by zone and speed</caption>
+            <thead><tr><th scope="col">Zone</th><th scope="col" class="text-end">Standard</th><th scope="col" class="text-end">Express</th><th scope="col" class="text-end">Next day</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">United Kingdom</th><td class="num">$4.50</td><td class="num">$8.00</td><td class="num">$12.00</td></tr>
+              <tr><th scope="row">Europe</th><td class="num">$9.00</td><td class="num">$16.00</td><td class="num">—</td></tr>
+              <tr><th scope="row">North America</th><td class="num">$14.00</td><td class="num">$26.00</td><td class="num">—</td></tr>
+              <tr class="table-active"><th scope="row">Rest of world</th><td class="num">$19.00</td><td class="num">$34.00</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="form-text mb-0 mt-2">Free over $75 in the United Kingdom.</p>
+      </article></div>
+
+      <!-- Grouped rows -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="grouped" aria-labelledby="h-grouped">
+        <div class="c-h"><div><h2 id="h-grouped">Grouped rows</h2><p>Several <code>tbody</code> groups with a heading row each and <code>.table-striped</code></p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-labelledby="h-grouped">
+          <table class="table table-striped">
+            <caption class="visually-hidden">Order lines to pack, by warehouse</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col" class="text-end">Qty</th><th scope="col">Bin</th></tr></thead>
+            <tbody class="t-group">
+              <tr class="t-group-h"><th scope="rowgroup" colspan="3"><svg class="ico-sm" aria-hidden="true"><use href="#i-warehouse"/></svg>Leeds <span class="t-group-n">3 lines</span></th></tr>
+              <tr><td>Arc floor lamp</td><td class="num">2</td><td class="tn">A-14</td></tr>
+              <tr><td>Linen throw, sage</td><td class="num">1</td><td class="tn">C-03</td></tr>
+              <tr><td>Stoneware mug set</td><td class="num">4</td><td class="tn">B-22</td></tr>
+            </tbody>
+            <tbody class="t-group">
+              <tr class="t-group-h"><th scope="rowgroup" colspan="3"><svg class="ico-sm" aria-hidden="true"><use href="#i-warehouse"/></svg>Rotterdam <span class="t-group-n">2 lines</span></th></tr>
+              <tr><td>Ceramic vase, large</td><td class="num">1</td><td class="tn">D-07</td></tr>
+              <tr><td>Oak serving board</td><td class="num">3</td><td class="tn">D-11</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Wide -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="wide" aria-labelledby="h-wide">
+        <div class="c-h"><div><h2 id="h-wide">Wide, with a fixed first column</h2><p>Scrolls sideways while the store name stays in view</p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-labelledby="h-wide">
+          <table class="table t-sticky">
+            <caption class="visually-hidden">Monthly revenue by store</caption>
+            <thead><tr><th scope="col">Store</th><th scope="col" class="text-end">Jul</th><th scope="col" class="text-end">Aug</th><th scope="col" class="text-end">Sep</th><th scope="col" class="text-end">Oct</th><th scope="col" class="text-end">Nov</th><th scope="col" class="text-end">Dec</th><th scope="col" class="text-end">Total</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Leeds</th><td class="num">$41.2k</td><td class="num">$43.8k</td><td class="num">$40.1k</td><td class="num">$47.6k</td><td class="num">$58.9k</td><td class="num">$71.4k</td><td class="num"><b>$303.0k</b></td></tr>
+              <tr><th scope="row">Rotterdam</th><td class="num">$22.6k</td><td class="num">$24.0k</td><td class="num">$23.3k</td><td class="num">$26.8k</td><td class="num">$31.2k</td><td class="num">$38.5k</td><td class="num"><b>$166.4k</b></td></tr>
+              <tr><th scope="row">Newark</th><td class="num">$35.9k</td><td class="num">$34.2k</td><td class="num">$37.7k</td><td class="num">$41.0k</td><td class="num">$52.3k</td><td class="num">$66.8k</td><td class="num"><b>$267.9k</b></td></tr>
+              <tr><th scope="row">Sydney</th><td class="num">$12.4k</td><td class="num">$13.1k</td><td class="num">$14.6k</td><td class="num">$15.2k</td><td class="num">$17.9k</td><td class="num">$16.3k</td><td class="num"><b>$89.5k</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+      <!-- Striped rows and columns -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="striped" aria-labelledby="h-striped">
+        <div class="c-h"><div><h2 id="h-striped">Striped rows and columns</h2><p><code>.table-striped</code> and <code>.table-striped-columns</code></p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-label="Striped rows example">
+          <table class="table table-striped">
+            <thead><tr><th scope="col">Warehouse</th><th scope="col" class="text-end">Orders</th><th scope="col" class="text-end">On time</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Leeds</th><td class="num">1,284</td><td class="num">98.2%</td></tr>
+              <tr><th scope="row">Rotterdam</th><td class="num">2,051</td><td class="num">97.4%</td></tr>
+              <tr><th scope="row">Newark</th><td class="num">1,730</td><td class="num">95.9%</td></tr>
+              <tr><th scope="row">Sydney</th><td class="num">642</td><td class="num">99.1%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-label="Striped columns example">
+          <table class="table table-striped-columns">
+            <thead><tr><th scope="col">Quarter</th><th scope="col" class="text-end">Q1</th><th scope="col" class="text-end">Q2</th><th scope="col" class="text-end">Q3</th><th scope="col" class="text-end">Q4</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Revenue</th><td class="num">$412k</td><td class="num">$468k</td><td class="num">$503k</td><td class="num">$611k</td></tr>
+              <tr><th scope="row">Orders</th><td class="num">8,120</td><td class="num">9,004</td><td class="num">9,560</td><td class="num">11,210</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Header styles -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="heads" aria-labelledby="h-heads">
+        <div class="c-h"><div><h2 id="h-heads">Header styles</h2><p>Soft band (default), solid ink, accent tint and plain</p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-label="Solid ink header example">
+          <table class="table t-head-ink">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Stores</th><th scope="col" class="text-end">Price</th></tr></thead>
+            <tbody><tr><td>Starter</td><td>1</td><td class="num">$0</td></tr><tr><td>Growth</td><td>3</td><td class="num">$29</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-label="Accent header example">
+          <table class="table t-head-pri">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Stores</th><th scope="col" class="text-end">Price</th></tr></thead>
+            <tbody><tr><td>Scale</td><td>10</td><td class="num">$99</td></tr><tr><td>Enterprise</td><td>Unlimited</td><td class="num">Talk to us</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-label="Plain header example">
+          <table class="table t-head-plain">
+            <thead><tr><th scope="col">Plan</th><th scope="col">Stores</th><th scope="col" class="text-end">Price</th></tr></thead>
+            <tbody><tr><td>Starter</td><td>1</td><td class="num">$0</td></tr><tr><td>Growth</td><td>3</td><td class="num">$29</td></tr></tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Row and cell colours -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="tones" aria-labelledby="h-tones">
+        <div class="c-h"><div><h2 id="h-tones">Row and cell colours</h2><p><code>.table-positive</code> and the other roles on a row or a cell; Bootstrap’s <code>.table-success</code> still works</p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-label="Coloured rows example">
+          <table class="table">
+            <thead><tr><th scope="col">Class</th><th scope="col">Means</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr class="table-accent"><td><code>.table-accent</code></td><td>Picked or featured</td><td>Featured on the home page</td></tr>
+              <tr class="table-positive"><td><code>.table-positive</code></td><td>Done or healthy</td><td>Delivered on time</td></tr>
+              <tr class="table-note"><td><code>.table-note</code></td><td>Worth a look</td><td>Address changed</td></tr>
+              <tr class="table-caution"><td><code>.table-caution</code></td><td>Needs attention</td><td>Low stock, 4 left</td></tr>
+              <tr class="table-critical"><td><code>.table-critical</code></td><td>Failed or late</td><td>Payment declined</td></tr>
+              <tr class="table-neutral"><td><code>.table-neutral</code></td><td>Quiet or archived</td><td>Archived last year</td></tr>
+              <tr><td><code>td.table-*</code></td><td>One cell only</td><td class="table-caution">Due tomorrow</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Sizes -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="sizes" aria-labelledby="h-sizes">
+        <div class="c-h"><div><h2 id="h-sizes">Row heights</h2><p>Compact, default and roomy</p></div></div>
+        <h3 class="cp-h">Compact, <code>.table-sm</code></h3>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Compact rows example"><table class="table table-sm"><tbody><tr><td>Leeds</td><td class="num">1,284</td></tr><tr><td>Rotterdam</td><td class="num">2,051</td></tr></tbody></table></div>
+        <h3 class="cp-h">Default</h3>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Default rows example"><table class="table"><tbody><tr><td>Leeds</td><td class="num">1,284</td></tr><tr><td>Rotterdam</td><td class="num">2,051</td></tr></tbody></table></div>
+        <h3 class="cp-h">Roomy, <code>.t-lg</code></h3>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Roomy rows example"><table class="table t-lg"><tbody><tr><td>Leeds</td><td class="num">1,284</td></tr><tr><td>Rotterdam</td><td class="num">2,051</td></tr></tbody></table></div>
+      </article></div>
+
+      <!-- Projects with rich cells -->
+      <div class="col-12 rv"><article class="card" id="projects" aria-labelledby="h-projects">
+        <div class="c-h"><div><h2 id="h-projects">Rich cells</h2><p>Avatar stacks, progress, status, due dates and a row you can tick</p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-labelledby="h-projects">
+          <table class="table table-hover t-pick">
+            <caption class="visually-hidden">Projects with their team, progress and status</caption>
+            <thead><tr><th scope="col" class="t-check"><input class="form-check-input" type="checkbox" id="pjAll" data-check-all="pj[]" aria-label="Tick every project"></th><th scope="col">Project</th><th scope="col">Team</th><th scope="col">Progress</th><th scope="col">Status</th><th scope="col">Due</th><th scope="col" class="text-end">Budget</th></tr></thead>
+            <tbody>
+              <tr><td class="t-check"><input class="form-check-input" type="checkbox" name="pj[]" id="pj1" aria-label="Tick Spring catalogue"></td><td><span class="dt-who"><span class="thumb tone-4" aria-hidden="true"><svg class="ico-sm"><use href="#i-book-open"/></svg></span><span><b>Spring catalogue</b><small>Print and web</small></span></span></td><td><span class="avs"><span class="av tone-1" data-shape="flower" aria-hidden="true">MR</span><span class="av tone-2" data-shape="cookie" aria-hidden="true">LK</span><span class="av tone-3" data-shape="clover" aria-hidden="true">JL</span><span class="visually-hidden">Mia Reyes, Leo Kim and Jordan Lee</span></span></td><td><span class="t-stock"><span class="progress" role="progressbar" aria-label="Spring catalogue progress" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar t-w82"></span></span><span class="tn">82%</span></span></td><td><span class="badge rounded-pill badge-soft-positive">On track</span></td><td>Jan 14</td><td class="num">$12,400</td></tr>
+              <tr><td class="t-check"><input class="form-check-input" type="checkbox" name="pj[]" id="pj2" aria-label="Tick New warehouse in Leeds" checked></td><td><span class="dt-who"><span class="thumb tone-2" aria-hidden="true"><svg class="ico-sm"><use href="#i-warehouse"/></svg></span><span><b>New warehouse in Leeds</b><small>Operations</small></span></span></td><td><span class="avs"><span class="av tone-4" data-shape="clover" aria-hidden="true">AM</span><span class="av tone-1" data-shape="flower" aria-hidden="true">PN</span><span class="visually-hidden">Alex Morgan and Priya Nair</span></span></td><td><span class="t-stock is-low"><span class="progress" role="progressbar" aria-label="New warehouse progress" aria-valuenow="12" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar t-w12"></span></span><span class="tn">12%</span></span></td><td><span class="badge rounded-pill badge-soft-critical">At risk</span></td><td class="table-critical">Dec 30</td><td class="num">$84,000</td></tr>
+              <tr><td class="t-check"><input class="form-check-input" type="checkbox" name="pj[]" id="pj3" aria-label="Tick Loyalty programme"></td><td><span class="dt-who"><span class="thumb tone-3" aria-hidden="true"><svg class="ico-sm"><use href="#i-gift"/></svg></span><span><b>Loyalty programme</b><small>Marketing</small></span></span></td><td><span class="avs"><span class="av tone-2" data-shape="cookie" aria-hidden="true">SK</span><span class="visually-hidden">Sara Kowalski</span></span></td><td><span class="t-stock"><span class="progress" role="progressbar" aria-label="Loyalty programme progress" aria-valuenow="46" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar t-w46"></span></span><span class="tn">46%</span></span></td><td><span class="badge rounded-pill badge-soft-caution">Waiting</span></td><td>Feb 2</td><td class="num">$6,200</td></tr>
+              <tr><td class="t-check"><input class="form-check-input" type="checkbox" name="pj[]" id="pj4" aria-label="Tick Packaging refresh"></td><td><span class="dt-who"><span class="thumb tone-1" aria-hidden="true"><svg class="ico-sm"><use href="#i-package"/></svg></span><span><b>Packaging refresh</b><small>Design</small></span></span></td><td><span class="avs"><span class="av tone-3" data-shape="clover" aria-hidden="true">JL</span><span class="av tone-4" data-shape="clover" aria-hidden="true">AM</span><span class="visually-hidden">Jordan Lee and Alex Morgan</span></span></td><td><span class="t-stock"><span class="progress" role="progressbar" aria-label="Packaging refresh progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span class="progress-bar t-w100"></span></span><span class="tn">Done</span></span></td><td><span class="badge rounded-pill badge-soft-note">Shipped</span></td><td>Dec 2</td><td class="num">$3,900</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Vertical alignment and nested -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="align" aria-labelledby="h-align">
+        <div class="c-h"><div><h2 id="h-align">Alignment and a nested table</h2><p>Rows aligned to the top, middle or bottom, and a table inside a row</p></div></div>
+        <div class="table-responsive cp-table" tabindex="0" role="region" aria-label="Alignment example">
+          <table class="table table-bordered t-wrap">
+            <thead><tr><th scope="col">Aligned</th><th scope="col">Short</th><th scope="col">A longer note that wraps over a few lines</th></tr></thead>
+            <tbody>
+              <tr class="align-top"><td><code>.align-top</code></td><td>Top</td><td>Customer asked for the parcel to go to the back door and for a call on arrival.</td></tr>
+              <tr class="align-middle"><td><code>.align-middle</code></td><td>Middle</td><td>Customer asked for the parcel to go to the back door and for a call on arrival.</td></tr>
+              <tr class="align-bottom"><td><code>.align-bottom</code></td><td>Bottom</td><td>Customer asked for the parcel to go to the back door and for a call on arrival.</td></tr>
+              <tr><td colspan="3">
+                <table class="table table-sm t-nested mb-0">
+                  <caption>Lines in order NW-1042</caption>
+                  <thead><tr><th scope="col">Item</th><th scope="col" class="text-end">Qty</th><th scope="col" class="text-end">Price</th></tr></thead>
+                  <tbody><tr><td>Arc floor lamp</td><td class="num">1</td><td class="num">$189.00</td></tr><tr><td>Linen cushion cover</td><td class="num">2</td><td class="num">$58.00</td></tr></tbody>
+                </table>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Scroll with a fixed header -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="scroll" aria-labelledby="h-scroll">
+        <div class="c-h"><div><h2 id="h-scroll">Scrolling with a fixed header</h2><p>The header stays put while the rows scroll</p></div></div>
+        <div class="table-responsive cp-table t-scroll" tabindex="0" role="region" aria-labelledby="h-scroll">
+          <table class="table t-sticky-head">
+            <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">By</th></tr></thead>
+            <tbody>
+              <tr><td class="num">09:41</td><td>Order NW-1042 paid</td><td>Checkout</td></tr>
+              <tr><td class="num">09:38</td><td>Price of Arc lamp changed</td><td>Mia Reyes</td></tr>
+              <tr><td class="num">09:30</td><td>Stock synced from Rotterdam</td><td>System</td></tr>
+              <tr><td class="num">09:12</td><td>Refund approved for NW-1031</td><td>Leo Kim</td></tr>
+              <tr><td class="num">08:55</td><td>Discount WINTER25 started</td><td>Alex Morgan</td></tr>
+              <tr><td class="num">08:40</td><td>New review, 5 stars</td><td>Priya N.</td></tr>
+              <tr><td class="num">08:22</td><td>Order NW-1041 shipped</td><td>Warehouse</td></tr>
+              <tr><td class="num">08:05</td><td>Team member invited</td><td>Alex Morgan</td></tr>
+              <tr><td class="num">07:58</td><td>Daily report sent</td><td>System</td></tr>
+              <tr><td class="num">07:30</td><td>Backup finished</td><td>System</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <!-- Cards on phones -->
+      <div class="col-12 rv"><article class="card" id="stack" aria-labelledby="h-stack">
+        <div class="c-h"><div><h2 id="h-stack">Rows become cards on phones</h2><p>Narrow the window: each row turns into a small card with its labels</p></div></div>
+        <div class="cp-table">
+          <table class="table t-stack">
+            <caption class="visually-hidden">Recent returns</caption>
+            <thead><tr><th scope="col">Return</th><th scope="col">Customer</th><th scope="col">Reason</th><th scope="col">Status</th><th scope="col" class="text-end">Refund</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-label="Return">RT-208</th><td data-label="Customer">Priya Nair</td><td data-label="Reason">Arrived damaged</td><td data-label="Status"><span class="badge rounded-pill badge-soft-positive">Refunded</span></td><td data-label="Refund" class="num">$58.00</td></tr>
+              <tr><th scope="row" data-label="Return">RT-207</th><td data-label="Customer">Tom Becker</td><td data-label="Reason">Wrong colour</td><td data-label="Status"><span class="badge rounded-pill badge-soft-caution">In transit</span></td><td data-label="Refund" class="num">$36.00</td></tr>
+              <tr><th scope="row" data-label="Return">RT-206</th><td data-label="Customer">Ana Lima</td><td data-label="Reason">Changed mind</td><td data-label="Status"><span class="badge rounded-pill badge-soft-note">Received</span></td><td data-label="Refund" class="num">$189.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+    </div>

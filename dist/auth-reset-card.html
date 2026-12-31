@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Reset password · Ombri</title>
+<meta name="description" content="Choose a new Ombri password.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+
+</head>
+<body class="blank" data-content-lang="en">
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="auth-solo">
+  <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true"></svg>
+  <header class="auth-solo-top"><div class="auth-top">
+      <a class="auth-brand" href="index.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></a>
+      <span class="grow"></span>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" data-theme-toggle aria-label="Switch to dark mode" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div></header>
+  <main class="auth-solo-main" id="main" tabindex="-1">
+    <div class="auth-card">
+      <div class="auth-box rv">
+  <span class="auth-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-lock-keyhole"/></svg></span>
+  <h1>Choose a new password</h1>
+  <p class="auth-sub">For alex@northwind.example. Make it one you don’t use anywhere else.</p>
+  <form class="auth-form" novalidate data-validate data-done="resetDone" data-busy="Saving…">
+    <div>
+      <label class="form-label" for="newPassword">New password</label>
+      <div class="pw">
+        <input class="form-control" type="password" id="newPassword" name="password" autocomplete="new-password" required minlength="8" aria-describedby="newPasswordHelp newPasswordErr">
+        <button type="button" class="pw-eye" data-pw-toggle="newPassword" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        <div class="invalid-feedback" id="newPasswordErr">Use 8 characters or more.</div>
+      </div>
+      <div class="pw-meter" data-pw-meter="newPassword" data-level="0">
+        <span class="pw-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="pw-say" id="newPasswordHelp" aria-live="polite">Use 8 or more characters with letters, numbers and a symbol.</span>
+      </div>
+    </div>
+    <div>
+      <label class="form-label" for="confirmPassword">Type it again</label>
+      <div class="pw">
+        <input class="form-control" type="password" id="confirmPassword" name="confirm" autocomplete="new-password" required data-match="newPassword" aria-describedby="confirmPasswordErr">
+        <button type="button" class="pw-eye" data-pw-toggle="confirmPassword" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        <div class="invalid-feedback" id="confirmPasswordErr">The two passwords don’t match yet.</div>
+      </div>
+    </div>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="signOutAll" name="signOutAll" checked>
+      <label class="form-check-label" for="signOutAll">Sign out of every other device</label>
+    </div>
+    <button class="btn btn-accent btn-lg auth-go" type="submit"><span>Save new password</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></button>
+  </form>
+  <p class="auth-alt"><a href="auth-sign-in-card.html" class="auth-back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to sign in</a></p>
+</div>
+<div class="auth-box auth-done" id="resetDone" hidden>
+  <span class="auth-mark auth-mark-ok" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-shield-check"/></svg></span>
+  <h1 tabindex="-1">Password changed</h1>
+  <p class="auth-sub">You’re all set. Sign in with your new password to carry on.</p>
+  <a class="btn btn-accent btn-lg auth-go" href="auth-sign-in-card.html"><span>Sign in</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+</div>
+    </div>
+  </main>
+  <footer class="auth-foot">
+      <span>© 2026 Ombri. Sample pages; nothing you type is sent anywhere.</span>
+      <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html">Terms</a><a href="faq.html">Help</a></nav>
+    </footer>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+
+</body>
+</html>

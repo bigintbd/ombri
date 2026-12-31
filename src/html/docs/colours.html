@@ -1,0 +1,81 @@
+<!--page {"file": "colours.html", "title": "Colours and helpers · Ombri docs", "description": "Ombri's colour roles and their names, the Bootstrap variants that answer to them, and the background and text helpers.", "current": "doc-colours"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Colours and helpers</h1>
+        <p class="doc-lead">Ombri names colours for what they do, not what they look like. Each of Bootstrap's colour variants answers to Ombri's role name as well as its own, so both kinds of markup work.</p>
+
+        <h2 id="roles">Role names</h2>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Ombri</th><th scope="col">Bootstrap</th><th scope="col">Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><code>accent</code></td><td><code>primary</code></td><td>The main action and the current place: the seed colour.</td></tr>
+            <tr><td><code>neutral</code></td><td><code>secondary</code></td><td>Quiet actions and labels.</td></tr>
+            <tr><td><code>positive</code></td><td><code>success</code></td><td>Done, paid, healthy, up.</td></tr>
+            <tr><td><code>note</code></td><td><code>info</code></td><td>Something to know, with no action needed.</td></tr>
+            <tr><td><code>caution</code></td><td><code>warning</code></td><td>Needs a look soon.</td></tr>
+            <tr><td><code>critical</code></td><td><code>danger</code></td><td>Failed, overdue, destructive.</td></tr>
+            <tr><td><code>ink</code></td><td><code>dark</code></td><td>Strong neutral emphasis.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Both names work on buttons (<code>.btn-*</code>, <code>.btn-outline-*</code>, <code>.btn-soft-*</code>), badges and helpers (<code>.text-bg-*</code>, <code>.badge-soft-*</code>, <code>.badge-outline-*</code>, <code>.dot-*</code>), alerts (<code>.alert-*</code>, <code>.alert-solid-*</code>, <code>.alert-line-*</code>), cards (<code>.card-tint-*</code>, <code>.card-solid-*</code>, <code>.card-top-*</code>), <code>.list-group-item-*</code>, <code>.table-*</code>, <code>.link-*</code>, <code>.bg-*</code>, <code>.text-*</code> and <code>.text-*-emphasis</code>. The pairs are set in <code>src/scss/abstracts/_roles.scss</code>.</p>
+        <!-- @example {"title": "The same buttons under both names"} -->
+        <button type="button" class="btn btn-positive">btn-positive</button>
+        <button type="button" class="btn btn-success">btn-success</button>
+        <button type="button" class="btn btn-soft-critical">btn-soft-critical</button>
+        <button type="button" class="btn btn-soft-danger">btn-soft-danger</button>
+        <!-- /@example -->
+
+        <h2 id="status">Status colours</h2>
+        <p>Use a status colour to report a state, never to decorate. A soft badge reads quietly in a table; a solid one stands out on its own.</p>
+        <!-- @example {"title": "Soft and solid badges"} -->
+        <span class="badge badge-soft-accent">Draft</span>
+        <span class="badge badge-soft-positive">Paid</span>
+        <span class="badge badge-soft-note">Shipped</span>
+        <span class="badge badge-soft-caution">Low stock</span>
+        <span class="badge badge-soft-critical">Overdue</span>
+        <span class="badge badge-soft-neutral">Archived</span>
+        <span class="badge text-bg-positive">Paid</span>
+        <span class="badge text-bg-critical">Overdue</span>
+        <span class="badge text-bg-ink">Owner</span>
+        <!-- /@example -->
+
+        <h2 id="helpers">Background and text helpers</h2>
+        <p><code>.text-*</code> colours text, <code>.text-*-emphasis</code> gives the darker tone for text on a soft background, and <code>.bg-*</code> fills a block (a progress bar too). <code>.text-bg-*</code> sets a fill with the text colour that reads on it.</p>
+        <!-- @example {"title": "Text and fills"} -->
+        <span class="text-positive">Up 12%</span>
+        <span class="text-critical">Down 3%</span>
+        <span class="text-caution-emphasis">Needs review</span>
+        <span class="p-2 rounded text-bg-accent">text-bg-accent</span>
+        <span class="p-2 rounded text-bg-note">text-bg-note</span>
+        <span class="p-2 rounded text-bg-neutral">text-bg-neutral</span>
+        <!-- /@example -->
+        <p>Bootstrap's colour utilities (<code>.text-primary</code>, <code>.bg-success</code>, <code>.border-danger</code>) are rebuilt on Ombri's tokens, because Ombri's colours are OKLCH values with no fixed RGB triplet. The opacity utilities still work.</p>
+
+        <h2 id="seed">The seed and the accents</h2>
+        <p>The <a href="../ui-colours.html">Colours</a> page shows every token live in the scheme and seed in use, with its value and the contrast of the text that goes on it.</p>
+        <p>The seed hue themes <code>--pri</code> and, from it, the soft container <code>--pri-c</code>, the second accent <code>--spark</code> (the opposite hue) and the six chart colours. Change the seed in the customizer, with <code>Ombri.settings.set({ seed: 240 })</code>, or as the default in <code>src/js/ombri-settings.js</code>.</p>
+        <!-- @example {"title": "Accent containers"} -->
+        <span class="badge badge-soft-accent">Soft seed container</span>
+        <span class="badge text-bg-accent">Solid seed</span>
+        <button type="button" class="btn btn-sm btn-soft-accent">Soft action</button>
+        <!-- /@example -->
+
+        <h2 id="hero">Hero cards</h2>
+        <p>A <code>.card.hero</code> takes the scheme's hero colour. Add <code>.hero-ink</code> or <code>.hero-alt</code> for the other two.</p>
+        <!-- @example {"title": "Hero colours", "wide": true} -->
+        <div class="row g-3">
+          <div class="col-12 col-md-4"><article class="card hero" aria-labelledby="hx1"><h3 class="h6 mb-1" id="hx1">Revenue</h3><p class="mb-0">$48,290 this month</p></article></div>
+          <div class="col-12 col-md-4"><article class="card hero hero-ink" aria-labelledby="hx2"><h3 class="h6 mb-1" id="hx2">Visitors</h3><p class="mb-0">58,020 this month</p></article></div>
+          <div class="col-12 col-md-4"><article class="card hero hero-alt" aria-labelledby="hx3"><h3 class="h6 mb-1" id="hx3">Pipeline</h3><p class="mb-0">$214,000 open</p></article></div>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="type">Type</h2>
+        <p>Ombri sets its text in Roboto Flex, one variable font whose weight, width and optical size change with the job: big headings narrow, small labels at normal width. <code>.h1</code> to <code>.h6</code> give any element the heading scale, <code>.display-1</code> to <code>.display-6</code> are for a hero or one big number and shrink smoothly on phones, and <code>.lead</code> opens a section. <code>.prose</code> sets the rhythm of an article, a help page or a policy written as plain HTML. <code>kbd</code>, <code>mark</code>, <code>.blockquote</code> and <code>.initialism</code> have Ombri's look too. Every Ombri component sets its own heading sizes, so plain <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> elements keep Bootstrap's. See them all on the <a href="../ui-typography.html">Typography</a> page, with a tester for the font's axes.</p>
+        <!-- @example {"title": "Headings, lead and inline text"} -->
+        <p class="h2 mb-1">Orders this week</p>
+        <p class="lead mb-2">Every order, from payment to the door.</p>
+        <p class="mb-0">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search, or find <mark>walnut</mark> in three products.</p>
+        <!-- /@example -->
+
+        <h2 id="shadows">Shadows</h2>
+        <p>Every shadow mixes from <code>--shadow-c</code>, which each scheme sets (Warm casts brown shadows). In Sass, write a shadow colour as <code>shadow(0.2)</code> rather than <code>rgba(0, 0, 0, 0.2)</code>, so it follows the scheme.</p>

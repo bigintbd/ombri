@@ -1,0 +1,127 @@
+<!--page {"file": "apps.html", "title": "Apps · Ombri docs", "description": "Ombri's apps: the store (products, orders, customers, invoices, subscriptions), email, chat, calendar, kanban, files, gallery and activity, the team (users and roles), projects and tasks, the CRM and the support desk; the sample data modules they share, the shared parts and how to connect them to your own server.", "current": "doc-apps"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Apps</h1>
+        <p class="doc-lead">The apps an admin panel is usually bought for: a store's back office, the team's everyday tools, people and permissions, projects and tasks, a CRM and a support desk. Each page works with sample data in the browser, so you can see every state before you connect a server. <a href="every-page.html">Every page</a> lists them all with the pages they open.</p>
+
+        <h2 id="store">The store</h2>
+        <p>A Northwind store's back office. Lists, detail pages and edit pages share <code>apps/shop.js</code>, so an order's customer and lines are the same records the customer and product pages show.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The store pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../products.html">Products</a>, <a href="../product.html">one product</a>, <a href="../product-edit.html">edit</a></td><td>The catalogue as a table, a grid or rows, sharing one set of filters (category chips, search, status, sort and a filter panel for price, stock, rating, vendor, tags and sale), with filters in use as chips that remove themselves; a product's page with pictures, variants and stock by location; an editor with live margin</td></tr>
+            <tr><td><a href="../orders.html">Orders</a>, <a href="../order.html">one order</a>, <a href="../order-edit.html">new order</a></td><td>One set of filters drives a table and a fulfilment board whose cards move on with one button (packed, shipped, delivered) and Undo; an order's progress, items, payment and timeline; an order made by hand with a product search</td></tr>
+            <tr><td><a href="../customers.html">Customers</a>, <a href="../customer.html">one customer</a>, <a href="../customer-edit.html">edit</a></td><td>Segment chips, search, country and sort over a table and cards, bulk email, tag and delete (the email dialog says who it reaches), segments, a world map and top spenders</td></tr>
+            <tr><td><a href="../invoices.html">Invoices</a>, <a href="../invoice.html">one invoice</a>, <a href="../invoice-edit.html">edit</a></td><td>Trade invoices with balances and due dates; reminders, payments in full or in part, duplicating and deleting drafts, each with Undo; an invoice as a printable page; an editor with line items and totals (<code>apps/billing.js</code>)</td></tr>
+            <tr><td><a href="../subscriptions.html">Subscriptions</a></td><td>Trade plans and their subscribers, change plan with the price difference shown, pause, resume or cancel with Undo, recurring revenue and renewals (<code>apps/finance.js</code>)</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="everyday">Everyday apps</h2>
+        <p>The team's own tools, sharing the people in <code>apps/team.js</code>. Email and chat share attachments and their preview from <code>apps/files.js</code>.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The everyday apps</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../email.html">Email</a></td><td>A shared inbox: folders and labels with unread counts, search, filter chips, sorting, paging and bulk actions with Undo, a reading pane with the whole conversation and its files, quick replies, a compose window (minimise, full size, Cc, templates, files, send later) and keyboard shortcuts (<kbd>J</kbd> and <kbd>K</kbd>, <kbd>C</kbd>, <kbd>R</kbd>, <kbd>F</kbd>, <kbd>S</kbd>, <kbd>E</kbd>, <kbd>#</kbd>, <kbd>U</kbd>, <kbd>/</kbd>, the page lists them). Three panes on wide screens, two on tablets, one on phones</td></tr>
+            <tr><td><a href="../chat.html">Chat</a></td><td>Direct messages and channels with unread counts and presence, messages grouped by day and sender, replies, reactions, pinning, editing and deleting with Undo, files and pictures, an emoji picker, search in a conversation and a details panel</td></tr>
+            <tr><td><a href="../calendar.html">Calendar</a></td><td>Month, week, day and list views, a mini calendar, calendars to show or hide, search, and a form to add, change, copy and delete events with Undo. Events drag to another day or time; the form does the same from the keyboard</td></tr>
+            <tr><td><a href="../kanban.html">Kanban</a></td><td>Three boards of cards with labels, people, priority, due date, checklists and comments. Cards drag between and within columns, or move with <kbd>Alt</kbd> and an arrow; columns can be renamed, given a limit, sorted, collapsed and added; filters, a list view, a card editor and Undo</td></tr>
+            <tr><td><a href="../file-manager.html">File manager</a></td><td>Folders to any depth as a tree and a path, a grid or a list, search across the drive, desktop-style selection (click, <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, the keyboard), drag onto a folder to move, drop files in to upload, a trash, and Undo for every move, rename and delete</td></tr>
+            <tr><td><a href="../gallery.html">Gallery</a> and <a href="../activity.html">Activity feed</a></td><td>A picture library with albums, sorting, favourites and the shared viewer (<code>data-lightbox</code>); a team feed with a composer (audience, photos, a poll), likes, comments, sharing and saved posts</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="team">People and permissions</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The team pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../users.html">Users</a></td><td>The team as a table (change a role in place) or cards; invite several people at once with a role, suspend, restore and remove, each with Undo and a line in the audit log</td></tr>
+            <tr><td><a href="../roles.html">Roles</a></td><td>Role cards and a grid of every area against every role, each cell a level from No access to Full; changes counted in a save bar; a new role starts from a copy; a switch shows only the areas where roles differ. The Tree view shows one role at a time as modules, the pages in each and the actions on each page, with ticks that turn everything under them on or off and show half-ticked when only some of it is on; the grid's level follows the ticks, and a cell set page by page carries a dot that opens it in the tree</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="business">Projects, CRM and support</h2>
+
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The project, CRM and support pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../dashboard-projects.html">Projects dashboard</a></td><td>Tasks finished on time, project health, work done against the plan, tasks by status, deadlines, planned hours and recent activity</td></tr>
+            <tr><td><a href="../projects.html">Projects</a></td><td>Every project as cards or a table, with health chips, search, kind, sort, only mine, a new project form, milestones coming up and open tasks per person</td></tr>
+            <tr><td><a href="../project.html">Project</a></td><td>One project: progress, burn-up chart, milestones to tick, a task board that drags between columns or a task list, activity, team, budget and files</td></tr>
+            <tr><td><a href="../tasks.html">Tasks</a></td><td>Every task grouped by due date (late, today, this week and on), tick to finish with Undo, quick add, filters and a side sheet to change a task</td></tr>
+            <tr><td><a href="../contacts.html">Contacts</a></td><td>CRM contacts by stage, with a score each, bulk email and owner change, a new contact form, the people going cold and contacts by company</td></tr>
+            <tr><td><a href="../contact.html">Contact</a></td><td>One contact: profile, stage and tags, company and colleagues, a form to log a note, call, email or meeting, their history and their deals</td></tr>
+            <tr><td><a href="../companies.html">Companies</a></td><td>Companies as cards or a table by tier, industry and health, a side sheet with each one's people and deals, won value by tier and deals by country</td></tr>
+            <tr><td><a href="../deals.html">Deals</a></td><td>The sales pipeline as a board that drags between stages, with each stage's value and weighted value, a table view, a new deal form, the forecast, the stage funnel and why deals were won or lost</td></tr>
+            <tr><td><a href="../leads.html">Leads</a></td><td>Leads with a score, status chips, source and owner filters, bulk assign and status, a form that turns a lead into a contact with a deal, and leads by source</td></tr>
+            <tr><td><a href="../tickets.html">Tickets</a></td><td>The support inbox: saved views with counts, groups, priority, status, the first-reply clock and the agent, bulk assign, priority and solve, a new ticket form, channels, busy hours and ratings</td></tr>
+            <tr><td><a href="../ticket.html">Ticket</a></td><td>One ticket: the conversation, a reply or internal note with saved replies, a file and send-and-set status, properties and tags, the customer and their order, suggested answers and the rating</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="data">The sample data</h2>
+        <p>The pages share modules in <code>src/js/apps/</code>, so the same people and records show up everywhere: the project lead on a card is the person in Users, and the customer on a ticket is the one in Customers, with the same orders. Each is seeded, so every page shows the same store on every visit.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The app data modules</caption>
+          <thead><tr><th scope="col">Module</th><th scope="col">Holds</th></tr></thead>
+          <tbody>
+            <tr><td><code>shop.js</code></td><td><code>PRODUCTS</code>, <code>CUSTOMERS</code> and <code>ORDERS</code> (newest first), lookups <code>product(id)</code>, <code>customer(id)</code>, <code>order(id)</code>, <code>ordersOf(customer)</code> and <code>ordersWith(product)</code>, formatting such as <code>money(v)</code> and <code>ago(date)</code>, and badges <code>payTag</code>, <code>shipTag</code>, <code>stockTag</code></td></tr>
+            <tr><td><code>team.js</code></td><td>The <code>TEAM</code> (role, team, place, status, last seen), <code>ROLES</code> with their permission for each of the <code>AREAS</code>, and <code>person(id)</code> and <code>face(person)</code> for a picture</td></tr>
+            <tr><td><code>billing.js</code></td><td>Trade <code>INVOICES</code> with lines, payments and notes, <code>totals(invoice)</code> and <code>invoice(id)</code></td></tr>
+            <tr><td><code>work.js</code></td><td><code>PROJECTS</code> with milestones, <code>TASKS</code> with checklists and comments, the statuses and priorities, and helpers such as <code>progress(project)</code>, <code>isLate(task)</code> and <code>workload()</code></td></tr>
+            <tr><td><code>crm.js</code></td><td><code>COMPANIES</code>, <code>CONTACTS</code>, <code>DEALS</code> and <code>LEADS</code>, the pipeline <code>STAGES</code> with their chance of winning, and lookups such as <code>contactsOf(company)</code> and <code>dealsOf(record)</code></td></tr>
+            <tr><td><code>desk.js</code></td><td><code>TICKETS</code> with their conversation, <code>AGENTS</code>, <code>GROUPS</code>, saved <code>REPLIES</code>, help <code>ANSWERS</code> and the reply clock: <code>slaLeft(ticket)</code> in minutes</td></tr>
+            <tr><td><code>finance.js</code></td><td>The trade <code>PLANS</code>, the <code>SUBS</code> (subscriptions of the CRM companies) and <code>MRR_MONTHS</code>, with <code>plan(id)</code>, <code>mrrOf(sub)</code>, <code>subStatusTag(status)</code> and <code>money0(value)</code>; read by the Finance dashboard, the Subscriptions page and the landing and checkout pages</td></tr>
+            <tr><td><code>taskpanel.js</code></td><td>The side sheet that changes a task, used by the project and tasks pages: <code>taskPanel({ onChange, onDelete }).open(task, opener)</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>Each module also exports small badges, such as <code>dealTag(stage)</code> or <code>statusTag(status)</code>, so a status looks the same on every page.</p>
+
+        <h2 id="parts">Shared parts</h2>
+        <p>The apps are built from parts in <code>components/_apps.scss</code> that you can use on any page.</p>
+        <!-- @example {"title": "A board whose cards drag between columns"} -->
+        <div class="board">
+          <section class="board-col" aria-labelledby="exColA">
+            <div class="board-h"><span class="board-dot" aria-hidden="true"></span><h3 id="exColA">To do</h3><small>2</small></div>
+            <ol class="board-list" data-sortable="ex-board" data-sort-label="To do" aria-labelledby="exColA">
+              <li class="board-card" data-sort-name="Write the brief"><div class="board-meta"><span class="pri pri-high"><svg class="ico-sm" aria-hidden="true"><use href="#i-flag"/></svg>High</span><button type="button" class="board-grip" data-sort-grip aria-label="Move Write the brief"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b>Write the brief</b></li>
+              <li class="board-card" data-sort-name="Book the photographer"><div class="board-meta"><span class="pri pri-low"><svg class="ico-sm" aria-hidden="true"><use href="#i-flag"/></svg>Low</span><button type="button" class="board-grip" data-sort-grip aria-label="Move Book the photographer"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b>Book the photographer</b></li>
+            </ol>
+            <p class="board-empty">Nothing here. Drag a card in.</p>
+          </section>
+          <section class="board-col" aria-labelledby="exColB">
+            <div class="board-h"><span class="board-dot" aria-hidden="true"></span><h3 id="exColB">Done</h3><small>0</small></div>
+            <ol class="board-list" data-sortable="ex-board" data-sort-label="Done" aria-labelledby="exColB"></ol>
+            <p class="board-empty">Nothing here. Drag a card in.</p>
+          </section>
+        </div>
+        <!-- /@example -->
+        <p>Lists that share a <code>data-sortable</code> name pass cards between them, by mouse, touch, or a card's grip with Alt and the left or right arrow. Each move fires <code>ombri:sort</code> with <code>{ item, from, to }</code>; the deals page turns it into a stage change and the project page into a status change. The <code>.board-empty</code> line after a list shows only while the list is empty.</p>
+
+        <!-- @example {"title": "Score, priority and the reply clock"} -->
+        <span class="score is-hot" title="Score 86 of 100"><span class="score-b"><i data-var-w="86%"></i></span><b class="num">86</b></span>
+        <span class="score is-warm" title="Score 58 of 100"><span class="score-b"><i data-var-w="58%"></i></span><b class="num">58</b></span>
+        <span class="pri pri-urgent"><svg class="ico-sm" aria-hidden="true"><use href="#i-flag"/></svg>Urgent</span>
+        <span class="pri pri-medium"><svg class="ico-sm" aria-hidden="true"><use href="#i-flag"/></svg>Medium</span>
+        <span class="sla is-soon"><svg class="ico-sm" aria-hidden="true"><use href="#i-timer"/></svg>40 min left</span>
+        <span class="sla is-over"><svg class="ico-sm" aria-hidden="true"><use href="#i-timer"/></svg>2 h over</span>
+        <!-- /@example -->
+        <p>Record cards (<code>.rcards</code> and <code>.rcard</code>, with <code>.rcard-top</code>, <code>.rcard-figs</code> and <code>.rcard-foot</code>) lay out the project and company cards; <code>.rec</code> puts a picture beside a name and a smaller line under it, in tables and lists alike.</p>
+
+        <h2 id="server">Connecting your server</h2>
+        <p>The pages read plain arrays, so the change is in one place: fetch your records, shape them like the sample ones, and hand them to the page instead of the array it imports. A deal, for example, needs these fields:</p>
+        <!-- @code {"lang": "js"} -->
+        // what deals.js reads from each deal
+        {
+          id: 'd1', name: 'Spring range for 4 stores',
+          company: 'co1', contact: 'ct1', owner: 'u3',
+          stage: 'negotiation',          // one of STAGES: lead, qualified, proposal, negotiation, won, lost
+          value: 18400, prob: 75,        // prob is the chance of winning, in per cent
+          close: new Date('2027-01-09'), next: 'Send revised prices',
+        }
+        <!-- /@code -->
+        <p>Every change the pages make (a card dragged to another stage, a ticket solved, a lead converted) happens in one function next to its Undo. Send the change to your server there, and put the record back if the server says no. The <a href="tables.html#server">data table's server paging</a> takes over when a list is too long to load at once.</p>
+        <p>Page content in the samples is in English. The shell around it, the sidebar, top bar and footer, comes in all six languages and turns right to left in Arabic; see <a href="languages.html">Languages and right to left</a>.</p>

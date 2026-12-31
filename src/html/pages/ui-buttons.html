@@ -1,0 +1,170 @@
+<!--page {"file": "ui-buttons.html", "title": "Buttons · Ombri", "description": "Ombri admin template: buttons in solid, outline and soft colours, every size, with icons, pills, loading and toggle states, groups, toolbars and menu buttons.", "current": "ui-buttons", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Components", "components.html"], ["Buttons", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Buttons</h1><p>Every button you need, pressable and in Ombri’s colours</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#solid">Solid</a><a href="#outline">Outline</a><a href="#soft">Soft</a><a href="#sizes">Sizes</a><a href="#icons">With icons</a><a href="#shapes">Pills and full width</a><a href="#states">States</a><a href="#groups">Groups and toolbars</a><a href="#toggles">Toggles</a><a href="#menus">Menu buttons</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-6 rv"><article class="card" id="solid" aria-labelledby="h-solid">
+        <div class="c-h"><div><h2 id="h-solid">Solid</h2><p><code>.btn-accent</code>, <code>.btn-positive</code> and the other roles, for the main action. Bootstrap’s names still work: <code>.btn-primary</code> is the same button as <code>.btn-accent</code></p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent">Accent</button>
+          <button type="button" class="btn btn-neutral">Neutral</button>
+          <button type="button" class="btn btn-positive">Positive</button>
+          <button type="button" class="btn btn-note">Note</button>
+          <button type="button" class="btn btn-caution">Caution</button>
+          <button type="button" class="btn btn-critical">Critical</button>
+          <button type="button" class="btn btn-ink">Ink</button>
+          <button type="button" class="btn btn-light">Light</button>
+          <button type="button" class="btn btn-link">Link</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="outline" aria-labelledby="h-outline">
+        <div class="c-h"><div><h2 id="h-outline">Outline</h2><p><code>.btn-outline-*</code>, for actions beside a main one</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-outline-accent">Accent</button>
+          <button type="button" class="btn btn-outline-neutral">Neutral</button>
+          <button type="button" class="btn btn-outline-positive">Positive</button>
+          <button type="button" class="btn btn-outline-note">Note</button>
+          <button type="button" class="btn btn-outline-caution">Caution</button>
+          <button type="button" class="btn btn-outline-critical">Critical</button>
+          <button type="button" class="btn btn-outline-ink">Ink</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="soft" aria-labelledby="h-soft">
+        <div class="c-h"><div><h2 id="h-soft">Soft</h2><p><code>.btn-soft-*</code>: a tinted fill, quieter than solid</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-soft-accent">Accent</button>
+          <button type="button" class="btn btn-soft-positive">Positive</button>
+          <button type="button" class="btn btn-soft-note">Note</button>
+          <button type="button" class="btn btn-soft-caution">Caution</button>
+          <button type="button" class="btn btn-soft-critical">Critical</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="sizes" aria-labelledby="h-sizes">
+        <div class="c-h"><div><h2 id="h-sizes">Sizes</h2><p><code>.btn-lg</code>, the default and <code>.btn-sm</code></p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent btn-lg">Large</button>
+          <button type="button" class="btn btn-accent">Default</button>
+          <button type="button" class="btn btn-accent btn-sm">Small</button>
+        </div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-outline-neutral btn-lg">Large</button>
+          <button type="button" class="btn btn-outline-neutral">Default</button>
+          <button type="button" class="btn btn-outline-neutral btn-sm">Small</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="icons" aria-labelledby="h-icons">
+        <div class="c-h"><div><h2 id="h-icons">With icons</h2><p>An icon before or after the label, or on its own with a hidden name</p></div></div>
+        <h3 class="cp-h">Icon first</h3>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New product</button>
+          <button type="button" class="btn btn-outline-neutral"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+          <button type="button" class="btn btn-soft-positive"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Approve</button>
+          <button type="button" class="btn btn-soft-critical"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete</button>
+        </div>
+        <h3 class="cp-h">Icon after</h3>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent">Continue<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button type="button" class="btn btn-outline-neutral">Open in a new tab<svg class="ico-sm" aria-hidden="true"><use href="#i-external-link"/></svg></button>
+        </div>
+        <h3 class="cp-h">Icon only, square and round</h3>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent btn-icon btn-lg" aria-label="Add"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <button type="button" class="btn btn-neutral btn-icon" aria-label="Edit"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+          <button type="button" class="btn btn-outline-neutral btn-icon btn-sm" aria-label="Copy"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <button type="button" class="btn btn-soft-accent btn-icon rounded-circle" aria-label="Favourite"><svg class="ico-sm" aria-hidden="true"><use href="#i-heart"/></svg></button>
+          <button type="button" class="btn btn-soft-critical btn-icon rounded-circle" aria-label="Remove"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon rounded-circle" aria-label="More"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="shapes" aria-labelledby="h-shapes">
+        <div class="c-h"><div><h2 id="h-shapes">Pills and full width</h2><p><code>.rounded-pill</code>, and <code>.w-100</code> or a <code>.d-grid</code> stack</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent rounded-pill">Pill</button>
+          <button type="button" class="btn btn-outline-accent rounded-pill">Outline pill</button>
+          <button type="button" class="btn btn-soft-accent rounded-pill"><svg class="ico-sm" aria-hidden="true"><use href="#i-sparkles"/></svg>Soft pill</button>
+        </div>
+        <div class="d-grid gap-2 mt-3">
+          <button type="button" class="btn btn-accent">Full width</button>
+          <button type="button" class="btn btn-outline-neutral">Second full-width button</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="states" aria-labelledby="h-states">
+        <div class="c-h"><div><h2 id="h-states">States</h2><p>Disabled, busy, pressed and a link drawn as a button</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent" disabled>Disabled</button>
+          <button type="button" class="btn btn-outline-neutral" disabled>Disabled outline</button>
+          <button type="button" class="btn btn-soft-accent" disabled>Disabled soft</button>
+        </div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent" data-busy-demo><span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span><span>Save changes</span></button>
+          <button type="button" class="btn btn-outline-neutral" disabled><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Uploading…</button>
+          <button type="button" class="btn btn-soft-accent" data-bs-toggle="button" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-star"/></svg>Follow</button>
+          <a class="btn btn-outline-accent" href="forms-elements.html">A link that looks like a button</a>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="groups" aria-labelledby="h-groups">
+        <div class="c-h"><div><h2 id="h-groups">Groups and toolbars</h2><p><code>.btn-group</code> in sizes, stacked, and in a <code>.btn-toolbar</code></p></div></div>
+        <div class="cp-row">
+          <div class="btn-group" role="group" aria-label="Range"><button type="button" class="btn btn-outline-neutral">Day</button><button type="button" class="btn btn-outline-neutral active" aria-pressed="true">Week</button><button type="button" class="btn btn-outline-neutral">Month</button></div>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Small range"><button type="button" class="btn btn-neutral">1D</button><button type="button" class="btn btn-neutral">1W</button><button type="button" class="btn btn-neutral">1M</button><button type="button" class="btn btn-neutral">1Y</button></div>
+        </div>
+        <div class="cp-row align-items-start">
+          <div class="btn-group-vertical" role="group" aria-label="Stacked actions"><button type="button" class="btn btn-outline-neutral">Move up</button><button type="button" class="btn btn-outline-neutral">Move down</button><button type="button" class="btn btn-outline-neutral">Remove</button></div>
+          <div class="btn-toolbar gap-2" role="toolbar" aria-label="Text formatting">
+            <div class="btn-group" role="group" aria-label="Style"><button type="button" class="btn btn-outline-neutral btn-icon" aria-label="Bold"><svg class="ico-sm" aria-hidden="true"><use href="#i-bold"/></svg></button><button type="button" class="btn btn-outline-neutral btn-icon" aria-label="Italic"><svg class="ico-sm" aria-hidden="true"><use href="#i-italic"/></svg></button><button type="button" class="btn btn-outline-neutral btn-icon" aria-label="Underline"><svg class="ico-sm" aria-hidden="true"><use href="#i-underline"/></svg></button></div>
+            <div class="btn-group" role="group" aria-label="Alignment"><button type="button" class="btn btn-outline-neutral btn-icon" aria-label="Align left"><svg class="ico-sm" aria-hidden="true"><use href="#i-align-left"/></svg></button><button type="button" class="btn btn-outline-neutral btn-icon" aria-label="Centre"><svg class="ico-sm" aria-hidden="true"><use href="#i-align-center"/></svg></button><button type="button" class="btn btn-outline-neutral btn-icon" aria-label="Align right"><svg class="ico-sm" aria-hidden="true"><use href="#i-align-right"/></svg></button></div>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="toggles" aria-labelledby="h-toggles">
+        <div class="c-h"><div><h2 id="h-toggles">Toggles</h2><p><code>.btn-check</code> turns checkboxes and radios into buttons</p></div></div>
+        <h3 class="cp-h">Pick one</h3>
+        <div class="btn-group mt-2" role="radiogroup" aria-label="Text alignment">
+          <input type="radio" class="btn-check" name="tgAlign" id="tgAlignL" checked><label class="btn btn-neutral" for="tgAlignL">Left</label>
+          <input type="radio" class="btn-check" name="tgAlign" id="tgAlignC"><label class="btn btn-neutral" for="tgAlignC">Centre</label>
+          <input type="radio" class="btn-check" name="tgAlign" id="tgAlignR"><label class="btn btn-neutral" for="tgAlignR">Right</label>
+        </div>
+        <h3 class="cp-h">Pick several</h3>
+        <div class="cp-row">
+          <input type="checkbox" class="btn-check" id="tgC1" checked><label class="btn btn-outline-accent" for="tgC1">Email</label>
+          <input type="checkbox" class="btn-check" id="tgC2"><label class="btn btn-outline-accent" for="tgC2">Text</label>
+          <input type="checkbox" class="btn-check" id="tgC3" checked><label class="btn btn-outline-accent" for="tgC3">Push</label>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="menus" aria-labelledby="h-menus">
+        <div class="c-h"><div><h2 id="h-menus">Menu buttons</h2><p>A dropdown, a split button, and menus that open up or to the side</p></div></div>
+        <div class="cp-row">
+          <div class="dropdown">
+            <button class="btn btn-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+            <ul class="dropdown-menu"><li><button class="dropdown-item" type="button">Duplicate</button></li><li><button class="dropdown-item" type="button">Archive</button></li><li><hr class="dropdown-divider"></li><li><button class="dropdown-item" type="button">Delete</button></li></ul>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-accent">Publish</button>
+            <button type="button" class="btn btn-accent dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden">More ways to publish</span></button>
+            <ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" type="button">Schedule</button></li><li><button class="dropdown-item" type="button">Save as draft</button></li></ul>
+          </div>
+          <div class="btn-group dropup">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Opens up</button>
+            <ul class="dropdown-menu"><li><button class="dropdown-item" type="button">First</button></li><li><button class="dropdown-item" type="button">Second</button></li></ul>
+          </div>
+          <div class="btn-group dropend">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Opens to the side</button>
+            <ul class="dropdown-menu"><li><button class="dropdown-item" type="button">First</button></li><li><button class="dropdown-item" type="button">Second</button></li></ul>
+          </div>
+        </div>
+      </article></div>
+    </div>

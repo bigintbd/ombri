@@ -1,0 +1,129 @@
+<!--page {"file": "cards.html", "title": "Cards and lists · Ombri docs", "description": "Ombri cards with headers, colours, pictures and actions; list groups, accordions, steps and detail lists; lists you can drag into order; tree views; sliders and carousels; the video player; and pictures that load.", "current": "doc-cards"} -->
+        <p class="doc-kicker">Components</p>
+        <h1>Cards and lists</h1>
+        <p class="doc-lead">The card is Ombri's main surface. It keeps Bootstrap's <code>.card</code>, <code>.card-body</code> and <code>.card-title</code>, and adds a header row, colours and actions. Lists can be dragged into order and trees fold open, with no library.</p>
+
+        <h2 id="cards">Cards</h2>
+        <p>A card's header row is <code>.c-h</code>: a title and a line under it on the left, and anything in an <code>.end</code> box on the right. Name the card with <code>aria-labelledby</code> when it has a heading.</p>
+        <!-- @example {"title": "A card with a header row", "wide": true} -->
+        <article class="card" aria-labelledby="dxCardH">
+          <div class="c-h"><div><h3 id="dxCardH">Revenue</h3><p>Last 30 days, in dollars</p></div><div class="end"><button type="button" class="btn btn-sm btn-outline-neutral">Export</button></div></div>
+          <p class="mb-0"><b class="tn h4">$128,420</b> <span class="badge badge-soft-positive">+12%</span></p>
+        </article>
+        <!-- /@example -->
+
+        <h3 id="card-colours">Colours and pictures</h3>
+        <p><code>.card-tint-*</code> gives a soft background, <code>.card-solid-*</code> a strong one, and <code>.card-top-*</code> a coloured top edge, in each role. <code>.card-media</code> is a picture area at the top of a card.</p>
+        <!-- @example {"title": "Tinted, solid, edged and with a picture", "wide": true} -->
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-3"><div class="card h-100 card-tint-accent"><div class="card-body"><h3 class="card-title">Tinted</h3><p class="card-text mb-0">A soft background.</p></div></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="card h-100 card-solid-accent"><div class="card-body"><h3 class="card-title">Solid</h3><p class="card-text mb-0">For a highlight.</p></div></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="card h-100 card-top-caution"><div class="card-body"><h3 class="card-title">Coloured edge</h3><p class="card-text mb-0">Marks a card quietly.</p></div></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="card h-100"><div class="card-media" aria-hidden="true"><svg class="ico"><use href="#i-lamp"/></svg></div><div class="card-body"><h3 class="card-title">Arc floor lamp</h3><p class="card-text mb-0">Brass, with a linen shade.</p></div></div></div>
+        </div>
+        <!-- /@example -->
+        <p>The darker hero cards on the dashboards (<code>.card.hero</code>) are covered in <a href="colours.html#hero">Colours</a>.</p>
+
+        <h3 id="card-actions">Card actions</h3>
+        <p>Buttons with <code>data-card</code> in a <code>.c-acts</code> box fold the card, refresh it, open it full screen or remove it with Undo. The part that folds is <code>.card-fold</code>; point the fold button at it with <code>aria-controls</code>. Each action fires <code>ombri:card</code> on the card with <code>detail.action</code>.</p>
+        <!-- @example {"title": "Fold, refresh, full screen and remove", "wide": true} -->
+        <article class="card" aria-labelledby="dxActH">
+          <div class="c-h"><div><h3 id="dxActH">Low stock</h3><p>Four products under ten</p></div><div class="end c-acts"><button type="button" class="c-act" data-card="collapse" aria-controls="dxFold" aria-label="Fold Low stock"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><button type="button" class="c-act" data-card="refresh" aria-label="Refresh Low stock"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button><button type="button" class="c-act" data-card="full" aria-label="Full screen" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-maximize-2"/></svg></button><button type="button" class="c-act" data-card="remove" aria-label="Remove Low stock"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></div></div>
+          <div class="card-fold" id="dxFold"><ul class="list-group list-group-flush"><li class="list-group-item">Arc floor lamp, 4 left</li><li class="list-group-item">Linen throw, sand, 6 left</li><li class="list-group-item">Glass carafe, 9 left</li></ul></div>
+        </article>
+        <!-- /@example -->
+
+        <h2 id="lists">List groups</h2>
+        <!-- @example {"title": "A list group with actions and counts", "wide": true} -->
+        <div class="list-group">
+          <a href="#lists" class="list-group-item list-group-item-action active" aria-current="true">Inbox <span class="badge text-bg-accent rounded-pill float-end">12</span></a>
+          <a href="#lists" class="list-group-item list-group-item-action">Drafts <span class="badge badge-soft-neutral rounded-pill float-end">3</span></a>
+          <a href="#lists" class="list-group-item list-group-item-action">Sent</a>
+          <button type="button" class="list-group-item list-group-item-action" disabled>Archive</button>
+        </div>
+        <!-- /@example -->
+
+        <h3 id="accordion">Accordion</h3>
+        <!-- @example {"title": "An accordion", "wide": true} -->
+        <div class="accordion" id="dxAcc">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#dxAcc1" aria-expanded="true" aria-controls="dxAcc1">When do orders ship?</button></h3><div id="dxAcc1" class="accordion-collapse collapse show" data-bs-parent="#dxAcc"><div class="accordion-body">Orders placed before 15:00 ship the same working day.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dxAcc2" aria-expanded="false" aria-controls="dxAcc2">Can I change an order?</button></h3><div id="dxAcc2" class="accordion-collapse collapse" data-bs-parent="#dxAcc"><div class="accordion-body">Yes, until it is packed. Open the order and press Edit.</div></div></div>
+        </div>
+        <!-- /@example -->
+
+        <h3 id="steps">Steps and detail lists</h3>
+        <p><code>.steps</code> numbers the stages of something, with <code>.is-done</code> and <code>.is-now</code>. <code>.dlist</code> lays out a <code>&lt;dl&gt;</code> as labels and values.</p>
+        <!-- @example {"title": "Steps, then a detail list", "wide": true} -->
+        <ol class="steps" aria-label="Order progress">
+          <li class="is-done">Paid<small>9:12</small></li>
+          <li class="is-done">Packed<small>11:40</small></li>
+          <li class="is-now" aria-current="step">Shipped<small>Today</small></li>
+          <li>Delivered<small>Friday</small></li>
+        </ol>
+        <dl class="dlist mt-4">
+          <dt>Order</dt><dd class="tn">NW-1042</dd>
+          <dt>Customer</dt><dd>Mia Reyes</dd>
+          <dt>Total</dt><dd class="tn">$214.50</dd>
+        </dl>
+        <!-- /@example -->
+
+        <h2 id="sortable">Lists you can drag into order</h2>
+        <p>Put <code>data-sortable</code> on a list and its items can be dragged into a new order, in rows, columns or grids. Give each item a <code>&lt;button data-sort-grip&gt;</code> to drag by; from the keyboard, the grip's up and down arrows move the item. Lists that share a name, like <code>data-sortable="pack"</code>, pass items between them, and Alt with left or right moves an item across.</p>
+        <!-- @example {"title": "Drag the grips, or use the arrow keys on them", "wide": true} -->
+        <ol class="list-group" data-sortable aria-label="Today's priorities">
+          <li class="list-group-item d-flex gap-2 align-items-center" data-sort-name="Reply to Mia"><button type="button" class="btn btn-sm btn-light btn-icon" data-sort-grip aria-label="Move Reply to Mia"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button>Reply to Mia</li>
+          <li class="list-group-item d-flex gap-2 align-items-center" data-sort-name="Pack NW-1048"><button type="button" class="btn btn-sm btn-light btn-icon" data-sort-grip aria-label="Move Pack NW-1048"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button>Pack NW-1048</li>
+          <li class="list-group-item d-flex gap-2 align-items-center" data-sort-name="Reorder lamps"><button type="button" class="btn btn-sm btn-light btn-icon" data-sort-grip aria-label="Move Reorder lamps"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button>Reorder lamps</li>
+        </ol>
+        <!-- /@example -->
+        <p>Each move is read out and fires <code>ombri:sort</code> on the list it lands in, with <code>detail { item, from, to, index }</code>. Nothing is saved: your page decides what a new order means.</p>
+
+        <h3 id="arrange">Arranging a dashboard</h3>
+        <p>Every dashboard has an Arrange button: press it and each card shows a grip on its top edge, to drag by or to move with the up and down arrows. Done or Escape ends it, the order is kept in the browser, and Reset layout puts the page's own order back. Put <code>data-arrange="name"</code> and an id on the grid whose children are the cards, and the build's <code>arrange-btns</code> block draws the two buttons for it (<code>data-arrange-toggle</code> and <code>data-arrange-reset</code> name the grid). Each card is called by its first heading in the grip's label and in what a move reads out, or by <code>data-sort-name</code>. Its order is saved under <code>ombri.arrange.name</code>.</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="HTML code"><code>&lt;div class="head-acts"&gt;&lt;!-- @include arrange-btns {"grid": "salesGrid", "size": " btn-sm"} --&gt;&lt;/div&gt;
+&lt;div class="row bento" id="salesGrid" data-arrange="sales"&gt;
+  &lt;div class="col-12 col-xl-8"&gt;&lt;article class="card"&gt;&lt;h2&gt;Revenue&lt;/h2&gt;…&lt;/article&gt;&lt;/div&gt;
+  …
+&lt;/div&gt;</code></pre>
+
+        <h2 id="tree">Tree views</h2>
+        <p>A list of lists with the ARIA tree roles and <code>data-tree</code> folds open and shut, with the keys the ARIA tree pattern uses. <code>data-tree="check"</code> adds tick boxes that pass up and down. A change fires <code>ombri:tree</code>.</p>
+        <!-- @example {"title": "A tree with tick boxes", "wide": true} -->
+        <ul class="tree" role="tree" aria-label="Product categories" aria-multiselectable="true" data-tree="check">
+          <li role="treeitem" aria-expanded="true"><span class="tree-row"><svg class="ico-sm" aria-hidden="true"><use href="#i-lamp"/></svg><span>Lighting</span></span>
+            <ul role="group"><li role="treeitem"><span class="tree-row"><span>Floor lamps</span><small>12</small></span></li><li role="treeitem"><span class="tree-row"><span>Desk lamps</span><small>8</small></span></li></ul>
+          </li>
+          <li role="treeitem" aria-expanded="false"><span class="tree-row"><svg class="ico-sm" aria-hidden="true"><use href="#i-shirt"/></svg><span>Textiles</span></span>
+            <ul role="group"><li role="treeitem"><span class="tree-row"><span>Throws</span><small>9</small></span></li><li role="treeitem"><span class="tree-row"><span>Cushions</span><small>14</small></span></li></ul>
+          </li>
+        </ul>
+        <!-- /@example -->
+
+        <h2 id="slider">Sliders and carousels</h2>
+        <p>Bootstrap's <code>.carousel</code> shows one slide at a time, in Ombri's look. For several cards at once, <code>data-slider</code> on a box around a <code>.slider-track</code> makes a row that scrolls sideways and snaps to each <code>.slider-item</code>, with arrows and a dot for each page. <code>.slider-2</code>, <code>-3</code> and <code>-4</code> show up to that many cards, fewer on narrow screens. <code>data-slider-auto="6000"</code> moves it on by itself every six seconds, with a button to stop it; it waits while the pointer or focus is inside and stays still when motion is reduced. Swipe, scroll, the arrows and the keyboard all work, the right way round in right-to-left pages. A change of page fires <code>ombri:slide</code>. The <a href="../ui-carousel.html">Carousel</a> page has a hero, a gallery with thumbnails, a product slider and testimonials.</p>
+        <!-- @example {"title": "A slider of three cards", "wide": true} -->
+        <section class="slider slider-3" data-slider aria-label="Collections">
+          <div class="slider-track">
+            <div class="slider-item card"><b>Linen</b><span class="text-body-secondary">Throws and bedding</span></div>
+            <div class="slider-item card"><b>Stoneware</b><span class="text-body-secondary">Mugs and bowls</span></div>
+            <div class="slider-item card"><b>Candles</b><span class="text-body-secondary">Six slow scents</span></div>
+            <div class="slider-item card"><b>Lighting</b><span class="text-body-secondary">Desk and floor lamps</span></div>
+            <div class="slider-item card"><b>Garden</b><span class="text-body-secondary">Planters and seeds</span></div>
+          </div>
+        </section>
+        <!-- /@example -->
+
+        <h2 id="player">Video player</h2>
+        <p><code>data-player</code> on a box around a <code>&lt;video&gt;</code> takes away the browser's controls and adds Ombri's: a play button in the middle, then play, the time, a seek slider, sound, speed, captions (when the video has a captions track), picture-in-picture and full screen. The bar hides while the video plays and the pointer rests, and it fits the player's own width: under 480px the volume slider and speed go, under 360px mute and picture-in-picture too. Space or K play and pause, the arrow keys step five seconds, Home and End jump, M mutes, F goes full screen and C shows captions. Without scripts the browser's own controls stay. It fires <code>ombri:player</code> when it plays, pauses or ends. The video should be your own file: the page's security policy loads nothing from other sites.</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="HTML code"><code>&lt;div class="player" data-player&gt;
+  &lt;video controls preload="metadata" poster="media/hills-poster.webp" playsinline&gt;
+    &lt;source src="media/hills.webm" type="video/webm"&gt;
+    &lt;source src="media/hills.mp4" type="video/mp4"&gt;
+  &lt;/video&gt;
+&lt;/div&gt;</code></pre>
+
+        <h2 id="img-load">Pictures that load</h2>
+        <p>A box with <code>.img-load</code> shows a soft shimmer until the picture inside it has arrived, then fades it in. Pair it with <code>loading="lazy"</code> and a <code>.ratio</code> so the space is kept while the picture loads. The <a href="../ui-media.html">Images and video</a> page shows it beside responsive pictures, Ombri's shapes, figures, fit and ratio.</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="HTML code"><code>&lt;span class="img-load ratio ratio-4x3"&gt;
+  &lt;img src="photo.webp" class="object-fit-cover" loading="lazy" width="1200" height="800" alt="…"&gt;
+&lt;/span&gt;</code></pre>

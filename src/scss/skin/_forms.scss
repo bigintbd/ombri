@@ -1,0 +1,634 @@
+// Form controls: Bootstrap's form classes in Ombri's shape. 40px fields with a quiet ring that holds
+// 3:1 contrast (--field-line), a solid 2px ring on focus, and marks drawn for each scheme.
+
+// Marks for checks, radios, switches and selects. Data URIs cannot read CSS variables, so each mark
+// comes in a light-scheme and a dark-scheme colour.
+@function ombri-svg($body, $view: "0 0 20 20") {
+  @return url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='#{$view}'%3e#{$body}%3c/svg%3e");
+}
+
+@function ombri-check($c) {
+  @return ombri-svg(
+    "%3cpath fill='none' stroke='#{$c}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6' d='m5.5 10.5 3 3 6-7'/%3e"
+  );
+}
+
+@function ombri-dash($c) {
+  @return ombri-svg("%3cpath fill='none' stroke='#{$c}' stroke-linecap='round' stroke-width='2.6' d='M6 10h8'/%3e");
+}
+
+@function ombri-dot($c, $r: 3) {
+  @return ombri-svg("%3ccircle r='#{$r}' fill='#{$c}'/%3e", "-4 -4 8 8");
+}
+
+@function ombri-chevron($c) {
+  @return ombri-svg(
+    "%3cpath fill='none' stroke='#{$c}' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.75' d='m4 6 4 4 4-4'/%3e",
+    "0 0 16 16"
+  );
+}
+
+:root {
+  --mark-on: #{ombri-check("%23fff")};
+  --mark-mixed: #{ombri-dash("%23fff")};
+  --mark-radio: #{ombri-dot("%23fff", 1.6)};
+  --mark-knob: #{ombri-dot("%238a94a6")};
+  --mark-knob-on: #{ombri-dot("%23fff")};
+  --mark-chevron: #{ombri-chevron("%2356627a")};
+}
+
+[data-bs-theme="dark"] {
+  --mark-on: #{ombri-check("%23111")};
+  --mark-mixed: #{ombri-dash("%23111")};
+  --mark-radio: #{ombri-dot("%23111", 1.6)};
+  --mark-knob: #{ombri-dot("%23a1a1a1")};
+  --mark-knob-on: #{ombri-dot("%23111")};
+  --mark-chevron: #{ombri-chevron("%23a1a1a1")};
+}
+
+// ---------- Labels and help text ----------
+.form-label,
+.col-form-label {
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.form-text {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// ---------- Text fields and selects ----------
+.form-control,
+.form-select {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: calc(14px * var(--ts));
+  line-height: 1.5;
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  transition:
+    box-shadow 0.15s,
+    background-color 0.15s;
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.form-control:hover:not(:disabled, [readonly]),
+.form-select:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--ink-2);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 0 2px var(--pri),
+    0 0 0 4px color-mix(in srgb, var(--pri) 16%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background-color: var(--s1);
+  color: var(--muted);
+  box-shadow: none;
+  opacity: 1;
+}
+
+.form-control[readonly] {
+  background-color: var(--s1);
+  box-shadow: none;
+}
+
+.form-control-plaintext {
+  color: var(--ink);
+}
+
+.form-control-sm,
+.form-select-sm {
+  min-height: 32px;
+  padding-block: 4px;
+  font-size: calc(13px * var(--ts));
+  border-radius: var(--r-row);
+}
+
+.form-control-lg,
+.form-select-lg {
+  min-height: 48px;
+  font-size: calc(16px * var(--ts));
+}
+
+textarea.form-control {
+  min-height: 96px;
+}
+
+textarea.form-control[data-autosize] {
+  min-height: 64px;
+}
+
+// A list box (select with multiple or size): options as rounded rows, the chosen ones tinted
+.form-select[multiple],
+.form-select[size]:not([size="1"]) {
+  padding: 4px;
+  background-image: none;
+}
+
+.form-select[multiple] option,
+.form-select[size]:not([size="1"]) option {
+  padding: 6px 10px;
+  border-radius: var(--r-row);
+  color: var(--ink);
+}
+
+.form-select[multiple] option:checked,
+.form-select[size]:not([size="1"]) option:checked {
+  background: var(--pri-c) linear-gradient(var(--pri-c), var(--pri-c));
+  color: var(--on-pri-c);
+  font-weight: 600;
+}
+
+.form-control-color {
+  width: 48px;
+  padding: 6px;
+}
+
+.form-control::file-selector-button {
+  margin-block: -8px;
+  margin-inline: -14px 14px;
+  padding: 8px 14px;
+  border: 0;
+  background: var(--s1);
+  color: var(--ink-2);
+  font-weight: 650;
+}
+
+.form-control:hover:not(:disabled, [readonly])::file-selector-button {
+  background: var(--s2);
+}
+
+.form-select {
+  --bs-form-select-bg-img: var(--mark-chevron);
+
+  padding-inline-end: 40px;
+  background-position: right 14px center;
+  background-size: 16px;
+}
+
+[dir="rtl"] .form-select {
+  background-position: left 14px center;
+}
+
+// ---------- Checks, radios and switches ----------
+.form-check {
+  min-height: 24px;
+  padding-inline-start: 28px;
+  margin-bottom: 6px;
+}
+
+.form-check .form-check-input {
+  margin-inline-start: -28px;
+}
+
+.form-check-input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border: 0;
+  background-color: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--field-line);
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.form-check-input[type="checkbox"] {
+  border-radius: 5px;
+}
+
+.form-check-input:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1.5px var(--ink-2);
+}
+
+.form-check-input:focus {
+  box-shadow:
+    inset 0 0 0 1.5px var(--field-line),
+    0 0 0 3px var(--bs-focus-ring-color);
+}
+
+.form-check-input:checked,
+.form-check-input[type="checkbox"]:indeterminate {
+  background-color: var(--pri);
+  box-shadow: none;
+}
+
+.form-check-input:checked[type="checkbox"] {
+  --bs-form-check-bg-image: var(--mark-on);
+}
+
+.form-check-input[type="checkbox"]:indeterminate {
+  --bs-form-check-bg-image: var(--mark-mixed);
+}
+
+.form-check-input:checked[type="radio"] {
+  --bs-form-check-bg-image: var(--mark-radio);
+}
+
+.form-check-input:checked:focus {
+  box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+}
+
+.form-check-label {
+  color: var(--ink);
+}
+
+.form-check-input:disabled ~ .form-check-label {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.form-switch {
+  padding-inline-start: 46px;
+}
+
+.form-switch .form-check-input {
+  --bs-form-switch-bg: var(--mark-knob);
+
+  width: 36px;
+  height: 20px;
+  margin-inline-start: -46px;
+  margin-top: 1px;
+  border-radius: 99px;
+  background-color: var(--s2);
+  background-size: 14px;
+  background-position: 3px center;
+  box-shadow: inset 0 0 0 1.5px var(--field-line);
+  transition:
+    background-position 0.25s var(--spring),
+    background-color 0.2s;
+}
+
+.form-switch .form-check-input:focus {
+  --bs-form-switch-bg: var(--mark-knob);
+}
+
+.form-switch .form-check-input:checked {
+  --bs-form-switch-bg: var(--mark-knob-on);
+
+  background-color: var(--pri);
+  background-position: calc(100% - 3px) center;
+  box-shadow: none;
+}
+
+[dir="rtl"] .form-switch .form-check-input {
+  background-position: calc(100% - 3px) center;
+}
+
+[dir="rtl"] .form-switch .form-check-input:checked {
+  background-position: 3px center;
+}
+
+.form-check-reverse {
+  padding-inline: 0 28px;
+}
+
+.form-check-reverse .form-check-input {
+  margin-inline: 0 -28px;
+}
+
+.form-switch.form-check-reverse {
+  padding-inline: 0 46px;
+}
+
+.form-switch.form-check-reverse .form-check-input {
+  margin-inline: 0 -46px;
+}
+
+// ---------- Range ----------
+.form-range {
+  height: 24px;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--s2);
+}
+
+.form-range::-moz-range-track {
+  height: 6px;
+  border-radius: 99px;
+  background: var(--s2);
+}
+
+.form-range::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  background: var(--pri);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.form-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: var(--pri);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+
+.form-range:focus::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 6px var(--bs-focus-ring-color);
+}
+
+.form-range:focus::-moz-range-thumb {
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 6px var(--bs-focus-ring-color);
+}
+
+.form-range:active::-webkit-slider-thumb {
+  background: color-mix(in oklch, var(--pri) 80%, var(--ink));
+}
+
+// ---------- Floating labels ----------
+.form-floating > .form-control,
+.form-floating > .form-select {
+  min-height: 56px;
+  height: 56px;
+}
+
+.form-floating > label {
+  padding: 16px 14px;
+  color: var(--muted);
+}
+
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+  color: var(--muted);
+  transform: scale(0.8) translateY(-0.6rem) translateX(0.2rem);
+}
+
+.form-floating > .form-control:focus ~ label::after,
+.form-floating > .form-control:not(:placeholder-shown) ~ label::after {
+  background: transparent;
+}
+
+// ---------- Input groups ----------
+.input-group-text {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--field-line);
+}
+
+.input-group > .form-control:focus,
+.input-group > .form-select:focus {
+  z-index: 5;
+}
+
+// ---------- Validation: a coloured ring and the message, no Bootstrap icons ----------
+.form-control.is-valid,
+.form-select.is-valid,
+.was-validated .form-control:valid,
+.was-validated .form-select:valid {
+  padding-inline-end: 14px;
+  background-image: none;
+  box-shadow: inset 0 0 0 1.5px var(--ok);
+}
+
+.form-select.is-valid,
+.was-validated .form-select:valid {
+  padding-inline-end: 40px;
+  background-image: var(--mark-chevron);
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid,
+.was-validated .form-control:invalid,
+.was-validated .form-select:invalid {
+  padding-inline-end: 14px;
+  background-image: none;
+  box-shadow: inset 0 0 0 1.5px var(--err);
+}
+
+.form-select.is-invalid,
+.was-validated .form-select:invalid {
+  padding-inline-end: 40px;
+  background-image: var(--mark-chevron);
+}
+
+.form-control.is-valid:focus,
+.form-select.is-valid:focus,
+.was-validated .form-control:valid:focus,
+.was-validated .form-select:valid:focus {
+  box-shadow:
+    inset 0 0 0 2px var(--ok),
+    0 0 0 4px color-mix(in srgb, var(--ok) 18%, transparent);
+}
+
+.form-control.is-invalid:focus,
+.form-select.is-invalid:focus,
+.was-validated .form-control:invalid:focus,
+.was-validated .form-select:invalid:focus {
+  box-shadow:
+    inset 0 0 0 2px var(--err),
+    0 0 0 4px color-mix(in srgb, var(--err) 18%, transparent);
+}
+
+.form-check-input.is-invalid,
+.was-validated .form-check-input:invalid {
+  box-shadow: inset 0 0 0 1.5px var(--err);
+}
+
+.form-check-input.is-valid:checked,
+.was-validated .form-check-input:valid:checked {
+  background-color: var(--ok);
+}
+
+.valid-feedback,
+.invalid-feedback {
+  margin-top: 6px;
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.valid-feedback {
+  color: color-mix(in oklch, var(--ok) 80%, var(--ink));
+}
+
+.invalid-feedback {
+  color: color-mix(in oklch, var(--err) 80%, var(--ink));
+}
+
+.valid-tooltip,
+.invalid-tooltip {
+  border-radius: var(--r-row);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.valid-tooltip {
+  background: var(--ok);
+  color: var(--on-ok);
+}
+
+.invalid-tooltip {
+  background: var(--err);
+  color: var(--on-err);
+}
+
+// ---------- Check, radio and switch colours: .check-ok, -info, -warn, -err, -ter on the input ----------
+// Every tone sits at the same lightness as --pri, so the scheme's white (dark scheme: near-black) mark reads on it.
+$check-tones: (
+  "ok": --ok,
+  "info": --info,
+  "warn": --warn,
+  "err": --err,
+  "ter": --ter,
+);
+
+@each $name, $token in $check-tones {
+  .form-check-input.check-#{$name}:checked,
+  .form-check-input.check-#{$name}[type="checkbox"]:indeterminate {
+    background-color: var(#{$token});
+  }
+
+  .form-check-input.check-#{$name}:focus {
+    box-shadow:
+      inset 0 0 0 1.5px var(--field-line),
+      0 0 0 3px color-mix(in srgb, var(#{$token}) 28%, transparent);
+  }
+
+  .form-check-input.check-#{$name}:checked:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(#{$token}) 28%, transparent);
+  }
+}
+
+// ---------- Sizes: .form-check-sm / .form-check-lg on the .form-check ----------
+.form-check-sm {
+  min-height: 20px;
+  padding-inline-start: 24px;
+  font-size: calc(13px * var(--ts));
+}
+
+.form-check-sm .form-check-input {
+  width: 14px;
+  height: 14px;
+  margin-inline-start: -24px;
+  margin-top: 3px;
+}
+
+.form-check-sm .form-check-input[type="checkbox"] {
+  border-radius: 4px;
+}
+
+.form-check-lg {
+  min-height: 28px;
+  padding-inline-start: 34px;
+  font-size: calc(15px * var(--ts));
+}
+
+.form-check-lg .form-check-input {
+  width: 22px;
+  height: 22px;
+  margin-inline-start: -34px;
+  margin-top: 1px;
+}
+
+.form-check-lg .form-check-input[type="checkbox"] {
+  border-radius: 6px;
+}
+
+.form-switch.form-check-sm {
+  padding-inline-start: 40px;
+}
+
+.form-switch.form-check-sm .form-check-input {
+  width: 30px;
+  height: 16px;
+  margin-inline-start: -40px;
+  margin-top: 2px;
+  background-size: 10px;
+}
+
+.form-switch.form-check-lg {
+  padding-inline-start: 58px;
+}
+
+.form-switch.form-check-lg .form-check-input {
+  width: 46px;
+  height: 26px;
+  margin-inline-start: -58px;
+  margin-top: 0;
+  background-size: 18px;
+  background-position: 4px center;
+}
+
+.form-switch.form-check-lg .form-check-input:checked {
+  background-position: calc(100% - 4px) center;
+}
+
+[dir="rtl"] .form-switch.form-check-lg .form-check-input {
+  background-position: calc(100% - 4px) center;
+}
+
+[dir="rtl"] .form-switch.form-check-lg .form-check-input:checked {
+  background-position: 4px center;
+}
+
+// A short line under a check's label
+.form-check-label small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// ---------- The browser's own bits inside fields, in Ombri's look ----------
+// number fields: no tiny spin arrows (Up and Down still step the value; .stepper gives real buttons)
+.form-control[type="number"] {
+  appearance: textfield;
+}
+
+.form-control[type="number"]::-webkit-inner-spin-button,
+.form-control[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+// search fields: the clear cross drawn in Ombri's line and colour
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 6px;
+  background: var(--muted);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+    center / 14px no-repeat;
+  cursor: pointer;
+}
+
+input[type="search"]::-webkit-search-cancel-button:hover {
+  background: var(--ink);
+}
+
+input[type="search"]::-webkit-search-decoration {
+  appearance: none;
+}

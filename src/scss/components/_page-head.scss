@@ -1,0 +1,82 @@
+// Page head: title, subtitle and actions.
+@use "../abstracts" as *;
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding: 0 4px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: calc(32px * var(--ts));
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  font-variation-settings:
+    "wdth" 60,
+    "opsz" 96;
+  transition: font-variation-settings 1.2s var(--spring);
+}
+
+.head h1.wide {
+  font-variation-settings:
+    "wdth" 112,
+    "opsz" 96;
+}
+
+.head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: calc(14px * var(--ts));
+}
+
+@include phone {
+  .head h1 {
+    font-size: calc(28px * var(--ts));
+    line-height: 1.08;
+  }
+}
+
+.head-acts {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.range {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: var(--s1);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  border: 0;
+}
+
+.range:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+@include phone {
+  .head-acts {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+}
+
+@include down(lg) {
+  // the label stays for screen readers when the button shrinks to its icon
+  .head-acts .lbl-md {
+    @include visually-hidden;
+  }
+}

@@ -1,0 +1,74 @@
+// Sign-up in steps (auth-register-steps.html): the same showcase as Create account, a wider box for the
+// three steps, and the review list on the last step.
+@use "../abstracts" as *;
+@use "auth-register";
+
+.auth-box.su-box {
+  width: min(520px, 100%);
+}
+
+.su-wz {
+  margin-top: 8px;
+}
+
+.su-wz .wz-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.su-wz .wz-panel[hidden] {
+  display: none;
+}
+
+.su-wz .wz-ph {
+  margin: 0;
+  font-size: calc(17px * var(--ts));
+}
+
+.su-size,
+.su-plan {
+  margin: 0;
+}
+
+.su-size {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@include down(sm) {
+  .su-size {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.su-review {
+  margin: 0;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+  border-radius: var(--r-card);
+  background: color-mix(in oklch, var(--ink) 4%, transparent);
+  font-size: calc(13px * var(--ts));
+}
+
+.su-review div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.su-review dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.su-review dd {
+  margin: 0;
+  min-width: 0;
+  font-weight: 600;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.su-box .wz-done {
+  text-align: center;
+}

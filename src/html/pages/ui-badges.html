@@ -1,0 +1,124 @@
+<!--page {"file": "ui-badges.html", "title": "Badges and avatars · Ombri", "description": "Ombri admin template: badges in solid, soft, outline and dot styles, counts, avatars in six sizes with shapes and status, avatar groups and chips you can pick or remove.", "current": "ui-badges", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Components", "components.html"], ["Badges and avatars", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Badges and avatars</h1><p>Small labels, counts, people and chips</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#badges">Badges</a><a href="#dots">Status dots</a><a href="#counts">Counts</a><a href="#avatars">Avatar sizes</a><a href="#shapes">Avatar shapes</a><a href="#status">Avatar status</a><a href="#groups">Avatar groups</a><a href="#chips">Chips</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-7 rv"><article class="card" id="badges" aria-labelledby="h-badges">
+        <div class="c-h"><div><h2 id="h-badges">Badges</h2><p>Solid, soft, outline and with an icon, in Ombri’s role names (accent, neutral, positive, note, caution, critical, ink). Bootstrap’s <code>.text-bg-success</code> and <code>.bg-success-subtle</code> still work.</p></div></div>
+        <h3 class="cp-h">Solid, <code>.text-bg-*</code></h3>
+        <div class="cp-row"><span class="badge text-bg-accent">Accent</span><span class="badge text-bg-neutral">Neutral</span><span class="badge text-bg-positive">Positive</span><span class="badge text-bg-note">Note</span><span class="badge text-bg-caution">Caution</span><span class="badge text-bg-critical">Critical</span><span class="badge text-bg-ink">Ink</span></div>
+        <h3 class="cp-h">Soft, <code>.badge-soft-*</code></h3>
+        <div class="cp-row"><span class="badge badge-soft-accent">Draft</span><span class="badge badge-soft-positive">Paid</span><span class="badge badge-soft-note">Shipped</span><span class="badge badge-soft-caution">Pending</span><span class="badge badge-soft-critical">Overdue</span><span class="badge badge-soft-neutral">Archived</span></div>
+        <h3 class="cp-h">Outline, <code>.badge-outline-*</code></h3>
+        <div class="cp-row"><span class="badge badge-outline-accent">Accent</span><span class="badge badge-outline-positive">Positive</span><span class="badge badge-outline-note">Note</span><span class="badge badge-outline-caution">Caution</span><span class="badge badge-outline-critical">Critical</span><span class="badge badge-outline-neutral">Neutral</span></div>
+        <h3 class="cp-h">Pills and icons</h3>
+        <div class="cp-row"><span class="badge rounded-pill text-bg-accent">Pill</span><span class="badge rounded-pill badge-soft-positive"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Verified</span><span class="badge rounded-pill badge-soft-caution"><svg class="ico-sm" aria-hidden="true"><use href="#i-clock"/></svg>Awaiting</span><span class="badge rounded-pill badge-outline-critical"><svg class="ico-sm" aria-hidden="true"><use href="#i-flame"/></svg>Hot</span><span class="badge text-bg-ink"><svg class="ico-sm" aria-hidden="true"><use href="#i-lock"/></svg>Private</span></div>
+        <h3 class="cp-h">In headings and buttons</h3>
+        <div class="cp-row"><h4 class="m-0">Release notes <span class="badge text-bg-positive">New</span></h4><button type="button" class="btn btn-neutral">Inbox<span class="badge text-bg-accent">12</span></button><button type="button" class="btn btn-outline-neutral">Drafts<span class="badge badge-soft-neutral">3</span></button></div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="dots" aria-labelledby="h-dots">
+        <div class="c-h"><div><h2 id="h-dots">Status dots</h2><p><code>.badge-dot</code> with a colour; <code>.is-live</code> pulses</p></div></div>
+        <div class="cp-stack">
+          <span class="badge-dot dot-positive is-live">Online, taking orders</span>
+          <span class="badge-dot dot-caution">Low stock on 4 items</span>
+          <span class="badge-dot dot-critical">Payments paused</span>
+          <span class="badge-dot dot-note">Sync in progress</span>
+          <span class="badge-dot dot-neutral">Offline since 09:12</span>
+        </div>
+        <h3 class="cp-h">Inside soft badges</h3>
+        <div class="cp-row"><span class="badge badge-soft-positive"><span class="badge-dot dot-positive">Active</span></span><span class="badge badge-soft-caution"><span class="badge-dot dot-caution">Trial</span></span><span class="badge badge-soft-critical"><span class="badge-dot dot-critical">Suspended</span></span><span class="badge badge-soft-neutral"><span class="badge-dot dot-neutral">Draft</span></span></div>
+        <h3 class="cp-h">In a sentence</h3>
+        <p class="mb-0 mt-2">Leeds warehouse is <span class="badge-dot dot-positive is-live">open</span> and Rotterdam is <span class="badge-dot dot-caution">closing at 17:00</span>.</p>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="counts" aria-labelledby="h-counts">
+        <div class="c-h"><div><h2 id="h-counts">Counts on corners</h2><p><code>.count-pin</code> on a button or icon in <code>.has-count</code></p></div></div>
+        <div class="cp-row gap-4 mt-4">
+          <button type="button" class="btn btn-light btn-icon has-count" aria-label="Notifications, 3 new"><svg class="ico-sm" aria-hidden="true"><use href="#i-bell"/></svg><span class="count-pin" aria-hidden="true">3</span></button>
+          <button type="button" class="btn btn-light btn-icon has-count" aria-label="Messages, 12 unread"><svg class="ico-sm" aria-hidden="true"><use href="#i-message-square"/></svg><span class="count-pin" aria-hidden="true">12</span></button>
+          <button type="button" class="btn btn-light btn-icon has-count" aria-label="Cart, 99 or more items"><svg class="ico-sm" aria-hidden="true"><use href="#i-shopping-cart"/></svg><span class="count-pin" aria-hidden="true">99+</span></button>
+          <span class="has-count"><span class="av tone-4 is-round" aria-hidden="true">AM</span><span class="count-pin is-dot" aria-hidden="true"></span><span class="visually-hidden">Alex Morgan, has news</span></span>
+          <button type="button" class="btn btn-accent has-count">Tasks<span class="count-pin" aria-hidden="true">5</span><span class="visually-hidden">, 5 due</span></button>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="avatars" aria-labelledby="h-avatars">
+        <div class="c-h"><div><h2 id="h-avatars">Avatar sizes</h2><p>From <code>.av-xs</code> (24px) to <code>.av-xxl</code> (72px): an illustrated person from the initials, the initials themselves with <code>.av-initials</code>, or an icon</p></div></div>
+        <div class="cp-row align-items-end">
+          <span class="av av-xs tone-1 is-round" aria-hidden="true">AM</span>
+          <span class="av av-sm tone-2 is-round" aria-hidden="true">MR</span>
+          <span class="av tone-3 is-round" aria-hidden="true">LK</span>
+          <span class="av av-lg tone-4 is-round" aria-hidden="true">SP</span>
+          <span class="av av-xl tone-1 is-round" aria-hidden="true">JL</span>
+          <span class="av av-xxl tone-2 is-round" aria-hidden="true">CM</span>
+        </div>
+        <div class="cp-row align-items-end">
+          <span class="av av-initials av-xs tone-1 is-round" aria-hidden="true">XS</span>
+          <span class="av av-initials av-sm tone-2 is-round" aria-hidden="true">SM</span>
+          <span class="av av-initials tone-3 is-round" aria-hidden="true">MD</span>
+          <span class="av av-initials av-lg tone-4 is-round" aria-hidden="true">LG</span>
+          <span class="av av-initials av-xl tone-1 is-round" aria-hidden="true">XL</span>
+          <span class="av av-initials av-xxl tone-2 is-round" aria-hidden="true">2X</span>
+        </div>
+        <div class="cp-row align-items-end">
+          <span class="av av-sm tone-5 is-round" aria-hidden="true"><svg class="ico-sm"><use href="#i-user"/></svg></span>
+          <span class="av tone-4 is-round" aria-hidden="true"><svg class="ico-sm"><use href="#i-store"/></svg></span>
+          <span class="av av-lg tone-3 is-square" aria-hidden="true"><svg class="ico-sm"><use href="#i-building-2"/></svg></span>
+          <span class="av av-xl tone-2 is-square" aria-hidden="true"><svg class="ico-sm"><use href="#i-package"/></svg></span>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-4 rv"><article class="card" id="shapes" aria-labelledby="h-shapes">
+        <div class="c-h"><div><h2 id="h-shapes">Avatar shapes</h2><p>Ombri’s bloom shapes, a circle or a rounded square</p></div></div>
+        <div class="cp-row">
+          <span class="av av-lg tone-1" data-shape="flower" aria-hidden="true">MR</span>
+          <span class="av av-lg tone-2" data-shape="cookie" aria-hidden="true">LK</span>
+          <span class="av av-lg tone-3" data-shape="clover" aria-hidden="true">JL</span>
+          <span class="av av-lg tone-4 is-round" aria-hidden="true">AM</span>
+          <span class="av av-lg tone-5 is-square" aria-hidden="true">PN</span>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-4 rv"><article class="card" id="status" aria-labelledby="h-status">
+        <div class="c-h"><div><h2 id="h-status">Avatar status</h2><p><code>.av-wrap</code> with <code>.av-on</code>, <code>.av-away</code>, <code>.av-busy</code> or <code>.av-off</code></p></div></div>
+        <ul class="kit-people">
+          <li><span class="av-wrap av-on"><span class="av tone-1 is-round" aria-hidden="true">MR</span></span><span><b>Mia Reyes</b><small>Online</small></span></li>
+          <li><span class="av-wrap av-away"><span class="av tone-2 is-round" aria-hidden="true">LK</span></span><span><b>Leo Kim</b><small>Away</small></span></li>
+          <li><span class="av-wrap av-busy"><span class="av tone-3 is-round" aria-hidden="true">JL</span></span><span><b>Jordan Lee</b><small>In a meeting</small></span></li>
+          <li><span class="av-wrap av-off"><span class="av tone-4 is-round" aria-hidden="true">PN</span></span><span><b>Priya Nair</b><small>Offline</small></span></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 col-xl-4 rv"><article class="card" id="groups" aria-labelledby="h-groups">
+        <div class="c-h"><div><h2 id="h-groups">Avatar groups</h2><p><code>.avs</code> overlaps them; the last one counts the rest</p></div></div>
+        <div class="cp-stack">
+          <span class="avs"><span class="av tone-1" data-shape="flower" aria-hidden="true">MR</span><span class="av tone-2" data-shape="cookie" aria-hidden="true">LK</span><span class="av tone-3" data-shape="clover" aria-hidden="true">JL</span><span class="av av-more" data-shape="cookie" aria-hidden="true">+5</span><span class="visually-hidden">Mia Reyes, Leo Kim, Jordan Lee and 5 more</span></span>
+          <span class="avs avs-lg"><span class="av tone-4 is-round" aria-hidden="true">AM</span><span class="av tone-1 is-round" aria-hidden="true">PN</span><span class="av tone-2 is-round" aria-hidden="true">SK</span><span class="av av-more is-round" aria-hidden="true">+12</span><span class="visually-hidden">Alex Morgan, Priya Nair, Sara Kowalski and 12 more</span></span>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="chips" aria-labelledby="h-chips">
+        <div class="c-h"><div><h2 id="h-chips">Chips</h2><p>Filter chips you can pick, and tags you can remove</p></div></div>
+        <h3 class="cp-h">Pick filters</h3>
+        <div class="chips mt-2" role="group" aria-label="Product filters">
+          <span class="chip-pick"><input type="checkbox" id="chA" checked><label for="chA"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>In stock</label></span>
+          <span class="chip-pick"><input type="checkbox" id="chB"><label for="chB"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>On sale</label></span>
+          <span class="chip-pick"><input type="checkbox" id="chC" checked><label for="chC"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Free delivery</label></span>
+          <span class="chip-pick"><input type="checkbox" id="chD"><label for="chD"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>New this week</label></span>
+          <span class="chip-pick"><input type="checkbox" id="chE"><label for="chE"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Rated 4+</label></span>
+        </div>
+        <h3 class="cp-h">Remove tags</h3>
+        <div class="chips mt-2" id="kitChips" aria-live="polite">
+          <span class="chip-x">Lighting<button type="button" aria-label="Remove Lighting"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+          <span class="chip-x">Under $50<button type="button" aria-label="Remove Under $50"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+          <span class="chip-x"><span class="av tone-1 is-round" aria-hidden="true">MR</span>Mia Reyes<button type="button" aria-label="Remove Mia Reyes"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+          <span class="chip-x"><span class="av tone-3 is-round" aria-hidden="true">JL</span>Jordan Lee<button type="button" aria-label="Remove Jordan Lee"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+        </div>
+      </article></div>
+    </div>

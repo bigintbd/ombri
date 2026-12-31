@@ -1,0 +1,85 @@
+<!--page {"file": "avatars.html", "title": "Avatars, icons, drawings · Ombri docs", "description": "Ombri's avatars with illustrated people, sizes, shapes, status and groups; Lucide icons from the built-in sprite; and the scene drawings for empty and error moments.", "current": "doc-avatars"} -->
+        <p class="doc-kicker">Components</p>
+        <h1>Avatars, icons, drawings</h1>
+        <p class="doc-lead">Ombri draws its own pictures: people from a pair of initials, scenes for empty and error moments, and every icon from one sprite. All of them follow the seed colour and the scheme.</p>
+
+        <h2 id="avatars">Avatars</h2>
+        <p>An <code>.av</code> holding one to three capital letters becomes an illustrated person, the same person every time for the same letters. The letters stay as hidden text. Add <code>.av-initials</code> to keep the letters, and a <code>.tone-1</code> to <code>.tone-5</code> for the colour.</p>
+        <!-- @example {"title": "People, initials and icons"} -->
+        <span class="av av-lg tone-1 is-round" aria-hidden="true">MR</span>
+        <span class="av av-lg tone-2 is-round" aria-hidden="true">LK</span>
+        <span class="av av-lg av-initials tone-3 is-round" aria-hidden="true">JL</span>
+        <span class="av av-lg av-initials tone-4 is-round" aria-hidden="true">AM</span>
+        <span class="av av-lg tone-5" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-package"/></svg></span>
+        <!-- /@example -->
+        <p>An avatar is a picture, so it is hidden from screen readers; say who it is in the text beside it.</p>
+
+        <h3 id="av-sizes">Sizes and shapes</h3>
+        <p>Six sizes, from <code>.av-xs</code> (24px) to <code>.av-xxl</code> (72px). <code>.is-round</code> makes a circle, <code>.is-square</code> a rounded square, and <code>data-shape</code> one of Ombri's bloom outlines: <code>cookie</code>, <code>flower</code>, <code>clover</code> or <code>soft</code>.</p>
+        <!-- @example {"title": "Sizes, then shapes"} -->
+        <span class="av av-xs tone-1 is-round" aria-hidden="true">AM</span>
+        <span class="av av-sm tone-2 is-round" aria-hidden="true">MR</span>
+        <span class="av tone-3 is-round" aria-hidden="true">LK</span>
+        <span class="av av-lg tone-4 is-round" aria-hidden="true">SP</span>
+        <span class="av av-xl tone-1 is-round" aria-hidden="true">JL</span>
+        <span class="av av-xxl tone-2 is-round" aria-hidden="true">CM</span>
+        <span class="av av-lg tone-1" data-shape="flower" aria-hidden="true">PN</span>
+        <span class="av av-lg tone-3" data-shape="clover" aria-hidden="true">SK</span>
+        <span class="av av-lg tone-5 is-square" aria-hidden="true">TB</span>
+        <!-- /@example -->
+
+        <h3 id="av-status">Status and groups</h3>
+        <p>Wrap an avatar in <code>.av-wrap</code> with <code>.av-on</code>, <code>.av-away</code>, <code>.av-busy</code> or <code>.av-off</code>. <code>.avs</code> overlaps a group, and <code>.av-more</code> counts the rest.</p>
+        <!-- @example {"title": "Presence and a group"} -->
+        <span class="av-wrap av-on"><span class="av tone-1 is-round" aria-hidden="true">MR</span></span>
+        <span class="av-wrap av-away"><span class="av tone-2 is-round" aria-hidden="true">LK</span></span>
+        <span class="av-wrap av-busy"><span class="av tone-3 is-round" aria-hidden="true">JL</span></span>
+        <span class="av-wrap av-off"><span class="av tone-4 is-round" aria-hidden="true">PN</span></span>
+        <span class="avs"><span class="av tone-1" data-shape="flower" aria-hidden="true">MR</span><span class="av tone-2" data-shape="cookie" aria-hidden="true">LK</span><span class="av tone-3" data-shape="clover" aria-hidden="true">JL</span><span class="av av-more" data-shape="cookie" aria-hidden="true">+5</span><span class="visually-hidden">Mia Reyes, Leo Kim, Jordan Lee and 5 more</span></span>
+        <!-- /@example -->
+        <p>From a script, <code>Ombri.faces.face('MR')</code> returns the portrait as SVG markup, and <code>Ombri.faces.apply(scope)</code> turns new avatars into portraits. Avatars a script adds later are found by themselves.</p>
+
+        <h2 id="icons">Icons</h2>
+        <p>Icons are <a href="https://lucide.dev">Lucide</a>. The build keeps only the icons the pages use and writes them into <code>js/icons.min.js</code>, which adds a hidden SVG sprite at the start of <code>&lt;body&gt;</code>. Any Lucide name works: the build adds it the first time a page names it, and warns about a name Lucide doesn't have.</p>
+        <!-- @example {"title": "Icons in two sizes"} -->
+        <svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>
+        <svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg>
+        <svg class="ico" aria-hidden="true"><use href="#i-chart-line"/></svg>
+        <svg class="ico-sm" aria-hidden="true"><use href="#i-bell"/></svg>
+        <svg class="ico-sm text-positive" aria-hidden="true"><use href="#i-circle-check"/></svg>
+        <svg class="ico-sm text-critical" aria-hidden="true"><use href="#i-circle-alert"/></svg>
+        <!-- /@example -->
+        <p>Icons are drawn as lines. <code>.ico-fill</code> fills an icon with the colour of its lines (or set <code>--ico-fill</code> to another colour), and a pressed favourite, star or bookmark button (<code>aria-pressed="true"</code>) fills its heart, star or bookmark by itself, so a liked item reads as liked by its shape and not only its colour.</p>
+        <!-- @example {"title": "Filled icons"} -->
+        <svg class="ico ico-fill text-critical" aria-hidden="true"><use href="#i-heart"/></svg>
+        <svg class="ico ico-fill text-caution" aria-hidden="true"><use href="#i-star"/></svg>
+        <button type="button" class="btn btn-light btn-icon" aria-pressed="true" aria-label="Saved"><svg class="ico-sm" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
+        <!-- /@example -->
+        <ul>
+          <li><code>.ico</code> is 20px and <code>.ico-sm</code> 16px; an icon takes the text colour around it.</li>
+          <li>Set <code>--ico-sw</code> on an element to change the line weight of the icons inside it (Ombri uses 1.75).</li>
+          <li>An icon beside a word is decoration: keep <code>aria-hidden="true"</code>. An icon alone in a button needs the button's name in <code>aria-label</code>.</li>
+          <li>In a script, <code>Ombri.dom.icon('bell')</code> returns the same markup. Name each icon a script uses in a comment (<code>// Icons used here: i-bell</code>) so the build finds it.</li>
+        </ul>
+        <p>The template's Icons page browses the sprite and, on demand, all of Lucide, with code to copy for each one.</p>
+
+        <h2 id="scenes">Scene drawings</h2>
+        <p>Seven drawings for the moments a page has nothing else to show: <code>map</code>, <code>lock</code>, <code>plug</code>, <code>toolbox</code>, <code>sprout</code>, <code>box</code> and <code>search</code>. Any element with <code>data-scene</code> gets its drawing, also when a script adds it later.</p>
+        <!-- @example {"title": "An empty state with a scene", "wide": true} -->
+        <div class="empty">
+          <span class="empty-pic" data-scene="box"></span>
+          <b>No orders yet</b>
+          <p>Orders show up here as soon as a customer pays.</p>
+          <a class="btn btn-accent btn-sm" href="feedback.html#states">Share your store</a>
+        </div>
+        <!-- /@example -->
+        <p>Add <code>.is-critical</code> to the picture for an error. From a script, <code>Ombri.scenes.scene('plug')</code> returns the SVG markup, and <code>Ombri.states.empty(el, options)</code> draws a whole empty state with a scene.</p>
+
+        <h2 id="shapes">Bloom shapes</h2>
+        <p><code>data-shape="cookie|flower|clover|soft"</code> clips any box to that outline, and <code>data-hover="flower"</code> morphs it to another while the pointer is over its card or row. The logo and the icon tiles use them.</p>
+        <!-- @example {"title": "Shaped icon tiles"} -->
+        <span class="av av-lg tone-1" data-shape="cookie" data-hover="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-wallet"/></svg></span>
+        <span class="av av-lg tone-2" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-package"/></svg></span>
+        <span class="av av-lg tone-3" data-shape="clover" aria-hidden="true"><svg class="ico-sm"><use href="#i-users"/></svg></span>
+        <span class="av av-lg tone-4" data-shape="soft" aria-hidden="true"><svg class="ico-sm"><use href="#i-star"/></svg></span>
+        <!-- /@example -->

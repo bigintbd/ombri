@@ -1,0 +1,111 @@
+// App frame: sidebar column, main column and the phone scrim.
+@use "../abstracts" as *;
+
+.app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+// The column changes size at once, so the page lays out once and not on every frame. layout/sidebar.js
+// then slides the main area from where it was (a transform) and grows or shrinks the sidebar over it, and
+// html.is-moving (layout/shell.js) keeps the moving content clipped and charts at their drawn size.
+.is-moving .app {
+  overflow-x: clip;
+}
+
+.is-moving .side {
+  z-index: 46;
+}
+
+// desktop column sizes; below lg the sidebar is a drawer and the app is one column
+@include up(lg) {
+  [data-sb="collapsed"] .app,
+  [data-sb="hover"] .app {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  [data-nav="glass"] .app {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+
+  [data-nav="glass"]:is([data-sb="collapsed"], [data-sb="hover"]) .app {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+}
+
+.main {
+  min-width: 0;
+  padding-block: 12px 16px;
+  padding-inline: 8px calc(var(--cz-w) + 8px); // the end gutter holds the customizer tab
+  display: flex;
+  flex-direction: column;
+  gap: var(--main-gap);
+}
+
+.main {
+  --main-max: 1680px;
+}
+
+.main > * {
+  width: 100%;
+  max-width: var(--main-max);
+  margin-inline: auto;
+}
+
+// The top bar sits above the customizer tab, so it reaches into the tab's gutter and the account menu
+// stays at the end edge (the gutter is the tab's width less the usual 16px or 12px end padding)
+.main > .top {
+  width: calc(100% + var(--cz-w) - 8px);
+  max-width: calc(var(--main-max) + var(--cz-w) - 8px);
+  margin-inline-end: calc(8px - var(--cz-w));
+}
+
+// a Bootstrap row keeps its negative gutters, centred once the page is wider than the cap
+.main > .row {
+  width: auto;
+  max-width: none;
+  margin-inline: max(calc(var(--bs-gutter-x) * -0.5), calc((100% - var(--main-max) - var(--bs-gutter-x)) / 2));
+}
+
+[data-width="boxed"] .main {
+  --main-max: 1280px;
+}
+
+.main {
+  overflow-x: clip;
+}
+
+@include down(lg) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .menu-open .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  // the end gutter holds the customizer tab (components/_cz-tab.scss) beside the content
+  .main {
+    padding-block: 8px 12px;
+    padding-inline: 12px calc(var(--cz-w) + 4px);
+    gap: 12px;
+  }
+}
+
+@include up(lg) {
+  .scrim {
+    display: none;
+  }
+}

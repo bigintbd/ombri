@@ -1,0 +1,50 @@
+<!--page {"file": "index.html", "title": "Ombri docs", "description": "How to install, build, customize and extend Ombri, the free Bootstrap 5 admin template, with every component shown live beside its code.", "current": "doc-intro"} -->
+        <p class="doc-kicker">Ombri docs</p>
+        <h1>Build your admin with Ombri</h1>
+        <p class="doc-lead">Ombri is a free, open-source admin template on Bootstrap 5.3. Bootstrap's class names and scripts work as written; the look, the colours and the motion are Ombri's own. These pages show every part working, with the code to copy beside it.</p>
+
+        <ul class="doc-cards">
+          <li><a class="doc-card" href="install.html"><b><svg class="ico-sm" aria-hidden="true"><use href="#i-terminal"/></svg>Install and build</b><span>Open the built template, or change the source and build it again.</span></a></li>
+          <li><a class="doc-card" href="pages.html"><b><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-panel-left"/></svg>Layout and pages</b><span>The shell, the sidebar menu and how to add a page of your own.</span></a></li>
+          <li><a class="doc-card" href="every-page.html"><b><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg>Every page</b><span>All 108 pages in the sidebar's groups, with what each one shows.</span></a></li>
+          <li><a class="doc-card" href="apps.html"><b><svg class="ico-sm" aria-hidden="true"><use href="#i-briefcase-business"/></svg>Apps and dashboards</b><span>The store, email, chat, calendar, CRM, support and the five dashboards.</span></a></li>
+          <li><a class="doc-card" href="customize.html"><b><svg class="ico-sm" aria-hidden="true"><use href="#i-palette"/></svg>Customize</b><span>Schemes, the seed colour, settings, tokens, Sass and right-to-left.</span></a></li>
+          <li><a class="doc-card" href="buttons.html"><b><svg class="ico-sm" aria-hidden="true"><use href="#i-component"/></svg>Components</b><span>Buttons, cards, lists, menus, dialogs and the rest, live with their code.</span></a></li>
+          <li><a class="doc-card" href="tables.html"><b><svg class="ico-sm" aria-hidden="true"><use href="#i-table"/></svg>Tables and charts</b><span>The data table and the chart set, with every option.</span></a></li>
+          <li><a class="doc-card" href="javascript.html"><b><svg class="ico-sm" aria-hidden="true"><use href="#i-braces"/></svg>JavaScript API</b><span>Everything on <code>window.Ombri</code>, and the events it fires.</span></a></li>
+        </ul>
+
+        <h2 id="inside">What's in the box</h2>
+        <ul>
+          <li><b>108 pages:</b> five dashboards (E-commerce, Analytics, CRM, Projects, Finance), the apps (store, invoices, subscriptions, projects and tasks, CRM contacts, companies, deals and leads, support tickets, email, chat, calendar, kanban, users and one user's page, file manager, product categories and a shopping cart), 24 UI pages (typography, colours, components, carousels, images and video, forms, tables, charts, maps, 62 widgets, icons), eight layout demos, profile, settings, search results, notifications, timeline, an activity feed, gallery, pricing, help, legal, welcome steps, three front pages (a landing page, checkout and a public help centre), a starter page, sign-in and sign-up pages in two designs (with a showcase, or a centred card), verify email and signed out, and error and status pages.</li>
+          <li><b>Six languages:</b> English, Spanish, French, German, Arabic (right to left) and Bangla for the whole shell, with a file per language to add more. See <a href="languages.html">Languages</a>.</li>
+          <li><b>Eight email templates</b> in the same look, built with their styles inlined for mail apps. See <a href="emails.html">Email templates</a>.</li>
+          <li><b>Five colour schemes:</b> Slate (the default), White, Warm, Crimson and Dark, themed from one seed colour that you can change (Crimson keeps its own).</li>
+          <li><b>A customizer</b> that saves each choice in the browser: scheme, seed, layout, sidebar, density, radius, text size, card style, motion, direction and language.</li>
+          <li><b>Its own parts:</b> a chart set, a data table, a date-range picker, form helpers, drag and drop, a tree view, a signature pad and more, with no plugins beyond Bootstrap and Popper.</li>
+          <li><b>Checked work:</b> no accessibility violations across all pages and schemes in automated checks, text contrast checked in every scheme, and a screenshot check that compares every page after each change.</li>
+        </ul>
+
+        <h2 id="quick-start">Quick start</h2>
+        <p>The built template is in <code>dist/</code>. Open <code>dist/index.html</code> in a browser: it works straight from the file system, with no server and no network.</p>
+        <p>To change the source and build again, you need Node 20 or newer:</p>
+        <!-- @code {"lang": "sh"} -->
+        npm install
+        npm run build
+        <!-- /@code -->
+        <p>The build writes the template to <code>dist/</code> and these docs to <code>dist/docs/</code>. <a href="install.html">Install and build</a> covers the other commands and the folders.</p>
+
+        <h2 id="bootstrap">Bootstrap underneath</h2>
+        <p>Every Bootstrap 5.3 class and data attribute works, so Bootstrap's own documentation still applies. Ombri restyles each component and adds its own role names for colours: <code>.btn-positive</code> is <code>.btn-success</code>, <code>.alert-caution</code> is <code>.alert-warning</code>, and so on. <a href="colours.html">Colours and helpers</a> lists them.</p>
+        <!-- @example {"title": "Bootstrap markup in Ombri's look"} -->
+        <button type="button" class="btn btn-accent">Save changes</button>
+        <button type="button" class="btn btn-outline-neutral">Cancel</button>
+        <span class="badge text-bg-positive">Paid</span>
+        <span class="badge badge-soft-caution">Low stock</span>
+        <!-- /@example -->
+
+        <h2 id="support">Browser support</h2>
+        <p>Ombri is built for current Chrome, Edge, Firefox and Safari. Every check runs in Chromium. The same page checks run in Firefox and in WebKit, Safari's engine, with <code>npm run test:engines</code> and in the GitHub workflow for every change (see <a href="install.html">Install and build</a>); a real iPhone, iPad and Android phone are still to be confirmed by hand. The glass lens on the glass navigation style draws only in Chromium browsers; other browsers show plain frosted glass.</p>
+
+        <h2 id="licence">Licence</h2>
+        <p>Ombri is free under the MIT licence, for personal and commercial work. The bundled fonts (Roboto Flex and Geist Mono) are under the SIL Open Font License 1.1, and the icons are <a href="https://lucide.dev">Lucide</a> under the ISC licence.</p>

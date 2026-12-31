@@ -1,0 +1,191 @@
+<!--page {"file": "profile.html", "title": "Profile · Ombri", "description": "Ombri admin template: a user profile with a cover, stats and tabs for overview, activity, projects, team and connections, plus about, skills, badges, a completion meter and a timeline.", "current": "pg-profile", "crumbs": [["Northwind", "index.html"], ["Pages", "profile.html"], ["Profile", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Profile</h1><p>How a teammate looks to everyone in the store</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="settings.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg><span class="lbl-md">Edit profile</span></a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card prof" aria-labelledby="prName">
+        <div class="prof-cover" aria-hidden="true"><span class="prof-blob b1"></span><span class="prof-blob b2"></span><span class="prof-blob b3"></span></div>
+        <div class="prof-head">
+          <span class="av-wrap av-on prof-av"><span class="av av-xxl tone-4 is-round" aria-hidden="true">AM</span></span>
+          <div class="prof-id">
+            <h2 id="prName">Alex Morgan <span class="badge badge-soft-accent">Owner</span></h2>
+            <p>Runs Northwind Home: buying, the team and the numbers.</p>
+            <ul class="prof-meta">
+              <li><svg class="ico-sm" aria-hidden="true"><use href="#i-map-pin"/></svg>Leeds, UK</li>
+              <li><svg class="ico-sm" aria-hidden="true"><use href="#i-briefcase"/></svg>Founder</li>
+              <li><svg class="ico-sm" aria-hidden="true"><use href="#i-calendar"/></svg>Joined March 2021</li>
+              <li><svg class="ico-sm" aria-hidden="true"><use href="#i-globe"/></svg>northwind.store</li>
+            </ul>
+          </div>
+          <div class="prof-acts">
+            <button type="button" class="btn btn-accent" data-follow aria-pressed="false" data-follow-name="Alex"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-plus"/></svg><span>Follow</span></button>
+            <a class="btn btn-outline-neutral" href="chat.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-message-square"/></svg>Message</a>
+            <div class="dropdown">
+              <button type="button" class="btn btn-light btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More for Alex Morgan"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><button class="dropdown-item" type="button" data-copy="prLink"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg>Copy profile link</button></li>
+                <li><button class="dropdown-item" type="button" data-toast="Shared on this sample page only"><svg class="ico-sm" aria-hidden="true"><use href="#i-share-2"/></svg>Share</button></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><button class="dropdown-item danger" type="button" data-toast="Nobody was blocked on this sample page"><svg class="ico-sm" aria-hidden="true"><use href="#i-ban"/></svg>Block</button></li>
+              </ul>
+            </div>
+            <span class="visually-hidden" id="prLink">https://northwind.store/team/alex</span>
+          </div>
+        </div>
+        <dl class="prof-stats">
+          <div><dt>Orders handled</dt><dd>1,284</dd></div>
+          <div><dt>Followers</dt><dd data-follow-count>312</dd></div>
+          <div><dt>Projects</dt><dd>8</dd></div>
+          <div><dt>Rating</dt><dd>4.9</dd></div>
+          <div><dt>Response time</dt><dd>12 min</dd></div>
+        </dl>
+        <nav class="prof-tabs" aria-label="Profile sections">
+          <div class="nav nav-tabs nav-underline" role="tablist">
+            <button class="nav-link active" id="prT1" data-bs-toggle="tab" data-bs-target="#prP1" type="button" role="tab" aria-controls="prP1" aria-selected="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg>Overview</button>
+            <button class="nav-link" id="prT2" data-bs-toggle="tab" data-bs-target="#prP2" type="button" role="tab" aria-controls="prP2" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-activity"/></svg>Activity</button>
+            <button class="nav-link" id="prT3" data-bs-toggle="tab" data-bs-target="#prP3" type="button" role="tab" aria-controls="prP3" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-folder"/></svg>Projects<span class="badge badge-soft-neutral">8</span></button>
+            <button class="nav-link" id="prT4" data-bs-toggle="tab" data-bs-target="#prP4" type="button" role="tab" aria-controls="prP4" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-users"/></svg>Team</button>
+            <button class="nav-link" id="prT5" data-bs-toggle="tab" data-bs-target="#prP5" type="button" role="tab" aria-controls="prP5" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-check"/></svg>Connections</button>
+          </div>
+        </nav>
+      </article></div>
+    </div>
+
+    <div class="tab-content">
+      <!-- Overview -->
+      <div class="tab-pane fade show active" id="prP1" role="tabpanel" aria-labelledby="prT1" tabindex="0">
+        <div class="row bento">
+          <div class="col-12 col-xl-4 rv">
+            <div class="prof-col">
+              <article class="card" aria-labelledby="h-about">
+                <div class="c-h"><div><h2 id="h-about">About</h2></div></div>
+                <p class="mt-3">I started Northwind in a spare room with twelve lamps. We now ship homeware to 14 countries from Leeds and Rotterdam.</p>
+                <dl class="dlist">
+                  <dt>Email</dt><dd>alex@northwind.co</dd>
+                  <dt>Phone</dt><dd>+44 113 496 0000</dd>
+                  <dt>Time zone</dt><dd>London (GMT)</dd>
+                  <dt>Languages</dt><dd>English, Dutch</dd>
+                  <dt>Reports to</dt><dd>Board of directors</dd>
+                </dl>
+              </article>
+              <article class="card" aria-labelledby="h-done">
+                <div class="c-h"><div><h2 id="h-done">Profile complete</h2><p>Three steps left</p></div></div>
+                <div class="prof-done">
+                  <div class="cring is-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" data-meter="78" aria-label="Profile 78% complete"><span>78%</span></div>
+                  <ul class="prof-todo">
+                    <li class="is-done"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Photo and name</li>
+                    <li class="is-done"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Contact details</li>
+                    <li><svg class="ico-sm" aria-hidden="true"><use href="#i-circle"/></svg><a href="settings.html#security">Turn on two-step sign-in</a></li>
+                    <li><svg class="ico-sm" aria-hidden="true"><use href="#i-circle"/></svg><a href="settings.html#account">Add a short bio</a></li>
+                    <li><svg class="ico-sm" aria-hidden="true"><use href="#i-circle"/></svg><a href="settings.html#integrations">Connect a calendar</a></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card" aria-labelledby="h-skills">
+                <div class="c-h"><div><h2 id="h-skills">Skills</h2><p>What teammates ask Alex about</p></div></div>
+                <div class="chips prof-skills mt-3">
+                  <span class="chip">Buying <b>24</b></span><span class="chip">Pricing <b>18</b></span><span class="chip">Suppliers <b>15</b></span><span class="chip">Hiring <b>9</b></span><span class="chip">Shipping <b>7</b></span><span class="chip">Reporting <b>6</b></span><span class="chip">Photography <b>3</b></span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="col-12 col-xl-8 rv">
+            <div class="prof-col">
+              <article class="card" aria-labelledby="h-badges">
+                <div class="c-h"><div><h2 id="h-badges">Badges</h2><p>Earned from the store’s results</p></div></div>
+                <ul class="prof-badges">
+                  <li><span class="prof-bi tone-1" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span><b>Top seller</b><small>Q3 2026</small></li>
+                  <li><span class="prof-bi tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-zap"/></svg></span><b>Quick replies</b><small>Under 15 min</small></li>
+                  <li><span class="prof-bi tone-4" data-shape="clover" aria-hidden="true"><svg class="ico"><use href="#i-star"/></svg></span><b>5-star service</b><small>212 reviews</small></li>
+                  <li><span class="prof-bi tone-3" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-flame"/></svg></span><b>90-day streak</b><small>Daily log-ins</small></li>
+                  <li class="is-locked"><span class="prof-bi" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-lock"/></svg></span><b>Global shipper</b><small>20 countries</small></li>
+                </ul>
+              </article>
+
+              <article class="card" aria-labelledby="h-recent">
+                <div class="c-h"><div><h2 id="h-recent">Recent activity</h2><p>The last few things Alex did</p></div>
+                  <div class="end"><button type="button" class="btn btn-sm btn-link" data-tab-go="#prT2">See all</button></div></div>
+                <ol class="tl">
+                  <li><span class="tl-t">09:41</span><span class="tl-d" aria-hidden="true"></span><span><b>Approved 3 refunds</b><small>NW-1031, NW-1036 and NW-1040</small></span></li>
+                  <li><span class="tl-t">08:20</span><span class="tl-d" aria-hidden="true"></span><span><b>Changed the price of Arc floor lamp</b><small>$179 to $189</small></span></li>
+                  <li class="now"><span class="tl-t">Mon</span><span class="tl-d" aria-hidden="true"></span><span><b>Added Leo Kim to the team</b><small>Buyer, Rotterdam</small><span class="avs"><span class="av tone-2 is-round" aria-hidden="true">LK</span></span></span></li>
+                </ol>
+              </article>
+
+              <article class="card" aria-labelledby="h-projects-now">
+                <div class="c-h"><div><h2 id="h-projects-now">Working on</h2><p>Projects due this month</p></div></div>
+                <div class="prof-projs">
+                  <div class="prof-proj"><span class="prof-pi tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-snowflake"/></svg></span><b>Winter sale</b><small>Due Dec 26 · 6 of 8 tasks</small><div class="progress progress-xs" role="progressbar" aria-label="Winter sale" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar w-p75"></div></div><span class="avs"><span class="av tone-1 is-round" aria-hidden="true">MR</span><span class="av tone-2 is-round" aria-hidden="true">LK</span><span class="av av-more is-round" aria-hidden="true">+2</span></span></div>
+                  <div class="prof-proj"><span class="prof-pi tone-3" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-truck"/></svg></span><b>New courier in NL</b><small>Due Dec 31 · 3 of 9 tasks</small><div class="progress progress-xs" role="progressbar" aria-label="New courier in NL" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-caution w-p35"></div></div><span class="avs"><span class="av tone-3 is-round" aria-hidden="true">JL</span><span class="av tone-4 is-round" aria-hidden="true">AM</span></span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div class="tab-pane fade" id="prP2" role="tabpanel" aria-labelledby="prT2" tabindex="0">
+        <div class="row bento">
+          <div class="col-12 rv"><article class="card" aria-labelledby="h-activity">
+            <div class="c-h"><div><h2 id="h-activity">All activity</h2><p>Everything Alex did in the last 7 days</p></div>
+              <div class="end"><div class="nav nav-seg" role="group" aria-label="Show activity">
+                <button type="button" class="nav-link active" data-act-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="nav-link" data-act-filter="order" aria-pressed="false">Orders</button>
+                <button type="button" class="nav-link" data-act-filter="product" aria-pressed="false">Products</button>
+                <button type="button" class="nav-link" data-act-filter="team" aria-pressed="false">Team</button>
+              </div></div></div>
+            <ol class="tl prof-act" aria-live="polite">
+              <li data-kind="order"><span class="tl-t">Today<br>09:41</span><span class="tl-d" aria-hidden="true"></span><span><b>Approved 3 refunds</b><small>NW-1031, NW-1036 and NW-1040 · $312.00 in all</small></span></li>
+              <li data-kind="product"><span class="tl-t">Today<br>08:20</span><span class="tl-d" aria-hidden="true"></span><span><b>Changed the price of Arc floor lamp</b><small>$179 to $189</small></span></li>
+              <li data-kind="order"><span class="tl-t">Mon<br>16:05</span><span class="tl-d" aria-hidden="true"></span><span><b>Marked 42 orders shipped</b><small>Leeds warehouse, afternoon run</small></span></li>
+              <li data-kind="team"><span class="tl-t">Mon<br>11:30</span><span class="tl-d" aria-hidden="true"></span><span><b>Added Leo Kim to the team</b><small>Buyer, Rotterdam</small></span></li>
+              <li data-kind="product"><span class="tl-t">Sun<br>19:12</span><span class="tl-d" aria-hidden="true"></span><span><b>Published Linen throw in Sage</b><small>120 in stock, $64.00</small></span></li>
+              <li data-kind="team"><span class="tl-t">Fri<br>10:00</span><span class="tl-d" aria-hidden="true"></span><span><b>Changed Jordan Lee’s role</b><small>Support agent to Support lead</small></span></li>
+              <li data-kind="order"><span class="tl-t">Thu<br>14:45</span><span class="tl-d" aria-hidden="true"></span><span><b>Cancelled NW-1019</b><small>Customer asked; paid back $86.00</small></span></li>
+            </ol>
+            <p class="prof-none" hidden>Nothing of that kind this week.</p>
+          </article></div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="tab-pane fade" id="prP3" role="tabpanel" aria-labelledby="prT3" tabindex="0">
+        <div class="row bento">
+          <div class="col-12 col-md-6 col-xl-3 rv"><article class="card prof-card"><span class="prof-pi tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-snowflake"/></svg></span><h2>Winter sale</h2><p>Up to 30% off throws and candles across both stores.</p><div class="prog-row"><span>Progress</span><span class="tn">75%</span><div class="progress progress-xs" role="progressbar" aria-label="Winter sale progress" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar w-p75"></div></div></div><div class="prof-card-f"><span class="avs"><span class="av tone-1 is-round" aria-hidden="true">MR</span><span class="av tone-2 is-round" aria-hidden="true">LK</span></span><span class="badge badge-soft-caution">Due Dec 26</span></div></article></div>
+          <div class="col-12 col-md-6 col-xl-3 rv"><article class="card prof-card"><span class="prof-pi tone-3" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-truck"/></svg></span><h2>New courier in NL</h2><p>Move Rotterdam deliveries to next-day by January.</p><div class="prog-row"><span>Progress</span><span class="tn">35%</span><div class="progress progress-xs" role="progressbar" aria-label="New courier progress" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-caution w-p35"></div></div></div><div class="prof-card-f"><span class="avs"><span class="av tone-3 is-round" aria-hidden="true">JL</span></span><span class="badge badge-soft-note">Due Dec 31</span></div></article></div>
+          <div class="col-12 col-md-6 col-xl-3 rv"><article class="card prof-card"><span class="prof-pi tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-camera"/></svg></span><h2>Spring photo shoot</h2><p>New photos for 40 products in daylight.</p><div class="prog-row"><span>Progress</span><span class="tn">10%</span><div class="progress progress-xs" role="progressbar" aria-label="Photo shoot progress" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-note w-p10"></div></div></div><div class="prof-card-f"><span class="avs"><span class="av tone-4 is-round" aria-hidden="true">AM</span></span><span class="badge badge-soft-neutral">Feb 14</span></div></article></div>
+          <div class="col-12 col-md-6 col-xl-3 rv"><article class="card prof-card"><span class="prof-pi tone-4" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-circle-check"/></svg></span><h2>Gift wrapping</h2><p>Paper, ribbon and a note card at checkout.</p><div class="prog-row"><span>Progress</span><span class="tn">100%</span><div class="progress progress-xs" role="progressbar" aria-label="Gift wrapping progress" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-positive w-p100"></div></div></div><div class="prof-card-f"><span class="avs"><span class="av tone-1 is-round" aria-hidden="true">MR</span><span class="av tone-4 is-round" aria-hidden="true">AM</span></span><span class="badge badge-soft-positive">Done</span></div></article></div>
+        </div>
+      </div>
+
+      <!-- Team -->
+      <div class="tab-pane fade" id="prP4" role="tabpanel" aria-labelledby="prT4" tabindex="0">
+        <div class="row bento">
+          <div class="col-12 col-sm-6 col-xl-3 rv"><article class="card prof-mate"><span class="av-wrap av-on"><span class="av av-xl tone-1 is-round" aria-hidden="true">MR</span></span><h2>Mia Reyes</h2><p>Store manager · Leeds</p><div class="prof-mate-a"><a class="btn btn-sm btn-outline-neutral" href="email.html?to=mia%40northwind.store">Email</a><a class="btn btn-sm btn-soft-accent" href="chat.html#mia">Message</a></div></article></div>
+          <div class="col-12 col-sm-6 col-xl-3 rv"><article class="card prof-mate"><span class="av-wrap av-away"><span class="av av-xl tone-2 is-round" aria-hidden="true">LK</span></span><h2>Leo Kim</h2><p>Buyer · Rotterdam</p><div class="prof-mate-a"><a class="btn btn-sm btn-outline-neutral" href="email.html?to=leo%40northwind.store">Email</a><a class="btn btn-sm btn-soft-accent" href="chat.html#leo">Message</a></div></article></div>
+          <div class="col-12 col-sm-6 col-xl-3 rv"><article class="card prof-mate"><span class="av-wrap av-busy"><span class="av av-xl tone-3 is-round" aria-hidden="true">JL</span></span><h2>Jordan Lee</h2><p>Support lead · Remote</p><div class="prof-mate-a"><a class="btn btn-sm btn-outline-neutral" href="email.html?to=jordan%40northwind.store">Email</a><a class="btn btn-sm btn-soft-accent" href="chat.html#jordan">Message</a></div></article></div>
+          <div class="col-12 col-sm-6 col-xl-3 rv"><article class="card prof-mate prof-invite"><span class="prof-pi" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-user-plus"/></svg></span><h2>Invite a teammate</h2><p>They’ll get an email with a link to join.</p><a class="btn btn-sm btn-accent" href="settings.html#team">Invite</a></article></div>
+        </div>
+      </div>
+
+      <!-- Connections -->
+      <div class="tab-pane fade" id="prP5" role="tabpanel" aria-labelledby="prT5" tabindex="0">
+        <div class="row bento">
+          <div class="col-12 rv"><article class="card" aria-labelledby="h-conn">
+            <div class="c-h"><div><h2 id="h-conn">People Alex follows</h2><p>Suppliers and partners</p></div></div>
+            <ul class="list-group list-group-flush kit-rich prof-conn">
+              <li class="list-group-item"><span class="av tone-1" data-shape="cookie" aria-hidden="true">LW</span><span class="kit-rich-t"><b>Linen Works</b><small>Supplier · Kaunas</small></span><button type="button" class="btn btn-sm btn-soft-accent" data-follow aria-pressed="true" data-follow-name="Linen Works"><span>Following</span></button></li>
+              <li class="list-group-item"><span class="av tone-2" data-shape="cookie" aria-hidden="true">SC</span><span class="kit-rich-t"><b>Stoke Ceramics</b><small>Supplier · Stoke-on-Trent</small></span><button type="button" class="btn btn-sm btn-soft-accent" data-follow aria-pressed="true" data-follow-name="Stoke Ceramics"><span>Following</span></button></li>
+              <li class="list-group-item"><span class="av tone-3" data-shape="cookie" aria-hidden="true">QX</span><span class="kit-rich-t"><b>Quickship NL</b><small>Courier · Rotterdam</small></span><button type="button" class="btn btn-sm btn-accent" data-follow aria-pressed="false" data-follow-name="Quickship NL"><span>Follow</span></button></li>
+              <li class="list-group-item"><span class="av tone-4" data-shape="cookie" aria-hidden="true">LL</span><span class="kit-rich-t"><b>Lumen Lighting</b><small>Supplier · Eindhoven</small></span><button type="button" class="btn btn-sm btn-accent" data-follow aria-pressed="false" data-follow-name="Lumen Lighting"><span>Follow</span></button></li>
+            </ul>
+          </article></div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Advanced inputs · Ombri</title>
+<meta name="description" content="Ombri admin template: tags, searchable select, steppers, ranges, rating, date range, formatted fields, click-to-edit, transfer list, linked selects and a text editor.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/forms-advanced.min.css">
+</head>
+<body>
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#content" data-i18n="shell.skip">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Main navigation" data-i18n-attr="aria-label:shell.sideLabel">
+    <div class="brand"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></div>
+    <nav class="nav-scroll" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <div class="grp" data-i18n="nav.group.dashboards">Dashboards</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span class="lbl" data-i18n="nav.dash-ecommerce">E-commerce</span></a></li><li class="ni"><a href="analytics.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-line"/></svg><span class="lbl" data-i18n="nav.dash-analytics">Analytics</span></a></li><li class="ni"><a href="crm.html"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg><span class="lbl" data-i18n="nav.dash-crm">CRM</span></a></li><li class="ni"><a href="dashboard-projects.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.dash-projects">Projects</span></a></li><li class="ni"><a href="dashboard-finance.html"><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span class="lbl" data-i18n="nav.dash-finance">Finance</span><span class="new" data-i18n="nav.tag.new">New</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.apps">Apps</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span class="lbl" data-i18n="nav.app-shop">E-commerce</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="products.html"><span class="lbl" data-i18n="nav.app-products">Products</span></a></li><li class="ni"><a href="orders.html"><span class="lbl" data-i18n="nav.app-orders">Orders</span></a></li><li class="ni"><a href="customers.html"><span class="lbl" data-i18n="nav.app-customers">Customers</span></a></li><li class="ni"><a href="categories.html"><span class="lbl" data-i18n="nav.app-categories">Categories</span></a></li><li class="ni"><a href="cart.html"><span class="lbl" data-i18n="nav.app-cart">Shopping cart</span></a></li></ul></div></li><li class="ni"><a href="invoices.html"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span class="lbl" data-i18n="nav.app-invoices">Invoices</span></a></li><li class="ni"><a href="subscriptions.html"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span class="lbl" data-i18n="nav.app-subscriptions">Subscriptions</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.app-projects">Projects</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="projects.html"><span class="lbl" data-i18n="nav.app-project-list">Projects</span></a></li><li class="ni"><a href="tasks.html"><span class="lbl" data-i18n="nav.app-tasks">Tasks</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-contact"/></svg><span class="lbl" data-i18n="nav.app-crm">CRM</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="contacts.html"><span class="lbl" data-i18n="nav.app-contacts">Contacts</span></a></li><li class="ni"><a href="companies.html"><span class="lbl" data-i18n="nav.app-companies">Companies</span></a></li><li class="ni"><a href="deals.html"><span class="lbl" data-i18n="nav.app-deals">Deals</span></a></li><li class="ni"><a href="leads.html"><span class="lbl" data-i18n="nav.app-leads">Leads</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg><span class="lbl" data-i18n="nav.app-support">Support</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tickets.html"><span class="lbl" data-i18n="nav.app-tickets">Tickets</span></a></li></ul></div></li><li class="ni"><a href="email.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl" data-i18n="nav.app-email">Email</span><span class="cnt">12</span></a></li><li class="ni"><a href="chat.html"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg><span class="lbl" data-i18n="nav.app-chat">Chat</span></a></li><li class="ni"><a href="calendar.html"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="lbl" data-i18n="nav.app-calendar">Calendar</span></a></li><li class="ni"><a href="kanban.html"><svg class="ico" aria-hidden="true"><use href="#i-square-kanban"/></svg><span class="lbl" data-i18n="nav.app-kanban">Kanban</span></a></li><li class="ni"><a href="file-manager.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="lbl" data-i18n="nav.app-files">File manager</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span class="lbl" data-i18n="nav.app-users">Users</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="users.html"><span class="lbl" data-i18n="nav.app-user-list">User list</span></a></li><li class="ni"><a href="user.html"><span class="lbl" data-i18n="nav.app-user">User details</span></a></li><li class="ni"><a href="roles.html"><span class="lbl" data-i18n="nav.app-roles">Roles and permissions</span></a></li></ul></div></li></ul>
+      <div class="grp" data-i18n="nav.group.pages">Pages</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="lbl" data-i18n="nav.pg-auth">Auth</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signin">Sign in</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-sign-in.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-sign-in-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-register">Register</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-register.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-register-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-register-steps.html"><span class="lbl" data-i18n="nav.pg-signup-steps">Sign up in steps</span></a></li><li class="ni"><a href="onboarding.html"><span class="lbl" data-i18n="nav.pg-onboarding">Welcome steps</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-verify">Verify email</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-verify.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-verify-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-forgot">Forgot password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-forgot.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-forgot-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-reset">Reset password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-reset.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-reset-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-2fa">Two-step check</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-two-step.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-two-step-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-lock.html"><span class="lbl" data-i18n="nav.pg-lock">Lock screen</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signed-out">Signed out</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-signed-out.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-signed-out-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span class="lbl" data-i18n="nav.pg-errors">Errors</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="error-400.html"><span class="lbl" data-i18n="nav.pg-400">400 Bad request</span></a></li><li class="ni"><a href="error-401.html"><span class="lbl" data-i18n="nav.pg-401">401 Sign in needed</span></a></li><li class="ni"><a href="error-404.html"><span class="lbl" data-i18n="nav.pg-404">404 Not found</span></a></li><li class="ni"><a href="error-403.html"><span class="lbl" data-i18n="nav.pg-403">403 No access</span></a></li><li class="ni"><a href="error-500.html"><span class="lbl" data-i18n="nav.pg-500">500 Server error</span></a></li><li class="ni"><a href="maintenance.html"><span class="lbl" data-i18n="nav.pg-maint">Maintenance</span></a></li><li class="ni"><a href="coming-soon.html"><span class="lbl" data-i18n="nav.pg-soon">Coming soon</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-layout-template"/></svg><span class="lbl" data-i18n="nav.pg-layouts">Layouts</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="layout-sidebar.html"><span class="lbl" data-i18n="nav.pg-layout-sidebar">Sidebar</span></a></li><li class="ni"><a href="layout-top.html"><span class="lbl" data-i18n="nav.pg-layout-top">Top menu</span></a></li><li class="ni"><a href="layout-detached.html"><span class="lbl" data-i18n="nav.pg-layout-detached">Detached</span></a></li><li class="ni"><a href="layout-rail.html"><span class="lbl" data-i18n="nav.pg-layout-rail">Icon rail</span></a></li><li class="ni"><a href="layout-hover.html"><span class="lbl" data-i18n="nav.pg-layout-hover">Opens on hover</span></a></li><li class="ni"><a href="layout-boxed.html"><span class="lbl" data-i18n="nav.pg-layout-boxed">Boxed</span></a></li><li class="ni"><a href="layout-sticky.html"><span class="lbl" data-i18n="nav.pg-layout-sticky">Sticky top bar</span></a></li><li class="ni"><a href="layout-rtl.html"><span class="lbl" data-i18n="nav.pg-layout-rtl">Right to left</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl" data-i18n="nav.pg-front">Front pages</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="landing.html"><span class="lbl" data-i18n="nav.pg-landing">Landing page</span></a></li><li class="ni"><a href="checkout.html"><span class="lbl" data-i18n="nav.pg-checkout">Checkout</span></a></li><li class="ni"><a href="help.html"><span class="lbl" data-i18n="nav.pg-help">Help centre</span></a></li></ul></div></li><li class="ni"><a href="profile.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="lbl" data-i18n="nav.pg-profile">Profile</span></a></li><li class="ni"><a href="settings.html"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span class="lbl" data-i18n="nav.pg-settings">Settings</span></a></li><li class="ni"><a href="search.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl" data-i18n="nav.pg-search">Search results</span></a></li><li class="ni"><a href="notifications.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="lbl" data-i18n="nav.pg-notifications">Notifications</span></a></li><li class="ni"><a href="timeline.html"><svg class="ico" aria-hidden="true"><use href="#i-git-commit-vertical"/></svg><span class="lbl" data-i18n="nav.pg-timeline">Timeline</span></a></li><li class="ni"><a href="activity.html"><svg class="ico" aria-hidden="true"><use href="#i-rss"/></svg><span class="lbl" data-i18n="nav.pg-activity">Activity feed</span></a></li><li class="ni"><a href="gallery.html"><svg class="ico" aria-hidden="true"><use href="#i-images"/></svg><span class="lbl" data-i18n="nav.pg-gallery">Gallery</span></a></li><li class="ni"><a href="pricing.html"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span class="lbl" data-i18n="nav.pg-pricing">Pricing</span></a></li><li class="ni"><a href="faq.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-help"/></svg><span class="lbl" data-i18n="nav.pg-faq">FAQ</span></a></li><li class="ni"><a href="legal.html"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span class="lbl" data-i18n="nav.pg-legal">Terms and privacy</span></a></li><li class="ni"><a href="starter.html"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="lbl" data-i18n="nav.pg-starter">Starter page</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.ui">UI</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl" data-i18n="nav.ui-foundations">Foundations</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="ui-typography.html"><span class="lbl" data-i18n="nav.ui-typography">Typography</span></a></li><li class="ni"><a href="ui-colours.html"><span class="lbl" data-i18n="nav.ui-colours">Colours</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-component"/></svg><span class="lbl" data-i18n="nav.ui-kit">Components</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="components.html"><span class="lbl" data-i18n="nav.ui-components">Overview</span></a></li><li class="ni"><a href="ui-buttons.html"><span class="lbl" data-i18n="nav.ui-buttons">Buttons</span></a></li><li class="ni"><a href="ui-badges.html"><span class="lbl" data-i18n="nav.ui-badges">Badges and avatars</span></a></li><li class="ni"><a href="ui-alerts.html"><span class="lbl" data-i18n="nav.ui-alerts">Alerts and toasts</span></a></li><li class="ni"><a href="ui-cards.html"><span class="lbl" data-i18n="nav.ui-cards">Cards</span></a></li><li class="ni"><a href="ui-carousel.html"><span class="lbl" data-i18n="nav.ui-carousel">Carousel</span></a></li><li class="ni"><a href="ui-navs.html"><span class="lbl" data-i18n="nav.ui-navs">Tabs and navigation</span></a></li><li class="ni"><a href="ui-overlays.html"><span class="lbl" data-i18n="nav.ui-overlays">Modals and menus</span></a></li><li class="ni"><a href="ui-lists.html"><span class="lbl" data-i18n="nav.ui-lists">Lists and accordions</span></a></li><li class="ni"><a href="ui-progress.html"><span class="lbl" data-i18n="nav.ui-progress">Progress and loading</span></a></li><li class="ni"><a href="ui-media.html"><span class="lbl" data-i18n="nav.ui-media">Images and video</span></a></li></ul></div></li><li class="ni"><a href="widgets.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl" data-i18n="nav.ui-widgets">Widgets</span></a></li><li class="ni open has-cur"><button type="button" aria-expanded="true"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl" data-i18n="nav.ui-forms">Forms</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="forms-elements.html"><span class="lbl" data-i18n="nav.ui-form-elements">Form elements</span></a></li><li class="ni"><a href="forms-advanced.html" class="cur" aria-current="page"><span class="lbl" data-i18n="nav.ui-form-advanced">Advanced inputs</span></a></li><li class="ni"><a href="forms-layouts.html"><span class="lbl" data-i18n="nav.ui-form-layouts">Form layouts</span></a></li><li class="ni"><a href="forms-validation.html"><span class="lbl" data-i18n="nav.ui-form-validation">Validation</span></a></li><li class="ni"><a href="forms-wizard.html"><span class="lbl" data-i18n="nav.ui-form-wizard">Wizard</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl" data-i18n="nav.ui-tables">Tables</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tables-basic.html"><span class="lbl" data-i18n="nav.ui-table-basic">Basic tables</span></a></li><li class="ni"><a href="tables-data.html"><span class="lbl" data-i18n="nav.ui-table-data">Advance Table</span></a></li></ul></div></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-pie"/></svg><span class="lbl" data-i18n="nav.ui-charts">Charts</span></a></li><li class="ni"><a href="maps.html"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="lbl" data-i18n="nav.ui-maps">Maps</span></a></li><li class="ni"><a href="icons.html"><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg><span class="lbl" data-i18n="nav.ui-icons">Icons</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main" data-content-lang="en">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu" data-i18n-attr="aria-label:top.menu;data-tip:top.menuTip"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri home" data-i18n-attr="aria-label:top.home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="top.search">Search or jump to…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <button type="button" class="ib top-opt" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <div class="dropdown top-lang">
+        <button type="button" class="ib" id="langBtn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language" data-tip="Language" data-i18n-attr="aria-label:top.language;data-tip:top.language"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg></button>
+        <div class="dropdown-menu dropdown-menu-end pop pop-lang" role="menu" aria-labelledby="langBtn" id="langMenu"></div>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="msgBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Messages" data-tip="Messages" data-i18n-attr="aria-label:top.messages;data-tip:top.messages"><svg class="ico" aria-hidden="true"><use href="#i-message-square"/></svg><span class="dot" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="msgTitle">
+          <div class="pop-h"><h2 id="msgTitle" class="pop-title" data-i18n="top.messages">Messages</h2><span class="pop-c" id="msgCount"></span><button type="button" class="pop-ib" aria-label="New message" title="New message" data-i18n-attr="aria-label:top.newMessage;title:top.newMessage"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-pen"/></svg></button></div>
+          <div class="pop-list" id="msgList"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="chat.html"><span data-i18n="top.openChat">Open chat</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="noteBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications" data-tip="Notifications" data-i18n-attr="data-tip:top.notifications"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="pip" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="noteTitle">
+          <div class="pop-h"><h2 id="noteTitle" class="pop-title" data-i18n="top.notifications">Notifications</h2><span class="pop-c" id="noteCount"></span><button type="button" class="pop-link" id="noteAll"><svg class="ico-sm" aria-hidden="true"><use href="#i-check-check"/></svg><span data-i18n="top.markAllRead">Mark all read</span></button></div>
+          <div class="pop-seg" role="group" aria-label="Show" data-i18n-attr="aria-label:top.show"><button type="button" aria-pressed="true" data-f="all" data-i18n="top.all">All</button><button type="button" aria-pressed="false" data-f="unread" data-i18n="top.unread">Unread</button></div>
+          <div class="pop-list" id="noteList" aria-live="polite"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="settings.html#notifications"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings-2"/></svg><span data-i18n="top.notificationSettings">Notification settings</span></a><a class="dropdown-item pop-more" href="notifications.html"><span data-i18n="top.viewAll">View all</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown top-me">
+        <button type="button" class="me-chip" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden" data-i18n="top.accountMenu">Account menu:</span><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="me-chip-t"><b>Alex Morgan</b><small data-i18n="top.owner">Owner</small></span><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="dropdown-menu pop pop-me dropdown-menu-end">
+        <div class="pop-h pop-who"><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="pop-who-t"><b class="pop-title">Alex Morgan</b><small>alex@northwind.example</small></span><span class="pop-c" data-i18n="top.owner">Owner</span></div>
+        <div class="pop-list">
+          <a class="dropdown-item pop-i" href="profile.html"><span class="fi tone-1" data-shape="cookie"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg></span><span class="txt"><b data-i18n="top.profile">Profile</b><small data-i18n="top.profileText">Your details and activity</small></span></a>
+          <a class="dropdown-item pop-i" href="settings.html"><span class="fi tone-2" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="txt"><b data-i18n="top.accountSettings">Account settings</b><small data-i18n="top.accountSettingsText">Password, sign-in and alerts</small></span></a>
+          <button type="button" class="dropdown-item pop-i" data-customizer-open><span class="fi tone-3" data-shape="clover"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="txt"><b data-i18n="top.customize">Customize</b><small data-i18n="top.customizeText">Colours, layout and type</small></span></button>
+          <button type="button" class="dropdown-item pop-i" data-theme-toggle><span class="fi tone-4" data-shape="soft"><svg class="ico-sm" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="txt"><b data-theme-label>Dark mode</b><small data-i18n="top.themeText">Switch between light and dark</small></span></button>
+          <a class="dropdown-item pop-i" href="faq.html"><span class="fi tone-5" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-help"/></svg></span><span class="txt"><b data-i18n="top.help">Help and docs</b><small data-i18n="top.helpText">Guides, answers and contact</small></span></a>
+        </div>
+        <div class="pop-f"><a class="dropdown-item pop-more pop-danger" href="auth-signed-out.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-log-out"/></svg><span data-i18n="top.signOut">Sign out</span></a></div>
+      </div>
+      </div>
+    </header>
+
+    <div class="skip-to" id="content" tabindex="-1"></div>
+    <section class="head rv">
+      <div><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Northwind</a></li><li><a href="components.html">UI</a></li><li><a href="forms-elements.html">Forms</a></li><li><span aria-current="page">Advanced inputs</span></li></ol></nav><h1>Advanced inputs</h1><p>Richer fields that work with the keyboard and a screen reader</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#tagging">Tags and people</a><a href="#security">Security fields</a><a href="#numbers">Numbers and ranges</a><a href="#picks">Rating and segments</a><a href="#dates">Dates</a><a href="#masks">Formatted fields</a><a href="#inline">Click to edit</a><a href="#transfer">Transfer list</a><a href="#cascade">Linked selects</a><a href="#editor">Text editor</a><a href="#repeater">Repeating fields</a><a href="#signature">Signature</a>
+    </nav>
+
+    <div class="row bento">
+      <!-- Tags and searchable select -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="tagging" aria-labelledby="h-tagging">
+        <div class="c-h"><div><h2 id="h-tagging">Tags and people</h2><p>A tag field and a searchable select, in one product form</p></div></div>
+        <form class="row g-3 cp-form" action="#" novalidate data-validate data-done-toast="Product saved on this sample page only">
+          <div class="col-12">
+            <label class="form-label" for="faTagIn">Product tags</label>
+            <div class="tags" data-tags data-required data-max="8" data-suggest="Bestseller|New in|Handmade|Gift idea|Eco|Limited|Sale" data-placeholder="Type a tag and press Enter">
+              <ul class="tag-list"></ul>
+              <input class="tag-in" id="faTagIn" type="text" list="faTagHints" autocomplete="off" aria-describedby="faTagHelp faTagErr">
+              <input type="hidden" name="tags" value="Handmade,Eco">
+              <span class="tag-live visually-hidden" aria-live="polite"></span>
+            </div>
+            <datalist id="faTagHints"><option value="Bestseller"></option><option value="New in"></option><option value="Handmade"></option><option value="Gift idea"></option><option value="Eco"></option><option value="Limited"></option><option value="Sale"></option></datalist>
+            <div class="invalid-feedback" id="faTagErr">Add at least one tag.</div>
+            <div class="form-text" id="faTagHelp">Up to 8. Enter or a comma adds a tag; Backspace removes the last one.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="faOwner">Assign to</label>
+            <div class="combo" data-combo>
+              <input class="form-control combo-in" id="faOwner" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="faOwnerList" autocomplete="off" required placeholder="Search the team" aria-describedby="faOwnerErr">
+              <!-- [html-validate-disable-next prefer-native-element: a searchable list needs the ARIA combobox pattern] -->
+              <ul class="combo-list" id="faOwnerList" role="listbox" aria-label="Team members">
+                <li role="option" data-value="mia" data-label="Mia Reyes"><span class="av tone-1" data-shape="clover" aria-hidden="true">MR</span><span>Mia Reyes<small>Store manager</small></span></li>
+                <li role="option" data-value="leo" data-label="Leo Kim"><span class="av tone-2" data-shape="flower" aria-hidden="true">LK</span><span>Leo Kim<small>Buyer</small></span></li>
+                <li role="option" data-value="sara" data-label="Sara Patel"><span class="av tone-3" data-shape="cookie" aria-hidden="true">SP</span><span>Sara Patel<small>Photographer</small></span></li>
+                <li role="option" data-value="jordan" data-label="Jordan Lee"><span class="av tone-4" data-shape="clover" aria-hidden="true">JL</span><span>Jordan Lee<small>Support agent</small></span></li>
+                <li role="option" data-value="noor" data-label="Noor Haddad"><span class="av tone-5" data-shape="flower" aria-hidden="true">NH</span><span>Noor Haddad<small>Copywriter</small></span></li>
+                <li role="option" data-value="tom" data-label="Tom Okafor"><span class="av tone-1" data-shape="cookie" aria-hidden="true">TO</span><span>Tom Okafor<small>Warehouse lead</small></span></li>
+              </ul>
+              <p class="combo-none" hidden>No one by that name.</p>
+              <input type="hidden" name="owner" value="">
+            </div>
+            <div class="invalid-feedback" id="faOwnerErr">Pick someone from the list.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="faCountry">Ships to</label>
+            <div class="combo" data-combo>
+              <input class="form-control combo-in" id="faCountry" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="faCountryList" autocomplete="off">
+              <!-- [html-validate-disable-next prefer-native-element: a searchable list needs the ARIA combobox pattern] -->
+              <ul class="combo-list" id="faCountryList" role="listbox" aria-label="Countries">
+                <li role="option" data-value="au">Australia</li><li role="option" data-value="ca">Canada</li><li role="option" data-value="dk">Denmark</li><li role="option" data-value="fr">France</li><li role="option" data-value="de">Germany</li><li role="option" data-value="ie">Ireland</li><li role="option" data-value="jp">Japan</li><li role="option" data-value="nl">Netherlands</li><li role="option" data-value="nz">New Zealand</li><li role="option" data-value="es">Spain</li><li role="option" data-value="gb">United Kingdom</li><li role="option" data-value="us">United States</li>
+              </ul>
+              <p class="combo-none" hidden>No country by that name.</p>
+              <input type="hidden" name="country" value="gb">
+            </div>
+          </div>
+          <div class="col-12"><button type="submit" class="btn btn-accent">Save product</button></div>
+        </form>
+      </article></div>
+
+      <!-- Security fields -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="security" aria-labelledby="h-security">
+        <div class="c-h"><div><h2 id="h-security">Security fields</h2><p>From the sign-in pages: password strength and a one-time code</p></div></div>
+        <form class="cp-form auth-form" action="#" novalidate data-validate data-done-toast="Code checked on this sample page only">
+          <div>
+            <label class="form-label" for="faPw">New password</label>
+            <div class="pw">
+              <input class="form-control" type="password" id="faPw" autocomplete="new-password" minlength="8" aria-describedby="faPwHelp">
+              <button type="button" class="pw-eye" data-pw-toggle="faPw" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="pw-meter" data-pw-meter="faPw" data-level="0">
+              <span class="pw-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pw-say" id="faPwHelp" aria-live="polite">Use 8 or more characters with letters, numbers and a symbol.</span>
+            </div>
+          </div>
+          <fieldset class="otp" data-otp>
+            <legend class="form-label">Code from your app</legend>
+            <div class="otp-row">
+              <input class="form-control otp-i" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" required aria-label="Digit 1 of 6" name="c1">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 2 of 6" name="c2">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 3 of 6" name="c3">
+              <span class="otp-gap" aria-hidden="true"></span>
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 4 of 6" name="c4">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 5 of 6" name="c5">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 6 of 6" name="c6">
+            </div>
+            <div class="invalid-feedback">Enter all 6 digits.</div>
+          </fieldset>
+          <div><button class="btn btn-accent" type="submit">Check code</button></div>
+        </form>
+      </article></div>
+
+      <!-- Numbers and ranges -->
+      <div class="col-12 col-md-6 rv"><article class="card" id="numbers" aria-labelledby="h-numbers">
+        <div class="c-h"><div><h2 id="h-numbers">Numbers and ranges</h2><p>Steppers that stop at their limits, and a two-handle range</p></div></div>
+        <div class="cp-form">
+          <div class="num-rows">
+            <div class="num-row">
+              <label for="faQty"><b>Quantity</b><small>1 to 20 a customer</small></label>
+              <div class="stepper" data-stepper>
+                <button type="button" aria-label="One fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input type="number" id="faQty" value="2" min="1" max="20" inputmode="numeric">
+                <button type="button" aria-label="One more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+            <div class="num-row">
+              <label for="faSeats"><b>Team seats</b><small>Steps of 5, up to 50</small></label>
+              <div class="stepper" data-stepper>
+                <button type="button" aria-label="5 fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input type="number" id="faSeats" value="10" min="5" max="50" step="5" inputmode="numeric">
+                <button type="button" aria-label="5 more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <fieldset class="cp-form">
+          <legend class="form-label">Price between</legend>
+          <div class="dual" data-dual-range data-prefix="$" data-gap="10">
+            <input type="range" class="form-range" min="0" max="500" step="10" value="40" aria-label="Lowest price">
+            <input type="range" class="form-range" min="0" max="500" step="10" value="320" aria-label="Highest price">
+            <div class="dual-out" aria-hidden="true"><output data-low>$40</output><output data-high>$320</output></div>
+          </div>
+        </fieldset>
+      </article></div>
+
+      <!-- Rating and segments -->
+      <div class="col-12 col-md-6 rv"><article class="card" id="picks" aria-labelledby="h-picks">
+        <div class="c-h"><div><h2 id="h-picks">Rating and segments</h2><p>Radios underneath, so arrow keys work</p></div></div>
+        <fieldset class="rating cp-form">
+          <legend class="form-label w-100">How was the delivery?</legend>
+          <input type="radio" name="faRate" id="faRate5" value="5"><label for="faRate5"><span class="visually-hidden">5 stars</span></label>
+          <input type="radio" name="faRate" id="faRate4" value="4" checked><label for="faRate4"><span class="visually-hidden">4 stars</span></label>
+          <input type="radio" name="faRate" id="faRate3" value="3"><label for="faRate3"><span class="visually-hidden">3 stars</span></label>
+          <input type="radio" name="faRate" id="faRate2" value="2"><label for="faRate2"><span class="visually-hidden">2 stars</span></label>
+          <input type="radio" name="faRate" id="faRate1" value="1"><label for="faRate1"><span class="visually-hidden">1 star</span></label>
+        </fieldset>
+        <fieldset class="cp-form">
+          <legend class="form-label">Billing</legend>
+          <div class="seg">
+            <input type="radio" name="faBill" id="faBillM" checked><label for="faBillM">Monthly</label>
+            <input type="radio" name="faBill" id="faBillY"><label for="faBillY">Yearly <span class="seg-save">2 months free</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="cp-form">
+          <legend class="form-label">Chart view</legend>
+          <div class="seg">
+            <input type="radio" name="faView" id="faViewD"><label for="faViewD">Day</label>
+            <input type="radio" name="faView" id="faViewW" checked><label for="faViewW">Week</label>
+            <input type="radio" name="faView" id="faViewM"><label for="faViewM">Month</label>
+            <input type="radio" name="faView" id="faViewQ"><label for="faViewQ">Quarter</label>
+          </div>
+        </fieldset>
+      </article></div>
+
+      <!-- Dates -->
+      <div class="col-12 rv"><article class="card" id="dates" aria-labelledby="h-dates">
+        <div class="c-h"><div><h2 id="h-dates">Dates</h2><p>The dashboards’ date-range picker, and the browser’s own date and time fields</p></div></div>
+        <div class="row g-3 align-items-end cp-form">
+          <div class="col-md-6 col-xl-3"><h3 class="cp-h mt-0">Report period</h3><div id="faRange" class="fa-range"></div></div>
+          <div class="col-sm-4 col-md-6 col-xl-3"><label class="form-label" for="faDate">Ship on</label><input type="date" class="form-control" id="faDate" value="2027-01-08"></div>
+          <div class="col-sm-4 col-md-6 col-xl-3"><label class="form-label" for="faTime">At</label><input type="time" class="form-control" id="faTime" value="14:00"></div>
+          <div class="col-sm-4 col-md-6 col-xl-3"><label class="form-label" for="faMonth">Billing month</label><input type="month" class="form-control" id="faMonth" value="2027-01"></div>
+        </div>
+      </article></div>
+      <!-- Input masks -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="masks" aria-labelledby="h-masks">
+        <div class="c-h"><div><h2 id="h-masks">Formatted fields</h2><p>Spaces, slashes and commas go in as you type</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-12">
+            <label class="form-label" for="mkCard">Card number</label>
+            <div class="card-no"><input type="text" class="form-control" id="mkCard" data-mask="card" data-mask-brand="mkBrand" autocomplete="cc-number" placeholder="4242 4242 4242 4242" aria-describedby="mkBrand"><span class="card-brand" id="mkBrand" aria-live="polite">Card</span></div>
+          </div>
+          <div class="col-6"><label class="form-label" for="mkExp">Expiry</label><input type="text" class="form-control" id="mkExp" data-mask="expiry" autocomplete="cc-exp" placeholder="MM / YY"></div>
+          <div class="col-6"><label class="form-label" for="mkCvc">Security code</label><input type="text" class="form-control" id="mkCvc" data-mask="cvc" autocomplete="cc-csc" placeholder="123"></div>
+          <div class="col-md-6"><label class="form-label" for="mkPhone">Phone</label><input type="tel" class="form-control" id="mkPhone" data-mask="phone" autocomplete="tel" value="+442079460000"><span class="mask-hint">Spaces go in as you type</span></div>
+          <div class="col-md-6"><label class="form-label" for="mkMoney">Amount</label><div class="input-group"><span class="input-group-text">$</span><input type="text" class="form-control" id="mkMoney" data-mask="money" value="1250000.5"></div><span class="mask-hint">Commas for thousands, two decimals at most</span></div>
+          <div class="col-md-6"><label class="form-label" for="mkDate">Date</label><input type="text" class="form-control" id="mkDate" data-mask="date" placeholder="DD/MM/YYYY"><span class="mask-hint">DD/MM/YYYY</span></div>
+          <div class="col-md-6"><label class="form-label" for="mkTime">Time</label><input type="text" class="form-control" id="mkTime" data-mask="time" placeholder="HH:MM"><span class="mask-hint">24-hour, HH:MM</span></div>
+        </div>
+      </article></div>
+
+      <!-- Click to edit -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="inline" aria-labelledby="h-inline">
+        <div class="c-h"><div><h2 id="h-inline">Click to edit</h2><p>Values read as text until you choose Edit</p></div></div>
+        <div class="cp-form">
+          <div class="ie" data-inline-edit="Store name">
+            <span class="ie-label" id="ieL1">Store name</span>
+            <div class="ie-view"><span class="ie-value">Northwind Home</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit store name"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+            <form class="ie-form" action="#" hidden><input type="text" class="form-control" required maxlength="60" aria-labelledby="ieL1"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+          </div>
+          <div class="ie" data-inline-edit="Support email">
+            <span class="ie-label" id="ieL2">Support email</span>
+            <div class="ie-view"><span class="ie-value">help@northwind.co</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit support email"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+            <form class="ie-form" action="#" hidden><input type="email" class="form-control" required aria-labelledby="ieL2"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+          </div>
+          <div class="ie" data-inline-edit="Order prefix">
+            <span class="ie-label" id="ieL3">Order prefix</span>
+            <div class="ie-view"><span class="ie-value">NW-</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit order prefix"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+            <form class="ie-form" action="#" hidden><input type="text" class="form-control" required pattern="[A-Z]{1,4}-?" aria-labelledby="ieL3" title="One to four capital letters, then an optional dash"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+          </div>
+        </div>
+      </article></div>
+
+      <!-- Transfer list -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="transfer" aria-labelledby="h-transfer">
+        <div class="c-h"><div><h2 id="h-transfer">Transfer list</h2><p>Tick items and move them across; double-click moves one</p></div></div>
+        <div class="xfer cp-form" data-transfer>
+          <div class="xfer-pane">
+            <div class="xfer-h"><b id="xfA">Available</b><span class="xfer-n"></span></div>
+            <input type="search" class="form-control form-control-sm" placeholder="Filter" aria-label="Filter available permissions">
+            <ul class="xfer-list" aria-labelledby="xfA">
+              <li class="xfer-item" data-value="orders.view"><label><input class="form-check-input" type="checkbox">View orders<small>Orders</small></label></li>
+              <li class="xfer-item" data-value="orders.refund"><label><input class="form-check-input" type="checkbox">Refund orders<small>Orders</small></label></li>
+              <li class="xfer-item" data-value="products.edit"><label><input class="form-check-input" type="checkbox">Edit products<small>Catalogue</small></label></li>
+              <li class="xfer-item" data-value="products.price"><label><input class="form-check-input" type="checkbox">Change prices<small>Catalogue</small></label></li>
+              <li class="xfer-item" data-value="customers.export"><label><input class="form-check-input" type="checkbox">Export customers<small>Customers</small></label></li>
+              <li class="xfer-item" data-value="reports.view"><label><input class="form-check-input" type="checkbox">See reports<small>Reports</small></label></li>
+              <li class="xfer-item" data-value="team.invite"><label><input class="form-check-input" type="checkbox">Invite teammates<small>Team</small></label></li>
+            </ul>
+            <p class="xfer-empty" hidden>Nothing here matches.</p>
+          </div>
+          <div class="xfer-ctl" role="group" aria-label="Move permissions">
+            <button type="button" class="btn btn-outline-neutral" data-xfer="add" aria-label="Move ticked to Granted"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="add-all" aria-label="Move all shown to Granted"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="remove" aria-label="Move ticked back to Available"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="remove-all" aria-label="Move all shown back to Available"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button>
+          </div>
+          <div class="xfer-pane">
+            <div class="xfer-h"><b id="xfB">Granted</b><span class="xfer-n"></span></div>
+            <input type="search" class="form-control form-control-sm" placeholder="Filter" aria-label="Filter granted permissions">
+            <ul class="xfer-list" aria-labelledby="xfB">
+              <li class="xfer-item" data-value="dashboard.view"><label><input class="form-check-input" type="checkbox">See the dashboard<small>General</small></label></li>
+              <li class="xfer-item" data-value="orders.ship"><label><input class="form-check-input" type="checkbox">Ship orders<small>Orders</small></label></li>
+            </ul>
+            <p class="xfer-empty" hidden>Nothing granted yet.</p>
+          </div>
+          <input type="hidden" name="permissions">
+          <p class="visually-hidden xfer-live" aria-live="polite"></p>
+        </div>
+      </article></div>
+
+      <!-- Cascading selects -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="cascade" aria-labelledby="h-cascade">
+        <div class="c-h"><div><h2 id="h-cascade">Linked selects</h2><p>Each choice fills the next list</p></div></div>
+        <div class="cascade cp-form" id="faCascade">
+          <div><label class="form-label" for="csCountry">Country</label><select class="form-select" id="csCountry"><option value="">Choose a country</option></select></div>
+          <div><label class="form-label" for="csRegion">Region</label><select class="form-select" id="csRegion" disabled><option value="">Choose a country first</option></select></div>
+          <div><label class="form-label" for="csCity">City</label><select class="form-select" id="csCity" disabled><option value="">Choose a region first</option></select></div>
+        </div>
+        <p class="form-text mt-3" id="csOut" aria-live="polite">Ships to: nowhere yet.</p>
+      </article></div>
+
+      <!-- Editor -->
+      <div class="col-12 rv"><article class="card" id="editor" aria-labelledby="h-editor">
+        <div class="c-h"><div><h2 id="h-editor">Text editor</h2><p>Bold, lists, headings, quotes and links, with Ctrl or Command shortcuts</p></div></div>
+        <div class="cp-form">
+          <span class="form-label" id="edLabel">Product description</span>
+          <div class="ed" data-editor>
+            <div class="ed-bar" role="toolbar" aria-label="Formatting" aria-controls="edArea">
+              <button type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold"><svg class="ico-sm" aria-hidden="true"><use href="#i-bold"/></svg></button>
+              <button type="button" data-cmd="italic" aria-pressed="false" aria-label="Italic"><svg class="ico-sm" aria-hidden="true"><use href="#i-italic"/></svg></button>
+              <button type="button" data-cmd="underline" aria-pressed="false" aria-label="Underline"><svg class="ico-sm" aria-hidden="true"><use href="#i-underline"/></svg></button>
+              <button type="button" data-cmd="strikeThrough" aria-pressed="false" aria-label="Strikethrough"><svg class="ico-sm" aria-hidden="true"><use href="#i-strikethrough"/></svg></button>
+              <span class="ed-sep" aria-hidden="true"></span>
+              <button type="button" data-cmd="h3" aria-pressed="false" aria-label="Heading"><svg class="ico-sm" aria-hidden="true"><use href="#i-heading"/></svg></button>
+              <button type="button" data-cmd="blockquote" aria-pressed="false" aria-label="Quote"><svg class="ico-sm" aria-hidden="true"><use href="#i-quote"/></svg></button>
+              <button type="button" data-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg></button>
+              <button type="button" data-cmd="insertOrderedList" aria-pressed="false" aria-label="Numbered list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list-ordered"/></svg></button>
+              <span class="ed-sep" aria-hidden="true"></span>
+              <button type="button" data-cmd="link" aria-label="Add a link"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg></button>
+              <button type="button" data-cmd="removeFormat" aria-label="Clear formatting"><svg class="ico-sm" aria-hidden="true"><use href="#i-remove-formatting"/></svg></button>
+              <span class="ed-sep" aria-hidden="true"></span>
+              <button type="button" data-cmd="undo" aria-label="Undo"><svg class="ico-sm" aria-hidden="true"><use href="#i-undo-2"/></svg></button>
+              <button type="button" data-cmd="redo" aria-label="Redo"><svg class="ico-sm" aria-hidden="true"><use href="#i-redo-2"/></svg></button>
+            </div>
+            <div class="ed-link" hidden><input type="url" class="form-control form-control-sm" aria-label="Link address"><button type="button" class="btn btn-accent btn-sm ed-link-ok">Add link</button><button type="button" class="btn btn-outline-neutral btn-sm ed-link-cancel">Cancel</button></div>
+            <!-- [html-validate-disable-next prefer-native-element: formatted text needs an editable region, not a textarea] -->
+            <div class="ed-area" id="edArea" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="edLabel" data-placeholder="Write about this product…"><h3>Linen cushion cover</h3><p>Stonewashed <b>European linen</b> that softens with every wash. Hidden zip, fits a 45 cm insert.</p><ul><li>Five colours, dyed in small batches</li><li>Machine washable at 40°C</li></ul><blockquote>“The nicest cushion I own.” — Priya, Sydney</blockquote></div>
+            <div class="ed-foot"><span class="ed-count" aria-live="polite"></span></div>
+            <input type="hidden" name="description">
+          </div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="repeater" aria-labelledby="h-repeater">
+        <div class="c-h"><div><h2 id="h-repeater">Repeating fields</h2><p>Add up to six contacts; move or remove any of them, and the fields number themselves again</p></div></div>
+        <form class="mt-3" novalidate data-validate data-done-toast="Contacts saved">
+          <div data-repeater data-repeater-min="1" data-repeater-max="6" data-repeater-name="Contact">
+            <ol class="rep-list" aria-label="Contacts"></ol>
+            <template><span class="rep-n" aria-hidden="true">__n__</span>
+              <div class="row g-2">
+                <div class="col-12 col-md-4"><label class="form-label" for="ct__n__-name">Name</label><input class="form-control" type="text" id="ct__n__-name" name="contact[__n__][name]" required autocomplete="off"><div class="invalid-feedback">Add a name</div></div>
+                <div class="col-12 col-md-5"><label class="form-label" for="ct__n__-mail">Email</label><input class="form-control" type="email" id="ct__n__-mail" name="contact[__n__][email]" required autocomplete="off"><div class="invalid-feedback">Add a valid email</div></div>
+                <div class="col-12 col-md-3"><label class="form-label" for="ct__n__-role">Role</label><select class="form-select" id="ct__n__-role" name="contact[__n__][role]"><option>Billing</option><option>Shipping</option><option>Owner</option></select></div>
+              </div>
+              <div class="rep-acts"><button type="button" class="btn btn-sm btn-neutral" data-repeater-up aria-label="Move contact __n__ up"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><button type="button" class="btn btn-sm btn-neutral" data-repeater-down aria-label="Move contact __n__ down"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-down"/></svg></button><button type="button" class="btn btn-sm btn-soft-critical" data-repeater-remove aria-label="Remove contact __n__"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></template>
+            <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-outline-neutral" data-repeater-add><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add a contact</button><button type="submit" class="btn btn-accent">Save contacts</button></div>
+          </div>
+        </form>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="signature" aria-labelledby="h-signature">
+        <div class="c-h"><div><h2 id="h-signature">Signature</h2><p>Sign with a mouse, pen or finger, or type your name instead</p></div></div>
+        <div class="sig is-empty mt-3" data-signature>
+          <div class="sig-surface"><canvas class="sig-pad" role="img" aria-label="Signature pad: draw here, or choose Type instead"></canvas><span class="sig-typed" aria-hidden="true"></span><span class="sig-hint" aria-hidden="true">Sign above the line</span></div>
+          <div class="sig-type"><label class="form-label" for="sigName">Your full name</label><input class="form-control" type="text" id="sigName" autocomplete="name"></div>
+          <input type="hidden" name="signature">
+          <div class="sig-tools"><button type="button" class="btn btn-sm btn-neutral" data-sig="undo"><svg class="ico-sm" aria-hidden="true"><use href="#i-undo-2"/></svg>Undo</button><button type="button" class="btn btn-sm btn-neutral" data-sig="clear"><svg class="ico-sm" aria-hidden="true"><use href="#i-eraser"/></svg>Clear</button><button type="button" class="btn btn-sm btn-outline-neutral" data-sig="type" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-keyboard"/></svg>Type instead</button><span class="sig-state ms-auto small" id="sigState" aria-live="polite">Not signed yet</span></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="cropper" aria-labelledby="h-cropper">
+        <div class="c-h"><div><h2 id="h-cropper">Image cropper</h2><p>Frame a picture for a product card or a profile: drag the frame or its corners, or use the arrow keys (Alt changes the size); pick a shape and see the result as you go</p></div></div>
+        <div class="row g-4 mt-1">
+          <div class="col-12 col-lg-8">
+            <div class="crop" id="faCrop" data-cropper data-crop-ratio="1" data-crop-out="#faCropOut">
+              <div class="fa-crop-tools">
+                <div class="view-sw is-text" role="group" aria-label="Frame shape">
+                  <button type="button" data-crop-ratio="1" aria-pressed="true">Square</button>
+                  <button type="button" data-crop-ratio="4:3" aria-pressed="false">4:3</button>
+                  <button type="button" data-crop-ratio="16:9" aria-pressed="false">16:9</button>
+                  <button type="button" data-crop-ratio="free" aria-pressed="false">Free</button>
+                </div>
+                <button type="button" class="btn btn-light btn-sm" data-crop-reset><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Reset</button>
+                <label class="btn btn-neutral btn-sm fa-crop-pick" for="faCropFile"><svg class="ico-sm" aria-hidden="true"><use href="#i-image-up"/></svg>Choose a picture</label>
+                <input class="visually-hidden" type="file" id="faCropFile" accept="image/*">
+              </div>
+              <div class="crop-stage mt-3"><img src="img/sample-shop.svg" alt="A shop window with a lamp, a chair and plants" width="1200" height="800"></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <h3 class="side-h">Result</h3>
+            <canvas class="fa-crop-out" id="faCropOut" width="240" height="240" data-crop-size="240" role="img" aria-label="The picture as cropped"></canvas>
+            <p class="fa-crop-size" id="faCropSize" aria-live="polite"></p>
+            <button type="button" class="btn btn-accent btn-sm" id="faCropSave"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Save the crop</button>
+          </div>
+        </div>
+      </article></div>
+          <div class="col-12 rv"><article class="card" id="autosave" aria-labelledby="h-autosave">
+        <div class="c-h"><div><h2 id="h-autosave">Autosave a draft</h2><p>Start a request, then reload the page or come back later: the draft is kept in this browser until you send it or discard it</p></div></div>
+        <form class="as-demo mt-3" data-autosave="support-request" data-validate data-done-toast="Request sent. The draft is cleared." novalidate>
+          <div data-autosave-note hidden></div>
+          <div class="row g-3">
+            <div class="col-12 col-md-7"><label class="form-label" for="asSubject">Subject</label><input class="form-control" type="text" id="asSubject" name="subject" required maxlength="80" autocomplete="off"><div class="invalid-feedback">Add a subject</div></div>
+            <div class="col-12 col-md-5"><label class="form-label" for="asArea">Area</label><select class="form-select" id="asArea" name="area"><option>Orders and shipping</option><option>Billing</option><option>Products</option><option>Something else</option></select></div>
+            <div class="col-12"><fieldset><legend class="form-label">How soon</legend>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="form-check"><input class="form-check-input" type="radio" name="soon" id="asSoon1" value="Today" checked><label class="form-check-label" for="asSoon1">Today</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="soon" id="asSoon2" value="This week"><label class="form-check-label" for="asSoon2">This week</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="soon" id="asSoon3" value="No rush"><label class="form-check-label" for="asSoon3">No rush</label></div>
+              </div></fieldset></div>
+            <div class="col-12"><label class="form-label" for="asText">What happened</label><textarea class="form-control" id="asText" name="text" rows="4" required maxlength="2000"></textarea><div class="invalid-feedback">Say what happened</div></div>
+            <div class="col-12 col-md-6"><fieldset><legend class="form-label">Tell me by</legend>
+              <div class="form-check"><input class="form-check-input" type="checkbox" name="tell[]" id="asTell1" value="Email" checked><label class="form-check-label" for="asTell1">Email</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" name="tell[]" id="asTell2" value="Text message"><label class="form-check-label" for="asTell2">Text message</label></div></fieldset></div>
+            <div class="col-12 col-md-6" data-autosave-skip><label class="form-label" for="asCode">Order code (not kept in the draft)</label><input class="form-control" type="text" id="asCode" name="code" autocomplete="off"></div>
+          </div>
+          <div class="as-foot">
+            <p class="as-status" data-autosave-status></p>
+            <button type="reset" class="btn btn-outline-neutral">Clear the form</button>
+            <button type="submit" class="btn btn-accent">Send request</button>
+          </div>
+        </form>
+      </article></div>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t" data-i18n="foot.text">© 2026 Big Integer. Free and open source under the MIT licence. All figures are sample data.</span>
+      <nav aria-label="Footer" data-i18n-attr="aria-label:foot.label"><a href="https://documentation.bigintbd.com/ombri/" data-i18n="foot.docs">Docs</a><a href="faq.html" data-i18n="foot.help">Help</a><a href="legal.html" data-i18n="foot.terms">Terms</a><a href="legal.html#privacy" data-i18n="foot.privacy">Privacy</a><a href="https://github.com/bigintbd/ombri" data-i18n="foot.github">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-i18n-attr="aria-label:cz.tabLabel"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t" data-i18n="cz.tab">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+<script src="js/pages/forms-advanced.min.js"></script>
+</body>
+</html>

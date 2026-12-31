@@ -1,0 +1,50 @@
+<!--page {"file": "notifications.html", "title": "Notifications · Ombri", "description": "Ombri admin template: a notifications centre with filters, unread counts, grouping by day, mark as read, dismiss with undo, and per-channel delivery settings.", "current": "pg-notifications", "crumbs": [["Northwind", "index.html"], ["Pages", "profile.html"], ["Notifications", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Notifications</h1><p>Everything that happened in the store, newest first</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-outline-neutral btn-sm" id="ntAll"><svg class="ico-sm" aria-hidden="true"><use href="#i-check-check"/></svg><span class="lbl-md">Mark all read</span></button>
+        <a class="btn btn-soft-accent btn-sm" href="#ntSet"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings-2"/></svg><span class="lbl-md">Delivery settings</span></a>
+      </div>
+    </section>
+
+    <div class="nt">
+      <section class="card nt-main rv" aria-labelledby="ntH">
+        <div class="c-h nt-bar">
+          <div><h2 id="ntH">Inbox</h2><p id="ntSum" aria-live="polite"></p></div>
+          <div class="seg seg-sm nt-kinds" role="radiogroup" aria-label="Show" id="ntKinds"></div>
+        </div>
+        <div id="ntList"></div>
+        <div class="empty nt-none" id="ntNone" hidden>
+          <span class="empty-pic" data-scene="box"></span>
+          <b>You’re all caught up</b>
+          <p>Nothing here matches this filter. New notifications show up at the top.</p>
+        </div>
+      </section>
+
+      <aside class="nt-side" aria-label="Notification settings">
+        <section class="card rv" aria-labelledby="ntSet" id="ntSetCard">
+          <div class="c-h"><div><h2 id="ntSet" tabindex="-1">Delivery settings</h2><p>Where each kind of notification reaches you</p></div></div>
+          <table class="table nt-grid">
+            <caption class="visually-hidden">Channels for each kind of notification</caption>
+            <thead><tr><th scope="col">Kind</th><th scope="col">In app</th><th scope="col">Email</th><th scope="col">Push</th></tr></thead>
+            <tbody id="ntGrid"></tbody>
+          </table>
+          <div class="nt-quiet">
+            <label class="form-label" for="ntQuiet">Quiet hours</label>
+            <select class="form-select" id="ntQuiet" aria-describedby="ntQuietHelp">
+              <option value="">Off</option>
+              <option value="22-7" selected>10 PM to 7 AM</option>
+              <option value="20-8">8 PM to 8 AM</option>
+              <option value="weekend">Weekends</option>
+            </select>
+            <p class="form-text" id="ntQuietHelp">Push and email wait until quiet hours end. Payment problems always come through.</p>
+          </div>
+        </section>
+        <section class="card rv" aria-labelledby="ntDigH">
+          <div class="c-h"><div><h2 id="ntDigH">Daily summary</h2><p>One email with yesterday’s sales and stock</p></div>
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="ntDigest" checked><label class="visually-hidden" for="ntDigest">Daily summary email</label></div>
+          </div>
+          <p class="nt-dig" id="ntDigNote">Sent at 8 AM to alex@northwind.example.</p>
+        </section>
+      </aside>
+    </div>

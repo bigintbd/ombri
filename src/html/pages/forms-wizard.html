@@ -1,0 +1,221 @@
+<!--page {"file": "forms-wizard.html", "title": "Wizard · Ombri", "description": "Ombri admin template: step-by-step forms in three styles (steps across the top, vertical with icons, and tabs) that check each step and sum up before they finish.", "current": "ui-form-wizard", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Forms", "forms-elements.html"], ["Wizard", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Wizard</h1><p>Three step-by-step styles: across the top, down the side and as tabs</p></div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xxl-10 mx-auto rv"><article class="card wz-card" aria-labelledby="h-wizard">
+        <h2 class="visually-hidden" id="h-wizard">New store</h2>
+        <form action="#" novalidate data-wizard data-done-toast="Store created on this sample page only">
+          <div class="wz-head">
+            <span class="wz-bar" aria-hidden="true"></span>
+            <ol class="wz-steps" aria-label="Steps">
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>1</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Account</b><small>Who runs it</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>2</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Store</b><small>Name and address</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>3</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Plan</b><small>What it costs</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>4</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Review</b><small>Check and finish</small></span></button></li>
+            </ol>
+          </div>
+
+          <section class="wz-panel" aria-labelledby="wz1">
+            <h2 id="wz1" tabindex="-1">Your account</h2>
+            <p>You’ll sign in with this email. You can invite the rest of the team later.</p>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="wzName">Full name</label><input type="text" class="form-control" id="wzName" name="name" autocomplete="name" required aria-describedby="wzNameErr"><div class="invalid-feedback" id="wzNameErr">Enter your name.</div></div>
+              <div class="col-md-6"><label class="form-label" for="wzEmail">Work email</label><input class="form-control" type="email" id="wzEmail" name="email" autocomplete="email" required aria-describedby="wzEmailErr"><div class="invalid-feedback" id="wzEmailErr">Enter an email address like name@company.com.</div></div>
+              <div class="col-md-6">
+                <label class="form-label" for="wzPw">Password</label>
+                <div class="pw">
+                  <input class="form-control" type="password" id="wzPw" name="password" autocomplete="new-password" required minlength="8" aria-describedby="wzPwHelp wzPwErr">
+                  <button type="button" class="pw-eye" data-pw-toggle="wzPw" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+                  <div class="invalid-feedback" id="wzPwErr">Use 8 characters or more.</div>
+                </div>
+                <div class="pw-meter" data-pw-meter="wzPw" data-level="0"><span class="pw-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pw-say" id="wzPwHelp" aria-live="polite">Use 8 or more characters with letters, numbers and a symbol.</span></div>
+              </div>
+              <div class="col-md-6"><label class="form-label" for="wzRole">Your role</label><select class="form-select" id="wzRole" name="role"><option>Founder</option><option>Store manager</option><option>Developer</option><option>Agency</option></select></div>
+            </div>
+          </section>
+
+          <section class="wz-panel" aria-labelledby="wz2" hidden>
+            <h2 id="wz2" tabindex="-1">Your store</h2>
+            <p>Customers see the name; the address is where your store lives online.</p>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="wzStore">Store name</label><input type="text" class="form-control" id="wzStore" name="store" required aria-describedby="wzStoreErr"><div class="invalid-feedback" id="wzStoreErr">Give the store a name.</div></div>
+              <div class="col-md-6"><label class="form-label" for="wzSlug">Store address</label><div class="input-group has-validation"><span class="input-group-text">https://</span><input type="text" class="form-control" id="wzSlug" name="slug" required pattern="[a-z0-9\-]{3,30}" aria-describedby="wzSlugEnd wzSlugErr"><span class="input-group-text" id="wzSlugEnd">.ombri.store</span><div class="invalid-feedback" id="wzSlugErr">Use 3 to 30 lowercase letters, digits or dashes.</div></div></div>
+              <div class="col-md-6"><label class="form-label" for="wzCat">What you sell</label><select class="form-select" id="wzCat" name="category" required aria-describedby="wzCatErr"><option value="">Choose one</option><option>Homeware</option><option>Clothing</option><option>Food and drink</option><option>Beauty</option><option>Digital products</option></select><div class="invalid-feedback" id="wzCatErr">Choose what you sell.</div></div>
+              <div class="col-md-6"><label class="form-label" for="wzCur">Currency</label><select class="form-select" id="wzCur" name="currency"><option>USD, US dollar</option><option selected>GBP, British pound</option><option>EUR, Euro</option><option>AUD, Australian dollar</option></select></div>
+            </div>
+          </section>
+
+          <section class="wz-panel" aria-labelledby="wz3" hidden>
+            <h2 id="wz3" tabindex="-1">Choose a plan</h2>
+            <p>Change it any time. Every plan starts with 14 free days.</p>
+            <fieldset class="tiles wz-plans">
+              <legend class="visually-hidden">Plan</legend>
+              <div class="tile"><input class="form-check-input" type="radio" name="plan" id="wzP1" value="starter" required><label for="wzP1"><span class="tile-i tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-sprout"/></svg></span><span class="tile-t"><b>Starter</b><small>One store, 500 orders a month</small></span><span class="tile-price">$0 <small>a month</small></span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="plan" id="wzP2" value="growth" required><label for="wzP2"><span class="tile-i tone-4" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-rocket"/></svg></span><span class="tile-t"><b>Growth</b><small>Three stores and every report</small></span><span class="tile-price">$29 <small>a month</small></span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="plan" id="wzP3" value="scale" required><label for="wzP3"><span class="tile-i tone-3" data-shape="clover" aria-hidden="true"><svg class="ico-sm"><use href="#i-building-2"/></svg></span><span class="tile-t"><b>Scale</b><small>Unlimited stores, a named contact</small></span><span class="tile-price">$99 <small>a month</small></span></label></div>
+            </fieldset>
+            <div class="invalid-feedback wz-plan-err">Choose a plan to carry on.</div>
+            <fieldset class="mt-3">
+              <legend class="form-label">Pay</legend>
+              <div class="seg"><input type="radio" name="billing" id="wzB1" value="Monthly" checked><label for="wzB1">Monthly</label><input type="radio" name="billing" id="wzB2" value="Yearly"><label for="wzB2">Yearly <span class="seg-save">2 months free</span></label></div>
+            </fieldset>
+          </section>
+
+          <section class="wz-panel" aria-labelledby="wz4" hidden>
+            <h2 id="wz4" tabindex="-1">Check and finish</h2>
+            <p>Go back to any step to change it.</p>
+            <div class="wz-review">
+              <div><h3>Account</h3><dl><dt>Name</dt><dd data-review="name"></dd><dt>Email</dt><dd data-review="email"></dd><dt>Role</dt><dd data-review="role"></dd></dl></div>
+              <div><h3>Store</h3><dl><dt>Name</dt><dd data-review="store"></dd><dt>Address</dt><dd data-review="slug"></dd><dt>Sells</dt><dd data-review="category"></dd><dt>Currency</dt><dd data-review="currency"></dd></dl></div>
+              <div><h3>Plan</h3><dl><dt>Plan</dt><dd data-review="plan"></dd><dt>Pay</dt><dd data-review="billing"></dd></dl></div>
+            </div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="wzTerms" name="terms" required aria-describedby="wzTermsErr"><label class="form-check-label" for="wzTerms">I agree to the sample terms</label><div class="invalid-feedback" id="wzTermsErr">Tick this to create the store.</div></div>
+          </section>
+
+          <div class="wz-acts">
+            <span class="wz-count" aria-live="polite"></span>
+            <button type="button" class="btn btn-outline-neutral" data-wz="back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+            <button type="button" class="btn btn-accent" data-wz="next">Continue<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Create store</button>
+          </div>
+        </form>
+        <div class="wz-done" hidden>
+          <span class="auth-mark auth-mark-ok" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-party-popper"/></svg></span>
+          <h2 tabindex="-1">Your store is ready</h2>
+          <p>We’ve set up the dashboards, sample products and your first report. Nothing was sent: this is a sample page.</p>
+          <div class="d-flex flex-wrap gap-2 justify-content-center"><a class="btn btn-accent" href="index.html">Open the dashboard</a><button type="button" class="btn btn-outline-neutral" data-wz="again">Start again</button></div>
+        </div>
+      </article></div>
+
+      <!-- Vertical wizard -->
+      <div class="col-12 col-xxl-10 mx-auto rv"><article class="card wz-card" aria-labelledby="h-wz-v">
+        <div class="c-h"><div><h2 id="h-wz-v">Vertical steps with icons</h2><p>Steps down the side, for longer flows like sending an invoice</p></div></div>
+        <form class="wz-v mt-4" action="#" novalidate data-wizard data-done-toast="Invoice sent on this sample page only">
+          <div class="wz-head">
+            <span class="wz-bar" aria-hidden="true"></span>
+            <ol class="wz-steps" aria-label="Invoice steps">
+              <li><button type="button" class="wz-step"><span class="wz-dot"><svg class="ico-sm wz-ico" aria-hidden="true"><use href="#i-building-2"/></svg><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Client</b><small>Who pays</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><svg class="ico-sm wz-ico" aria-hidden="true"><use href="#i-package"/></svg><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Items</b><small>What they bought</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><svg class="ico-sm wz-ico" aria-hidden="true"><use href="#i-calendar-clock"/></svg><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Terms</b><small>When it’s due</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><svg class="ico-sm wz-ico" aria-hidden="true"><use href="#i-send"/></svg><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Send</b><small>Check and send</small></span></button></li>
+            </ol>
+          </div>
+
+          <section class="wz-panel" aria-labelledby="wv1">
+            <h3 class="wz-ph" id="wv1" tabindex="-1">Client</h3>
+            <p>The invoice goes to this contact.</p>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="wvClient">Company</label><select class="form-select" id="wvClient" name="client" required aria-describedby="wvClientErr"><option value="">Choose a client</option><option>Harbor Health</option><option>Lumen Studio</option><option>Pine &amp; Co</option></select><div class="invalid-feedback" id="wvClientErr">Choose who pays.</div></div>
+              <div class="col-md-6"><label class="form-label" for="wvMail">Send to</label><input type="email" class="form-control" id="wvMail" name="to" required autocomplete="off" aria-describedby="wvMailErr"><div class="invalid-feedback" id="wvMailErr">Enter the email that gets the invoice.</div></div>
+              <div class="col-12"><label class="form-label" for="wvPo">Their order number (optional)</label><input type="text" class="form-control" id="wvPo" name="po" autocomplete="off"></div>
+            </div>
+          </section>
+
+          <section class="wz-panel" aria-labelledby="wv2" hidden>
+            <h3 class="wz-ph" id="wv2" tabindex="-1">Items</h3>
+            <p>Add up to two lines on this sample.</p>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="wvItem1">Description</label><input type="text" class="form-control" id="wvItem1" name="item" required value="Brand photography, half day" aria-describedby="wvItem1Err"><div class="invalid-feedback" id="wvItem1Err">Describe the first line.</div></div>
+              <div class="col-4 col-md-2"><label class="form-label" for="wvQty1">Quantity</label><input type="number" class="form-control" id="wvQty1" name="qty" value="1" min="1" required></div>
+              <div class="col-8 col-md-4"><label class="form-label" for="wvPrice1">Price</label><div class="input-group"><span class="input-group-text">$</span><input type="text" class="form-control" id="wvPrice1" name="price" data-mask="money" value="850" required></div></div>
+              <div class="col-md-6"><label class="form-label" for="wvItem2">Description</label><input type="text" class="form-control" id="wvItem2" name="item2" value="Retouching, 20 images"></div>
+              <div class="col-4 col-md-2"><label class="form-label" for="wvQty2">Quantity</label><input type="number" class="form-control" id="wvQty2" value="20" min="0"></div>
+              <div class="col-8 col-md-4"><label class="form-label" for="wvPrice2">Price</label><div class="input-group"><span class="input-group-text">$</span><input type="text" class="form-control" id="wvPrice2" data-mask="money" value="12"></div></div>
+            </div>
+          </section>
+
+          <section class="wz-panel" aria-labelledby="wv3" hidden>
+            <h3 class="wz-ph" id="wv3" tabindex="-1">Terms</h3>
+            <p>When the client should pay, and anything they should know.</p>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="wvIssued">Issued on</label><input type="date" class="form-control" id="wvIssued" name="issued" value="2026-12-23" required></div>
+              <div class="col-md-6"><label class="form-label" for="wvDue">Due</label><select class="form-select" id="wvDue" name="due"><option>On receipt</option><option>In 14 days</option><option selected>In 30 days</option></select></div>
+              <div class="col-12"><label class="form-label" for="wvNote">Note on the invoice</label><textarea class="form-control" id="wvNote" name="note" rows="2" data-autosize data-max-rows="5">Thank you for your business.</textarea></div>
+            </div>
+          </section>
+
+          <section class="wz-panel" aria-labelledby="wv4" hidden>
+            <h3 class="wz-ph" id="wv4" tabindex="-1">Check and send</h3>
+            <p>Go back to any step to change it.</p>
+            <div class="wz-review">
+              <div><h4>Client</h4><dl><dt>Company</dt><dd data-review="client"></dd><dt>To</dt><dd data-review="to"></dd></dl></div>
+              <div><h4>First line</h4><dl><dt>Item</dt><dd data-review="item"></dd><dt>Price</dt><dd data-review="price"></dd></dl></div>
+              <div><h4>Terms</h4><dl><dt>Issued</dt><dd data-review="issued"></dd><dt>Due</dt><dd data-review="due"></dd></dl></div>
+            </div>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="wvCopy" checked><label class="form-check-label" for="wvCopy">Email me a copy</label></div>
+          </section>
+
+          <div class="wz-acts">
+            <span class="wz-count" aria-live="polite"></span>
+            <button type="button" class="btn btn-outline-neutral" data-wz="back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+            <button type="button" class="btn btn-accent" data-wz="next">Continue<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Send invoice</button>
+          </div>
+        </form>
+        <div class="wz-done" hidden>
+          <span class="auth-mark auth-mark-ok" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-mail-check"/></svg></span>
+          <h2 tabindex="-1">Invoice sent</h2>
+          <p>On a real store the client would get it by email now. Nothing was sent from this sample page.</p>
+          <button type="button" class="btn btn-outline-neutral" data-wz="again">Write another</button>
+        </div>
+      </article></div>
+
+      <!-- Tab wizard -->
+      <div class="col-12 col-xxl-10 mx-auto rv"><article class="card wz-card" aria-labelledby="h-wz-t">
+        <div class="c-h"><div><h2 id="h-wz-t">Tabs with a progress line</h2><p>A compact three-step flow for adding a product</p></div></div>
+        <form class="wz-t wz-n3 mt-4" action="#" novalidate data-wizard data-wz-fill="count" data-done-toast="Product published on this sample page only">
+          <div class="wz-head">
+            <span class="wz-bar" aria-hidden="true"></span>
+            <ol class="wz-steps" aria-label="Product steps">
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>1</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Details</b><small>Name and type</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>2</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Price</b><small>And stock</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>3</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Publish</b><small>Where it shows</small></span></button></li>
+            </ol>
+          </div>
+
+          <section class="wz-panel" aria-labelledby="wt1">
+            <h3 class="wz-ph" id="wt1" tabindex="-1">Details</h3>
+            <p>What customers see first.</p>
+            <div class="row g-3">
+              <div class="col-md-8"><label class="form-label" for="wtTitle">Title</label><input type="text" class="form-control" id="wtTitle" name="title" required aria-describedby="wtTitleErr"><div class="invalid-feedback" id="wtTitleErr">Give the product a name.</div></div>
+              <div class="col-md-4"><label class="form-label" for="wtType">Type</label><select class="form-select" id="wtType" name="type"><option>Lighting</option><option>Textiles</option><option>Furniture</option></select></div>
+            </div>
+          </section>
+
+          <section class="wz-panel" aria-labelledby="wt2" hidden>
+            <h3 class="wz-ph" id="wt2" tabindex="-1">Price and stock</h3>
+            <p>You can change these later from the product page.</p>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="wtPrice">Price</label><div class="input-group has-validation"><span class="input-group-text">$</span><input type="text" class="form-control" id="wtPrice" name="price" data-mask="money" required aria-describedby="wtPriceErr"><div class="invalid-feedback" id="wtPriceErr">Enter a price, like 49.00.</div></div></div>
+              <div class="col-md-6"><label class="form-label" for="wtStock">In stock</label><div class="stepper" data-stepper><button type="button" aria-label="One fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button><input type="number" id="wtStock" name="stock" value="10" min="0" max="999" inputmode="numeric"><button type="button" aria-label="One more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+            </div>
+          </section>
+
+          <section class="wz-panel" aria-labelledby="wt3" hidden>
+            <h3 class="wz-ph" id="wt3" tabindex="-1">Publish</h3>
+            <p>Choose where the product shows up.</p>
+            <fieldset class="tiles">
+              <legend class="visually-hidden">Visibility</legend>
+              <div class="tile"><input class="form-check-input" type="radio" name="vis" id="wtV1" value="Online store" checked><label for="wtV1"><span class="tile-t"><b>Online store</b><small>Visible to everyone</small></span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="vis" id="wtV2" value="Hidden"><label for="wtV2"><span class="tile-t"><b>Hidden</b><small>Only with a direct link</small></span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="vis" id="wtV3" value="Draft"><label for="wtV3"><span class="tile-t"><b>Draft</b><small>Only your team sees it</small></span></label></div>
+            </fieldset>
+          </section>
+
+          <div class="wz-acts">
+            <span class="wz-count" aria-live="polite"></span>
+            <button type="button" class="btn btn-outline-neutral" data-wz="back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+            <button type="button" class="btn btn-accent" data-wz="next">Next<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-rocket"/></svg>Publish</button>
+          </div>
+        </form>
+        <div class="wz-done" hidden>
+          <span class="auth-mark auth-mark-ok" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-rocket"/></svg></span>
+          <h2 tabindex="-1">Product published</h2>
+          <p>On a real store it would be live now. Nothing changed: this is a sample page.</p>
+          <button type="button" class="btn btn-outline-neutral" data-wz="again">Add another</button>
+        </div>
+      </article></div>
+    </div>

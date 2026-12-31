@@ -1,0 +1,305 @@
+// Ticket page: the two columns, the conversation, the composer, the properties grid, the customer's order,
+// the suggested answers and the rating.
+@use "../abstracts" as *;
+
+.tv-main,
+.tv-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.tv-main > *,
+.tv-side > * {
+  flex: none;
+}
+
+.tv-main > :last-child,
+.tv-side > :last-child {
+  flex: 1 1 auto;
+}
+
+// ---------- Conversation ----------
+.tv-thread {
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 20px;
+}
+
+.tv-msg {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.tv-b {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.tv-msg.is-reply .tv-b {
+  border-color: transparent;
+  background: var(--s1);
+}
+
+.tv-msg.is-note .tv-b {
+  border-color: color-mix(in oklch, var(--warn) 35%, transparent);
+  background: color-mix(in oklch, var(--warn) 9%, var(--surface));
+}
+
+.tv-h {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 4px;
+  font-size: calc(13px * var(--ts));
+}
+
+.tv-h time {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tv-b p {
+  margin: 0;
+  font-size: calc(14px * var(--ts));
+  white-space: pre-line;
+}
+
+.tv-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--warn);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.tv-lock svg,
+.tv-att svg,
+.tv-event svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tv-att {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+}
+
+.tv-event {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline-start: 44px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tv-event small {
+  margin-inline-start: auto;
+  font-size: inherit;
+}
+
+// ---------- Composer ----------
+.tv-compose {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.tv-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tv-to {
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tv-compose textarea.form-control[data-autosize] {
+  min-height: 0;
+}
+
+.tv-compose.is-note textarea.form-control {
+  background: color-mix(in oklch, var(--warn) 7%, var(--surface));
+}
+
+.tv-compose-f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tv-tools,
+.tv-send {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tv-send .form-select {
+  width: auto;
+}
+
+.tv-file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+}
+
+.tv-file svg {
+  width: 14px;
+  height: 14px;
+}
+
+// ---------- Properties and customer ----------
+.tv-props {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tv-props .form-label {
+  margin-bottom: 4px;
+  font-size: calc(12px * var(--ts));
+}
+
+.tv-cust {
+  margin-top: 12px;
+}
+
+.tv-figs {
+  margin: 12px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tv-order {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tv-order:hover {
+  border-color: transparent;
+  box-shadow: var(--card-ring);
+}
+
+.tv-order-i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--s1);
+  color: var(--pri);
+}
+
+.tv-order b,
+.tv-order small {
+  display: block;
+}
+
+.tv-order small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tv-order-s {
+  display: flex;
+  grid-column: 2;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tv-other li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: calc(13px * var(--ts));
+}
+
+.tv-other li:last-child {
+  border-bottom: 0;
+}
+
+.tv-none {
+  color: var(--muted);
+}
+
+// ---------- Suggested answers ----------
+.tv-ans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tv-ans li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+
+.tv-ans b {
+  font-size: calc(14px * var(--ts));
+}
+
+.tv-ans p {
+  flex: 1;
+  margin: 4px 0 10px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- Rating ----------
+.tv-rate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 8px;
+}
+
+.tv-rate b {
+  font-variant-numeric: tabular-nums;
+}
+
+.tv-said {
+  margin: 0;
+  color: var(--ink-2);
+  font-style: italic;
+}

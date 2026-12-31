@@ -1,0 +1,171 @@
+// Colour panel (Ombri.colorPicker): Ombri's own in place of the system's colour window.
+@use "../abstracts" as *;
+
+.cpk-pop {
+  --cpk-hue: hsl(0 100% 50%);
+  --cpk-now: #000;
+
+  position: fixed;
+  z-index: 1090;
+  display: grid;
+  gap: 12px;
+  width: 264px;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 40px -12px shadow(0.28);
+  opacity: 0;
+}
+
+.cpk-pop.show {
+  opacity: 1;
+  animation: pop 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+// saturation across, brightness down, over the chosen hue
+.cpk-area {
+  position: relative;
+  height: 150px;
+  border-radius: var(--r-row);
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--cpk-hue));
+  touch-action: none;
+  cursor: crosshair;
+}
+
+[dir="rtl"] .cpk-area {
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to left, #fff, var(--cpk-hue));
+}
+
+.cpk-knob {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px rgb(0 0 0 / 0.3),
+    0 2px 6px rgb(0 0 0 / 0.3);
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+.cpk-area .cpk-knob {
+  inset-inline-start: var(--cpk-x);
+  top: var(--cpk-y);
+  background: var(--cpk-now);
+}
+
+[dir="rtl"] .cpk-knob {
+  translate: 50% -50%;
+}
+
+.cpk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cpk-now {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cpk-now);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
+.cpk-hue {
+  position: relative;
+  flex: 1;
+  height: 12px;
+  border-radius: 99px;
+  background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+  touch-action: none;
+  cursor: pointer;
+}
+
+[dir="rtl"] .cpk-hue {
+  background: linear-gradient(to left, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.cpk-hue .cpk-knob {
+  inset-inline-start: var(--cpk-h);
+  top: 50%;
+  background: var(--cpk-hue);
+}
+
+.cpk-area:focus-visible,
+.cpk-hue:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 3px;
+}
+
+.cpk-drop {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.cpk-drop:hover {
+  background: var(--s1);
+}
+
+.cpk-hexrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.cpk-hex {
+  flex: 1;
+  font-family: var(--mono);
+  text-transform: lowercase;
+}
+
+[dir="rtl"] .cpk-hex {
+  direction: ltr;
+  text-align: end;
+}
+
+.cpk-sws {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.cpk-sw {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
+.cpk-sw:hover {
+  scale: 1.1;
+}
+
+.cpk-sw[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+
+.cpk-sw:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpk-pop.show {
+    animation: none;
+  }
+}

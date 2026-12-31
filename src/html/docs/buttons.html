@@ -1,0 +1,109 @@
+<!--page {"file": "buttons.html", "title": "Buttons, badges, chips · Ombri docs", "description": "Ombri's buttons in every role and size, with icons, states, groups and toggles; badges, status dots, counts and chips.", "current": "doc-buttons"} -->
+        <p class="doc-kicker">Components</p>
+        <h1>Buttons, badges, chips</h1>
+        <p class="doc-lead">Bootstrap's <code>.btn</code> and <code>.badge</code> markup, in Ombri's pressable pill shape. Use the role names, or Bootstrap's own: both work.</p>
+
+        <h2 id="buttons">Buttons</h2>
+        <p>A solid button for the main action, outline or soft for the actions beside it.</p>
+        <!-- @example {"title": "Solid, outline and soft"} -->
+        <button type="button" class="btn btn-accent">Accent</button>
+        <button type="button" class="btn btn-neutral">Neutral</button>
+        <button type="button" class="btn btn-positive">Positive</button>
+        <button type="button" class="btn btn-critical">Critical</button>
+        <button type="button" class="btn btn-ink">Ink</button>
+        <button type="button" class="btn btn-outline-accent">Outline</button>
+        <button type="button" class="btn btn-outline-neutral">Outline neutral</button>
+        <button type="button" class="btn btn-soft-accent">Soft</button>
+        <button type="button" class="btn btn-soft-caution">Soft caution</button>
+        <button type="button" class="btn btn-link">Link</button>
+        <!-- /@example -->
+        <!-- @example {"title": "Sizes"} -->
+        <button type="button" class="btn btn-accent btn-lg">Large</button>
+        <button type="button" class="btn btn-accent">Default</button>
+        <button type="button" class="btn btn-accent btn-sm">Small</button>
+        <!-- /@example -->
+
+        <h3 id="icons">With icons</h3>
+        <p>Put an <a href="avatars.html#icons">icon</a> before or after the label. A button with only an icon takes <code>.btn-icon</code> and a name in <code>aria-label</code>.</p>
+        <!-- @example {"title": "Icons in buttons"} -->
+        <button type="button" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New product</button>
+        <button type="button" class="btn btn-outline-neutral">Continue<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+        <button type="button" class="btn btn-outline-neutral btn-icon" aria-label="Edit"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+        <button type="button" class="btn btn-soft-critical btn-icon rounded-circle" aria-label="Delete"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+        <!-- /@example -->
+
+        <h3 id="states">States</h3>
+        <p>Disable a button with <code>disabled</code>. While an action runs, keep the label and add a spinner; Bootstrap's <code>data-bs-toggle="button"</code> makes a button that stays pressed.</p>
+        <!-- @example {"title": "Disabled, busy and pressed"} -->
+        <button type="button" class="btn btn-accent" disabled>Disabled</button>
+        <button type="button" class="btn btn-outline-neutral" disabled><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Uploading…</button>
+        <button type="button" class="btn btn-soft-accent" data-bs-toggle="button" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-star"/></svg>Follow</button>
+        <a class="btn btn-outline-accent" href="forms.html">A link drawn as a button</a>
+        <!-- /@example -->
+
+        <h3 id="groups">Groups and toggles</h3>
+        <!-- @example {"title": "A group, and radios as buttons"} -->
+        <div class="btn-group" role="group" aria-label="Range"><button type="button" class="btn btn-outline-neutral">Day</button><button type="button" class="btn btn-outline-neutral active" aria-pressed="true">Week</button><button type="button" class="btn btn-outline-neutral">Month</button></div>
+        <div class="btn-group" role="radiogroup" aria-label="Text alignment">
+          <input type="radio" class="btn-check" name="dxAlign" id="dxAlignL" checked><label class="btn btn-neutral" for="dxAlignL">Left</label>
+          <input type="radio" class="btn-check" name="dxAlign" id="dxAlignC"><label class="btn btn-neutral" for="dxAlignC">Centre</label>
+          <input type="radio" class="btn-check" name="dxAlign" id="dxAlignR"><label class="btn btn-neutral" for="dxAlignR">Right</label>
+        </div>
+        <!-- /@example -->
+        <!-- @example {"title": "A menu button and a split button"} -->
+        <div class="dropdown">
+          <button class="btn btn-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+          <ul class="dropdown-menu"><li><button class="dropdown-item" type="button">Duplicate</button></li><li><button class="dropdown-item" type="button">Archive</button></li></ul>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-accent">Publish</button>
+          <button type="button" class="btn btn-accent dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden">More ways to publish</span></button>
+          <ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" type="button">Schedule</button></li><li><button class="dropdown-item" type="button">Save as draft</button></li></ul>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="badges">Badges</h2>
+        <p>Solid with <code>.text-bg-*</code>, soft with <code>.badge-soft-*</code>, outline with <code>.badge-outline-*</code>.</p>
+        <!-- @example {"title": "Solid, soft and outline"} -->
+        <span class="badge text-bg-accent">Accent</span>
+        <span class="badge text-bg-positive">Positive</span>
+        <span class="badge text-bg-critical">Critical</span>
+        <span class="badge badge-soft-positive">Paid</span>
+        <span class="badge badge-soft-caution">Pending</span>
+        <span class="badge badge-soft-neutral">Archived</span>
+        <span class="badge badge-outline-accent">Beta</span>
+        <span class="badge badge-outline-critical">Overdue</span>
+        <span class="badge text-bg-note rounded-pill">12</span>
+        <!-- /@example -->
+
+        <h3 id="dots">Status dots</h3>
+        <p><code>.badge-dot</code> with a <code>.dot-*</code> colour puts a dot before its text; <code>.is-live</code> makes it pulse.</p>
+        <!-- @example {"title": "Status dots"} -->
+        <span class="badge-dot dot-positive is-live">Online, taking orders</span>
+        <span class="badge-dot dot-caution">Low stock on 4 items</span>
+        <span class="badge-dot dot-critical">Payments paused</span>
+        <span class="badge badge-soft-positive"><span class="badge-dot dot-positive">Active</span></span>
+        <!-- /@example -->
+
+        <h3 id="counts">Counts on corners</h3>
+        <p>Wrap a button or avatar in <code>.has-count</code> and add a <code>.count-pin</code>. Say the count in the button's name too, since the pin is hidden from screen readers.</p>
+        <!-- @example {"title": "Count pins"} -->
+        <button type="button" class="btn btn-light btn-icon has-count" aria-label="Notifications, 3 new"><svg class="ico-sm" aria-hidden="true"><use href="#i-bell"/></svg><span class="count-pin" aria-hidden="true">3</span></button>
+        <button type="button" class="btn btn-light btn-icon has-count" aria-label="Cart, 99 or more items"><svg class="ico-sm" aria-hidden="true"><use href="#i-shopping-cart"/></svg><span class="count-pin" aria-hidden="true">99+</span></button>
+        <span class="has-count"><span class="av tone-4 is-round" aria-hidden="true">AM</span><span class="count-pin is-dot" aria-hidden="true"></span><span class="visually-hidden">Alex Morgan, has news</span></span>
+        <!-- /@example -->
+
+        <h2 id="chips">Chips</h2>
+        <p>A <code>.chip-pick</code> is a checkbox drawn as a filter chip. A <code>.chip-x</code> is a tag with a remove button: removing it says so and moves focus to the next chip.</p>
+        <!-- @example {"title": "Filter chips and removable tags"} -->
+        <div class="chips" role="group" aria-label="Product filters">
+          <span class="chip-pick"><input type="checkbox" id="dxChA" checked><label for="dxChA"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>In stock</label></span>
+          <span class="chip-pick"><input type="checkbox" id="dxChB"><label for="dxChB"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>On sale</label></span>
+          <span class="chip-pick"><input type="checkbox" id="dxChC"><label for="dxChC"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Free delivery</label></span>
+        </div>
+        <div class="chips" aria-live="polite">
+          <span class="chip-x">Lighting<button type="button" aria-label="Remove Lighting"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+          <span class="chip-x">Under $50<button type="button" aria-label="Remove Under $50"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+          <span class="chip-x"><span class="av tone-1 is-round" aria-hidden="true">MR</span>Mia Reyes<button type="button" aria-label="Remove Mia Reyes"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+        </div>
+        <!-- /@example -->

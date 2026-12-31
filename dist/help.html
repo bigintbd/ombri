@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Help centre · Northwind Trade · Ombri</title>
+<meta name="description" content="Ombri template: a public help centre with live search over the articles, matches marked, topics with their article counts, popular articles, an article reader with a was-this-helpful vote, questions and ways to contact the team.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/help.min.css">
+</head>
+<body class="blank" data-content-lang="en">
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="fr">
+  <header class="fr-nav">
+  <div class="fr-wrap fr-nav-in">
+    <a class="auth-brand fr-brand" href="landing.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Northwind <span>Trade</span></b></a>
+    <div class="fr-tools">
+      <button type="button" class="ib" data-theme-toggle aria-label="Switch to dark mode" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+    </div>
+    <button class="ib fr-menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#frMenu" aria-controls="frMenu" aria-expanded="false" aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="collapse fr-menu" id="frMenu">
+      <nav class="fr-links" aria-label="Site">
+        <a href="landing.html#features">Features</a>
+        <a href="landing.html#pricing">Pricing</a>
+        <a href="landing.html#stories">Customers</a>
+        <a href="help.html">Help centre</a>
+      </nav>
+      <div class="fr-acts">
+        <a class="btn btn-sm btn-outline-neutral" href="auth-sign-in.html">Sign in</a>
+        <a class="btn btn-sm btn-accent" href="checkout.html">Start free trial</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="fr-hero hc-hero" aria-labelledby="hcH">
+      <div class="fr-wrap">
+        <p class="fr-eyebrow">Help centre</p>
+        <h1 id="hcH">How can we help?</h1>
+        <form class="hc-search" role="search" id="hcForm">
+          <label class="visually-hidden" for="hcQ">Search the help centre</label>
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="form-control form-control-lg" type="search" id="hcQ" placeholder="Search help articles" autocomplete="off" aria-describedby="hcKey" aria-controls="hcResults">
+          <kbd aria-hidden="true">/</kbd><span class="visually-hidden" id="hcKey">Press the slash key to come back to search.</span>
+          <button type="submit" class="visually-hidden">Search</button>
+        </form>
+        <p class="hc-try" id="hcTry">Popular: <button type="button" data-q="delivery">delivery</button> <button type="button" data-q="invoice">invoice</button> <button type="button" data-q="return">return</button> <button type="button" data-q="team">team</button></p>
+        <div class="hc-results" id="hcResults" hidden>
+          <p class="hc-count" id="hcCount" aria-live="polite"></p>
+          <ul class="list-unstyled hc-list" id="hcList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec hc-topics-sec" aria-labelledby="hcTopicsH">
+      <div class="fr-wrap">
+        <header class="fr-sec-h fr-sec-h-start"><h2 id="hcTopicsH">Browse by topic</h2></header>
+        <ul class="list-unstyled hc-topics" id="hcTopics"></ul>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec-alt" aria-labelledby="hcPopH">
+      <div class="fr-wrap hc-two">
+        <div>
+          <header class="fr-sec-h fr-sec-h-start"><h2 id="hcPopH" tabindex="-1">Popular articles</h2><p id="hcPopP">What other trade customers read this week</p></header>
+          <ol class="list-unstyled hc-pop" id="hcPop"></ol>
+        </div>
+        <div class="card hc-read" id="hcRead" role="region" aria-labelledby="hcReadH" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <section class="fr-sec" id="contact" aria-labelledby="hcContactH">
+      <div class="fr-wrap">
+        <header class="fr-sec-h"><h2 id="hcContactH">Still need help?</h2><p>Our team is in Leeds, Monday to Friday, 8 am to 6 pm UK time.</p></header>
+        <ul class="list-unstyled hc-ways">
+          <li class="hc-way"><span class="hc-way-i tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-message-circle"/></svg></span><h3>Chat with us</h3><p>Replies in about 4 minutes during opening hours.</p><button type="button" class="btn btn-accent btn-sm" id="hcChat">Start a chat</button></li>
+          <li class="hc-way"><span class="hc-way-i tone-2" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-mail"/></svg></span><h3>Email</h3><p>We answer every email within one working day.</p><a class="btn btn-outline-neutral btn-sm" href="mailto:trade@northwind.example">trade@northwind.example</a></li>
+          <li class="hc-way"><span class="hc-way-i tone-3" data-shape="clover" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span><h3>Call</h3><p>For orders that need an answer today.</p><a class="btn btn-outline-neutral btn-sm" href="tel:+441130000000">0113&nbsp;000&nbsp;0000</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fr-foot">
+  <div class="fr-wrap">
+    <div class="fr-foot-top">
+      <div class="fr-foot-brand">
+        <a class="auth-brand fr-brand" href="landing.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Northwind <span>Trade</span></b></a>
+        <p>Wholesale homeware for independent shops, cafés and hotels, shipped from Leeds and Rotterdam.</p>
+      </div>
+      <nav class="fr-foot-col" aria-labelledby="frF1"><h2 id="frF1">Product</h2><a href="landing.html#features">Features</a><a href="landing.html#pricing">Pricing</a><a href="checkout.html">Start a trial</a><a href="index.html">Admin demo</a></nav>
+      <nav class="fr-foot-col" aria-labelledby="frF2"><h2 id="frF2">Help</h2><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a><a href="faq.html#status">Service status</a></nav>
+      <nav class="fr-foot-col" aria-labelledby="frF3"><h2 id="frF3">Company</h2><a href="landing.html#stories">Customers</a><a href="legal.html">Terms</a><a href="legal.html#privacy">Privacy</a></nav>
+    </div>
+    <p class="fr-foot-end">© 2026 Big Integer. Ombri is free and open source under the MIT licence. Northwind and every figure here are sample data.</p>
+  </div>
+</footer>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+<script src="js/ombri-bs.min.js"></script>
+<script src="js/pages/help.min.js"></script>
+</body>
+</html>

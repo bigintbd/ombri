@@ -1,0 +1,61 @@
+{
+  "extends": [
+    "stylelint-config-standard-scss"
+  ],
+  "rules": {
+    "declaration-no-important": [
+      true,
+      {
+        "severity": "error"
+      }
+    ],
+    "color-no-hex": null,
+    "selector-class-pattern": null,
+    "selector-id-pattern": null,
+    "custom-property-pattern": null,
+    "keyframes-name-pattern": null,
+    "scss/dollar-variable-pattern": null,
+    "no-descending-specificity": null,
+    "selector-no-qualifying-type": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "number-max-precision": 5,
+    "alpha-value-notation": null,
+    "color-function-notation": null,
+    "color-function-alias-notation": null,
+    "hue-degree-notation": null,
+    "media-feature-range-notation": null,
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreKeywords": [
+          "currentColor"
+        ]
+      }
+    ],
+    "property-no-vendor-prefix": [
+      true,
+      {
+        "ignoreProperties": [
+          "mask",
+          "mask-image",
+          "backdrop-filter",
+          "appearance"
+        ]
+      }
+    ],
+    "scss/no-global-function-names": null,
+    "lightness-notation": null,
+    "shorthand-property-no-redundant-values": null
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/scss/vendor/*.scss"
+      ],
+      "rules": {
+        "scss/load-partial-extension": null,
+        "no-invalid-position-at-import-rule": null
+      }
+    }
+  ]
+}

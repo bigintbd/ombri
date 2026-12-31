@@ -1,0 +1,456 @@
+/* ---------- Activity feed: an icon on the line, then the entry ---------- */
+.tlf {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tlf > li:not(.tlf-day) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 18px;
+}
+
+.tlf > li:not(.tlf-day)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 17px;
+  top: 38px;
+  bottom: 2px;
+  width: 2px;
+  background: var(--line);
+}
+
+.tlf-day h3 {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tlf-ic {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.tlf-b p {
+  margin: 0;
+  font-size: calc(14px * var(--ts));
+}
+
+.tlf-b time {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+}
+
+.tlf-chips {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.tlf-b .tlf-diff {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: var(--r-tag);
+  background: color-mix(in oklch, var(--ink) 5%, transparent);
+  font-family: var(--mono);
+  font-size: calc(13px * var(--ts));
+}
+
+.tlf-diff del {
+  color: var(--muted);
+}
+
+.tlf-diff ins {
+  color: var(--ok);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.tlf-q {
+  margin: 6px 0 0;
+  padding: 6px 12px;
+  border-inline-start: 3px solid var(--line);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-style: italic;
+}
+
+.tlf-file {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-row);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.tlf-file small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tlf-none {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+/* ---------- Order tracking: done, now and next steps ---------- */
+.tlk {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tlk > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 20px;
+}
+
+.tlk > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 15px;
+  top: 34px;
+  bottom: 2px;
+  width: 2px;
+  background: var(--line);
+}
+
+.tlk > li.is-done:not(:last-child)::before {
+  background: var(--pri);
+}
+
+.tlk-d {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--line);
+  color: var(--muted);
+}
+
+.is-done .tlk-d {
+  background: var(--pri);
+  box-shadow: none;
+  color: var(--on-pri);
+}
+
+.is-now .tlk-d {
+  background: var(--pri-c);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--pri) 18%, transparent);
+  color: var(--on-pri-c);
+}
+
+.tlk b {
+  display: block;
+  font-weight: 600;
+}
+
+.tlk li:not(.is-done, .is-now) b {
+  color: var(--muted);
+}
+
+.tlk small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tlk-bar,
+.tlr-bar {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 99px;
+  background: color-mix(in oklch, var(--ink) 8%, transparent);
+  overflow: hidden;
+}
+
+.tlk-bar span,
+.tlr-bar span {
+  display: block;
+  width: var(--p);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pri);
+}
+
+.tlk-foot {
+  margin-top: 4px;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.tlk-code small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+/* ---------- Roadmap: milestones across, scrolling sideways on small screens ---------- */
+.tlr-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tlr-k {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tlr-k::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.tlr-k.is-done::before {
+  background: var(--pri);
+  box-shadow: none;
+}
+
+.tlr-k.is-now::before {
+  background: var(--pri-c);
+  box-shadow: inset 0 0 0 2px var(--pri);
+}
+
+.tlr-scroll {
+  margin-top: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.tlr-scroll:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 4px;
+  border-radius: var(--r-row);
+}
+
+.tlr {
+  min-width: 760px;
+  margin: 0;
+  padding: 0 0 8px;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.tlr > li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding-inline-end: 16px;
+}
+
+.tlr > li::before {
+  content: "";
+  position: absolute;
+  top: 31px;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--line);
+}
+
+.tlr > li.is-done::before {
+  background: var(--pri);
+}
+
+.tlr > li.is-now::before {
+  background: linear-gradient(to right, var(--pri) 50%, var(--line) 50%);
+}
+
+[dir=rtl] .tlr > li.is-now::before {
+  background: linear-gradient(to left, var(--pri) 50%, var(--line) 50%);
+}
+
+.tlr-when {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.tlr-d {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin: 6px 0 8px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.is-done .tlr-d {
+  background: var(--pri);
+  box-shadow: none;
+}
+
+.is-now .tlr-d {
+  background: var(--pri-c);
+  box-shadow: inset 0 0 0 3px var(--pri), 0 0 0 5px color-mix(in oklch, var(--pri) 16%, transparent);
+}
+
+.tlr b {
+  font-weight: 600;
+}
+
+.tlr small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+/* ---------- Story: one column on phones, both sides of the line on wide screens ---------- */
+.tls {
+  position: relative;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+
+.tls::before {
+  content: "";
+  position: absolute;
+  inset-block: 8px;
+  inset-inline-start: 27px;
+  width: 2px;
+  background: var(--line);
+}
+
+.tls > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.tls-y {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  padding: 2px 8px;
+  border-radius: var(--r-tag);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--line);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.is-now .tls-y {
+  background: var(--pri);
+  box-shadow: none;
+  color: var(--on-pri);
+}
+
+.tls-c {
+  padding: 12px 14px;
+  border-radius: var(--r-card);
+  background: color-mix(in oklch, var(--ink) 4%, transparent);
+}
+
+.tls-c p {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+}
+
+@media (min-width: 768px) {
+  .tls::before {
+    inset-inline-start: calc(50% - 1px);
+  }
+  .tls > li {
+    grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  }
+  .tls-y {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .tls > li:nth-child(odd) .tls-c {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: end;
+  }
+  .tls > li:nth-child(even) .tls-c {
+    grid-column: 3;
+  }
+}
+/* ---------- Release notes ---------- */
+.tln {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tln > li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.tln > li:first-child {
+  border-top: 0;
+}
+
+.tln-v b {
+  display: block;
+  font-family: var(--mono);
+}
+
+.tln-v small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tln > li > div > b {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.tln p {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+}

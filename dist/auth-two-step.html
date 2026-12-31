@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Two-step check · Ombri</title>
+<meta name="description" content="Enter the code from your phone to finish signing in.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/auth-two-step.min.css">
+</head>
+<body class="blank" data-content-lang="en">
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="auth">
+  <section class="auth-stage is-seed" aria-labelledby="stageTitle">
+    <a class="auth-brand" href="index.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></a>
+    <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true"></svg>
+    <div class="auth-show" aria-hidden="true">
+  <div class="ts-phone">
+    <div class="ts-notch"></div>
+    <div class="ts-app"><span class="as-logo" data-shape="flower"><svg class="ico-sm"><use href="#i-shield-check"/></svg></span><b>Authenticator</b></div>
+    <small class="ts-for">Ombri · alex@northwind</small>
+    <b class="ts-code">482 913</b>
+    <span class="ts-ring"></span>
+    <small class="ts-left">New code in 18 seconds</small>
+  </div>
+  <div class="as-card as-pill ts-trust">
+    <span class="as-ok" data-shape="cookie"><svg class="ico-sm"><use href="#i-laptop"/></svg></span>
+    <span class="as-txt"><b>Trust this browser</b><small>Skip the code here for 30 days</small></span>
+  </div>
+  <div class="as-card as-pill ts-keys">
+    <span class="as-ok" data-shape="cookie"><svg class="ico-sm"><use href="#i-key-round"/></svg></span>
+    <span class="as-txt"><b>10 backup codes</b><small>For when your phone is away</small></span>
+  </div>
+</div>
+    <div class="auth-quote">
+      <h2 id="stageTitle">One more step keeps your data yours.</h2>
+      <p>A code from your phone proves it’s really you, even if someone learns your password.</p>
+      <ul class="auth-trust">
+        <li><svg class="ico-sm" aria-hidden="true"><use href="#i-badge-check"/></svg>Free under the MIT licence</li>
+        <li><svg class="ico-sm" aria-hidden="true"><use href="#i-layers"/></svg>Bootstrap 5.3 underneath</li>
+        <li><svg class="ico-sm" aria-hidden="true"><use href="#i-palette"/></svg>Five colour schemes</li>
+      </ul>
+    </div>
+  </section>
+  <main class="auth-main" id="main" tabindex="-1">
+    <div class="auth-top">
+      <a class="auth-brand" href="index.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></a>
+      <span class="grow"></span>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" data-theme-toggle aria-label="Switch to dark mode" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+    <div class="auth-box rv">
+  <span class="auth-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-smartphone"/></svg></span>
+  <h1>Enter your code</h1>
+  <p class="auth-sub">We texted a 6-digit code to the phone ending in <b class="tn">4821</b>. In this sample, any 6 digits work.</p>
+  <form class="auth-form" novalidate data-validate data-next="index.html" data-busy="Checking…">
+    <fieldset class="otp" data-otp>
+      <legend class="form-label">6-digit code</legend>
+      <div class="otp-row">
+        <input class="form-control otp-i" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" required aria-label="Digit 1 of 6" name="d1">
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 2 of 6" name="d2">
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 3 of 6" name="d3">
+        <span class="otp-gap" aria-hidden="true"></span>
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 4 of 6" name="d4">
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 5 of 6" name="d5">
+        <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 6 of 6" name="d6">
+      </div>
+      <div class="invalid-feedback">Enter all 6 digits.</div>
+    </fieldset>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="trust" name="trust">
+      <label class="form-check-label" for="trust">Don’t ask again on this device for 30 days</label>
+    </div>
+    <button class="btn btn-accent btn-lg auth-go" type="submit"><span>Verify and continue</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+  </form>
+  <p class="auth-alt">Didn’t get it? <button type="button" class="auth-link" data-resend="30" data-resend-say="A new code is on its way">Send a new code</button></p>
+  <p class="auth-alt"><button type="button" class="auth-link" data-toast="Backup codes are a sample: connect your own provider">Use a backup code instead</button></p>
+</div>
+    <footer class="auth-foot">
+      <span>© 2026 Ombri. Sample pages; nothing you type is sent anywhere.</span>
+      <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html">Terms</a><a href="faq.html">Help</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+
+</body>
+</html>

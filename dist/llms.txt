@@ -1,0 +1,56 @@
+# Ombri
+
+> Ombri is a free, MIT-licensed admin dashboard template on Bootstrap 5.3: HTML pages, Sass and plain scripts with no third-party plugins. Bootstrap markup works unchanged; Ombri restyles it and adds its own components (data table, charts, advanced inputs, tour, cropper, autosave), switched on by data attributes or through window.Ombri.
+
+Rules the code follows: no inline styles or scripts; shared code in shared files and one page's code in that page's own file; colours from CSS tokens; markup built with Ombri.dom.html, never innerHTML. Bootstrap colour variants also answer to role names: accent (primary), neutral (secondary), positive (success), note (info), caution (warning), critical (danger), ink (dark).
+
+## Get started
+
+- [Introduction](https://documentation.bigintbd.com/ombri/index.html): How to install, build, customize and extend Ombri, the free Bootstrap 5 admin template, with every component shown live beside its code.
+- [Install and build](https://documentation.bigintbd.com/ombri/install.html): Open the built Ombri template, or install its tools, build it from source, and run its linters and checks.
+- [Layout and pages](https://documentation.bigintbd.com/ombri/pages.html): How an Ombri page is put together: the shell, the sidebar menu, front matter, shared blocks, the blank layout and adding a page of your own.
+- [Every page](https://documentation.bigintbd.com/ombri/every-page.html): Every page in the Ombri template, in the sidebar's groups, with a line on what each one shows and a link to open it.
+- [Apps](https://documentation.bigintbd.com/ombri/apps.html): Ombri's apps: the store (products, orders, customers, invoices, subscriptions), email, chat, calendar, kanban, files, gallery and activity, the team (users and roles), projects and tasks, the CRM and the support desk; the sample data modules they share, the shared parts and how to connect them to your own server.
+- [Dashboards and widgets](https://documentation.bigintbd.com/ombri/dashboards.html): Ombri's five dashboards and the parts they are built from: the page header, the bento grid, card headers, KPI tiles, stat cards, the hero card, charts that save and link, arranging the cards, and the 62 ready-made widgets.
+- [Sign-in and public pages](https://documentation.bigintbd.com/ombri/public-pages.html): Ombri's pages outside the admin shell: sign in, register, verify email, forgot and reset password, two-step code, lock screen and signed out, each in two designs; the five error pages; coming soon and maintenance; welcome steps; and the public landing, checkout and help centre pages, with the shared blocks and form helpers they use.
+- [Customize](https://documentation.bigintbd.com/ombri/customize.html): Change Ombri's scheme, seed colour, density, radius and direction, read and save settings from a script, and change tokens and Sass.
+- [Colours and helpers](https://documentation.bigintbd.com/ombri/colours.html): Ombri's colour roles and their names, the Bootstrap variants that answer to them, and the background and text helpers.
+- [Languages and right to left](https://documentation.bigintbd.com/ombri/languages.html): Ombri's interface comes in English, Spanish, French, German, Arabic and Bangla, turns right to left for Arabic, and takes new languages as one file of words.
+- [Email templates](https://documentation.bigintbd.com/ombri/emails.html): Eight HTML email templates in Ombri's look: welcome, sign-in code, password reset, team invite, order confirmation, shipping update, invoice and weekly report, with styles inlined for mail apps.
+- [Libraries you use](https://documentation.bigintbd.com/ombri/integrations.html): Keep DataTables, Tom Select, FullCalendar, Leaflet or Quill while you move to Ombri: one optional stylesheet gives them Ombri's look in every scheme.
+- [Moving from AdminLTE](https://documentation.bigintbd.com/ombri/migrate-adminlte.html): Move an AdminLTE 3 or 4 app to Ombri: the shell, the sidebar, cards, small boxes, dark mode and each plugin, with what replaces it.
+
+## Components
+
+- [Buttons, badges, chips](https://documentation.bigintbd.com/ombri/buttons.html): Ombri's buttons in every role and size, with icons, states, groups and toggles; badges, status dots, counts and chips.
+- [Avatars, icons, drawings](https://documentation.bigintbd.com/ombri/avatars.html): Ombri's avatars with illustrated people, sizes, shapes, status and groups; Lucide icons from the built-in sprite; and the scene drawings for empty and error moments.
+- [Alerts and progress](https://documentation.bigintbd.com/ombri/feedback.html): Ombri's alerts, callouts and toasts; progress bars, ring meters, spinners and skeletons; and loading and empty states.
+- [Cards and lists](https://documentation.bigintbd.com/ombri/cards.html): Ombri cards with headers, colours, pictures and actions; list groups, accordions, steps and detail lists; lists you can drag into order; tree views; sliders and carousels; the video player; and pictures that load.
+- [Tabs and navigation](https://documentation.bigintbd.com/ombri/navigation.html): Ombri's underline, pill, segmented and vertical tabs, breadcrumbs in five styles and pagination, all on Bootstrap's markup.
+- [Modals and menus](https://documentation.bigintbd.com/ombri/overlays.html): Ombri's dialogs, side sheets, menus, right-click menus, popovers and tooltips, on Bootstrap's markup and scripts.
+
+## Forms
+
+- [Form controls](https://documentation.bigintbd.com/ombri/forms.html): Ombri's text fields, selects, checks, switches, choice tiles and sliders, form layouts, and validation, password and one-time code helpers switched on by data attributes.
+- [Advanced inputs](https://documentation.bigintbd.com/ombri/inputs.html): Ombri's tag fields, searchable selects, steppers, ranges, formatted fields, file drop, click-to-edit, transfer lists, a text editor, repeating fields, a signature pad, a step-by-step form, a date-range picker and Ombri's own date, time and colour pickers.
+
+## Data
+
+- [Tables](https://documentation.bigintbd.com/ombri/tables.html): Ombri's table classes for header styles, row heights, stacked rows on phones and sticky headers, and Ombri.table: a data table with search, filters, sorting, selection, editing, totals, resizing, reordering, row drag and infinite scrolling.
+- [Charts](https://documentation.bigintbd.com/ombri/charts.html): Ombri.viz: line, area, bar, round, bloom, gauge, radar, scatter, heatmap, calendar, treemap, funnel, candlestick, box plot, range, polar area, timeline and map charts, a zooming map with pins, drawn in SVG with no library, plus stat cards.
+
+## Reference
+
+- [JavaScript API](https://documentation.bigintbd.com/ombri/javascript.html): window.Ombri: settings, the command palette, toasts, loading and empty states, safe markup helpers, enhance for new markup, charts and tables, and the events Ombri fires.
+- [Accessibility](https://documentation.bigintbd.com/ombri/accessibility.html): What Ombri builds in for keyboard, screen reader and low-vision users, how it was checked, what is still to check, and the rules to keep when you add pages.
+- [Upgrading](https://documentation.bigintbd.com/ombri/upgrading.html): What to change in your own pages when you move to a newer Ombri: renamed classes, files a page now loads, behaviour that moved into shared components, and new attributes, version by version.
+- [Changelog](https://documentation.bigintbd.com/ombri/changelog.html): What changed in each version of Ombri.
+
+## Reference
+
+- [JavaScript API types](https://preview.bigintbd.com/ombri/types/ombri.d.ts): window.Ombri, Ombri.table, Ombri.viz, Ombri.settings and the rest, as TypeScript declarations
+- [Starter page](https://preview.bigintbd.com/ombri/starter.html): the empty page to copy for a new screen
+
+## Data attributes
+
+data-arrange data-arrange-label data-arrange-reset data-arrange-toggle data-autosave data-autosave-days data-autosave-note data-autosave-skip data-autosave-status data-autosize data-avatar data-avatar-clear data-busy data-caption data-card data-check-all data-chip-own data-cmd data-color-for data-color-pick data-color-sync data-combo data-command-open data-context-item data-context-menu data-context-name data-copy data-copy-say data-copy-text data-count data-crop-out data-crop-ratio data-crop-ratios data-crop-reset data-crop-size data-cropper data-ctx data-customizer-open data-done data-done-event data-done-toast data-dropzone data-dual-range data-echo data-editor data-high data-history-back data-indeterminate data-inline-edit data-label data-labels data-level data-lightbox data-live data-low data-mask data-mask-brand data-match data-max data-max-rows data-meter data-more-label data-name data-next data-otp data-picker data-player data-prefix data-pw-meter data-pw-toggle data-range-out data-reload data-repeater data-repeater-add data-repeater-down data-repeater-max data-repeater-min data-repeater-name data-repeater-remove data-repeater-up data-required data-resend data-resend-say data-review data-sig data-signature data-signature-name data-slider data-slider-auto data-sort-grip data-sort-label data-sort-name data-sortable data-stepper data-suggest data-summary data-tab-add data-tab-name data-tab-template data-tabs-closable data-tags data-tour data-tour-start data-tour-step data-tour-text data-tour-title data-transfer data-tree data-unit data-validate data-value data-wizard data-wz data-wz-fill data-xfer

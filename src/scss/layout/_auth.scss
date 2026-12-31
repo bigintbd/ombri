@@ -1,0 +1,849 @@
+// Sign-in pages (auth-*.html): a showcase panel beside the form on desktop, the form alone below it.
+// Each page also comes in a centred design (auth-*-card.html): the same form on one card, with no showcase.
+// The lock screen keeps its own layout in pages/auth-lock.scss; the brand, sub-heading and links here are shared.
+@use "../abstracts" as *;
+
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@include up(lg) {
+  .auth {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+// ---------- Brand: the logo and the word, on every blank-layout page ----------
+.auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.auth-brand .logo-mark {
+  width: 32px;
+  height: 32px;
+}
+
+// ---------- Showcase panel: beside the form on desktop, a short brand band above it on smaller screens ----------
+// Each sign-in page brings its own showcase (partials/auth-show-*.html, placed in pages/auth-*.scss)
+// in one hero colour per scheme, .is-seed, so the sign-in pages read as one set. .is-alt (the deep spark) and
+// .is-ink stay available for a project that wants a page to stand apart.
+.auth-stage.is-alt {
+  --hero: var(--hero-alt);
+}
+
+.auth-stage.is-ink {
+  --hero: var(--hero-ink);
+}
+
+// In dark mode the panel steps back so the form leads, like every hero surface (components/_hero.scss)
+
+@include down(lg) {
+  .auth-stage {
+    position: relative;
+    margin: 8px 8px 0;
+    padding: 14px 18px 16px;
+    display: grid;
+    gap: 6px;
+    border-radius: calc(var(--r-card) + 4px);
+    background: var(--hero-fill, var(--hero));
+    color: var(--on-hero);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .auth-stage .auth-brand .logo-mark {
+    background: var(--on-hero);
+    color: var(--hero);
+  }
+
+  .auth-stage .hero-art {
+    inset-inline-end: -120px;
+    top: -150px;
+    bottom: auto;
+    width: 300px;
+    height: 300px;
+    opacity: 0.6;
+  }
+
+  .auth-stage :is(.auth-show, .auth-quote p, .auth-trust) {
+    display: none;
+  }
+
+  .auth-stage .auth-quote h2 {
+    max-width: 30ch;
+    margin: 0;
+    font-size: calc(17px * var(--ts));
+    line-height: 1.3;
+    font-variation-settings: "opsz" 18;
+  }
+
+  // the band carries the brand, so the form column's top row keeps only the theme button
+  .auth-top .auth-brand {
+    display: none;
+  }
+}
+
+@include up(lg) {
+  .auth-stage {
+    position: sticky;
+    top: 12px;
+    height: calc(100dvh - 24px);
+    margin: 12px;
+    margin-inline-end: 0;
+    padding: 28px 36px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    border-radius: calc(var(--r-card) + 8px);
+    background: var(--hero-fill, var(--hero));
+    color: var(--on-hero);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .auth-stage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(90% 70% at 100% 0%, rgba($white, 0.14), transparent 60%),
+      radial-gradient(80% 60% at 0% 100%, rgba($black, 0.2), transparent 65%);
+  }
+
+  .auth-stage .auth-brand .logo-mark {
+    background: var(--on-hero);
+    color: var(--hero);
+  }
+
+  // the hero's turning bloom outlines (drawn by layout/shell.js), larger and in the top corner
+  .auth-stage .hero-art {
+    inset-inline-end: -150px;
+    top: -170px;
+    bottom: auto;
+    width: 560px;
+    height: 560px;
+    opacity: 0.9;
+  }
+}
+
+// A loose stack of sample cards: what the product looks like, before anyone signs in
+.auth-show {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 300px;
+}
+
+.as-card {
+  position: absolute;
+  padding: 14px 16px;
+  border-radius: calc(var(--r-card) - 4px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 2px 6px #{shadow(0.14)},
+    0 24px 48px -20px #{shadow(0.5)};
+  animation: as-float 8s ease-in-out infinite;
+}
+
+@keyframes as-float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.as-row,
+.as-ring,
+.as-team,
+.as-pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.as-row {
+  justify-content: space-between;
+}
+
+.as-lab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.as-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--ter-c);
+  color: var(--on-ter-c);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.as-fig {
+  display: block;
+  margin-top: 6px;
+  font-size: calc(30px * var(--ts));
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.as-spark {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: 8px;
+}
+
+.as-line {
+  fill: none;
+  stroke: var(--pri);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.as-area {
+  fill: color-mix(in oklch, var(--pri) 16%, transparent);
+}
+
+// a ring chart drawn with a conic gradient; the figure sits in the hole
+.as-donut {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: calc(13px * var(--ts));
+}
+
+.as-donut::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--pri) 0 72%, var(--s2) 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 8px), $black calc(100% - 7px));
+}
+
+// a card's small heading, and the round mark of a sender or an app
+.as-h {
+  display: block;
+  margin-bottom: 10px;
+  font-size: calc(13px * var(--ts));
+}
+
+.as-logo {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.as-txt {
+  display: grid;
+  line-height: 1.3;
+}
+
+.as-txt b {
+  font-size: calc(13px * var(--ts));
+}
+
+.as-txt small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.as-avs {
+  display: flex;
+  flex: none;
+}
+
+.as-avs .av + .av {
+  margin-inline-start: -6px;
+}
+
+.as-live {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent);
+  animation: as-live 2s ease-out infinite;
+}
+
+@keyframes as-live {
+  to {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.as-ok {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--ok-c);
+  color: var(--ok);
+}
+
+.auth-quote h2 {
+  max-width: 20ch;
+  color: inherit;
+  margin: 0 0 12px;
+  font-size: calc(32px * var(--ts));
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 40;
+}
+
+.auth-quote p {
+  max-width: 46ch;
+  margin: 0;
+  color: color-mix(in oklch, var(--on-hero) 88%, var(--hero));
+  font-size: calc(15px * var(--ts));
+}
+
+.auth-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.auth-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// on a short desktop window the sample cards make way for the words
+@media (min-width: bp(lg)) and (max-height: 719.98px) {
+  .auth-show {
+    display: none;
+  }
+
+  .auth-quote {
+    margin-top: auto;
+  }
+}
+
+// ---------- The form column ----------
+.auth-main {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 20px;
+  padding-inline-end: calc(var(--cz-w) + 12px); // the customizer tab's gutter
+}
+
+// without the showcase, the form column takes the blank pages' corner colour
+@include down(lg) {
+  .auth-main {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .auth-main::before {
+    @include corner-tint;
+  }
+}
+
+@include up(lg) {
+  .auth-main {
+    padding: 24px 40px 24px 48px;
+    padding-inline-end: calc(var(--cz-w) + 32px);
+  }
+}
+
+.auth-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.auth-top .grow,
+.blank-bar .grow,
+.lock-bar .grow {
+  flex: 1 1 auto;
+}
+
+// the showcase carries the brand on desktop too
+@include up(lg) {
+  .auth-top .auth-brand {
+    display: none;
+  }
+}
+
+.auth-box {
+  width: min(400px, 100%);
+  margin: auto;
+  padding-block: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-box[hidden] {
+  display: none;
+}
+
+.auth-mark {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.auth-mark .ico {
+  width: 24px;
+  height: 24px;
+}
+
+.auth-mark-ok {
+  background: var(--ok-c);
+  color: var(--ok);
+}
+
+.auth-box h1 {
+  margin: 0 0 8px;
+  font-size: calc(30px * var(--ts));
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 36;
+}
+
+.auth-box h1:focus {
+  outline: 0;
+}
+
+.auth-sub {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: calc(15px * var(--ts));
+}
+
+.auth-sub b {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.auth-sso {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 12px;
+}
+
+.auth-sso .btn {
+  min-height: 44px;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sso-i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.auth-or::before,
+.auth-or::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--line);
+}
+
+.auth-form {
+  --pw-h: 44px;
+
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form .form-control {
+  min-height: 44px;
+}
+
+.auth-form .form-check {
+  margin: 0;
+}
+
+.auth-lab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.auth-go {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-alt {
+  margin: 20px 0 0;
+  color: var(--muted);
+  font-size: calc(14px * var(--ts));
+  text-align: center;
+}
+
+.auth-alt + .auth-alt {
+  margin-top: 8px;
+}
+
+:is(.auth-lab, .auth-alt, .form-check-label) a,
+.auth-link {
+  color: var(--pri);
+  font-weight: 600;
+}
+
+:is(.auth-lab, .auth-alt, .form-check-label) a:hover,
+.auth-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.auth-lab a {
+  font-size: calc(13px * var(--ts));
+}
+
+.auth-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.auth-link[aria-disabled="true"] {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.auth-alt .auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+}
+
+.auth-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.auth-foot nav {
+  display: flex;
+  gap: 16px;
+}
+
+.auth-foot a:hover {
+  color: var(--ink);
+}
+
+// ---------- A mail in an inbox: the forgot and verify showcases (partials/auth-show-forgot.html, -verify.html) ----------
+.fg-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--s1);
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+  font-weight: 600;
+}
+
+.fg-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.fg-bar small {
+  font-size: calc(11px * var(--ts));
+  margin-inline-start: 8px;
+}
+
+.fg-from {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 0;
+}
+
+.fg-when {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+}
+
+.fg-subj {
+  display: block;
+  padding: 14px 16px 10px;
+  font-size: calc(17px * var(--ts));
+  letter-spacing: -0.01em;
+}
+
+.fg-line {
+  display: block;
+  height: 8px;
+  margin: 0 16px 8px;
+  border-radius: 4px;
+  background: var(--s2);
+}
+
+.fg-line.is-short {
+  width: 55%;
+}
+
+.fg-btn {
+  display: inline-flex;
+  margin: 8px 16px 0;
+  padding: 9px 16px;
+  border-radius: var(--r-btn);
+  background: var(--pri);
+  color: var(--on-pri);
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+}
+
+.fg-donut {
+  width: 64px;
+  height: 64px;
+  font-size: calc(12px * var(--ts));
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- Verify your email: the three steps, numbered ----------
+.auth-steps {
+  margin: 0 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  counter-reset: step;
+}
+
+.auth-steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 12px;
+  counter-increment: step;
+}
+
+.auth-steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.auth-steps b {
+  font-size: calc(14px * var(--ts));
+}
+
+.auth-steps small {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- Signed out: the account to come back to, and a word for shared computers ----------
+.auth-who {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--r-ctl);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color 0.15s;
+}
+
+.auth-who:hover {
+  background: var(--s1);
+}
+
+.auth-who:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.auth-who .av {
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+
+.auth-who-t {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: grid;
+}
+
+.auth-who-t b {
+  font-size: calc(15px * var(--ts));
+}
+
+.auth-who-t small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.auth-who > .ico-sm {
+  flex: none;
+  color: var(--muted);
+}
+
+.auth-tip {
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  display: flex;
+  gap: 10px;
+  border-radius: var(--r-ctl);
+  background: var(--info-c);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+}
+
+.auth-tip .ico-sm {
+  flex: none;
+  margin-top: 2px;
+  color: var(--info);
+}
+
+// ---------- The centred design (auth-*-card.html): one card on a quiet backdrop ----------
+.auth-solo {
+  position: relative;
+  min-height: 100dvh;
+  padding: 16px clamp(16px, 4vw, 32px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(55% 45% at 0% 0%, color-mix(in srgb, var(--pri) 14%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 100% 100%, color-mix(in srgb, var(--spark) 12%, transparent), transparent 70%);
+}
+
+// the hero's turning bloom outlines, in the accent, centred behind the card
+.auth-solo .hero-art {
+  inset: 50% auto auto 50%;
+  width: min(1040px, 160vw);
+  height: min(1040px, 160vw);
+  translate: -50% -50%;
+  opacity: 0.55;
+}
+
+.auth-solo .hero-art path {
+  stroke: var(--pri);
+}
+
+// there is no showcase to carry the brand, so the top row keeps it at every size
+.auth-solo .auth-top .auth-brand {
+  display: inline-flex;
+}
+
+.auth-solo-main {
+  display: grid;
+  place-items: center;
+}
+
+.auth-solo-main:focus {
+  outline: 0;
+}
+
+.auth-card {
+  width: min(460px, 100%);
+  padding: clamp(24px, 5vw, 40px);
+  border-radius: calc(var(--r-card) + 8px);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 2px 6px #{shadow(0.06)},
+    0 32px 64px -32px #{shadow(0.4)};
+}
+
+.auth-card .auth-box {
+  width: 100%;
+  margin: 0;
+  padding-block: 0;
+}
+
+// on a card the heading reads centred, above the form
+.auth-card .auth-mark {
+  margin-inline: auto;
+}
+
+.auth-card .auth-box > :is(h1, .auth-sub) {
+  text-align: center;
+}

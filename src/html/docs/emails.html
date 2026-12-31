@@ -1,0 +1,40 @@
+<!--page {"file": "emails.html", "title": "Email templates · Ombri docs", "description": "Eight HTML email templates in Ombri's look: welcome, sign-in code, password reset, team invite, order confirmation, shipping update, invoice and weekly report, with styles inlined for mail apps.", "current": "doc-emails"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Email templates</h1>
+        <p class="doc-lead">Eight emails an admin app sends, in Ombri's look and built to survive mail apps: tables for layout, plain colours and every style copied onto its tag. Open one, or send it through any mail service.</p>
+
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The email templates</caption>
+          <thead><tr><th scope="col">Template</th><th scope="col">Sent when</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../emails/welcome.html">Welcome</a></td><td>A workspace is created; it points to the welcome steps</td></tr>
+            <tr><td><a href="../emails/verify-email.html">Sign-in code</a></td><td>Someone signs in with a code, or confirms their email</td></tr>
+            <tr><td><a href="../emails/reset-password.html">Password reset</a></td><td>Someone asks to choose a new password</td></tr>
+            <tr><td><a href="../emails/team-invite.html">Team invite</a></td><td>A person is invited to the workspace</td></tr>
+            <tr><td><a href="../emails/order-confirmation.html">Order confirmation</a></td><td>A customer pays: the items, the totals and the address</td></tr>
+            <tr><td><a href="../emails/shipping-update.html">Shipping update</a></td><td>An order ships: the steps so far and the tracking link</td></tr>
+            <tr><td><a href="../emails/invoice.html">Invoice</a></td><td>An invoice is sent: the lines, the amount due and how to pay</td></tr>
+            <tr><td><a href="../emails/weekly-report.html">Weekly report</a></td><td>Every Monday: sales, orders, best sellers and stock to watch</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="how">How they're built</h2>
+        <p>The sources are in <code>src/emails/</code>: one file per email with its title and preview line in front matter, a shared <code>_layout.html</code> (the logo, the white card, the footer) and one stylesheet, <code>email.css</code>. The build puts each email in the layout and copies every rule from the stylesheet onto the tags it matches, because many mail apps throw <code>&lt;style&gt;</code> away. The finished emails are in <code>dist/emails/</code>.</p>
+        <!-- @code {"lang": "html"} -->
+        <!--email {"title": "Order #4931 confirmed", "preheader": "Thanks, Priya. We’re packing your order now."} -->
+        <h1>Thanks for your order, Priya</h1>
+        <p>We’ve got order <b>#4931</b> and we’re packing it now.</p>
+        <p><a class="btn" href="https://example.com/orders/4931">View your order</a></p>
+        <!-- /@code -->
+        <p>The preview line is the text mail apps show beside the subject, before the email is opened.</p>
+
+        <h2 id="rules">Rules for the stylesheet</h2>
+        <ul>
+          <li>A selector is a tag, one or more classes, or a tag with classes: <code>td</code>, <code>.card</code>, <code>a.btn.ghost</code>. Anything more (a descendant, <code>:hover</code>) stops the build with a message, so no rule quietly fails to arrive.</li>
+          <li>Colours are hex. Mail apps don't read CSS variables or <code>oklch()</code>.</li>
+          <li>Rules inside <code>@media</code> stay in a <code>&lt;style&gt;</code> in the head, for the apps that read it: the phone layout under 620 pixels, and dark mode.</li>
+          <li>Lay out with tables (<code>role="presentation"</code>), as the templates do. Flexbox and grid don't reach most mail apps.</li>
+        </ul>
+
+        <h2 id="send">Sending them</h2>
+        <p>Use the built files as templates in your mail service or your server's mailer. Replace the sample names, links and figures with your own placeholders, such as <code>{{customer.name}}</code> for most mail services. Every link in the samples points to <code>example.com</code>, so a test send never reaches a real site.</p>

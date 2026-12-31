@@ -1,0 +1,130 @@
+// Maps page: the map boxes, the kind chips' marks, the place list and the picked place.
+@use "../abstracts" as *;
+
+.mp-map {
+  --vbh: 380px;
+}
+
+.mp-map-lg {
+  --vbh: 560px;
+}
+
+@media (width < 768px) {
+  .mp-map,
+  .mp-map-lg {
+    --vbh: 300px;
+  }
+}
+
+.mp-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.mp-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mp-pick:empty {
+  display: none;
+}
+
+.mp-pick b,
+.mp-place b {
+  display: block;
+  font-size: calc(14px * var(--ts));
+}
+
+.mp-pick small,
+.mp-place small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.mp-list {
+  display: grid;
+  gap: 2px;
+  margin-top: 12px;
+}
+
+.mp-place {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: calc(var(--r) - 6px);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+}
+
+.mp-place > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-place > svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.mp-place:hover,
+.mp-place.on {
+  background: var(--s1);
+}
+
+.mp-place:hover > svg,
+.mp-place.on > svg,
+.mp-place:focus-visible > svg {
+  opacity: 1;
+}
+
+.mp-ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--on-pri);
+}
+
+.mp-ic svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mp-store {
+  background: var(--ch-1);
+}
+
+.mp-warehouse {
+  background: var(--ch-2);
+}
+
+.mp-partner {
+  background: var(--ch-3);
+}
+
+.mp-steps {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding-inline-start: 20px;
+  font-size: calc(14px * var(--ts));
+}
+
+.mp-steps b {
+  font-weight: 650;
+}

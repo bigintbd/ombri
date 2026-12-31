@@ -1,0 +1,28 @@
+<!--page {"file": "coming-soon.html", "layout": "blank", "title": "Coming soon · Ombri", "description": "Something new from Ombri is on its way.", "about": "Coming soon, with a countdown and a field to be told when it opens"} -->
+<div class="err-page">
+  <!-- @include blank-bar -->
+  <main class="err" id="main" tabindex="-1">
+    <div class="err-code err-solo rv" aria-hidden="true"><span class="err-o err-o-lg"><span class="err-bloom" data-shape="flower" data-hover="cookie"></span><span class="err-pic" data-scene="sprout"></span></span></div>
+    <p class="err-eyebrow">Launching soon</p>
+    <h1>Something new is on its way</h1>
+    <p class="err-sub">Invoices, Email and Kanban apps, built in the same calm Ombri look. Join the list and you’ll hear first.</p>
+    <div class="cd" data-countdown="12" role="timer" aria-label="Time until launch">
+      <div class="cd-u"><b data-cd="d">12</b><span>days</span></div>
+      <div class="cd-u"><b data-cd="h">00</b><span>hours</span></div>
+      <div class="cd-u"><b data-cd="m">00</b><span>minutes</span></div>
+      <div class="cd-u"><b data-cd="s">00</b><span>seconds</span></div>
+    </div>
+    <form class="err-notify" novalidate data-validate data-done-toast="You’re on the list. We’ll email you on launch day (sample)">
+      <label class="visually-hidden" for="notifyEmail">Email</label>
+      <input class="form-control" type="email" id="notifyEmail" name="email" autocomplete="email" placeholder="you@company.com" required>
+      <button class="btn btn-accent" type="submit"><svg class="ico-sm" aria-hidden="true"><use href="#i-sparkles"/></svg>Notify me</button>
+    </form>
+    <ul class="cs-tags" aria-label="What’s coming">
+      <li><svg class="ico-sm" aria-hidden="true"><use href="#i-file-text"/></svg>Invoices</li>
+      <li><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg>Email</li>
+      <li><svg class="ico-sm" aria-hidden="true"><use href="#i-square-kanban"/></svg>Kanban</li>
+      <li><svg class="ico-sm" aria-hidden="true"><use href="#i-calendar"/></svg>Calendar</li>
+    </ul>
+  </main>
+  <!-- @include blank-foot -->
+</div>

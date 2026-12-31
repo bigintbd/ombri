@@ -1,0 +1,66 @@
+<!--page {"file": "companies.html", "title": "Companies · Ombri", "description": "Ombri admin template: CRM companies as cards or a table, with tier, health, people, open deals and won value, filters by tier, industry and health, and a side sheet for each company with its contacts and deals.", "current": "app-companies", "crumbs": [["Northwind", "index.html"], ["CRM", "crm.html"], ["Companies", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Companies</h1><p>The shops, hotels and studios that buy from Northwind</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="contacts.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-contact"/></svg><span class="lbl-md">Contacts</span></a>
+        <a class="btn btn-accent btn-sm" href="deals.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-handshake"/></svg>Pipeline</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Companies at a glance</h2>
+        <div class="stats-row" id="coStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="coH">
+        <div class="c-h">
+          <div><h2 id="coH">All companies</h2><p class="app-count" id="coCount" aria-live="polite">14 companies</p></div>
+          <div class="end">
+            <div class="view-sw" role="group" aria-label="View">
+              <button type="button" data-view="cards" aria-pressed="true" aria-label="Cards" data-bs-toggle="tooltip" data-bs-title="Cards"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg></button>
+              <button type="button" data-view="table" aria-pressed="false" aria-label="Table" data-bs-toggle="tooltip" data-bs-title="Table"><svg class="ico-sm" aria-hidden="true"><use href="#i-table-2"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="app-chips" id="coChips" role="group" aria-label="Tier"></div>
+        <div class="app-tools" role="search" aria-label="Find companies">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search companies</span><input class="form-control" type="search" id="coQ" placeholder="Name, city or industry" autocomplete="off"></label>
+          <label class="visually-hidden" for="coInd">Industry</label>
+          <select class="form-select" id="coInd"><option value="">Every industry</option></select>
+          <label class="visually-hidden" for="coHealth">Health</label>
+          <select class="form-select" id="coHealth"><option value="">Any health</option><option>Healthy</option><option>Watch</option><option>At risk</option></select>
+          <label class="visually-hidden" for="coSort">Sort by</label>
+          <select class="form-select" id="coSort">
+            <option value="won">Most won</option>
+            <option value="open">Most in open deals</option>
+            <option value="people">Most people</option>
+            <option value="name">Name, A to Z</option>
+          </select>
+        </div>
+        <ul class="rcards list-unstyled mb-0 mt-3" id="coCards"></ul>
+        <div id="coTable" class="mt-3" hidden></div>
+        <div class="empty" id="coNone" hidden>
+          <span class="empty-pic" data-scene="search"></span><b>No companies match</b>
+          <p>Try another name, tier or industry.</p>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="coTierH">
+        <div class="c-h"><div><h2 id="coTierH">Won by tier</h2><p>What each tier of account has bought this year</p></div></div>
+        <div class="vbox vbox-sm" id="coTier"></div>
+        <ul class="vlist" id="coTierL"></ul>
+      </article></div>
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="coWhereH">
+        <div class="c-h"><div><h2 id="coWhereH">Where they are</h2><p>Companies and open deals by country</p></div></div>
+        <div id="coWhere"></div>
+      </article></div>
+    </div>
+
+    <div class="offcanvas offcanvas-end co-panel" tabindex="-1" id="coPanel" role="dialog" aria-labelledby="coPanelH">
+      <div class="offcanvas-header">
+        <div class="rec" id="coPanelId"><span class="av av-initials" aria-hidden="true">CO</span><span><b id="coPanelH">Company</b><small>Industry</small></span></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body" id="coPanelBody"></div>
+    </div>

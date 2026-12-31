@@ -1,0 +1,103 @@
+.cp-side,
+.cp-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.cp-side > *,
+.cp-main > * {
+  flex: none;
+}
+
+.cp-side > :last-child,
+.cp-main > :last-child {
+  flex: 1 1 auto;
+}
+
+.cp-id {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cp-id h3 {
+  margin: 0 0 2px;
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+}
+
+.cp-id p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.cp-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.cp-side .ent-figs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cp-owner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cp-co-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cp-size {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.cp-mates li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cp-mates li:last-child {
+  border-bottom: 0;
+}
+
+.cp-none {
+  color: var(--muted);
+}
+
+.cp-log {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.cp-log textarea.form-control[data-autosize] {
+  min-height: 0;
+}
+
+.cp-log-f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cp-feed {
+  margin-bottom: 0;
+}
+
+.cp-side .ent-figs dd small {
+  display: block;
+  margin: 2px 0 0;
+}

@@ -1,0 +1,36 @@
+// Skip link: the first stop for the keyboard on every page, hidden until it has focus. It jumps past the
+// sidebar and the top bar to the page's own content (#content on dashboard pages, #docBody in the docs,
+// #main, with tabindex="-1", on sign-in and error pages).
+@use "../abstracts" as *;
+
+.skip {
+  position: fixed;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--pri);
+  color: var(--on-pri);
+  font-weight: 700;
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: none;
+}
+
+// where the skip link lands: it takes focus so the next Tab goes to the content's first control,
+// and it shows no ring of its own, since it is a place and not a control
+// (out of the flow, so the page's column gap doesn't count it as a row)
+.skip-to {
+  position: absolute;
+  height: 0;
+  scroll-margin-top: calc(var(--top-h, 64px) + 16px);
+}
+
+.skip-to:focus,
+.doc-body:focus,
+main[tabindex="-1"]:focus {
+  outline: none;
+}

@@ -1,0 +1,63 @@
+<!--page {"file": "maps.html", "title": "Maps · Ombri", "description": "Ombri admin template: maps with no map service: a pin map of stores and warehouses with delivery routes, zoom, pan and a linked list; trade customers on a map; orders by country; and a recipe for street maps with Leaflet.", "current": "ui-maps", "crumbs": [["Northwind", "index.html"], ["UI", ""], ["Maps", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Maps</h1><p>Places, routes and figures by country, drawn with no map service or key</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="charts.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-chart-pie"/></svg><span class="lbl-md">Charts</span></a>
+        <a class="btn btn-accent btn-sm" href="https://documentation.bigintbd.com/ombri/charts.html#maps"><svg class="ico-sm" aria-hidden="true"><use href="#i-book-open"/></svg>How to use</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-8 rv"><article class="card" aria-labelledby="mpSitesH">
+        <div class="c-h">
+          <div><h2 id="mpSitesH">Stores and warehouses</h2><p>Where Northwind sells and ships from, with this week’s deliveries from the warehouses</p></div>
+        </div>
+        <div class="app-chips" id="mpKinds" role="group" aria-label="Show"></div>
+        <div class="vbox mp-map mp-map-lg" id="mpSites" tabindex="0" role="region" aria-label="Map of stores and warehouses. Use the arrow keys to move, plus and minus to zoom, and Tab to reach the places."></div>
+        <p class="mp-hint">Zoom with the buttons, or with Ctrl and the wheel; drag to move once zoomed in.</p>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="mpListH">
+        <div class="c-h"><div><h2 id="mpListH">Places</h2><p id="mpCount">12 places</p></div></div>
+        <div class="mp-pick" id="mpPick" aria-live="polite"></div>
+        <ul class="mp-list list-unstyled mb-0" id="mpList"></ul>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="mpTradeH">
+        <div class="c-h"><div><h2 id="mpTradeH">Trade customers</h2><p>The shops, hotels and studios that buy wholesale, sized by what they spent</p></div><div class="end"><a class="btn btn-neutral btn-sm" href="companies.html">Companies</a></div></div>
+        <div class="vbox mp-map" id="mpTrade" tabindex="0" role="region" aria-label="Map of trade customers. Use the arrow keys to move and plus and minus to zoom."></div>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="mpOrdersH">
+        <div class="c-h"><div><h2 id="mpOrdersH">Orders by country</h2><p>Where this year’s 18,400 orders went</p></div></div>
+        <div class="vbox" id="mpOrders"></div>
+        <div class="vscale" id="mpOrdersK"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="mpStreetH">
+        <div class="c-h"><div><h2 id="mpStreetH">Street maps</h2><p>When a page needs roads and buildings, Leaflet draws them and Ombri styles its controls</p></div></div>
+        <div class="row g-4 mt-1">
+          <div class="col-12 col-lg-5">
+            <ol class="mp-steps">
+              <li><b>Add Leaflet and Ombri’s vendor styles.</b> Leaflet’s own stylesheet and script come from a CDN or your bundler; <code>css/ombri-vendors.min.css</code> gives its buttons and pop-ups Ombri’s look in every scheme.</li>
+              <li><b>Give the map a height</b> in your page’s stylesheet, since Leaflet fills its box.</li>
+              <li><b>Pick a tile service.</b> OpenStreetMap’s tiles are free for light use with credit; busy sites use a paid service or their own tiles.</li>
+              <li><b>Add markers</b> from your data, as in the code.</li>
+            </ol>
+            <a class="btn btn-neutral btn-sm" href="https://documentation.bigintbd.com/ombri/integrations.html#leaflet"><svg class="ico-sm" aria-hidden="true"><use href="#i-book-open"/></svg>Leaflet in the docs</a>
+          </div>
+          <div class="col-12 col-lg-7">
+            <pre class="code" role="region" tabindex="0" aria-label="Code for a street map"><code>&lt;div id="storeMap" class="store-map"&gt;&lt;/div&gt;
+
+/* page stylesheet */
+.store-map { height: 360px; border-radius: var(--r); }
+
+/* page script */
+const map = L.map('storeMap').setView([53.8, -1.55], 12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&amp;copy; OpenStreetMap contributors',
+}).addTo(map);
+L.marker([53.797, -1.548]).addTo(map).bindPopup('Northwind, Leeds');</code></pre>
+          </div>
+        </div>
+      </article></div>
+    </div>

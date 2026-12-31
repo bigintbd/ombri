@@ -1,0 +1,111 @@
+<!--page {"file": "ui-progress.html", "title": "Progress and loading · Ombri", "description": "Ombri admin template: progress bars in colours and sizes with labels, striped and stacked bars, ring meters, spinners, a dot loader, loading skeletons, empty states and an upload list.", "current": "ui-progress", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Components", "components.html"], ["Progress and loading", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Progress and loading</h1><p>How far along something is, and what shows while it waits</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#bars">Bars</a><a href="#sizes">Sizes and labels</a><a href="#striped">Striped and stacked</a><a href="#rings">Ring meters</a><a href="#spinners">Spinners</a><a href="#skeletons">Skeletons</a><a href="#empty">Empty states</a><a href="#uploads">Upload list</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-6 rv"><article class="card" id="bars" aria-labelledby="h-bars">
+        <div class="c-h"><div><h2 id="h-bars">Bars</h2><p><code>.progress</code> in every tone</p></div></div>
+        <div class="cp-stack">
+          <div class="progress" role="progressbar" aria-label="Accent example" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar w-p75"></div></div>
+          <div class="progress" role="progressbar" aria-label="Success example" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-positive w-p60"></div></div>
+          <div class="progress" role="progressbar" aria-label="Info example" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-note w-p45"></div></div>
+          <div class="progress" role="progressbar" aria-label="Warning example" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-caution w-p30"></div></div>
+          <div class="progress" role="progressbar" aria-label="Danger example" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-critical w-p15"></div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="sizes" aria-labelledby="h-sizes">
+        <div class="c-h"><div><h2 id="h-sizes">Sizes and labels</h2><p><code>.progress-xs</code>, <code>-sm</code> and <code>-lg</code>, with a label beside or inside</p></div></div>
+        <div class="cp-stack">
+          <div class="prog-row"><span>Profile complete</span><span class="tn">80%</span><div class="progress progress-xs" role="progressbar" aria-label="Profile complete" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar w-p80"></div></div></div>
+          <div class="prog-row"><span>Storage</span><span class="tn">36 of 50 GB</span><div class="progress progress-sm" role="progressbar" aria-label="Storage used" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-note w-p70"></div></div></div>
+          <div class="prog-row"><span>Monthly goal</span><span class="tn">$86k of $100k</span><div class="progress" role="progressbar" aria-label="Monthly goal" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-positive w-p85"></div></div></div>
+          <div class="progress progress-lg" role="progressbar" aria-label="Import" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar w-p65">65%</div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="striped" aria-labelledby="h-striped">
+        <div class="c-h"><div><h2 id="h-striped">Striped and stacked</h2><p><code>.progress-bar-striped</code>, <code>-animated</code> and <code>.progress-stacked</code></p></div></div>
+        <div class="cp-stack">
+          <div class="progress progress-lg" role="progressbar" aria-label="Sync" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-bar-striped w-p40"></div></div>
+          <div class="progress progress-lg" role="progressbar" aria-label="Upload" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-bar-striped progress-bar-animated bg-caution w-p70"></div></div>
+          <div class="progress-stacked">
+            <div class="progress w-p50" role="progressbar" aria-label="Orders, half of storage" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar"></div></div>
+            <div class="progress w-p25" role="progressbar" aria-label="Products, a quarter of storage" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-note"></div></div>
+            <div class="progress w-p15" role="progressbar" aria-label="Media" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-critical"></div></div>
+          </div>
+          <div class="kit-legend"><span class="badge-dot dot-accent">Orders 50%</span><span class="badge-dot dot-note">Products 25%</span><span class="badge-dot dot-critical">Media 15%</span></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="rings" aria-labelledby="h-rings">
+        <div class="c-h"><div><h2 id="h-rings">Ring meters</h2><p><code>.cring</code> with <code>data-meter</code>, in three sizes and four colours</p></div></div>
+        <div class="cp-row gap-4 mt-3">
+          <div class="cring cring-sm" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" data-meter="25" aria-label="Setup, 25%"><span>25%</span></div>
+          <div class="cring" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-meter="50" aria-label="Halfway, 50%"><span>50%</span></div>
+          <div class="cring cring-lg is-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" data-meter="86" aria-label="Goal, 86%"><span>86%</span></div>
+          <div class="cring is-warn" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" data-meter="64" aria-label="Disk, 64%"><span>64%</span></div>
+          <div class="cring is-err" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" data-meter="92" aria-label="Quota, 92%"><span>92%</span></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="spinners" aria-labelledby="h-spinners">
+        <div class="c-h"><div><h2 id="h-spinners">Spinners</h2><p>Border, grow and dots, in sizes, colours and buttons</p></div></div>
+        <div class="cp-row">
+          <div class="spinner-border text-accent" role="status"><span class="visually-hidden">Loading…</span></div>
+          <div class="spinner-border text-positive" role="status"><span class="visually-hidden">Loading…</span></div>
+          <div class="spinner-border spinner-border-sm text-neutral" role="status"><span class="visually-hidden">Loading…</span></div>
+          <div class="spinner-grow text-accent" role="status"><span class="visually-hidden">Loading…</span></div>
+          <div class="spinner-grow spinner-grow-sm text-caution" role="status"><span class="visually-hidden">Loading…</span></div>
+          <span class="dots text-accent" role="status"><i></i><i></i><i></i><span class="visually-hidden">Loading…</span></span>
+        </div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-accent" disabled><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Saving…</button>
+          <button type="button" class="btn btn-outline-neutral" disabled><span class="spinner-grow spinner-grow-sm" aria-hidden="true"></span>Loading…</button>
+        </div>
+        <h3 class="cp-h">On a panel that's refreshing</h3>
+        <div class="kit-busy mt-2" aria-busy="true">
+          <dl class="dlist m-0"><dt>Orders</dt><dd>1,284</dd><dt>Revenue</dt><dd>$48,290</dd><dt>Refunds</dt><dd>$1,120</dd></dl>
+          <div class="kit-busy-o" role="status"><span class="spinner-border text-accent" aria-hidden="true"></span><span>Refreshing figures…</span></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="skeletons" aria-labelledby="h-skeletons">
+        <div class="c-h"><div><h2 id="h-skeletons">Skeletons</h2><p><code>.placeholder</code> rows shaped like the content that’s coming</p></div>
+          <div class="end"><button type="button" class="btn btn-sm btn-outline-neutral" id="pgSkel" aria-pressed="false">Show content</button></div></div>
+        <div class="kit-skel mt-3" id="pgSkelBox" aria-busy="true">
+          <div class="kit-skel-row placeholder-glow" aria-hidden="true"><span class="placeholder kit-skel-av"></span><span class="kit-skel-t"><span class="placeholder col-6"></span><span class="placeholder col-4"></span></span></div>
+          <div class="kit-skel-row placeholder-wave" aria-hidden="true"><span class="placeholder kit-skel-av"></span><span class="kit-skel-t"><span class="placeholder col-7"></span><span class="placeholder col-5"></span></span></div>
+          <div class="kit-skel-row placeholder-glow" aria-hidden="true"><span class="placeholder kit-skel-av"></span><span class="kit-skel-t"><span class="placeholder col-5"></span><span class="placeholder col-3"></span></span></div>
+          <p class="visually-hidden">Loading the team list</p>
+        </div>
+        <ul class="list-group list-group-flush kit-rich mt-3" id="pgSkelReal" hidden>
+          <li class="list-group-item"><span class="av tone-1 is-round" aria-hidden="true">MR</span><span class="kit-rich-t"><b>Mia Reyes</b><small>Manager</small></span></li>
+          <li class="list-group-item"><span class="av tone-2 is-round" aria-hidden="true">LK</span><span class="kit-rich-t"><b>Leo Kim</b><small>Buyer</small></span></li>
+          <li class="list-group-item"><span class="av tone-3 is-round" aria-hidden="true">JL</span><span class="kit-rich-t"><b>Jordan Lee</b><small>Support agent</small></span></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="empty" aria-labelledby="h-empty">
+        <div class="c-h"><div><h2 id="h-empty">Empty states</h2><p>What a list shows before it has anything in it</p></div></div>
+        <div class="row g-3 mt-1">
+          <div class="col-md-4"><div class="empty kit-empty"><span class="empty-pic" data-scene="box"></span><b>No orders yet</b><p>Orders show up here as soon as a customer pays.</p><a class="btn btn-accent btn-sm" href="forms-wizard.html">Share your store</a></div></div>
+          <div class="col-md-4"><div class="empty kit-empty"><span class="empty-pic" data-scene="search"></span><b>Nothing matches</b><p>Try another word, or clear the filters.</p><button type="button" class="btn btn-neutral btn-sm">Clear filters</button></div></div>
+          <div class="col-md-4"><div class="empty kit-empty"><span class="empty-pic is-critical" data-scene="plug"></span><b>Couldn’t load reports</b><p>Check your connection and try again.</p><button type="button" class="btn btn-outline-neutral btn-sm">Try again</button></div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="uploads" aria-labelledby="h-uploads">
+        <div class="c-h"><div><h2 id="h-uploads">Upload list</h2><p>Each file with its own progress and state</p></div></div>
+        <ul class="kit-up mt-3">
+          <li><span class="kit-up-i tone-4" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-image"/></svg></span><span class="kit-up-t"><b>arc-lamp-hero.jpg</b><small>2.4 MB · Done</small></span><div class="progress progress-xs" role="progressbar" aria-label="arc-lamp-hero.jpg uploaded" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-positive w-p100"></div></div><svg class="ico-sm text-positive" aria-hidden="true"><use href="#i-circle-check"/></svg></li>
+          <li><span class="kit-up-i tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-file-text"/></svg></span><span class="kit-up-t"><b>price-list-2027.pdf</b><small>840 KB · 60%</small></span><div class="progress progress-xs" role="progressbar" aria-label="price-list-2027.pdf uploading" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-bar-striped progress-bar-animated w-p60"></div></div><button type="button" class="btn btn-light btn-icon btn-sm" aria-label="Cancel price-list-2027.pdf"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+          <li><span class="kit-up-i kit-danger" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-file-video"/></svg></span><span class="kit-up-t"><b>showroom-tour.mov</b><small class="text-critical">Too big: 1.2 GB, the limit is 500 MB</small></span><div class="progress progress-xs" role="progressbar" aria-label="showroom-tour.mov failed" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-critical w-p5"></div></div><button type="button" class="btn btn-light btn-icon btn-sm" aria-label="Retry showroom-tour.mov"><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg></button></li>
+        </ul>
+      </article></div>
+    </div>

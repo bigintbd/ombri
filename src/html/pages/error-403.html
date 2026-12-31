@@ -1,0 +1,20 @@
+<!--page {"file": "error-403.html", "layout": "blank", "title": "No access · Ombri", "description": "You don’t have access to this page.", "about": "403: no access to this page"} -->
+<div class="err-page">
+  <!-- @include blank-bar -->
+  <main class="err" id="main" tabindex="-1">
+    <div class="err-code rv" aria-hidden="true"><span>4</span><span class="err-o err-o-warn"><span class="err-bloom" data-shape="clover" data-hover="cookie"></span><span class="err-pic" data-scene="lock"></span></span><span>3</span></div>
+    <p class="err-eyebrow">Error 403 · No access</p>
+    <h1>This page is behind a locked door</h1>
+    <p class="err-sub">You’re signed in, but your role doesn’t include Billing settings. A workspace owner can let you in.</p>
+    <div class="err-acts">
+      <button type="button" class="btn btn-accent" data-toast="Access request sent to the workspace owners (sample)"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Request access</button>
+      <a class="btn btn-outline-neutral" href="index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-house"/></svg>Back to dashboard</a>
+    </div>
+    <div class="card err-card">
+      <span class="av tone-1" data-shape="clover" aria-hidden="true">JL</span>
+      <span class="err-ct"><b>Signed in as Jordan Lee</b><small>jordan@northwind.example · Support agent</small></span>
+      <a class="btn btn-sm btn-soft-accent" href="auth-sign-in.html">Switch account</a>
+    </div>
+  </main>
+  <!-- @include blank-foot -->
+</div>

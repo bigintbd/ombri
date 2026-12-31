@@ -1,0 +1,137 @@
+<!--page {"file": "user.html", "title": "User details · Ombri", "description": "Ombri admin template: one team member with their profile, contact and details, an overview of their month and work, their role and permissions with per-person changes, two-step sign-in, devices and sign-ins, and their activity.", "current": "app-user", "crumbs": [["Northwind", "index.html"], ["Users", "users.html"], ["User details", ""]], "about": "One user: profile, overview, role and permissions, security with devices and sign-ins, and activity"} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="usName">Team member</h1><p id="usSub">Store manager · Store team</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="users.html"><svg class="ico-sm flip-rtl" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All users</span></a>
+        <a class="btn btn-neutral btn-sm" id="usChat" href="chat.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-message-square"/></svg><span class="lbl-md">Message</span></a>
+        <div class="dropdown">
+          <button type="button" class="btn btn-neutral btn-sm btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button" data-us="reset"><svg class="ico-sm" aria-hidden="true"><use href="#i-key-round"/></svg>Send a password reset</button></li>
+            <li><button class="dropdown-item" type="button" data-us="copy"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy email address</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item danger" type="button" data-us="suspend" id="usSuspendItem"><svg class="ico-sm" aria-hidden="true"><use href="#i-ban"/></svg><span>Suspend access</span></button></li>
+          </ul>
+        </div>
+        <a class="btn btn-accent btn-sm" id="usMail" href="email.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-4 ud-col">
+        <article class="card rv ud-prof" aria-labelledby="usProfH">
+          <h2 class="visually-hidden" id="usProfH">Profile</h2>
+          <div class="ud-id" id="usId"></div>
+          <dl class="ent-figs" id="usFigs"></dl>
+          <h3 class="side-h">Contact</h3>
+          <ul class="contact-list" id="usContact"></ul>
+          <h3 class="side-h">Details</h3>
+          <dl class="ud-kv" id="usKv"></dl>
+        </article>
+
+        <article class="card rv ud-danger" aria-labelledby="usDangerH">
+          <div class="c-h"><div><h2 id="usDangerH">Access to the store</h2><p id="usDangerP">Suspending keeps their work and history; they can’t sign in until restored</p></div></div>
+          <div class="ud-danger-b">
+            <button type="button" class="btn btn-outline-neutral btn-sm" data-us="suspend" id="usSuspendBtn"><svg class="ico-sm" aria-hidden="true"><use href="#i-ban"/></svg><span>Suspend access</span></button>
+            <button type="button" class="btn btn-outline-critical btn-sm" data-us="remove"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-minus"/></svg>Remove from the team</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 col-xl-8">
+        <article class="card rv" aria-label="User details">
+          <nav class="app-tabs" aria-label="User sections">
+            <div class="nav nav-tabs nav-underline" role="tablist">
+              <button class="nav-link active" id="usT1" data-bs-toggle="tab" data-bs-target="#usP1" type="button" role="tab" aria-controls="usP1" aria-selected="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg>Overview</button>
+              <button class="nav-link" id="usT2" data-bs-toggle="tab" data-bs-target="#usP2" type="button" role="tab" aria-controls="usP2" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-shield"/></svg>Access</button>
+              <button class="nav-link" id="usT3" data-bs-toggle="tab" data-bs-target="#usP3" type="button" role="tab" aria-controls="usP3" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-lock-keyhole"/></svg>Security<span class="badge badge-soft-caution" id="usSecBadge" hidden>1</span></button>
+              <button class="nav-link" id="usT4" data-bs-toggle="tab" data-bs-target="#usP4" type="button" role="tab" aria-controls="usP4" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-activity"/></svg>Activity</button>
+            </div>
+          </nav>
+          <div class="tab-content app-panes">
+            <!-- Overview -->
+            <div class="tab-pane fade show active" id="usP1" role="tabpanel" aria-labelledby="usT1" tabindex="0">
+              <h3 class="app-h">This month</h3>
+              <dl class="ud-month" id="usMonth"></dl>
+              <h3 class="app-h">Working on</h3>
+              <ul class="ud-work" id="usWork"></ul>
+              <h3 class="app-h ud-h-row">Lately<button type="button" class="btn btn-link btn-sm" id="usAllAct">See all activity</button></h3>
+              <ol class="tl" id="usLately"></ol>
+            </div>
+
+            <!-- Access -->
+            <div class="tab-pane fade" id="usP2" role="tabpanel" aria-labelledby="usT2" tabindex="0">
+              <h3 class="app-h">Role</h3>
+              <p class="ud-note" id="usRoleNote"></p>
+              <fieldset class="ud-roles" id="usRoles"><legend class="visually-hidden">Role</legend></fieldset>
+              <h3 class="app-h ud-h-row">Permissions<button type="button" class="btn btn-link btn-sm" id="usPermReset" hidden>Back to the role’s</button></h3>
+              <p class="ud-note">The role sets what they can do; change an area here to give this person more or less than the role.</p>
+              <div class="table-responsive">
+                <table class="table ud-perms align-middle mb-0">
+                  <caption class="visually-hidden">What this person can do in each part of the store</caption>
+                  <thead><tr><th scope="col">Area</th><th scope="col">From the role</th><th scope="col">For this person</th></tr></thead>
+                  <tbody id="usPerms"></tbody>
+                </table>
+              </div>
+              <div class="ud-save">
+                <span class="ud-dirty" id="usDirty" aria-live="polite"></span>
+                <button type="button" class="btn btn-accent btn-sm" id="usSave" disabled>Save access</button>
+              </div>
+            </div>
+
+            <!-- Security -->
+            <div class="tab-pane fade" id="usP3" role="tabpanel" aria-labelledby="usT3" tabindex="0">
+              <div class="alert alert-caution alert-i ud-2fa-warn" id="us2faWarn" hidden><svg class="ico-sm" aria-hidden="true"><use href="#i-shield-alert"/></svg><div><b>Two-step sign-in is off.</b> Anyone with their password could sign in. <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-us="remind">Ask them to turn it on</button></div></div>
+              <div class="sw-rows">
+                <div class="sw-row"><label for="us2fa"><b>Two-step sign-in</b><small id="us2faSay">A code from an app on their phone</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="us2fa"></div></div>
+                <div class="sw-row"><label for="usLong"><b>Sign in again every 12 hours</b><small>For shared computers in the warehouse</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="usLong"></div></div>
+                <div class="sw-row"><label for="usAlerts"><b>Email them about new sign-ins</b><small>When a device they haven’t used signs in</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="usAlerts" checked></div></div>
+              </div>
+              <div class="ud-pw">
+                <span class="ud-pw-i" aria-hidden="true"><svg class="ico-sm"><use href="#i-key-round"/></svg></span>
+                <span><b>Password</b><small id="usPwSay">Changed 3 months ago</small></span>
+                <button type="button" class="btn btn-neutral btn-sm" data-us="reset">Send a reset link</button>
+              </div>
+              <h3 class="app-h ud-h-row">Devices<button type="button" class="btn btn-link btn-sm" id="usOutAll">Sign out everywhere</button></h3>
+              <ul class="ud-devs" id="usDevs"></ul>
+              <h3 class="app-h">Recent sign-ins</h3>
+              <div class="table-responsive">
+                <table class="table table-sm ud-signs align-middle mb-0">
+                  <caption class="visually-hidden">Recent sign-ins</caption>
+                  <thead><tr><th scope="col">When</th><th scope="col">Device</th><th scope="col">Where</th><th scope="col" class="text-end">Result</th></tr></thead>
+                  <tbody id="usSigns"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Activity -->
+            <div class="tab-pane fade" id="usP4" role="tabpanel" aria-labelledby="usT4" tabindex="0">
+              <div class="ud-filter" role="group" aria-label="Show">
+                <div class="seg seg-sm">
+                  <input type="radio" name="usAf" id="usAfAll" value="" checked><label for="usAfAll">Everything</label>
+                  <input type="radio" name="usAf" id="usAfOrders" value="orders"><label for="usAfOrders">Orders</label>
+                  <input type="radio" name="usAf" id="usAfTeam" value="team"><label for="usAfTeam">Team</label>
+                  <input type="radio" name="usAf" id="usAfSign" value="sign"><label for="usAfSign">Sign-ins</label>
+                </div>
+              </div>
+              <ol class="tl" id="usActivity"></ol>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Remove -->
+    <div class="modal fade" id="usRemove" tabindex="-1" aria-labelledby="usRemoveH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title" id="usRemoveH">Remove from the team?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p id="usRemoveP">They lose access straight away. Their orders, notes and history stay.</p>
+            <label class="form-label" for="usHandTo">Give their open tasks to</label>
+            <select class="form-select" id="usHandTo"></select>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep them</button><button type="button" class="btn btn-critical" id="usRemoveGo">Remove</button></div>
+        </div>
+      </div>
+    </div>

@@ -1,0 +1,275 @@
+// Input helpers: picture upload with preview, colour field, card brand, click-to-edit values.
+@use "../abstracts" as *;
+
+// ---------- Picture upload ----------
+.avatar-up {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.avatar-up img {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  object-fit: cover;
+  border-radius: var(--r-card);
+  background: var(--s2);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.avatar-up.is-round img {
+  border-radius: 50%;
+}
+
+.avatar-up-b {
+  flex: 1 1 220px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.avatar-up-b .form-text {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+// The real file input sits over the "Upload" button, so the native picker opens from a styled control
+.file-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.file-btn input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-btn:has(input:focus-visible) {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+// ---------- Colour field ----------
+.color-box,
+.color-field {
+  --pick: var(--pri);
+}
+
+.color-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-field .form-control-color {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+}
+
+.color-field .form-control:not(.form-control-color) {
+  font-family: var(--mono);
+  text-transform: lowercase;
+}
+
+.color-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.color-presets button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px shadow(0.12);
+}
+
+.color-presets button[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+
+.color-presets button:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 3px;
+}
+
+.cp-c1 {
+  --c: #1e7a5f;
+}
+
+.cp-c2 {
+  --c: #2563eb;
+}
+
+.cp-c3 {
+  --c: #7c3aed;
+}
+
+.cp-c4 {
+  --c: #db2777;
+}
+
+.cp-c5 {
+  --c: #ea580c;
+}
+
+.cp-c6 {
+  --c: #0f172a;
+}
+
+.color-sample {
+  height: 44px;
+  margin-top: 12px;
+  border-radius: var(--r-ctl);
+  background: linear-gradient(90deg, var(--pick), color-mix(in oklch, var(--pick) 30%, var(--surface)));
+  box-shadow: inset 0 0 0 1px shadow(0.08);
+}
+
+// ---------- Card number with its brand ----------
+.card-no {
+  position: relative;
+}
+
+.card-no .form-control {
+  padding-inline-end: 112px;
+  font-variant-numeric: tabular-nums;
+}
+
+// on a phone the brand label keeps a little less room, so the whole number shows
+@include phone {
+  .card-no .form-control {
+    padding-inline-end: 96px;
+  }
+}
+
+.card-brand {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 2px 8px;
+  border-radius: var(--r-tag);
+  background: var(--s1);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 650;
+  pointer-events: none;
+}
+
+.card-brand[data-brand]:not([data-brand=""]) {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.mask-hint {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// ---------- Click to edit ----------
+.ie {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ie:last-child {
+  border-bottom: 0;
+}
+
+.ie-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.ie-view {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+}
+
+.ie-value {
+  color: var(--ink);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.ie-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ie-form .form-control {
+  flex: 1 1 200px;
+}
+
+// ---------- Growing text area ----------
+textarea[data-autosize] {
+  resize: none;
+  overflow-y: hidden;
+}
+
+// ---------- Cascading selects ----------
+.cascade {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+// ---------- Small form helpers used across the form pages ----------
+.fl-note {
+  min-height: 100px;
+}
+
+.form-floating > textarea.form-control.fl-note {
+  height: 100px;
+}
+
+.ig-unit {
+  flex: 0 0 88px;
+  max-width: 88px;
+}
+
+.field-busy {
+  position: relative;
+}
+
+.field-busy .spinner-border {
+  position: absolute;
+  inset-inline-end: 12px;
+  top: 50%;
+  margin-top: -8px;
+  color: var(--muted);
+}
+
+.field-busy .form-control {
+  padding-inline-end: 40px;
+}
+
+.req {
+  color: var(--err);
+}
+
+.check-kids {
+  margin-inline-start: 28px;
+}

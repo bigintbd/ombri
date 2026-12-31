@@ -1,0 +1,382 @@
+// Front pages (landing, checkout, help centre; layout-blank.html with partials/front-nav.html and
+// front-foot.html): the page frame, the top bar with its phone menu, section headings, the hero, the logo
+// strip, the closing band and the footer. Each page's own parts live in pages/<page>.scss.
+@use "../abstracts" as *;
+
+// ---------- Frame: a centred column that leaves room for the customizer tab on both sides ----------
+.fr {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.fr > main {
+  flex: 1 0 auto;
+}
+
+.fr-wrap {
+  width: min(1200px, 100% - 2 * (var(--cz-w) + 16px));
+  margin-inline: auto;
+}
+
+// ---------- Top bar ----------
+// the bar stays at the top, so a field or heading scrolled to (by a link or by focus) lands below it
+html:has(.fr-nav) {
+  scroll-padding-top: 84px;
+}
+
+.fr-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in oklch, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.fr-nav-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 64px;
+  padding-block: 10px;
+}
+
+.fr-brand {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.fr-brand span {
+  color: var(--pri);
+}
+
+.fr-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: auto;
+}
+
+.fr-menu {
+  flex-basis: 100%;
+}
+
+.fr-links {
+  display: grid;
+  gap: 2px;
+  padding-block: 8px;
+}
+
+.fr-links a {
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fr-links a:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.fr-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 12px;
+}
+
+@include up(lg) {
+  .fr-menu-btn {
+    display: none;
+  }
+
+  // on wide screens the theme and customizer buttons sit after the links and the sign-in buttons
+  .fr-tools {
+    order: 2;
+    margin-inline-start: 0;
+  }
+
+  .fr-menu,
+  .fr-menu.collapse:not(.show) {
+    display: flex;
+    flex: 1;
+    flex-basis: auto;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .fr-links {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .fr-links a {
+    padding: 8px 12px;
+  }
+
+  .fr-acts {
+    padding: 0;
+  }
+}
+
+// ---------- Type shared by the sections ----------
+.fr-eyebrow {
+  margin: 0 0 8px;
+  color: var(--pri);
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.fr-lead {
+  max-width: 56ch;
+  margin: 18px 0 0;
+  color: var(--ink-2);
+  font-size: calc(18px * var(--ts));
+  line-height: 1.55;
+}
+
+.fr-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.fr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.fr-pill:hover {
+  border-color: var(--pri);
+  color: var(--ink);
+}
+
+// ---------- Hero ----------
+.fr-hero {
+  position: relative;
+  padding-block: clamp(40px, 7vw, 96px) clamp(40px, 6vw, 80px);
+}
+
+.fr-hero::before {
+  @include corner-tint;
+
+  // fade the tint out before the section below starts, so it has no hard edge
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.fr-hero h1 {
+  margin: 20px 0 0;
+  font-size: clamp(calc(36px * var(--ts)), 5.4vw, calc(64px * var(--ts)));
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+// ---------- Sections ----------
+.fr-sec {
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+.fr-sec-alt {
+  background: var(--surface);
+}
+
+.fr-sec-h {
+  max-width: 640px;
+  margin: 0 auto clamp(28px, 4vw, 48px);
+  text-align: center;
+}
+
+.fr-sec-h h2 {
+  margin: 0;
+  font-size: clamp(calc(28px * var(--ts)), 3.4vw, calc(42px * var(--ts)));
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.fr-sec-h > p:not(.fr-eyebrow) {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: calc(16px * var(--ts));
+}
+
+.fr-sec-h-start {
+  margin-inline: 0;
+  text-align: start;
+}
+
+.fr-sec-h-start .btn {
+  margin-top: 24px;
+}
+
+// ---------- Logo strip ----------
+.fr-logos {
+  padding-block: 8px 24px;
+}
+
+.fr-logos h2 {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  text-align: center;
+}
+
+// ---------- Closing band ----------
+.fr-band {
+  position: relative;
+  padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 64px);
+  overflow: hidden;
+  border-radius: calc(var(--r) * 1.6);
+  background: var(--hero-fill, var(--hero));
+  color: var(--on-hero);
+  text-align: center;
+  isolation: isolate;
+}
+
+.fr-band::before {
+  position: absolute;
+  z-index: -1;
+  inset: -40% -10% auto auto;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 42%;
+  background: color-mix(in oklch, var(--on-hero) 10%, transparent);
+  content: "";
+  transform: rotate(24deg);
+}
+
+.fr-band h2 {
+  max-width: 20ch;
+  color: inherit;
+  margin: 0 auto;
+  font-size: clamp(calc(28px * var(--ts)), 3.6vw, calc(44px * var(--ts)));
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.fr-band p {
+  max-width: 52ch;
+  margin: 14px auto 0;
+  opacity: 0.86;
+  font-size: calc(16px * var(--ts));
+}
+
+.fr-band .fr-ctas {
+  justify-content: center;
+}
+
+// the band's main button is light on the hero colour in either mode, like a hero card's (.hb.w), so it stays
+// the brightest thing in the band when dark mode deepens the band
+.fr-band .btn-light {
+  --bs-btn-bg: #{$white};
+  --bs-btn-border-color: #{$white};
+  --bs-btn-color: var(--hero);
+  --bs-btn-hover-bg: color-mix(in oklch, #{$white} 88%, var(--hero));
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-hover-color: var(--hero);
+  --bs-btn-active-bg: color-mix(in oklch, #{$white} 80%, var(--hero));
+  --bs-btn-active-color: var(--hero);
+}
+
+.fr-band-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fr-band-link:hover {
+  color: inherit;
+  opacity: 0.85;
+}
+
+// ---------- Footer ----------
+.fr-foot {
+  padding-block: 48px 28px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.fr-foot-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 28px;
+}
+
+.fr-foot-brand {
+  grid-column: 1 / -1;
+}
+
+@include up(lg) {
+  .fr-foot-top {
+    grid-template-columns: 2fr repeat(3, 1fr);
+  }
+
+  .fr-foot-brand {
+    grid-column: auto;
+  }
+}
+
+.fr-foot-brand p {
+  max-width: 36ch;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: calc(14px * var(--ts));
+}
+
+.fr-foot-col {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.fr-foot-col h2 {
+  margin: 0 0 4px;
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+}
+
+.fr-foot-col a {
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+  text-decoration: none;
+}
+
+.fr-foot-col a:hover {
+  color: var(--pri);
+  text-decoration: underline;
+}
+
+.fr-foot-end {
+  margin: 36px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}

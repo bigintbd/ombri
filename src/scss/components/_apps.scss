@@ -1,0 +1,2037 @@
+// App pages (products, orders, customers and the other apps): the pieces more than one app page uses.
+// Product pictures, star ratings, the tool row over a list (search, filter chips, view switch, active
+// filters), product cards, the header of a record's own page, compact rows, the page-wide save bar and
+// small read-outs. Anything only one page uses lives in that page's own sheet.
+@use "../abstracts" as *;
+
+// ---------- Product picture: a tinted tile with the product's own drawing (js/apps/art.js) and two soft shapes ----------
+.art {
+  --pic: currentcolor;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+  isolation: isolate;
+}
+
+.art::before,
+.art-b {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  background: currentcolor;
+  content: "";
+}
+
+.art::before {
+  inset: -38% auto auto -30%;
+  width: 72%;
+  border-radius: 38%;
+  opacity: 0.09;
+  transform: rotate(24deg);
+}
+
+.art-b {
+  inset: auto -34% -46% auto;
+  width: 92%;
+  border-radius: 50%;
+  opacity: 0.15;
+}
+
+.art-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: calc(var(--r-ctl) - 2px);
+}
+
+.art-lg {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-ctl);
+}
+
+.art-xl {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--r);
+}
+
+.art-xl .pic {
+  width: 92%;
+  height: 92%;
+}
+
+.art > .pic {
+  width: 94%;
+  height: 94%;
+}
+
+// a drawing in one of the product colours, wherever it sits
+.pic:is(.sw-sand, .sw-moss, .sw-clay, .sw-ink, .sw-rose) {
+  --pic: var(--sw);
+}
+
+// ---------- Star rating read-out (Ombri.shop stars) ----------
+.stars {
+  --star: oklch(0.78 0.15 78);
+
+  display: inline-flex;
+  gap: 1px;
+  vertical-align: -2px;
+}
+
+.stars i {
+  width: 13px;
+  height: 13px;
+  background: var(--s2);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.stars i.on {
+  background: var(--star);
+}
+
+.stars i.half {
+  background: linear-gradient(90deg, var(--star) 50%, var(--line) 50%);
+}
+
+[dir="rtl"] .stars i.half {
+  background: linear-gradient(270deg, var(--star) 50%, var(--line) 50%);
+}
+
+// a product picture in one of the product colours (a variant): .art.sw-sand and the rest
+.art:is(.sw-sand, .sw-moss, .sw-clay, .sw-ink, .sw-rose) {
+  --pic: var(--sw);
+
+  background: color-mix(in oklch, var(--sw) 16%, var(--s2));
+  color: color-mix(in oklch, var(--sw) 55%, var(--ink));
+}
+
+// a rating with its stars and a small note
+.rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.rate small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// product colours for swatches (.swatch label)
+.sw-sand {
+  --sw: oklch(0.83 0.05 80);
+}
+
+.sw-moss {
+  --sw: oklch(0.58 0.08 140);
+}
+
+.sw-clay {
+  --sw: oklch(0.62 0.11 45);
+}
+
+.sw-ink {
+  --sw: oklch(0.32 0.04 260);
+}
+
+.sw-rose {
+  --sw: oklch(0.76 0.08 10);
+}
+
+// ---------- The tool row over a list ----------
+.app-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.app-search {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 420px;
+  margin: 0;
+}
+
+.app-search > svg {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 50%;
+  color: var(--muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.app-search input {
+  padding-inline-start: 38px;
+}
+
+.app-tools .form-select {
+  width: auto;
+  min-width: 150px;
+}
+
+.app-tools .end {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+@include phone {
+  .app-search {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .app-tools .form-select {
+    flex: 1 1 140px;
+  }
+
+  .app-tools .end {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .app-tools .end > * {
+    flex: 1 1 auto;
+  }
+}
+
+// a row of filter chips (buttons with aria-pressed and a count) that scrolls sideways on small screens
+.app-chips {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.app-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.app-chip:hover {
+  border-color: var(--muted);
+  color: var(--ink);
+}
+
+.app-chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.app-chip small {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: var(--s1);
+  color: var(--ink-2);
+  font-size: calc(11px * var(--ts));
+  line-height: 18px;
+  text-align: center;
+}
+
+.app-chip[aria-pressed="true"] small {
+  background: color-mix(in srgb, var(--surface) 22%, transparent);
+  color: var(--surface);
+}
+
+// the view switch (table, grid, cards…): buttons with aria-pressed on a tinted track
+.view-sw {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.view-sw button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  border: 0;
+  border-radius: calc(var(--r-ctl) - 2px);
+  background: transparent;
+  color: var(--muted);
+}
+
+.view-sw.is-text button {
+  width: auto;
+  padding-inline: 12px;
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.view-sw button:hover {
+  color: var(--ink);
+}
+
+.view-sw button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px shadow(0.12);
+}
+
+// filters in use, each with a button that removes it
+.app-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.app-active:empty {
+  display: none;
+}
+
+.app-active .chip-x {
+  margin: 0;
+}
+
+.app-active .btn-link {
+  padding: 0 6px;
+  font-size: calc(13px * var(--ts));
+}
+
+.app-count {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// "Showing 12 of 20" and a Show more button under a grid of cards
+.app-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- Product cards ----------
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@include phone {
+  .pgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pcard {
+    padding: 6px 6px 10px;
+  }
+}
+
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.pcard:hover {
+  border-color: transparent;
+  box-shadow: 0 10px 28px -12px shadow(0.3);
+  transform: translateY(-2px);
+}
+
+.pcard-pic {
+  position: relative;
+}
+
+.pcard-flags {
+  position: absolute;
+  inset: 8px 8px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.pcard-flags .badge {
+  box-shadow: 0 1px 2px shadow(0.12);
+}
+
+.pcard-b {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-inline: 4px;
+  min-width: 0;
+}
+
+.pcard-b small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.pcard-t {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// the whole card answers a press on its title link
+.pcard-t::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  content: "";
+}
+
+.pcard-t:focus-visible {
+  outline: 0;
+}
+
+.pcard:has(.pcard-t:focus-visible) {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.pcard-p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.was {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.86em;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+// in a table on a phone the old price sits under the new one, so the price column stays narrow
+@include phone {
+  td .was {
+    display: block;
+    line-height: 1.3;
+  }
+}
+
+.pcard-f {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// buttons on a card sit above the card-wide link
+.pcard .btn,
+.pcard-f .lvl {
+  position: relative;
+  z-index: 1;
+}
+
+// a strip of figures under a record's header
+.ent-figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 1px;
+  margin: 20px 0 0;
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+  background: var(--line);
+}
+
+.ent-figs > div {
+  padding: 12px 16px;
+  background: var(--surface);
+}
+
+.ent-figs dt {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.ent-figs dd {
+  margin: 4px 0 0;
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ent-figs dd small {
+  margin-inline-start: 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+// ---------- Inside the compact rows of a side card (.mini from components/_stat.scss) ----------
+.mini-t {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mini-t b,
+.mini-t a {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-t a {
+  text-decoration: none;
+}
+
+.mini-t a:hover {
+  text-decoration: underline;
+}
+
+.mini-t small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.mini-e {
+  flex: none;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- A postal address ----------
+.addr {
+  margin: 0;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.addr b {
+  display: block;
+}
+
+// a heading inside a side card, with an optional button at its end
+.side-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 20px 0 8px;
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+}
+
+.side-h:first-child {
+  margin-top: 0;
+}
+
+.side-h .btn-link {
+  padding: 0;
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- The save bar along the bottom of an add or edit page ----------
+html:has(.app-bar) {
+  scroll-padding-bottom: 96px;
+}
+
+.app-bar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: var(--gap);
+  padding: 10px 12px 10px 18px;
+  border-radius: var(--r);
+  background: color-mix(in oklch, var(--surface) 90%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 14px 32px -14px shadow(0.35);
+}
+
+.app-bar-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-end: auto;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.app-bar-note::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  content: "";
+}
+
+.app-bar.is-dirty .app-bar-note::before {
+  background: oklch(0.74 0.15 68);
+}
+
+@include phone {
+  .app-bar {
+    bottom: 8px;
+    padding: 10px;
+  }
+
+  .app-bar-note {
+    flex-basis: 100%;
+  }
+
+  .app-bar .btn {
+    flex: 1 1 auto;
+  }
+}
+
+// ---------- Totals: rows of label and amount, the last one bold (an order or invoice) ----------
+.sums {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: calc(14px * var(--ts));
+}
+
+.sums > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sums dt {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.sums dt small {
+  margin-inline-start: 6px;
+  color: var(--muted);
+}
+
+.sums dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.sums .is-total {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.sums .is-total dt,
+.sums .is-total dd {
+  color: var(--ink);
+  font-size: calc(16px * var(--ts));
+  font-weight: 800;
+}
+
+.sums .is-off dd {
+  color: var(--ok);
+}
+
+// ---------- Small helpers ----------
+.mono {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+.c-h .end .view-sw {
+  margin-inline-start: 4px;
+}
+
+// a smaller stepper for table rows (stock per variant, quantity per order line)
+.stepper-sm button {
+  width: 30px;
+  height: 30px;
+}
+
+.stepper-sm input {
+  width: 4ch;
+  height: 30px;
+  font-size: calc(13px * var(--ts));
+}
+
+// tabs that scroll sideways rather than wrap on small screens (record pages)
+.app-tabs {
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+  padding: 0 var(--pad);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.app-tabs .nav {
+  flex-wrap: nowrap;
+  border-bottom: 0;
+}
+
+.app-tabs .nav-link {
+  flex: none;
+  white-space: nowrap;
+}
+
+.app-panes {
+  padding-top: 20px;
+}
+
+.app-panes .vbox + .row {
+  margin-top: 28px;
+}
+
+// a heading inside a tab pane or card body
+.app-h {
+  margin: 0 0 12px;
+  font-size: calc(14px * var(--ts));
+  font-weight: 700;
+}
+
+* + .app-h {
+  margin-top: 24px;
+}
+
+// ---------- Contact rows (an icon, a link and a copy button) ----------
+.contact-list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(14px * var(--ts));
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+// each link is a 24px target at least (WCAG 2.2, target size)
+.contact-list a {
+  flex: 1;
+  min-width: 0;
+  min-height: 24px;
+  line-height: 24px;
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+
+.contact-list svg {
+  flex: none;
+  color: var(--muted);
+}
+
+// ---------- A note box: avatar, a growing text area and a button ----------
+.note-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.note-form .av {
+  flex: none;
+  margin-top: 4px;
+}
+
+.note-form textarea {
+  flex: 1;
+}
+
+// a bar whose width a script sets through data-var-w
+.w-var {
+  width: var(--w, 0%);
+}
+
+// ---------- An invoice as a page (invoice view, the editor's preview, and print) ----------
+.inv-paper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: clamp(20px, 4vw, 48px);
+  border-radius: var(--r);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 18px 40px -24px shadow(0.4);
+  font-size: calc(14px * var(--ts));
+}
+
+.inv-top,
+.inv-meta,
+.inv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.inv-brand {
+  display: flex;
+  gap: 14px;
+}
+
+.inv-brand div,
+.inv-meta > div {
+  display: flex;
+  flex-direction: column;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.inv-brand b,
+.inv-meta b {
+  color: var(--ink);
+  font-size: calc(15px * var(--ts));
+}
+
+.inv-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 30%, var(--ch-2), transparent 60%), radial-gradient(circle at 70% 70%, var(--ch-1), transparent 60%),
+    var(--pri);
+}
+
+.inv-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.inv-title h2 {
+  margin: 0;
+  font-size: calc(32px * var(--ts));
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.inv-meta h3,
+.inv-notes h3 {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.inv-meta dl,
+.inv-notes dl {
+  display: grid;
+  align-self: flex-start;
+  gap: 4px;
+  margin: 0;
+}
+
+.inv-meta dl div,
+.inv-notes dl div {
+  display: grid;
+  grid-template-columns: 110px auto;
+  gap: 12px;
+}
+
+.inv-meta dt,
+.inv-notes dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.inv-meta dd,
+.inv-notes dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.inv-lines {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.inv-lines th {
+  padding: 10px 12px;
+  background: var(--s1);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.inv-lines th:first-child {
+  border-radius: var(--r-ctl) 0 0 var(--r-ctl);
+}
+
+.inv-lines th:last-child {
+  border-radius: 0 var(--r-ctl) var(--r-ctl) 0;
+}
+
+.inv-lines td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-lines td b {
+  display: block;
+  font-weight: 600;
+}
+
+.inv-lines td small {
+  color: var(--muted);
+}
+
+.inv-empty {
+  color: var(--muted);
+  text-align: center;
+}
+
+.inv-notes {
+  flex: 1 1 260px;
+  max-width: 420px;
+}
+
+.inv-notes p {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+}
+
+.inv-sums {
+  flex: 0 1 300px;
+  align-self: flex-start;
+}
+
+.inv-due-row dt,
+.inv-due-row dd {
+  color: var(--pri);
+  font-weight: 800;
+}
+
+.inv-legal {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  text-align: center;
+}
+
+@media (width < 480px) {
+  .inv-paper {
+    gap: 20px;
+    font-size: calc(13px * var(--ts));
+  }
+
+  .inv-lines th,
+  .inv-lines td {
+    padding-inline: 6px;
+  }
+
+  .inv-lines th:first-child,
+  .inv-lines td:first-child {
+    padding-inline-start: 0;
+  }
+
+  .inv-lines th:last-child,
+  .inv-lines td:last-child {
+    padding-inline-end: 0;
+  }
+
+  .inv-title h2 {
+    font-size: calc(26px * var(--ts));
+  }
+}
+
+// the packing slip shares the invoice paper; its tick boxes are for the person packing
+.slip-box {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.slip-note h3 {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.slip-note p {
+  margin: 0 0 8px;
+}
+
+@media print {
+  .inv-paper {
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+// ---------- Split apps (email, chat): panes inside one card, one pane at a time on phones ----------
+.app-split {
+  display: grid;
+  height: clamp(620px, calc(100dvh - 196px), 1040px);
+  border-radius: var(--r);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.app-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.app-back {
+  display: none;
+}
+
+@media (width < 768px) {
+  .app-split {
+    grid-template-columns: minmax(0, 1fr);
+    height: calc(100dvh - 150px);
+    min-height: 560px;
+  }
+
+  .app-split[data-view="list"] [data-pane="main"],
+  .app-split[data-view="main"] [data-pane="list"] {
+    display: none;
+  }
+
+  .app-back {
+    display: inline-flex;
+  }
+}
+
+// ---------- Attached files (email, chat): icon by kind, name, size ----------
+.mail-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mail-files li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 10px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.mail-fi {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--ch-4) 18%, transparent);
+  color: color-mix(in oklab, var(--ch-4) 70%, var(--ink));
+}
+
+.mail-fi.image {
+  background: color-mix(in oklab, var(--ch-2) 18%, transparent);
+  color: color-mix(in oklab, var(--ch-2) 70%, var(--ink));
+}
+
+.mail-fi.sheet {
+  background: color-mix(in oklab, var(--ch-1) 18%, transparent);
+  color: color-mix(in oklab, var(--ch-1) 70%, var(--ink));
+}
+
+.mail-fn {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+// the name opens the file's preview
+button.mail-fn {
+  align-items: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+}
+
+button.mail-fn:hover b {
+  text-decoration: underline;
+}
+
+.mail-fn b {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mail-fn small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// ---------- Label colours (email labels, calendars): lab-1 to lab-5 follow the chart palette ----------
+@for $i from 1 through 5 {
+  .lab-#{$i} {
+    --lab: var(--ch-#{$i});
+    --sw: var(--ch-#{$i});
+  }
+}
+
+.mail-lab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--lab) 16%, transparent);
+  color: color-mix(in oklab, var(--lab) 70%, var(--ink));
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.mail-lab svg {
+  width: 12px;
+  height: 12px;
+}
+
+.mail-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-inline: 3px 4px;
+  border-radius: 4px;
+  background: var(--lab);
+}
+
+// ---------- People with their presence (chat members, event guests) ----------
+.ppl-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ppl-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+// ---------- Attachment preview (Email and Chat) ----------
+.fp {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fp-page {
+  display: grid;
+  place-items: center;
+  height: 260px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  overflow: hidden;
+}
+
+.fp-doc,
+.fp-sheet {
+  width: 180px;
+  height: 230px;
+  padding: 18px 16px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px -12px #{shadow(0.35)};
+}
+
+.fp-doc {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.fp-doc b {
+  width: 60%;
+  height: 10px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  background: var(--ink-2);
+}
+
+.fp-doc i {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.fp-doc i:nth-child(3n) {
+  width: 72%;
+}
+
+.fp-sheet {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3px;
+  align-content: start;
+  padding: 12px;
+}
+
+.fp-sheet i {
+  height: 14px;
+  border-radius: 2px;
+  background: var(--s1);
+}
+
+.fp-sheet i.h {
+  background: color-mix(in oklch, var(--good) 30%, var(--surface));
+}
+
+.fp-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    160deg,
+    color-mix(in oklch, var(--ch-2) 40%, var(--surface)),
+    color-mix(in oklch, var(--ch-1) 55%, var(--surface))
+  );
+}
+
+.fp-img i {
+  position: absolute;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--surface) 55%, transparent);
+}
+
+.fp-img i:nth-child(1) {
+  top: 18%;
+  inset-inline-end: 16%;
+  width: 54px;
+  height: 54px;
+}
+
+.fp-img i:nth-child(2) {
+  bottom: -30%;
+  inset-inline-start: -10%;
+  width: 70%;
+  height: 70%;
+  border-radius: 45%;
+  background: color-mix(in oklch, var(--ch-1) 70%, var(--surface));
+}
+
+.fp-img i:nth-child(3) {
+  bottom: -40%;
+  inset-inline-end: -15%;
+  width: 75%;
+  height: 75%;
+  border-radius: 45%;
+  background: color-mix(in oklch, var(--ch-3) 55%, var(--surface));
+}
+
+.fp-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fp-t {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fp-t b {
+  overflow-wrap: anywhere;
+}
+
+.fp-t small {
+  color: var(--muted);
+}
+
+// ---------- Priority flag (projects, tasks and tickets): a coloured flag and its word ----------
+.pri {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  white-space: nowrap;
+}
+
+.pri .ico-sm,
+.pri svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.pri-urgent svg {
+  color: var(--err);
+}
+
+.pri-high svg {
+  color: var(--warn);
+}
+
+.pri-medium svg,
+.pri-normal svg {
+  color: var(--info);
+}
+
+// ---------- A first-reply clock (tickets) ----------
+.sla {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sla svg {
+  width: 14px;
+  height: 14px;
+}
+
+.sla.is-soon {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.sla.is-over {
+  color: var(--err);
+  font-weight: 600;
+}
+
+// ---------- A score from 0 to 100 (leads, contacts) ----------
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 92px;
+}
+
+.score-b {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--s2);
+}
+
+.score-b i {
+  display: block;
+  width: var(--w, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--muted);
+}
+
+.score.is-hot .score-b i {
+  background: var(--ok);
+}
+
+.score.is-warm .score-b i {
+  background: var(--warn);
+}
+
+.score b {
+  min-width: 2ch;
+  font-weight: 600;
+  text-align: end;
+}
+
+// ---------- A board of columns with cards that drag between them (deals, a project's tasks) ----------
+.board {
+  display: grid;
+  grid-auto-columns: minmax(250px, 1fr);
+  grid-auto-flow: column;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+}
+
+// on a phone each column takes the screen, with the next one peeking in, and a swipe stops at a column's start
+@include phone {
+  .board {
+    grid-auto-columns: calc(100% - 40px);
+    scroll-snap-type: x mandatory;
+  }
+
+  .board-col {
+    scroll-snap-align: start;
+  }
+}
+
+.board-hint {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.board-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  border-radius: var(--r);
+  background: var(--s1);
+  scroll-snap-align: start;
+}
+
+.board-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 10px;
+}
+
+.board-h h3 {
+  margin: 0;
+  font-size: calc(14px * var(--ts));
+  font-weight: 700;
+}
+
+.board-h small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.board-dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.board-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 64px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: calc(var(--r) - 4px);
+  background: var(--surface);
+  box-shadow: var(--card-ring);
+  cursor: grab;
+}
+
+.board-card.is-dragging,
+.board-card[aria-grabbed="true"] {
+  opacity: 0.6;
+}
+
+.board-card a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.board-card a:hover {
+  color: var(--pri);
+  text-decoration: underline;
+}
+
+.board-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.board-meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.board-meta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.board-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+// "Nothing here" sits after the list, out of the cards that drag, and shows only while the list is empty
+.board-empty {
+  display: none;
+  margin: 0;
+  padding: 16px 8px;
+  border: 1px dashed var(--line);
+  border-radius: calc(var(--r) - 4px);
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  text-align: center;
+}
+
+// laid over the empty list, which keeps its height so a card can still be dropped there
+.board-list:not(:has(> li)) + .board-empty {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  margin-top: -64px;
+  pointer-events: none;
+}
+
+// a grip button for dragging from the keyboard (data-sort-grip)
+.board-grip {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  cursor: grab;
+}
+
+.board-grip:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+// ---------- A record name with a small picture before it, and a line under it ----------
+.rec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.rec > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.rec a:not(.btn),
+.rec b {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+}
+
+.rec a:not(.btn):hover {
+  color: var(--pri);
+  text-decoration: underline;
+}
+
+.rec small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ---------- A thin progress bar with its figure (projects, milestones) ----------
+.bar-p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+}
+
+.bar-p > span {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--s2);
+}
+
+.bar-p i {
+  display: block;
+  width: var(--w, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pri);
+}
+
+.bar-p.is-risk i {
+  background: var(--warn);
+}
+
+.bar-p.is-off i {
+  background: var(--err);
+}
+
+.bar-p.is-done i {
+  background: var(--ok);
+}
+
+.bar-p b {
+  min-width: 4ch;
+  font-size: calc(12px * var(--ts));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: end;
+}
+
+// ---------- A project's mark: a tinted shape with the project icon (projects, project, dashboard) ----------
+.pj-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.pj-mark-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.pj-mark svg {
+  width: 18px;
+  height: 18px;
+}
+
+// ---------- A date tile: the day large, the month under it (milestones, deadlines) ----------
+.pj-date {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  line-height: 1.1;
+}
+
+.pj-date b {
+  font-size: calc(16px * var(--ts));
+  font-variant-numeric: tabular-nums;
+}
+
+.pj-date small {
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+  text-transform: uppercase;
+}
+
+.pj-date.is-soon {
+  background: var(--warn-c);
+  color: var(--on-warn-c);
+}
+
+.pj-date.is-late {
+  background: var(--err-c);
+  color: var(--on-err-c);
+}
+
+.pj-date.is-soon small,
+.pj-date.is-late small {
+  color: inherit;
+}
+
+// ---------- A list of dated rows: date tile, what, and when (milestones, deadlines, renewals) ----------
+.dated {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dated > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dated > li:last-child {
+  border-bottom: 0;
+}
+
+.dated .rec {
+  flex: 1;
+}
+
+.dated-when {
+  flex: none;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+}
+
+// ---------- The task side sheet (apps/taskpanel.js, on the Project and Tasks pages) ----------
+.tp {
+  --bs-offcanvas-width: min(440px, 100vw);
+}
+
+.tp .offcanvas-header {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+// the delete button takes the free space, so close sits right after it
+.tp .offcanvas-header .btn-close {
+  margin: 0;
+}
+
+.tp-proj {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.tp-proj svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tp-proj a {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.tp-proj span {
+  margin-inline-start: auto;
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+}
+
+.tp-title {
+  padding: 6px 8px;
+  border-color: transparent;
+  background: none;
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+  resize: none;
+}
+
+.tp-title:hover {
+  border-color: var(--line);
+}
+
+.tp-grid {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 16px 0 8px;
+  font-size: calc(13px * var(--ts));
+}
+
+.tp-grid > label,
+.tp-grid > span:nth-child(odd) {
+  color: var(--muted);
+}
+
+.tp-time.is-late {
+  color: var(--err);
+  font-weight: 600;
+}
+
+.tp-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 24px 0 8px;
+  font-size: calc(14px * var(--ts));
+  font-weight: 700;
+}
+
+.tp-h svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.tp-h small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tp-subs,
+.tp-comments {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-subs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tp-subs .form-check {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.tp-subs .form-check-input:checked + .form-check-label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.tp-add {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+// one line until there is more to say
+.tp textarea.form-control[data-autosize] {
+  min-height: 0;
+}
+
+.tp-comments li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.tp-comments b {
+  font-size: calc(13px * var(--ts));
+}
+
+.tp-comments small {
+  margin-inline-start: 8px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tp-comments p {
+  margin: 2px 0 0;
+  font-size: calc(14px * var(--ts));
+}
+
+.tp-comments .tp-none {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- Record cards: a grid of cards for projects, companies and the like ----------
+.rcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+
+.rcard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.rcard:hover {
+  border-color: transparent;
+  box-shadow: var(--card-ring);
+}
+
+.rcard-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rcard-top .dropdown {
+  margin-inline-start: auto;
+}
+
+.rcard-t {
+  margin: 0;
+  font-size: calc(16px * var(--ts));
+  font-weight: 700;
+}
+
+.rcard-t a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.rcard-t a:hover {
+  color: var(--pri);
+  text-decoration: underline;
+}
+
+.rcard-figs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+
+.rcard-figs dt {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 500;
+}
+
+.rcard-figs dd {
+  margin: 0;
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.rcard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+
+// ---------- A ticket's channel, as a small icon before the customer's name (tickets, ticket) ----------
+.tk-ch {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: 4px;
+  color: var(--muted);
+  vertical-align: -2px;
+}
+
+.tk-ch svg {
+  width: 13px;
+  height: 13px;
+}
+
+// ---------- How a subscription is paid: a card icon before the card or "Bank transfer" (apps/finance.js) ----------
+.fin-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  white-space: nowrap;
+}
+
+.fin-card svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}

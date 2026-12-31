@@ -1,0 +1,226 @@
+// Video player (js/components/player.js): a rounded frame, a big play button in the middle, and a bar of
+// controls on a soft shade along the bottom that hides while the video plays and the pointer rests.
+@use "../abstracts" as *;
+
+.player {
+  container: player / inline-size;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: #000;
+  color: #fff;
+  isolation: isolate;
+}
+
+.player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  outline: 0;
+}
+
+.player.is-full video {
+  height: 100%;
+}
+
+// the play button in the middle, shown until the video plays
+.pl-big {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: -36px;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--pri) 92%, transparent);
+  color: var(--on-pri);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.55);
+  transition:
+    scale 0.3s var(--spring),
+    opacity 0.2s;
+}
+
+.pl-big .ico {
+  width: 30px;
+  height: 30px;
+  margin-inline-start: 4px;
+}
+
+.pl-big:hover {
+  scale: 1.06;
+}
+
+.player.is-playing .pl-big {
+  opacity: 0;
+  scale: 0.8;
+  pointer-events: none;
+}
+
+.pl-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 10px 8px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent);
+  transition:
+    opacity 0.3s,
+    translate 0.3s;
+}
+
+.player.is-idle .pl-bar {
+  opacity: 0;
+  translate: 0 8px;
+}
+
+.player.is-idle {
+  cursor: none;
+}
+
+.pl-b {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+}
+
+.pl-b:hover,
+.pl-b[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.pl-time {
+  flex: none;
+  padding: 0 6px;
+  font-size: calc(12px * var(--ts));
+  opacity: 0.92;
+}
+
+.pl-vol {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+// the two sliders: a thin white track that fills with the accent, and a round thumb
+.pl-seek,
+.pl-volume {
+  --fill: 0%;
+
+  height: 20px;
+  margin: 0 6px;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pl-seek {
+  flex: 1;
+  min-width: 60px;
+}
+
+.pl-volume {
+  width: 72px;
+}
+
+.pl-seek::-webkit-slider-runnable-track,
+.pl-volume::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--pri) var(--fill), rgb(255 255 255 / 0.35) var(--fill));
+}
+
+.pl-seek::-moz-range-track,
+.pl-volume::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--pri) var(--fill), rgb(255 255 255 / 0.35) var(--fill));
+}
+
+[dir="rtl"] .pl-seek::-webkit-slider-runnable-track,
+[dir="rtl"] .pl-volume::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--pri) var(--fill), rgb(255 255 255 / 0.35) var(--fill));
+}
+
+[dir="rtl"] .pl-seek::-moz-range-track,
+[dir="rtl"] .pl-volume::-moz-range-track {
+  background: linear-gradient(to left, var(--pri) var(--fill), rgb(255 255 255 / 0.35) var(--fill));
+}
+
+.pl-seek::-webkit-slider-thumb,
+.pl-volume::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  appearance: none;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+
+.pl-seek::-moz-range-thumb,
+.pl-volume::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+
+.player :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+// a narrow player (a phone, or a small card on a wide screen) keeps the seek slider usable: the volume slider
+// and the speed button go first (a phone has its own volume), then mute and picture in picture, and the buttons
+// shrink to 32px (still above the 24px target size)
+@container player (width < 480px) {
+  .pl-volume,
+  .pl-speed {
+    display: none;
+  }
+
+  .pl-big {
+    width: 56px;
+    height: 56px;
+    margin: -28px;
+  }
+}
+
+@container player (width < 360px) {
+  .pl-vol,
+  .pl-pip {
+    display: none;
+  }
+
+  .pl-bar {
+    gap: 2px;
+    padding-inline: 6px;
+  }
+
+  .pl-b {
+    min-width: 32px;
+    height: 32px;
+  }
+
+  .pl-seek {
+    min-width: 40px;
+  }
+}

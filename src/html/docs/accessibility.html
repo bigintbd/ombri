@@ -1,0 +1,45 @@
+<!--page {"file": "accessibility.html", "title": "Accessibility · Ombri docs", "description": "What Ombri builds in for keyboard, screen reader and low-vision users, how it was checked, what is still to check, and the rules to keep when you add pages.", "current": "doc-accessibility"} -->
+        <p class="doc-kicker">Reference</p>
+        <h1>Accessibility</h1>
+        <p class="doc-lead">Ombri aims at WCAG 2.2 level AA. This page says what is built in, how it was checked, and what has not been checked yet, so you know where you stand before you ship.</p>
+
+        <h2 id="built-in">What is built in</h2>
+        <ul>
+          <li><b>Skip link.</b> The first Tab on every page shows "Skip to content", which jumps past the sidebar and the top bar to the page's own content.</li>
+          <li><b>Keyboard.</b> Everything works from the keyboard, with a visible focus ring. Menus, tabs, the tree, the combobox, the date picker, right-click menus and drag into order follow the ARIA patterns for their keys. Dialogs and the command palette keep focus inside and give it back when they close.</li>
+          <li><b>Screen readers.</b> Real buttons, links, labels and table headers; ARIA only where HTML has nothing. Changes a sighted person sees (a toast, a moved item, a tag added, a filter applied) are read out through a polite live region.</li>
+          <li><b>Charts.</b> Every chart has a name and a text version: a visually hidden table of its values, and the bloom chart steps through its petals with the arrow keys.</li>
+          <li><b>Colour.</b> Text in every scheme and seed colour meets 4.5 to 1 (3 to 1 for large text and icons). Status is never colour alone: a badge has a word, an alert an icon and a word, a chart series a name.</li>
+          <li><b>Size and spacing.</b> Text size, density and radius are settings, and the layout holds from 320px wide to ultrawide, and at 200% zoom.</li>
+          <li><b>Motion.</b> Ombri follows the system's reduce-motion setting, and the customizer can turn motion off on its own.</li>
+          <li><b>Right to left.</b> A <code>dir</code> setting mirrors the layout, the menus and the drag directions.</li>
+        </ul>
+
+        <h2 id="checked">How it was checked</h2>
+        <p>Each release so far was checked in Chromium, on every page, in each scheme:</p>
+        <ul>
+          <li>axe-core on every page in each scheme, with no violations at the last run;</li>
+          <li>a contrast pass that reads the real colour behind every piece of text, in each scheme;</li>
+          <li>keyboard scripts for each interactive component, and a check that every page's menu items lead somewhere;</li>
+          <li>html-validate and the W3C validator on the built pages;</li>
+          <li>a layout sweep from 320px to 2560px, in portrait and landscape.</li>
+        </ul>
+        <p>The validators, the layout sweep and the screenshot check ship with the template (<code>npm run check</code>, <code>tools/responsive.mjs</code>, <code>tools/visual.mjs</code>). The axe, contrast and keyboard scripts were run while building it and are not in the package yet.</p>
+
+        <h2 id="not-yet">Not checked yet</h2>
+        <div class="doc-note is-warn"><p class="mb-0">So far Ombri has been tested in Chromium only; <code>npm run test:browsers</code> runs the same checks in Firefox and WebKit once they are installed. Real phones, and the screen readers people use with them (VoiceOver, NVDA, JAWS, TalkBack), are still to be checked. Treat it as a strong start, not a certificate.</p></div>
+        <ul>
+          <li>Windows high-contrast mode (forced colours) has not been checked.</li>
+          <li>The text editor uses the browser's <code>execCommand</code>, whose behaviour with screen readers varies.</li>
+        </ul>
+
+        <h2 id="rules">Rules for your own pages</h2>
+        <ul>
+          <li>Give every field a visible <code>&lt;label&gt;</code>, and point it at its help and error with <code>aria-describedby</code>.</li>
+          <li>Name every icon-only button with <code>aria-label</code>; keep icons beside words <code>aria-hidden="true"</code>.</li>
+          <li>Give each card a heading and name it with <code>aria-labelledby</code>; keep headings in order.</li>
+          <li>Give each table a <code>&lt;caption&gt;</code> and <code>scope</code> on its header cells.</li>
+          <li>Use <code>role="alert"</code> only for what needs attention now; <code>role="status"</code> for news.</li>
+          <li>Say status in words as well as colour.</li>
+          <li>Run <code>npm run check</code> before you ship, and try the page with the keyboard alone.</li>
+        </ul>

@@ -1,0 +1,72 @@
+<!--page {"file": "contact.html", "title": "Contact · Ombri", "description": "Ombri admin template: one CRM contact with their profile, score, company and colleagues, a form to log a call, email, meeting or note, their history filtered by kind, and their deals.", "current": "app-contacts", "crumbs": [["Northwind", "index.html"], ["Contacts", "contacts.html"], ["Contact", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="cpName">Contact</h1><p id="cpSub">Buyer</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="contacts.html"><svg class="ico-sm flip-rtl" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All contacts</span></a>
+        <a class="btn btn-neutral btn-sm" id="cpCall" href="tel:+447700900000"><svg class="ico-sm" aria-hidden="true"><use href="#i-phone"/></svg><span class="lbl-md">Call</span></a>
+        <a class="btn btn-accent btn-sm" id="cpMail" href="mailto:hello@example.com"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-4 cp-side">
+        <article class="card rv" aria-labelledby="cpProfH">
+          <h2 class="visually-hidden" id="cpProfH">Profile</h2>
+          <div class="cp-id" id="cpId"></div>
+          <dl class="ent-figs" id="cpFigs"></dl>
+          <h3 class="side-h">Contact</h3>
+          <ul class="contact-list" id="cpContact"></ul>
+          <h3 class="side-h">Stage</h3>
+          <label class="visually-hidden" for="cpStage">Stage</label>
+          <select class="form-select form-select-sm" id="cpStage"><option>Lead</option><option>Prospect</option><option>Customer</option><option>Churned</option></select>
+          <h3 class="side-h"><label for="cpTagIn">Tags</label></h3>
+          <div class="tags" data-tags data-max="6" data-suggest="Key account|Trade fair|Hotels|Newsletter|Samples sent|Referral" data-placeholder="Add a tag" id="cpTags">
+            <ul class="tag-list"></ul>
+            <input class="tag-in" id="cpTagIn" type="text" list="cpTagHints" autocomplete="off">
+            <input type="hidden" name="tags" value="">
+            <span class="tag-live visually-hidden" aria-live="polite"></span>
+          </div>
+          <datalist id="cpTagHints"><option value="Key account"></option><option value="Trade fair"></option><option value="Hotels"></option><option value="Newsletter"></option><option value="Samples sent"></option><option value="Referral"></option></datalist>
+        </article>
+        <article class="card rv" aria-labelledby="cpCoH">
+          <div class="c-h"><div><h2 id="cpCoH">Company</h2></div></div>
+          <div id="cpCo"></div>
+          <h3 class="side-h">Others there</h3>
+          <ul class="cp-mates list-unstyled mb-0" id="cpMates"></ul>
+        </article>
+      </div>
+
+      <div class="col-12 col-xl-8 cp-main">
+        <article class="card rv" aria-labelledby="cpLogH">
+          <div class="c-h"><div><h2 id="cpLogH">Log activity</h2><p>Keep the team up to date</p></div></div>
+          <form class="cp-log" id="cpLog" novalidate>
+            <div class="chips" role="radiogroup" aria-label="Kind of activity" id="cpKinds">
+              <span class="chip-pick"><input type="radio" name="cpKind" id="cpK1" value="note" checked><label for="cpK1"><svg class="ico-sm" aria-hidden="true"><use href="#i-sticky-note"/></svg>Note</label></span>
+              <span class="chip-pick"><input type="radio" name="cpKind" id="cpK2" value="call"><label for="cpK2"><svg class="ico-sm" aria-hidden="true"><use href="#i-phone"/></svg>Call</label></span>
+              <span class="chip-pick"><input type="radio" name="cpKind" id="cpK3" value="email"><label for="cpK3"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg>Email</label></span>
+              <span class="chip-pick"><input type="radio" name="cpKind" id="cpK4" value="meeting"><label for="cpK4"><svg class="ico-sm" aria-hidden="true"><use href="#i-calendar-days"/></svg>Meeting</label></span>
+            </div>
+            <label class="visually-hidden" for="cpLogText">What happened</label>
+            <textarea class="form-control" id="cpLogText" rows="2" data-autosize maxlength="500" placeholder="What happened, and what comes next?" aria-describedby="cpLogErr"></textarea>
+            <p class="invalid-feedback" id="cpLogErr">Write what happened first.</p>
+            <div class="cp-log-f">
+              <div class="form-check m-0"><input class="form-check-input" type="checkbox" id="cpFollow"><label class="form-check-label" for="cpFollow">Remind me to follow up in a week</label></div>
+              <button type="submit" class="btn btn-accent btn-sm"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Save</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="card rv" aria-labelledby="cpHistH">
+          <div class="c-h">
+            <div><h2 id="cpHistH">History</h2><p id="cpHistN">7 entries</p></div>
+          </div>
+          <div class="app-chips" id="cpFilter" role="group" aria-label="Show"></div>
+          <ol class="feed cp-feed" id="cpFeed"></ol>
+        </article>
+
+        <article class="card rv" aria-labelledby="cpDealsH">
+          <div class="c-h"><div><h2 id="cpDealsH">Deals</h2><p id="cpDealsSub">With this contact</p></div><div class="end"><a class="btn btn-neutral btn-sm" href="deals.html">Pipeline</a></div></div>
+          <div id="cpDeals" class="mt-2"></div>
+        </article>
+      </div>
+    </div>

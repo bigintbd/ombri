@@ -1,0 +1,32 @@
+name: An idea
+description: A page, component, chart or option you'd like Ombri to have
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you're trying to do
+      description: The job in your own admin panel, not the solution yet
+      placeholder: Our support team needs to see a customer's open tickets beside their orders
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: The page, component or option you have in mind, and how it should behave
+    validations:
+      required: true
+  - type: textarea
+    id: elsewhere
+    attributes:
+      label: Where you've seen it done well
+      description: Optional. A product or template that does this, and what you like about it
+  - type: dropdown
+    id: build
+    attributes:
+      label: Would you like to build it?
+      options:
+        - "Yes, with some pointers"
+        - "I'd rather someone else did"
+        - "Not sure yet"

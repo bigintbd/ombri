@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Welcome steps · Ombri</title>
+<meta name="description" content="Ombri admin template: welcome steps for a new workspace: a checklist with progress, a step open at a time, a look picked live, an invite form, and a finished state.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/onboarding.min.css">
+</head>
+<body class="blank" data-content-lang="en">
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="err-page ob-page">
+  <header class="blank-bar">
+  <a class="auth-brand" href="index.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></a>
+  <span class="grow"></span>
+  <a class="btn btn-sm btn-soft-accent blank-home" href="index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Dashboard</a>
+  <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+  <button type="button" class="ib" data-theme-toggle aria-label="Switch to dark mode" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+</header>
+  <main class="ob" id="main" tabindex="-1">
+    <section class="ob-hello rv" aria-labelledby="obH">
+      <div class="ob-ring" id="obRing" role="progressbar" aria-label="Set-up progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" data-var-p="20"><b class="tn" id="obPct">20%</b></div>
+      <div>
+        <p class="ob-eyebrow">Welcome to Ombri, Alex</p>
+        <h1 id="obH">Let’s set up Northwind</h1>
+        <p class="ob-sub" id="obSum" aria-live="polite">1 of 5 steps done. Each one takes about a minute, and you can skip any of them.</p>
+      </div>
+    </section>
+
+    <ol class="ob-list rv" id="obList">
+      <li class="ob-i is-done" data-step="account">
+        <button type="button" class="ob-h" aria-expanded="false" aria-controls="obP0" id="obB0"><span class="ob-n" aria-hidden="true"><span>1</span><svg class="ico-sm"><use href="#i-check"/></svg></span><span class="ob-t"><b>Create your account</b><small>Done when you signed up</small></span><svg class="ico-sm ob-car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="ob-p" id="obP0" role="region" aria-labelledby="obB0" hidden>
+          <p>Your account is <b>alex@northwind.example</b>. Change your name, photo and password any time in <a href="profile.html">Profile</a>.</p>
+        </div>
+      </li>
+      <li class="ob-i" data-step="look">
+        <button type="button" class="ob-h" aria-expanded="true" aria-controls="obP1" id="obB1"><span class="ob-n" aria-hidden="true"><span>2</span><svg class="ico-sm"><use href="#i-check"/></svg></span><span class="ob-t"><b>Pick a look</b><small>Five colour schemes and a colour of your own</small></span><svg class="ico-sm ob-car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="ob-p" id="obP1" role="region" aria-labelledby="obB1">
+          <p>Choose how the dashboard looks for you. The page changes as you pick.</p>
+          <div class="ob-looks" role="group" aria-label="Colour scheme">
+            <button type="button" aria-pressed="false" data-scheme="slate"><span class="ob-sw ob-sw-slate" aria-hidden="true"></span>Slate</button>
+            <button type="button" aria-pressed="false" data-scheme="white"><span class="ob-sw ob-sw-white" aria-hidden="true"></span>White</button>
+            <button type="button" aria-pressed="false" data-scheme="warm"><span class="ob-sw ob-sw-warm" aria-hidden="true"></span>Warm</button>
+            <button type="button" aria-pressed="false" data-scheme="crimson"><span class="ob-sw ob-sw-crimson" aria-hidden="true"></span>Crimson</button>
+            <button type="button" aria-pressed="false" data-scheme="dark"><span class="ob-sw ob-sw-dark" aria-hidden="true"></span>Dark</button>
+          </div>
+          <div class="ob-acts"><button type="button" class="btn btn-accent btn-sm" data-done>Keep this look</button><button type="button" class="btn btn-link btn-sm" data-skip>Skip</button></div>
+        </div>
+      </li>
+      <li class="ob-i" data-step="product">
+        <button type="button" class="ob-h" aria-expanded="false" aria-controls="obP2" id="obB2"><span class="ob-n" aria-hidden="true"><span>3</span><svg class="ico-sm"><use href="#i-check"/></svg></span><span class="ob-t"><b>Add your first product</b><small>A name, a price and a picture</small></span><svg class="ico-sm ob-car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="ob-p" id="obP2" role="region" aria-labelledby="obB2" hidden>
+          <form class="ob-form" novalidate data-validate data-done-event>
+            <div class="row g-3">
+              <div class="col-sm-8"><label class="form-label" for="obName">Product name</label><input class="form-control" type="text" id="obName" required aria-describedby="obNameErr" placeholder="Linen tote"><div class="invalid-feedback" id="obNameErr">Give the product a name.</div></div>
+              <div class="col-sm-4"><label class="form-label" for="obPrice">Price</label><div class="input-group has-validation"><span class="input-group-text">$</span><input class="form-control" type="text" inputmode="decimal" id="obPrice" data-mask="money" required aria-describedby="obPriceErr" placeholder="34.00"><div class="invalid-feedback" id="obPriceErr">Enter a price.</div></div></div>
+            </div>
+            <div class="ob-acts"><button type="submit" class="btn btn-accent btn-sm">Add product</button><a class="btn btn-link btn-sm" href="product-edit.html">Open the full editor</a><button type="button" class="btn btn-link btn-sm" data-skip>Skip</button></div>
+          </form>
+        </div>
+      </li>
+      <li class="ob-i" data-step="team">
+        <button type="button" class="ob-h" aria-expanded="false" aria-controls="obP3" id="obB3"><span class="ob-n" aria-hidden="true"><span>4</span><svg class="ico-sm"><use href="#i-check"/></svg></span><span class="ob-t"><b>Invite your team</b><small>They get an email with a link to join</small></span><svg class="ico-sm ob-car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="ob-p" id="obP3" role="region" aria-labelledby="obB3" hidden>
+          <form class="ob-form ob-invite" novalidate>
+            <label class="form-label" for="obMail">Email addresses</label>
+            <div class="ob-row">
+              <input class="form-control" id="obMail" type="email" multiple placeholder="maya@northwind.example, leo@northwind.example" aria-describedby="obMailHelp obMailErr">
+              <select class="form-select" id="obRole" aria-label="Role"><option>Staff</option><option>Admin</option><option>Read only</option></select>
+              <button type="submit" class="btn btn-accent">Invite</button>
+            </div>
+            <p class="form-text" id="obMailHelp">Separate several addresses with commas.</p>
+            <div class="invalid-feedback" id="obMailErr">Enter one or more email addresses.</div>
+            <ul class="ob-sent" id="obSent" aria-live="polite"></ul>
+            <div class="ob-acts"><button type="button" class="btn btn-accent btn-sm" data-done hidden id="obTeamDone">Done inviting</button><button type="button" class="btn btn-link btn-sm" data-skip>Skip</button></div>
+          </form>
+        </div>
+      </li>
+      <li class="ob-i" data-step="pay">
+        <button type="button" class="ob-h" aria-expanded="false" aria-controls="obP4" id="obB4"><span class="ob-n" aria-hidden="true"><span>5</span><svg class="ico-sm"><use href="#i-check"/></svg></span><span class="ob-t"><b>Get paid</b><small>Where your payouts go</small></span><svg class="ico-sm ob-car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="ob-p" id="obP4" role="region" aria-labelledby="obB4" hidden>
+          <p>Connect a payment provider so customers can pay by card. Payouts reach your bank every weekday.</p>
+          <div class="ob-providers">
+            <button type="button" class="ob-prov" data-done><svg class="ico-sm" aria-hidden="true"><use href="#i-credit-card"/></svg><span><b>Card payments</b><small>Visa, Mastercard, Amex</small></span></button>
+            <button type="button" class="ob-prov" data-done><svg class="ico-sm" aria-hidden="true"><use href="#i-wallet"/></svg><span><b>Wallets</b><small>Apple Pay and Google Pay</small></span></button>
+          </div>
+          <div class="ob-acts"><button type="button" class="btn btn-link btn-sm" data-skip>Skip</button></div>
+        </div>
+      </li>
+    </ol>
+
+    <section class="card ob-done rv" id="obDone" hidden aria-labelledby="obDoneH">
+      <span class="auth-mark auth-mark-ok" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-party-popper"/></svg></span>
+      <h2 id="obDoneH" tabindex="-1">Northwind is ready</h2>
+      <p>Your store is set up. The dashboard shows today’s sales as they come in.</p>
+      <a class="btn btn-accent" href="index.html">Go to the dashboard<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </section>
+    <p class="ob-later"><a href="index.html">I’ll finish this later</a></p>
+  </main>
+  <footer class="blank-foot">
+  <span>© 2026 Ombri. Free and open source under the MIT licence.</span>
+  <nav aria-label="Footer"><a href="faq.html#status">Status</a><a href="faq.html">Help</a><a href="faq.html#contact">Contact</a></nav>
+</footer>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+<script src="js/pages/onboarding.min.js"></script>
+</body>
+</html>

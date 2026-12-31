@@ -1,0 +1,179 @@
+// Tables: Bootstrap's .table in Ombri's shape. A rounded header band, hairline rows, tinted hover
+// and selection. The data table component (components/datatable.js) builds on these rules.
+@use "../abstracts" as *;
+
+.table {
+  --bs-table-color: var(--ink);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--line);
+  --bs-table-striped-color: var(--ink);
+  --bs-table-striped-bg: color-mix(in srgb, var(--s1) 60%, transparent);
+  --bs-table-active-color: var(--ink);
+  --bs-table-active-bg: color-mix(in srgb, var(--pri-c) 45%, transparent);
+  --bs-table-hover-color: var(--ink);
+  --bs-table-hover-bg: color-mix(in srgb, var(--s1) 70%, transparent);
+
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(14px * var(--ts));
+}
+
+.table > :not(caption) > * > * {
+  padding: 10px 12px;
+  border-bottom-width: 1px;
+  vertical-align: middle;
+}
+
+.table > thead > tr > * {
+  height: 40px;
+  padding-block: 0;
+  border-bottom: 0;
+  background: var(--s1);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 650;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.table > thead > tr > :first-child {
+  border-start-start-radius: var(--r-ctl);
+  border-end-start-radius: var(--r-ctl);
+}
+
+.table > thead > tr > :last-child {
+  border-start-end-radius: var(--r-ctl);
+  border-end-end-radius: var(--r-ctl);
+}
+
+.table > tbody > tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table > tfoot > tr > * {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+  font-weight: 650;
+}
+
+.table > :not(:first-child) {
+  border-top: 0;
+}
+
+.table-sm > :not(caption) > * > * {
+  padding: 6px 10px;
+}
+
+.table-sm > thead > tr > * {
+  height: 32px;
+}
+
+// Bordered: hairlines on every cell inside one rounded frame
+.table-bordered {
+  border: 0;
+  border-radius: var(--r-ctl);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.table-bordered > :not(caption) > * > * {
+  border-width: 0 1px 1px 0;
+  border-color: var(--line);
+}
+
+.table-bordered > :not(caption) > * > :last-child {
+  border-inline-end: 0;
+}
+
+.table-bordered > thead > tr > * {
+  border-radius: 0;
+}
+
+.table-bordered > thead > tr > :first-child {
+  border-start-start-radius: var(--r-ctl);
+}
+
+.table-bordered > thead > tr > :last-child {
+  border-start-end-radius: var(--r-ctl);
+}
+
+.table-borderless > :not(caption) > * > * {
+  border-bottom-width: 0;
+}
+
+.table-group-divider {
+  border-top: 2px solid var(--line);
+}
+
+caption {
+  padding-block: 8px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// Coloured rows and cells take Ombri's tonal containers
+$ombri-table-tones: (
+  "primary": (
+    var(--pri-c),
+    var(--on-pri-c),
+  ),
+  "secondary": (
+    var(--s1),
+    var(--ink-2),
+  ),
+  "success": (
+    var(--ok-c),
+    var(--on-ok-c),
+  ),
+  "info": (
+    var(--info-c),
+    var(--on-info-c),
+  ),
+  "warning": (
+    var(--warn-c),
+    var(--on-warn-c),
+  ),
+  "danger": (
+    var(--err-c),
+    var(--on-err-c),
+  ),
+  "light": (
+    var(--s1),
+    var(--ink),
+  ),
+  "dark": (
+    var(--ink),
+    var(--surface),
+  ),
+);
+
+@each $name, $pair in $ombri-table-tones {
+  #{variant(".table-", $name)} {
+    --bs-table-color: #{nth($pair, 2)};
+    --bs-table-bg: #{nth($pair, 1)};
+    --bs-table-border-color: color-mix(in srgb, #{nth($pair, 2)} 18%, transparent);
+    --bs-table-striped-bg: color-mix(in srgb, #{nth($pair, 2)} 6%, #{nth($pair, 1)});
+    --bs-table-striped-color: #{nth($pair, 2)};
+    --bs-table-active-bg: color-mix(in srgb, #{nth($pair, 2)} 12%, #{nth($pair, 1)});
+    --bs-table-active-color: #{nth($pair, 2)};
+    --bs-table-hover-bg: color-mix(in srgb, #{nth($pair, 2)} 9%, #{nth($pair, 1)});
+    --bs-table-hover-color: #{nth($pair, 2)};
+  }
+}
+
+.table-responsive {
+  border-radius: var(--r-ctl);
+}
+
+// Figures in a table line up
+.table .num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: end;
+}
+
+[dir="rtl"] .table .num {
+  direction: ltr;
+  unicode-bidi: isolate;
+}

@@ -1,0 +1,82 @@
+<!--page {"file": "dashboards.html", "title": "Dashboards and widgets · Ombri docs", "description": "Ombri's five dashboards and the parts they are built from: the page header, the bento grid, card headers, KPI tiles, stat cards, the hero card, charts that save and link, arranging the cards, and the 62 ready-made widgets.", "current": "doc-dashboards"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Dashboards and widgets</h1>
+        <p class="doc-lead">Five dashboards built from the same few parts: a page header, a grid of cards, KPI tiles, stat cards, a hero card and charts. Put them together the same way and a new dashboard looks like it was always part of the template.</p>
+
+        <h2 id="dashboards">The five dashboards</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The dashboards</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it shows</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../index.html">E-commerce</a></td><td>Revenue this year in the hero card with today's orders by hour, revenue over time, channels, store health, sessions and conversion, recent orders and activity, top products, sales by country and average order value</td></tr>
+            <tr><td><a href="../analytics.html">Analytics</a></td><td>Live visitors, traffic against the period before, sources, devices, top pages, retention, sessions by channel, a year of daily visitors, content performance and Core Web Vitals, with a guided tour</td></tr>
+            <tr><td><a href="../crm.html">CRM</a></td><td>The open pipeline, KPI tiles, the stage funnel, the revenue forecast, deals closing soon, win rate, lead sources, quota, deal velocity and the team's activity</td></tr>
+            <tr><td><a href="../dashboard-projects.html">Projects</a></td><td>Delivery on time, project health, work done against the plan, tasks by status, deadlines, planned hours and recent activity</td></tr>
+            <tr><td><a href="../dashboard-finance.html">Finance</a></td><td>Cash in the bank and runway, revenue against a forecast range, spending by category, the weekly cash position as candlesticks, days to get paid as box plots, profit and loss, the finance calendar as a timeline, recurring revenue moves and payments due</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="header">The page header</h2>
+        <p>A <code>section.head</code> opens the page: the breadcrumbs and the title on one side, the page's actions in <code>.head-acts</code> on the other. On a phone the actions move under the title and a button's words can hide behind its icon: wrap them in <code>.lbl-md</code>.</p>
+        <!-- @code {"lang": "html"} -->
+        <section class="head rv">
+          <div><!-- @crumbs --><h1>Sales</h1><p>Northwind store, all channels</p></div>
+          <div class="head-acts">
+            <div id="range"></div>
+            <button class="btn btn-accent" type="button">
+              <svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-md">Export</span>
+            </button>
+          </div>
+        </section>
+        <!-- /@code -->
+        <p><code>#range</code> takes a date range picker from the page's script: <code>Ombri.dateRange(el, { from, to, today, onChange })</code> (see <a href="inputs.html">Inputs</a>).</p>
+
+        <h2 id="grid">The bento grid and card headers</h2>
+        <p>The cards sit in a Bootstrap row with <code>.bento</code>: its gutters follow the density setting, every column stretches its card to the row's height, and cards fade in one after another as the page opens (<code>.rv</code>). Size the columns with Bootstrap's own classes. A card's header is <code>.c-h</code>: a title and a line under it, and anything in <code>.end</code> lines up at the far side.</p>
+        <!-- @code {"lang": "html"} -->
+        <div class="row bento" id="salesGrid" data-arrange="sales">
+          <div class="col-12 col-xl-8 rv"><article class="card">
+            <div class="c-h"><div><h2>Revenue</h2><p>Net sales after refunds</p></div>
+              <div class="end"><!-- tabs, a filter or a save menu --></div></div>
+            <div class="vlegend" id="revL"></div>
+            <div class="vbox vbox-lg" id="rev"></div>
+          </article></div>
+          <div class="col-12 col-xl-4 rv"><article class="card">…</article></div>
+        </div>
+        <!-- /@code -->
+
+        <h2 id="kpi">KPI tiles</h2>
+        <p>Four headline numbers in a 2 by 2 grid. Each tile has a coloured shape behind its icon that changes on hover (<code>data-shape</code> and <code>data-hover</code> name the shapes, see <a href="avatars.html">Avatars and shapes</a>), the figure in <code>.kv</code> and a label with its change in <code>.kl</code>. <code>.k1</code> to <code>.k4</code> pick the four tones.</p>
+        <!-- @example {"title": "KPI tiles", "wide": true} -->
+        <div class="kgrid">
+          <div class="kpi k1"><span class="shape" data-shape="cookie" data-hover="clover"><svg class="ico" aria-hidden="true"><use href="#i-user-plus"/></svg></span><div class="kv tn">342</div><div class="kl"><span>New leads</span><span>+18%</span></div></div>
+          <div class="kpi k2"><span class="shape" data-shape="flower" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="kv tn">47</div><div class="kl"><span>Deals won</span><span>+9</span></div></div>
+          <div class="kpi k3"><span class="shape" data-shape="clover" data-hover="soft"><svg class="ico" aria-hidden="true"><use href="#i-percent"/></svg></span><div class="kv tn">31.4%</div><div class="kl"><span>Win rate</span><span>+2.6 pt</span></div></div>
+          <div class="kpi k4"><span class="shape" data-shape="soft" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-circle-dollar-sign"/></svg></span><div class="kv tn">$14.6k</div><div class="kl"><span>Avg. deal</span><span>−3.1%</span></div></div>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="stats">Stat cards</h2>
+        <p><code>Ombri.stats(host, items)</code> writes a row of stat cards into a <code>.stats-row</code>: a label with an icon, the figure, its change against the last period and a sparkline. <code>good</code> says whether the change is welcome, so fewer refunds reads as good news going down. See <a href="javascript.html">JavaScript</a> for every option.</p>
+        <!-- @code {"lang": "js"} -->
+        Ombri.stats(document.querySelector('#salesStats'), [
+          { label: 'Orders', value: '1,284', change: '+6.1%', trend: 'up', good: true, icon: 'package', spark: [12, 18, 15, 22, 19, 26] },
+          { label: 'Refunds', value: '38', change: '−12%', trend: 'down', good: true, icon: 'rotate-ccw', spark: [9, 8, 9, 6, 7, 5], sparkType: 'bar' },
+        ]);
+        <!-- /@code -->
+
+        <h2 id="hero">The hero card</h2>
+        <p>Each dashboard leads with one darker card for the number that matters most: <code>.card.hero</code>, in the scheme's hero colour, with the big figure in <code>.amt</code>, figures under it in <code>.stats</code>, buttons in <code>.acts</code> and an optional wavy progress line (<code>.wave</code>). Its colours are <code>--hero</code>, <code>--hero-ink</code> and <code>--hero-alt</code>; see <a href="colours.html#hero">Colours</a>.</p>
+
+        <h2 id="charts">Charts on a dashboard</h2>
+        <p>A chart goes in a <code>.vbox</code> (<code>.vbox-sm</code>, <code>.vbox-lg</code> or <code>.fill</code> for its height) with its legend in a <code>.vlegend</code> above it. Two habits make a dashboard's charts work together:</p>
+        <ul>
+          <li><b>A save menu.</b> The <code>chart-save</code> block puts PNG, SVG and CSV in the card's header. See <a href="charts.html#save">Saving a chart</a>.</li>
+          <li><b>Linked hover.</b> Charts over the same months given one <code>sync</code> name show the same month together. See <a href="charts.html#sync">Linked charts</a>.</li>
+        </ul>
+
+        <h2 id="arrange">Arranging the cards</h2>
+        <p>Every dashboard has an Arrange button that lets someone drag the cards into their own order, kept in the browser. Give the grid <code>data-arrange</code> and an id, and put the <code>arrange-btns</code> block in the header; see <a href="cards.html#arrange">Arranging a dashboard</a>.</p>
+
+        <h2 id="widgets">Widgets</h2>
+        <p>The <a href="../widgets.html">Widgets</a> page has 62 ready-made cards in seven groups: numbers, goals and progress, charts, lists and feeds, people, money, and actions and notices. Each is a card in the same grid, so you copy its column from <code>src/html/pages/widgets.html</code>, and its script from <code>src/js/pages/widgets.js</code> if it has one, into your page.</p>

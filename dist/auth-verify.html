@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Verify your email · Ombri</title>
+<meta name="description" content="Confirm your email address to finish setting up Ombri.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/auth-verify.min.css">
+</head>
+<body class="blank" data-content-lang="en">
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="auth">
+  <section class="auth-stage is-seed" aria-labelledby="stageTitle">
+    <a class="auth-brand" href="index.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></a>
+    <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true"></svg>
+    <div class="auth-show" aria-hidden="true">
+  <div class="as-card fg-mail">
+    <div class="fg-bar"><i></i><i></i><i></i><small>Inbox</small></div>
+    <div class="fg-from"><span class="as-logo" data-shape="flower"><svg class="ico-sm"><use href="#i-mail-check"/></svg></span><span class="as-txt"><b>Ombri</b><small>to alex@northwind.example</small></span><small class="fg-when">now</small></div>
+    <b class="fg-subj">Confirm your email address</b>
+    <span class="fg-line"></span><span class="fg-line is-short"></span>
+    <span class="fg-btn">Confirm my email</span>
+  </div>
+  <div class="as-card as-pill vf-made">
+    <span class="as-ok" data-shape="cookie"><svg class="ico-sm"><use href="#i-check"/></svg></span>
+    <span class="as-txt"><b>Account created</b><small>Northwind workspace</small></span>
+  </div>
+  <div class="as-card as-ring vf-timer">
+    <span class="as-donut fg-donut"><b>24 h</b></span>
+    <span class="as-txt"><b>The link lasts a day</b><small>and works once</small></span>
+  </div>
+</div>
+    <div class="auth-quote">
+      <h2 id="stageTitle">One click and your workspace is yours.</h2>
+      <p>We check the address before anything else, so password resets and invoices reach you and no one else.</p>
+      <ul class="auth-trust">
+        <li><svg class="ico-sm" aria-hidden="true"><use href="#i-badge-check"/></svg>Free under the MIT licence</li>
+        <li><svg class="ico-sm" aria-hidden="true"><use href="#i-layers"/></svg>Bootstrap 5.3 underneath</li>
+        <li><svg class="ico-sm" aria-hidden="true"><use href="#i-palette"/></svg>Five colour schemes</li>
+      </ul>
+    </div>
+  </section>
+  <main class="auth-main" id="main" tabindex="-1">
+    <div class="auth-top">
+      <a class="auth-brand" href="index.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></a>
+      <span class="grow"></span>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" data-theme-toggle aria-label="Switch to dark mode" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+    <div class="auth-box rv">
+  <span class="auth-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-mail-check"/></svg></span>
+  <h1>Check your inbox</h1>
+  <p class="auth-sub">We sent a link to <b>alex@northwind.example</b>. Open it to show the address is yours, and your workspace is ready.</p>
+  <ol class="auth-steps">
+    <li><b>Open the email from Ombri</b><small>It arrives within a minute; look in spam if it isn’t there.</small></li>
+    <li><b>Press Confirm my email</b><small>The link works once and lasts 24 hours.</small></li>
+    <li><b>Set up your workspace</b><small>Three short steps: your shop, your team and your look.</small></li>
+  </ol>
+  <a class="btn btn-accent btn-lg auth-go" href="onboarding.html"><span>I’ve confirmed my email</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  <p class="auth-alt">No email after a minute? <button type="button" class="auth-link" data-resend="30" data-resend-say="A new link is on its way">Send it again</button></p>
+  <p class="auth-alt"><a href="auth-register.html" class="auth-back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Use a different email</a></p>
+</div>
+    <footer class="auth-foot">
+      <span>© 2026 Ombri. Sample pages; nothing you type is sent anywhere.</span>
+      <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html">Terms</a><a href="faq.html">Help</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+
+</body>
+</html>

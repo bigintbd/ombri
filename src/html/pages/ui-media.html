@@ -1,0 +1,113 @@
+<!--page {"file": "ui-media.html", "title": "Images and video · Ombri", "description": "Ombri admin template: responsive images, thumbnails and Ombri's shapes, figures with captions, fitting a picture to its box, fixed ratios, pictures that load as they scroll into view, an overlay card, a hover zoom and a video player with Ombri's own controls.", "current": "ui-media", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Components", "components.html"], ["Images and video", ""]], "about": "Images and video: responsive pictures, shapes, figures, fit and ratio, lazy loading and a video player"} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Images and video</h1><p>Pictures that fit their box on every screen, and a video player in Ombri's look</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#video">Video player</a><a href="#responsive">Responsive</a><a href="#shapes">Shapes</a><a href="#figures">Figures</a><a href="#fit">Fit to the box</a><a href="#ratios">Ratios</a><a href="#overlay">Overlay and zoom</a><a href="#lazy">Loading</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-8 rv"><article class="card" id="video" aria-labelledby="h-video">
+        <div class="c-h"><div><h2 id="h-video">Video player</h2><p><code>data-player</code> on a box around a <code>&lt;video&gt;</code> gives it Ombri's controls; the keyboard works too</p></div></div>
+        <div class="player mt-3" data-player>
+          <video controls preload="metadata" poster="media/hills-poster.webp" playsinline loop width="960" height="540" aria-label="Sample video: hills under a moving sky">
+            <source src="media/hills.webm" type="video/webm">
+            <source src="media/hills.mp4" type="video/mp4">
+          </video>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="h-keys">
+        <div class="c-h"><div><h2 id="h-keys">Player keys</h2><p>With focus anywhere in the player</p></div></div>
+        <dl class="md-keys">
+          <dt><kbd>Space</kbd> <kbd>K</kbd></dt><dd>Play and pause</dd>
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Back and forward 5 seconds</dd>
+          <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>The start and the end</dd>
+          <dt><kbd>M</kbd></dt><dd>Sound off and on</dd>
+          <dt><kbd>F</kbd></dt><dd>Full screen</dd>
+          <dt><kbd>C</kbd></dt><dd>Captions, when the video has them</dd>
+        </dl>
+        <p class="md-note"><svg class="ico-sm" aria-hidden="true"><use href="#i-info"/></svg><span>Without scripts the browser's own controls stay, so the video always plays.</span></p>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="responsive" aria-labelledby="h-responsive">
+        <div class="c-h"><div><h2 id="h-responsive">Responsive</h2><p><code>.img-fluid</code> never grows past its box; <code>.img-thumbnail</code> adds a frame</p></div></div>
+        <img src="img/scene-lake.webp" class="img-fluid rounded-4 mt-3" width="1200" height="800" alt="Blue hills under a pale sky with a low sun">
+        <div class="md-thumbs">
+          <img src="img/scene-dawn.webp" class="img-thumbnail" width="1200" height="800" alt="Pink hills at dawn">
+          <img src="img/scene-lake.webp" class="img-thumbnail" width="1200" height="800" alt="Blue hills by a lake">
+          <img src="img/scene-forest.webp" class="img-thumbnail" width="1200" height="800" alt="Green forest hills">
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="shapes" aria-labelledby="h-shapes">
+        <div class="c-h"><div><h2 id="h-shapes">Shapes</h2><p>Bootstrap's corners, and Ombri's own outlines with <code>data-shape</code></p></div></div>
+        <ul class="md-shapes">
+          <li><img src="img/scene-dawn.webp" class="rounded-0" width="1200" height="800" alt=""><code>.rounded-0</code></li>
+          <li><img src="img/scene-lake.webp" class="rounded-4" width="1200" height="800" alt=""><code>.rounded-4</code></li>
+          <li><img src="img/scene-forest.webp" class="rounded-circle" width="1200" height="800" alt=""><code>.rounded-circle</code></li>
+          <li><img src="img/scene-dawn.webp" data-shape="cookie" width="1200" height="800" alt=""><code>cookie</code></li>
+          <li><img src="img/scene-lake.webp" data-shape="flower" width="1200" height="800" alt=""><code>flower</code></li>
+          <li><img src="img/scene-forest.webp" data-shape="clover" width="1200" height="800" alt=""><code>clover</code></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="figures" aria-labelledby="h-figures">
+        <div class="c-h"><div><h2 id="h-figures">Figures</h2><p><code>.figure</code> with <code>.figure-caption</code>, aligned to either side</p></div></div>
+        <div class="md-figs">
+          <figure class="figure">
+            <img src="img/scene-forest.webp" class="figure-img img-fluid rounded-4" width="1200" height="800" alt="Green hills under a mint sky">
+            <figcaption class="figure-caption">The spring catalogue cover, first draft.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="img/scene-dawn.webp" class="figure-img img-fluid rounded-4" width="1200" height="800" alt="Pink hills at sunrise">
+            <figcaption class="figure-caption text-end">Shot for the candle range.</figcaption>
+          </figure>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="fit" aria-labelledby="h-fit">
+        <div class="c-h"><div><h2 id="h-fit">Fit to the box</h2><p>The same wide picture in a tall box, with each <code>.object-fit-*</code> class</p></div></div>
+        <ul class="md-fit">
+          <li><img src="img/scene-lake.webp" class="object-fit-cover" width="1200" height="800" alt=""><code>cover</code><small>Fills, and crops</small></li>
+          <li><img src="img/scene-lake.webp" class="object-fit-contain" width="1200" height="800" alt=""><code>contain</code><small>Shows it all</small></li>
+          <li><img src="img/scene-lake.webp" class="object-fit-fill" width="1200" height="800" alt=""><code>fill</code><small>Stretches</small></li>
+          <li><img src="img/scene-lake.webp" class="object-fit-scale" width="1200" height="800" alt=""><code>scale</code><small>Contain, never larger</small></li>
+          <li><img src="img/scene-lake.webp" class="object-fit-none" width="1200" height="800" alt=""><code>none</code><small>Its own size</small></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="ratios" aria-labelledby="h-ratios">
+        <div class="c-h"><div><h2 id="h-ratios">Ratios</h2><p><code>.ratio</code> keeps a box's shape as it grows, for pictures, maps and videos</p></div></div>
+        <ul class="md-ratios">
+          <li><div class="ratio ratio-1x1"><img src="img/scene-dawn.webp" class="object-fit-cover" width="1200" height="800" alt=""></div><code>.ratio-1x1</code></li>
+          <li><div class="ratio ratio-4x3"><img src="img/scene-lake.webp" class="object-fit-cover" width="1200" height="800" alt=""></div><code>.ratio-4x3</code></li>
+          <li><div class="ratio ratio-16x9"><img src="img/scene-forest.webp" class="object-fit-cover" width="1200" height="800" alt=""></div><code>.ratio-16x9</code></li>
+          <li><div class="ratio ratio-21x9"><img src="img/scene-dawn.webp" class="object-fit-cover" width="1200" height="800" alt=""></div><code>.ratio-21x9</code></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="overlay" aria-labelledby="h-overlay">
+        <div class="c-h"><div><h2 id="h-overlay">Overlay and zoom</h2><p>A picture card with its text on top, and a picture that grows a little under the pointer</p></div></div>
+        <div class="md-over">
+          <a class="md-cover" href="ui-media.html#overlay">
+            <img src="img/scene-dawn.webp" width="1200" height="800" alt="">
+            <span class="md-cover-t"><span class="badge text-bg-light">New range</span><b>Dawn candles</b><small>Six scents, poured by hand</small></span>
+          </a>
+          <a class="md-zoom" href="ui-media.html#overlay">
+            <span class="md-zoom-pic"><img src="img/scene-forest.webp" width="1200" height="800" alt=""></span>
+            <span class="md-zoom-t"><b>Forest throws</b><small>Wool, in four greens</small></span>
+          </a>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="lazy" aria-labelledby="h-lazy">
+        <div class="c-h"><div><h2 id="h-lazy">Loading</h2><p><code>loading="lazy"</code> waits until a picture is near the screen; <code>.img-load</code> shows a soft shimmer until it arrives</p></div></div>
+        <div class="md-lazy">
+          <span class="img-load ratio ratio-4x3"><img src="img/scene-lake.webp" class="object-fit-cover" loading="lazy" width="1200" height="800" alt="Blue hills, loaded when near the screen"></span>
+          <span class="img-load ratio ratio-4x3" id="mdSlow"></span>
+        </div>
+        <button type="button" class="btn btn-neutral btn-sm mt-3" id="mdLoad" aria-controls="mdSlow"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span>Load the second picture again</span></button>
+      </article></div>
+    </div>

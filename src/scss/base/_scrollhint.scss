@@ -1,0 +1,93 @@
+// Scroll hints: a box that scrolls sideways fades out at each edge that has more behind it, so on a phone it is
+// plain that a table or a row of chips goes on. core/scrollhint.js marks the box: data-sh once it holds one
+// table or one list (or is a row of chips), and data-more with "start", "end" or both while there is more that
+// way. The fades are the box's ::before and ::after: flex items with no width of their own (a negative margin
+// gives back their width and the row's gap), kept at the box's edges by position: sticky and drawn over the
+// rows in the colour behind them (--sh-bg, the card's surface unless a box says otherwise).
+@use "../abstracts" as *;
+
+[data-sh] {
+  --sh-w: 32px;
+  --sh-gap: 0px;
+
+  display: flex;
+  align-items: stretch;
+}
+
+// the one table keeps the width it had as a block (.table's 100%, or the widths a resized table set itself)
+// and grows past the box only when its columns need more room; a list fills the box
+[data-sh]:not(.app-chips) > * {
+  flex: 0 0 auto;
+}
+
+[data-sh]:not(.app-chips) > :not(table) {
+  flex-grow: 1;
+}
+
+.app-chips[data-sh] {
+  --sh-gap: 6px;
+}
+
+[data-sh]::before,
+[data-sh]::after {
+  content: "";
+  position: sticky;
+  z-index: 4;
+  flex: none;
+  width: var(--sh-w);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+[data-sh]::before {
+  --sh-w: var(--sh-ws, 32px);
+
+  inset-inline-start: var(--sh-pin, 0);
+  margin-inline-end: calc(-1 * (var(--sh-w) + var(--sh-gap)));
+  background: linear-gradient(to right, var(--sh-bg, var(--surface)), transparent);
+}
+
+[data-sh]::after {
+  inset-inline-end: 0;
+  margin-inline-start: calc(-1 * (var(--sh-w) + var(--sh-gap)));
+  background: linear-gradient(to left, var(--sh-bg, var(--surface)), transparent);
+}
+
+[dir="rtl"] [data-sh]::before {
+  background: linear-gradient(to left, var(--sh-bg, var(--surface)), transparent);
+}
+
+[dir="rtl"] [data-sh]::after {
+  background: linear-gradient(to right, var(--sh-bg, var(--surface)), transparent);
+}
+
+[data-more~="start"]::before,
+[data-more~="end"]::after {
+  opacity: 1;
+}
+
+// A table whose first columns stay put snaps the next column to their edge on a phone, so a sliver of a
+// column never shows beside them; --sh-pin is the width of the columns that stay put
+@include phone {
+  [data-sh]:has(> .t-sticky, > .dt-t .dt-pin) {
+    --sh-ws: 14px; // a narrow fade at the columns that stay put, so it doesn't cover the column snapped there
+
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline-start: var(--sh-pin, 0);
+  }
+
+  // the table's own start is a stop too, so the box rests at its start until it is scrolled
+  [data-sh] > :is(.t-sticky, .dt-t),
+  [data-sh] > .t-sticky > thead > tr > :not(:first-child),
+  [data-sh] > .dt-t > thead > tr > :not(.dt-pin) {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-sh]::before,
+  [data-sh]::after {
+    transition: none;
+  }
+}

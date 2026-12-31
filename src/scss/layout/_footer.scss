@@ -1,0 +1,82 @@
+// Footer.
+@use "../abstracts" as *;
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  padding: 4px 8px;
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.foot {
+  align-items: center;
+}
+
+.foot-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-2);
+}
+
+.foot-b .logo-mark {
+  width: 18px;
+  height: 18px;
+}
+
+.foot-b b {
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+}
+
+.ver {
+  padding: 0 6px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-tag);
+  background: var(--s2);
+  color: var(--muted);
+  font: 600 calc(11px * var(--ts)) var(--mono);
+}
+
+.foot-t {
+  flex: 1;
+}
+
+// each link is at least 24px tall and wide, so it is easy to tap
+.foot nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-inline: 4px;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.foot nav a:hover {
+  color: var(--ink);
+}
+
+@include phone {
+  .foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+// on a short page the footer stays at the bottom of the window, not under the last card (the main column is
+// a flex column at least as tall as the window, layout/_shell.scss)
+.main > .foot {
+  margin-top: auto;
+}

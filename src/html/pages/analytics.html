@@ -1,0 +1,139 @@
+<!--page {"file": "analytics.html", "title": "Analytics dashboard · Ombri", "description": "Ombri admin template: the analytics dashboard with live visitors, traffic, sources, devices, top pages, retention cohorts and countries.", "current": "dash-analytics", "crumbs": [["Northwind", "index.html"], ["Dashboards", "index.html"], ["Analytics", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Audience overview</h1><p>northwind.store, last 30 days</p></div>
+      <div class="head-acts">
+        <div id="range"></div>
+        <button class="btn btn-neutral btn-sm" type="button" data-tour-start="analytics"><svg class="ico-sm" aria-hidden="true"><use href="#i-map"/></svg><span class="lbl-md">Take the tour</span></button>
+        <!-- @include arrange-btns {"grid": "anGrid", "size": " btn-sm"} -->
+        <button class="btn btn-neutral btn-sm" type="button" id="anExport"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-md">Export</span></button>
+      </div>
+    </section>
+
+    <div class="row bento" id="anGrid" data-arrange="analytics">
+      <div data-tour="analytics" data-tour-step="1" data-tour-title="Visitors right now" data-tour-text="Who is on the store this minute, with the last half hour minute by minute. It updates as you watch." class="col-12 col-xl-7 rv"><div class="card hero hero-ink">
+        <svg class="hero-art" viewBox="0 0 400 400" fill="none" aria-hidden="true"></svg>
+        <div class="lab"><svg class="ico-sm" aria-hidden="true"><use href="#i-radio"/></svg>Visitors right now<span class="live"><i></i>Live</span></div>
+        <div class="amt"><span id="liveN">1<i class="sep">,</i>482</span><small class="u">online</small></div>
+        <div class="note">Active in the last 5 minutes, across 312 pages</div>
+        <div class="stats"><div><small>Sessions today</small><b>18<i class="sep">,</i>906</b></div><div><small>Page views</small><b>61<i class="sep">,</i>240</b></div><div><small>New visitors</small><b>64%</b></div></div>
+        <div class="pulse-strip">
+          <div class="wave-top"><span>Visitors per minute</span><span class="tn" id="pulseNow">52 / min</span></div>
+          <div class="pulse-bars" id="pulse" role="img" aria-label="Visitors per minute over the last 30 minutes"></div>
+          <div class="pulse-ax"><span>30 min ago</span><span>Now</span></div>
+        </div>
+      </div></div>
+
+      <div data-tour="analytics" data-tour-step="2" data-tour-title="The four numbers that matter" data-tour-text="Visits, bounce rate, time on the store and conversion for the period, each with its change." class="col-12 col-xl-5"><div class="kgrid">
+        <div class="kpi k1 rv"><span class="shape" data-shape="cookie" data-hover="clover"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg></span><div class="kv tn">48<i class="sep">.</i>2k</div><div class="kl"><span>Sessions</span><span>+8.4%</span></div></div>
+        <div class="kpi k2 rv"><span class="shape" data-shape="flower" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-log-out"/></svg></span><div class="kv tn">38<i class="sep">.</i>6%</div><div class="kl"><span>Bounce rate</span><span>−2.1 pt</span></div></div>
+        <div class="kpi k3 rv"><span class="shape" data-shape="clover" data-hover="soft"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg></span><div class="kv tn">3m 42s</div><div class="kl"><span>Avg. session</span><span>+12s</span></div></div>
+        <div class="kpi k4 rv"><span class="shape" data-shape="soft" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg></span><div class="kv tn">2<i class="sep">.</i>91%</div><div class="kl"><span>Goal rate</span><span>+0.3 pt</span></div></div>
+      </div></div>
+
+      <div data-tour="analytics" data-tour-step="3" data-tour-title="Traffic over time" data-tour-text="Daily sessions against the 30 days before. Switch between sessions, users and views above the chart." class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Traffic</h2><p>Daily, compared with the 30 days before</p></div>
+          <div class="end"><div class="tabs" id="tabs"><span class="ind"></span><button type="button" class="on" data-r="s">Sessions</button><button type="button" data-r="u">Users</button><button type="button" data-r="v">Views</button></div></div></div>
+        <div class="lgd"><span><i class="l1"></i>This period</span><span><i class="l2"></i>Previous period</span></div>
+        <div class="chart" id="area"></div>
+      </article></div>
+      <div data-tour="analytics" data-tour-step="4" data-tour-title="Where visitors come from" data-tour-text="The share of sessions from search, social, email and the rest." class="col-12 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Traffic sources</h2><p>Share of sessions</p></div></div>
+        <div class="ring"><svg id="ring" viewBox="0 0 200 200"></svg><div class="ctr"><b class="tn">48.2k</b><small>sessions</small></div></div>
+        <ul class="rl" id="rl"></ul>
+      </article></div>
+
+      <div data-tour="analytics" data-tour-step="5" data-tour-title="Pages people read" data-tour-text="The most viewed pages; open the full list for every page." class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Top pages</h2><p>By views, last 30 days</p></div><div class="end"><button type="button" class="btn btn-neutral btn-sm" id="pagesMore" aria-expanded="false" aria-controls="pages">All pages<svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button></div></div>
+        <div class="tbl" id="pages"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Devices</h2><p>Sessions by device</p></div></div>
+        <div class="segbar" id="segbar" aria-hidden="true"></div>
+        <ul class="dev" id="dev"></ul>
+        <div class="brw"><div class="brw-h">Browsers</div><div class="brw-l" id="brw"></div></div>
+      </article></div>
+
+      <div data-tour="analytics" data-tour-step="6" data-tour-title="Who comes back" data-tour-text="Each week’s new visitors and how many came back in the weeks after." class="col-12 col-md-6 col-xl-7 rv"><article class="card">
+        <div class="c-h"><div><h2>Retention</h2><p>Share of each week’s new visitors who came back</p></div></div>
+        <table class="cohort" id="cohort" aria-label="Weekly retention by cohort"></table>
+        <div class="cohort-k"><span>0%</span><i></i><span>100%</span></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-5 rv"><article class="card">
+        <div class="c-h"><div><h2>Top countries</h2><p>Sessions and change</p></div></div>
+        <ul class="geo" id="geo"></ul>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Engagement at a glance</h2>
+        <div class="stats-row" id="anStats"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Sessions by channel</h2><p id="chanSub">Daily, stacked, last 30 days</p></div>
+          <div class="end"><div class="tabs" id="chanTabs"><span class="ind"></span><button type="button" class="on" data-r="area">Area</button><button type="button" data-r="bar">Bars</button></div><!-- @include chart-save {"chart": "chan", "name": "the sessions by channel chart", "file": "sessions-by-channel"} --></div></div>
+        <div class="vlegend" id="chanL"></div>
+        <div class="vbox vbox-lg" id="chan"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>New and returning</h2><p>Visitors this period</p></div></div>
+        <div class="vbox vbox-sm" id="visitors"></div>
+        <ul class="vlist" id="visitorsL"></ul>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Engagement</h2><p>This period against the one before</p></div></div>
+        <div class="vlegend" id="engL"></div>
+        <div class="vbox fill" id="eng"></div>
+      </article></div>
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Daily visitors</h2><p>Every day of 2026</p></div><div class="end"><span class="vscale" id="calKey"></span></div></div>
+        <div class="vbox an-cal" id="cal"></div>
+        <div class="an-cal-f">
+          <div><small>Busiest day</small><b id="calTop"></b></div>
+          <div><small>Daily average</small><b class="tn" id="calAvg"></b></div>
+          <div><small>Current streak above average</small><b class="tn">6 days</b></div>
+        </div>
+        <h3 class="an-sub">Average visitors by weekday</h3>
+        <div class="vbox vbox-xs" id="weekday"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Content performance</h2><p>Time on page against goal rate; bubble size is views</p></div></div>
+        <div class="vlegend" id="anContentL"></div>
+        <div class="vbox vbox-lg" id="anContent"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Core Web Vitals</h2><p>75th percentile, real visitors</p></div><div class="end"><span class="st paid">Passing</span></div></div>
+        <div class="an-cwv">
+          <div class="vbox vbox-xs" id="lcp"></div>
+          <div class="vbox vbox-xs" id="inp"></div>
+          <div class="vbox vbox-xs" id="cls"></div>
+        </div>
+        <ul class="mini" id="cwvL"></ul>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Top referrers</h2><p>Sites and campaigns that sent visitors</p></div></div>
+        <div id="refs"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Goals</h2><p>Conversions against the monthly target</p></div></div>
+        <div class="vbox vbox-sm" id="goals"></div>
+        <ul class="goals" id="goalsL"></ul>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Top events</h2><p>This period and the one before</p></div></div>
+        <div class="vlegend" id="eventsL"></div>
+        <div class="vbox" id="events"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Engagement time</h2><p>Average per active user, by week</p></div></div>
+        <div class="vlegend" id="timeL"></div>
+        <div class="vbox" id="time"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Site search</h2><p>What visitors looked for</p></div></div>
+        <ol class="mini" id="search"></ol>
+      </article></div>
+    </div>

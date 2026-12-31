@@ -1,0 +1,250 @@
+.gl-albums {
+  margin-bottom: 16px;
+}
+
+.gl-alb-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.gl-alb {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.gl-alb:hover {
+  border-color: color-mix(in oklch, var(--pri) 40%, var(--line));
+}
+
+.gl-alb.is-on {
+  border-color: var(--pri);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--pri) 16%, transparent);
+}
+
+.gl-stack {
+  position: relative;
+  width: 64px;
+  height: 56px;
+  flex: none;
+}
+
+.gl-stack .art {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.gl-stack .art:nth-child(1) {
+  inset-inline-start: 0;
+  top: 0;
+  rotate: -8deg;
+}
+
+.gl-stack .art:nth-child(2) {
+  inset-inline-start: 12px;
+  top: 8px;
+}
+
+.gl-stack .art:nth-child(3) {
+  inset-inline-start: 24px;
+  top: 14px;
+  rotate: 8deg;
+}
+
+.gl-alb-t {
+  display: grid;
+  min-width: 0;
+}
+
+.gl-alb-t small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.gl-bar {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.gl-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gl-sel .form-select {
+  width: auto;
+}
+
+.gl-grid {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.gl-grid.is-mosaic {
+  grid-auto-flow: dense;
+  grid-auto-rows: 180px;
+}
+
+.is-mosaic .gl-i.is-wide {
+  grid-column: span 2;
+}
+
+.is-mosaic .gl-i.is-tall {
+  grid-row: span 2;
+}
+
+@media (max-width: 575.98px) {
+  .gl-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .is-mosaic .gl-i.is-wide {
+    grid-column: span 2;
+  }
+}
+.gl-i {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.is-mosaic .gl-i {
+  position: relative;
+}
+
+.gl-pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card);
+  background: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gl-pic .art {
+  width: 100%;
+  border-radius: var(--r-card);
+  transition: scale 0.3s ease;
+}
+
+.is-mosaic .gl-pic {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.is-mosaic .gl-pic .art {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.is-mosaic .gl-pic .art .pic {
+  width: auto;
+  height: 64%;
+  max-width: 80%;
+  margin-bottom: 22%;
+}
+
+.gl-pic:hover .art {
+  scale: 1.04;
+}
+
+.gl-zoom {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--surface) 88%, transparent);
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.gl-pic:hover .gl-zoom,
+.gl-pic:focus-visible .gl-zoom {
+  opacity: 1;
+}
+
+.gl-cap {
+  margin-top: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.is-mosaic .gl-cap {
+  position: absolute;
+  inset-inline: 8px;
+  inset-block-end: 8px;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: var(--r-row);
+  background: color-mix(in oklch, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+}
+
+.gl-t {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: calc(13px * var(--ts));
+}
+
+.gl-t b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gl-t small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.gl-fav {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+}
+
+.gl-fav:hover {
+  background: color-mix(in oklch, var(--ink) 8%, transparent);
+}
+
+.gl-fav[aria-pressed=true] {
+  color: var(--bad);
+}

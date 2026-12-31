@@ -1,0 +1,25 @@
+// Tonal colour pairs for avatars and small icons: tone-1 to tone-5, cycled by Ombri.dom.tone(i)
+.tone-1 {
+  background: var(--sec-c);
+  color: var(--on-sec-c);
+}
+
+.tone-2 {
+  background: var(--ter-c);
+  color: var(--on-ter-c);
+}
+
+.tone-3 {
+  background: var(--qua-c);
+  color: var(--on-qua-c);
+}
+
+.tone-4 {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.tone-5 {
+  background: var(--s2);
+  color: var(--ink);
+}

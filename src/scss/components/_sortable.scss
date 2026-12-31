@@ -1,0 +1,52 @@
+// Drag and drop into order (components/sortable.js): the grip, the held item and the lists that take it.
+@use "../abstracts" as *;
+
+[data-sort-grip] {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+[data-sort-grip]:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+// an item with no grip drags by itself
+[data-sortable] > :not(:has([data-sort-grip])) {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.sorting,
+.sorting * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+// the held item: raised off the list, a little larger, while it moves from place to place
+.sort-held {
+  position: relative;
+  z-index: 5;
+  box-shadow:
+    0 0 0 2px var(--pri),
+    0 14px 30px -12px shadow(0.35);
+  scale: 1.02;
+  transition: scale 0.15s var(--spring);
+}
+
+// lists that can take the held item show where its edge is
+.sort-on {
+  outline: 2px dashed color-mix(in oklch, var(--pri) 45%, transparent);
+  outline-offset: 4px;
+  border-radius: var(--r-ctl);
+}

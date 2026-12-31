@@ -1,0 +1,90 @@
+<!--page {"file": "roles.html", "title": "Roles and permissions · Ombri", "description": "Ombri admin template: role cards with their people, a permission grid of every area against every role with four access levels, a tree of modules, pages and actions with tri-state ticks, unsaved-change tracking, adding and duplicating roles, and a guide to the levels.", "current": "app-roles", "crumbs": [["Northwind", "index.html"], ["Users", "users.html"], ["Roles and permissions", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Roles and permissions</h1><p>A role is a set of permissions. Give each person the smallest one that lets them do their job.</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="users.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-users"/></svg><span class="lbl-md">Users</span></a>
+        <button type="button" class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#roNew"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add role</button>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv">
+        <h2 class="visually-hidden">Roles</h2>
+        <ul class="ro-cards list-unstyled mb-0" id="roCards"></ul>
+      </div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="roGridH">
+        <div class="c-h">
+          <div><h2 id="roGridH">What each role can do</h2><p id="roIntro">Change a level and save. The owner always has full access.</p></div>
+          <div class="end ro-head-end">
+            <div class="nav-seg" role="group" aria-label="View" id="roViews">
+              <button type="button" class="nav-link active" data-view="grid" aria-pressed="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-table-2"/></svg>Grid</button>
+              <button type="button" class="nav-link" data-view="tree" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-list-tree"/></svg>Tree</button>
+            </div>
+            <span class="ro-grid-only">
+              <label class="visually-hidden" for="roShow">Show</label>
+              <select class="form-select form-select-sm" id="roShow"><option value="all">Every area</option><option value="diff">Only areas where roles differ</option></select>
+            </span>
+          </div>
+        </div>
+        <div id="roGridPane">
+        <ul class="ro-key" aria-label="Access levels">
+          <li data-level="none"><b>No access</b>It doesn’t show up for them</li>
+          <li data-level="view"><b>View</b>Can look, can’t change</li>
+          <li data-level="edit"><b>Edit</b>Can add and change</li>
+          <li data-level="full"><b>Full</b>Can also delete and export</li>
+        </ul>
+        <div class="table-responsive mt-3" tabindex="0" role="region" aria-label="Permissions by role">
+          <table class="table align-middle ro-grid" id="roGrid">
+            <caption class="visually-hidden">Access level of each role, area by area</caption>
+            <thead><tr id="roHead"><th scope="col">Area</th></tr></thead>
+            <tbody id="roBody"></tbody>
+          </table>
+        </div>
+        <p class="ro-custom-key"><span class="ro-dot" aria-hidden="true"></span>Set page by page in the tree view</p>
+        </div>
+
+        <div id="roTreePane" hidden>
+          <div class="ro-tbar">
+            <div class="ro-tbar-role">
+              <label class="form-label" for="roTreeRole">Role</label>
+              <select class="form-select form-select-sm" id="roTreeRole"></select>
+            </div>
+            <div class="ro-tbar-find">
+              <label class="form-label" for="roFind">Find a permission</label>
+              <input type="search" class="form-control form-control-sm" id="roFind" placeholder="For example, refunds or export" autocomplete="off">
+            </div>
+            <div class="ro-tbar-acts">
+              <button type="button" class="btn btn-light btn-sm" id="roExpand"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-up-down"/></svg>Expand all</button>
+              <button type="button" class="btn btn-light btn-sm" id="roCollapse"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-down-up"/></svg>Collapse all</button>
+            </div>
+          </div>
+          <p class="ro-tnote" id="roTreeNote" aria-live="polite"></p>
+          <ul class="ro-tree" id="roTree" aria-label="Permissions"></ul>
+          <div class="ro-tree-empty" id="roTreeEmpty" hidden></div>
+        </div>
+      </article></div>
+    </div>
+
+    <div class="app-bar" id="roBar" hidden>
+      <span class="app-bar-note" id="roBarNote" aria-live="polite">No changes</span>
+      <button type="button" class="btn btn-outline-neutral" id="roDiscard">Discard</button>
+      <button type="button" class="btn btn-accent" id="roSave">Save changes</button>
+    </div>
+
+    <!-- New role -->
+    <div class="modal fade" id="roNew" tabindex="-1" aria-labelledby="roNewH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="roNewForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="roNewH">Add a role</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="roName">Name</label><input type="text" class="form-control" id="roName" required maxlength="30" placeholder="For example, Photographer" aria-describedby="roNameErr"><div class="invalid-feedback" id="roNameErr">Give the role a name.</div></div>
+              <div class="col-12"><label class="form-label" for="roAbout">What it’s for</label><input type="text" class="form-control" id="roAbout" maxlength="80" placeholder="One line the team will understand"></div>
+              <div class="col-12"><label class="form-label" for="roFrom">Start from</label><select class="form-select" id="roFrom"></select></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Add role</button></div>
+        </form>
+      </div>
+    </div>

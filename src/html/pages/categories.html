@@ -1,0 +1,89 @@
+<!--page {"file": "categories.html", "title": "Categories · Ombri", "description": "Ombri admin template: product categories in a tree with their subcategories, product counts, a visibility switch on each row, search, actions, and a side panel to add or edit a category with its picture and search listing.", "current": "app-categories", "crumbs": [["Northwind", "index.html"], ["E-commerce", "products.html"], ["Categories", ""]], "about": "Product categories: a tree with subcategories, counts, visibility, and a panel to add or edit one"} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Categories</h1><p>How the shop groups its products, in the store menu and in search</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-accent btn-sm" id="caNew"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New category</button>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Categories at a glance</h2>
+        <div class="stats-row" id="caStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="caH">
+        <div class="c-h">
+          <div><h2 id="caH">All categories</h2><p class="app-count" id="caCount" aria-live="polite"></p></div>
+          <div class="end">
+            <button type="button" class="btn btn-neutral btn-sm" id="caOpenAll" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-up-down"/></svg><span>Open all</span></button>
+          </div>
+        </div>
+        <div id="caTable"></div>
+      </article></div>
+    </div>
+
+    <div class="offcanvas offcanvas-end ca-panel" tabindex="-1" id="caPanel" aria-labelledby="caPanelH" role="dialog">
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title" id="caPanelH">New category</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <form class="offcanvas-body ca-form" id="caForm" data-validate data-live data-done-event data-busy="Saving…" novalidate>
+        <input type="hidden" name="id" id="caId">
+        <div class="ca-f">
+          <label class="form-label" for="caName">Name</label>
+          <input type="text" class="form-control" id="caName" name="name" required maxlength="60" autocomplete="off">
+          <div class="invalid-feedback">Give the category a name.</div>
+        </div>
+        <div class="ca-f">
+          <label class="form-label" for="caSlug">Web address</label>
+          <div class="input-group">
+            <span class="input-group-text tn">/shop/</span>
+            <input type="text" class="form-control" id="caSlug" name="slug" required pattern="[a-z0-9]+(-[a-z0-9]+)*" spellcheck="false" autocomplete="off" aria-describedby="caSlugH" title="Small letters, numbers and dashes only">
+          </div>
+          <div class="form-text" id="caSlugH">Written from the name; change it if you like.</div>
+          <div class="invalid-feedback">Use small letters, numbers and dashes only.</div>
+        </div>
+        <div class="ca-f">
+          <label class="form-label" for="caParent">Inside</label>
+          <select class="form-select" id="caParent" name="parent"></select>
+        </div>
+        <div class="ca-f">
+          <label class="form-label" for="caDesc">Description</label>
+          <textarea class="form-control" id="caDesc" name="desc" rows="3" data-count="300" data-autosize aria-describedby="caDescN"></textarea>
+          <div class="form-text count" id="caDescN"></div>
+        </div>
+        <div class="ca-f">
+          <span class="form-label" id="caPicL">Picture</span>
+          <div class="dz dz-sm" data-dropzone="caFiles" data-max-mb="10">
+            <span class="dz-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-image-plus"/></svg></span>
+            <b>Drop a picture here</b>
+            <small>or <span class="dz-pick">choose a file</span>. Square works best, at least 800 pixels.</small>
+            <input type="file" id="caPicIn" accept="image/png,image/jpeg,image/webp" aria-labelledby="caPicL">
+          </div>
+          <ul class="dz-list" id="caFiles" aria-live="polite"></ul>
+        </div>
+        <div class="ca-f ca-sw">
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="caVisible" name="visible" checked><label class="form-check-label" for="caVisible">Show in the store</label></div>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="caFeatured" name="featured"><label class="form-check-label" for="caFeatured">Feature on the home page</label></div>
+        </div>
+        <details class="ca-seo">
+          <summary><span><b>Search listing</b><small>How the category shows in search results</small></span><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <div class="ca-seo-prev" aria-hidden="true"><small id="caSeoUrl">northwind.example/shop/</small><b id="caSeoT">Category · Northwind</b><span id="caSeoD">A short description shows here.</span></div>
+          <div class="ca-f">
+            <label class="form-label" for="caSeoTitle">Page title</label>
+            <input type="text" class="form-control" id="caSeoTitle" name="seoTitle" data-count="70" aria-describedby="caSeoTitleN">
+            <div class="form-text count" id="caSeoTitleN"></div>
+          </div>
+          <div class="ca-f">
+            <label class="form-label" for="caSeoDesc">Meta description</label>
+            <textarea class="form-control" id="caSeoDesc" name="seoDesc" rows="2" data-count="160" data-autosize aria-describedby="caSeoDescN"></textarea>
+            <div class="form-text count" id="caSeoDescN"></div>
+          </div>
+        </details>
+        <div class="ca-foot">
+          <button type="button" class="btn btn-neutral" data-bs-dismiss="offcanvas">Cancel</button>
+          <button type="submit" class="btn btn-accent" id="caSave">Create category</button>
+        </div>
+      </form>
+    </div>

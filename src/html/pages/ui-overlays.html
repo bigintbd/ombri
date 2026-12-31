@@ -1,0 +1,192 @@
+<!--page {"file": "ui-overlays.html", "title": "Modals and menus · Ombri", "description": "Ombri admin template: dialogs in five sizes, centred, scrolling, confirm and locked dialogs, side sheets from every edge, dropdown menus with icons, checks and forms, popovers and tooltips.", "current": "ui-overlays", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Components", "components.html"], ["Modals and menus", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Modals and menus</h1><p>Dialogs, side sheets, menus and hints that sit above the page</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#sizes">Dialog sizes</a><a href="#kinds">Kinds of dialog</a><a href="#sheets">Side sheets</a><a href="#menus">Menus</a><a href="#rich-menus">Rich menus</a><a href="#popovers">Popovers</a><a href="#tooltips">Tooltips</a><a href="#context">Right-click menu</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-6 rv"><article class="card" id="sizes" aria-labelledby="h-sizes">
+        <div class="c-h"><div><h2 id="h-sizes">Dialog sizes</h2><p><code>.modal-sm</code>, default, <code>.modal-lg</code>, <code>.modal-xl</code> and full screen</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdSm">Small</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdMd">Default</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdLg">Large</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdXl">Extra large</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdFull">Full screen</button>
+        </div>
+        <div class="kit-prev" aria-hidden="true">
+          <div class="modal-preview kit-prev-dialog"><div class="modal-content"><div class="modal-header"><span class="modal-title">Discard changes?</span><span class="btn-close"></span></div><div class="modal-body"><p class="m-0">You have 3 unsaved edits on Arc floor lamp.</p></div><div class="modal-footer"><span class="btn btn-outline-neutral btn-sm">Keep editing</span><span class="btn btn-critical btn-sm">Discard</span></div></div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="kinds" aria-labelledby="h-kinds">
+        <div class="c-h"><div><h2 id="h-kinds">Kinds of dialog</h2><p>Confirm, a form, a long read, and one that only closes with its buttons</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-soft-critical" data-bs-toggle="modal" data-bs-target="#mdConfirm"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete product</button>
+          <button type="button" class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#mdForm">Invite a teammate</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdScroll">Terms (scrolls)</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdStatic">Locked backdrop</button>
+        </div>
+        <div class="kit-prev" aria-hidden="true">
+          <div class="modal-preview kit-prev-dialog"><div class="modal-content text-center"><div class="modal-body"><span class="empty-i kit-danger mx-auto" data-shape="cookie"><svg class="ico"><use href="#i-trash-2"/></svg></span><b class="d-block mt-2">Delete Arc floor lamp?</b><p class="mt-1 mb-0">This can’t be undone.</p></div><div class="modal-footer justify-content-center"><span class="btn btn-outline-neutral btn-sm">Keep it</span><span class="btn btn-critical btn-sm">Delete</span></div></div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="sheets" aria-labelledby="h-sheets">
+        <div class="c-h"><div><h2 id="h-sheets">Side sheets</h2><p><code>.offcanvas</code> from each edge of the screen</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#ocEnd" aria-controls="ocEnd">From the end</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#ocStart" aria-controls="ocStart">From the start</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#ocTop" aria-controls="ocTop">From the top</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#ocBottom" aria-controls="ocBottom">From the bottom</button>
+        </div>
+        <div class="kit-prev kit-prev-screen" aria-hidden="true">
+          <span class="kit-prev-page"><i></i><i></i><i></i><i></i></span>
+          <span class="kit-prev-sheet"><b>Filters</b><span class="form-select form-select-sm">Any status</span><span class="kit-prev-sw"><span class="form-check form-switch m-0"><span class="form-check-input d-block"></span></span>Gift orders only</span><span class="btn btn-accent btn-sm w-100">Show 214 orders</span></span>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="menus" aria-labelledby="h-menus">
+        <div class="c-h"><div><h2 id="h-menus">Menus</h2><p>Headers, dividers, icons, a locked item and directions</p></div></div>
+        <div class="cp-row">
+          <div class="dropdown">
+            <button class="btn btn-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Sort by</button>
+            <ul class="dropdown-menu">
+              <li><h3 class="dropdown-header">Order</h3></li>
+              <li><button class="dropdown-item active" type="button" aria-current="true">Newest first</button></li>
+              <li><button class="dropdown-item" type="button">Oldest first</button></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item" type="button">Highest value</button></li>
+              <li><button class="dropdown-item" type="button" disabled>By margin (soon)</button></li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">With icons</button>
+            <ul class="dropdown-menu">
+              <li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></li>
+              <li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Duplicate</button></li>
+              <li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-archive"/></svg>Archive</button></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item danger" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete</button></li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">With shortcuts</button>
+            <ul class="dropdown-menu">
+              <li><button class="dropdown-item kit-kbd" type="button">New order<kbd>N</kbd></button></li>
+              <li><button class="dropdown-item kit-kbd" type="button">Search<kbd>/</kbd></button></li>
+              <li><button class="dropdown-item kit-kbd" type="button">Command palette<kbd>Ctrl K</kbd></button></li>
+            </ul>
+          </div>
+          <div class="btn-group dropup">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Up</button>
+            <ul class="dropdown-menu"><li><button class="dropdown-item" type="button">First</button></li><li><button class="dropdown-item" type="button">Second</button></li></ul>
+          </div>
+          <div class="btn-group dropstart">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Start side</button>
+            <ul class="dropdown-menu"><li><button class="dropdown-item" type="button">First</button></li><li><button class="dropdown-item" type="button">Second</button></li></ul>
+          </div>
+        </div>
+        <div class="kit-prev" aria-hidden="true">
+          <div class="dropdown-menu show kit-prev-menu"><span class="dropdown-header">Order NW-1042</span><span class="dropdown-item"><svg class="ico-sm"><use href="#i-pencil"/></svg>Edit</span><span class="dropdown-item active"><svg class="ico-sm"><use href="#i-printer"/></svg>Print packing slip</span><span class="dropdown-item"><svg class="ico-sm"><use href="#i-copy"/></svg>Duplicate</span><hr class="dropdown-divider"><span class="dropdown-item danger"><svg class="ico-sm"><use href="#i-trash-2"/></svg>Delete</span></div>
+          <div class="popover bs-popover-top kit-prev-pop"><div class="popover-header">Store hours</div><div class="popover-body">Open 9 to 6, Monday to Saturday.</div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="rich-menus" aria-labelledby="h-rich-menus">
+        <div class="c-h"><div><h2 id="h-rich-menus">Rich menus</h2><p>Menus with checks, a small form and a profile header</p></div></div>
+        <div class="cp-row">
+          <div class="dropdown">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-columns-3"/></svg>Columns</button>
+            <div class="dropdown-menu kit-menu-checks">
+              <label class="dropdown-item"><input type="checkbox" class="form-check-input" checked>Order</label>
+              <label class="dropdown-item"><input type="checkbox" class="form-check-input" checked>Customer</label>
+              <label class="dropdown-item"><input type="checkbox" class="form-check-input">Channel</label>
+              <label class="dropdown-item"><input type="checkbox" class="form-check-input" checked>Total</label>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Quick note</button>
+            <form class="dropdown-menu p-3 kit-menu-form" action="#" data-validate novalidate data-done-toast="Note saved on this sample page only">
+              <label class="form-label" for="mnNote">Note</label>
+              <textarea class="form-control" id="mnNote" rows="2" required></textarea>
+              <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="mnPin"><label class="form-check-label" for="mnPin">Pin to the top</label></div>
+              <button type="submit" class="btn btn-accent btn-sm mt-2">Save note</button>
+            </form>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-light dropdown-toggle d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="av av-xs tone-4 is-round" aria-hidden="true">AM</span>Alex</button>
+            <div class="dropdown-menu kit-menu-who">
+              <div class="kit-menu-head"><span class="av av-lg tone-4 is-round" aria-hidden="true">AM</span><span><b>Alex Morgan</b><small>alex@northwind.co</small></span></div>
+              <hr class="dropdown-divider">
+              <button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg>Profile</button>
+              <button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings"/></svg>Settings</button>
+              <hr class="dropdown-divider">
+              <a class="dropdown-item" href="auth-sign-in.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-log-out"/></svg>Sign out</a>
+            </div>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="popovers" aria-labelledby="h-popovers">
+        <div class="c-h"><div><h2 id="h-popovers">Popovers</h2><p>A short title and text on each side; the last one closes when you click elsewhere</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="Store hours" data-bs-content="Open 9 to 6, Monday to Saturday.">Top</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="right" data-bs-title="Delivery" data-bs-content="Free over $60 in the UK.">End</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-title="Returns" data-bs-content="30 days, free in store.">Bottom</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="left" data-bs-title="Support" data-bs-content="We reply within one working day.">Start</button>
+          <button type="button" class="btn btn-soft-accent" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-title="Closes by itself" data-bs-content="Click anywhere else, or press Tab, to close it.">Closes on click away</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="tooltips" aria-labelledby="h-tooltips">
+        <div class="c-h"><div><h2 id="h-tooltips">Tooltips</h2><p>On each side, on icon buttons and on a link</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="On top">Top</button>
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="On the right">Right</button>
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Below">Bottom</button>
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="On the left">Left</button>
+          <button type="button" class="btn btn-light btn-icon" aria-label="Download" data-bs-toggle="tooltip" data-bs-title="Download"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon" aria-label="Share" data-bs-toggle="tooltip" data-bs-title="Share"><svg class="ico-sm" aria-hidden="true"><use href="#i-share-2"/></svg></button>
+          <span>Prices include <a href="#tooltips" data-bs-toggle="tooltip" data-bs-title="20% in the UK, 21% in the Netherlands">VAT</a>.</span>
+        </div>
+      </article></div>
+      <div class="col-12 rv"><article class="card" id="context" aria-labelledby="h-context">
+        <div class="c-h"><div><h2 id="h-context">Right-click menu</h2><p>Right-click a file, or focus it and press Shift+F10 or the menu key</p></div></div>
+        <ul class="kit-files mt-3" data-context-menu="fileMenu" aria-label="Files"><li><button type="button" class="kit-file" data-context-item data-context-name="Lookbook winter.pdf"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span>Lookbook winter.pdf</span><small>4.2 MB</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Product shots"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Product shots</span><small>38 files</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Price list 2027.xlsx"><svg class="ico" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg><span>Price list 2027.xlsx</span><small>86 KB</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Logo.svg"><svg class="ico" aria-hidden="true"><use href="#i-file-image"/></svg><span>Logo.svg</span><small>12 KB</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Returns policy.docx"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span>Returns policy.docx</span><small>31 KB</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Showroom tour.mp4"><svg class="ico" aria-hidden="true"><use href="#i-file-video"/></svg><span>Showroom tour.mp4</span><small>1.2 GB</small></button></li></ul>
+        <div class="dropdown-menu ctx-menu" id="fileMenu" role="menu" aria-label="File actions" hidden>
+          <div class="ctx-for" aria-hidden="true"></div>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="open"><svg class="ico-sm" aria-hidden="true"><use href="#i-external-link"/></svg>Open<kbd>Enter</kbd></button>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="rename"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Rename<kbd>F2</kbd></button>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="copy"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Duplicate</button>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="download"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
+          <div class="dropdown-divider" role="separator"></div>
+          <button type="button" class="dropdown-item danger" role="menuitem" data-ctx="trash"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Move to trash<kbd>Del</kbd></button>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="lightbox" aria-labelledby="h-lightbox">
+        <div class="c-h"><div><h2 id="h-lightbox">Picture viewer</h2><p>Open a picture large: step through the set with the arrows, the arrow keys or a swipe, zoom with a double click or + and −, and drag while zoomed</p></div></div>
+        <ul class="lbx-demo mt-3" id="ovGallery" aria-label="Spring collection pictures"></ul>
+      </article></div>
+    </div>
+
+    <!-- Dialogs -->
+    <div class="modal fade" id="mdSm" tabindex="-1" role="dialog" aria-labelledby="mdSmT"><div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdSmT">Small dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p class="m-0">For a short question.</p></div><div class="modal-footer"><button type="button" class="btn btn-accent" data-bs-dismiss="modal">OK</button></div></div></div></div>
+    <div class="modal fade" id="mdMd" tabindex="-1" role="dialog" aria-labelledby="mdMdT"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdMdT">Default dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p class="m-0">500px wide, for most forms and messages.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Close</button></div></div></div></div>
+    <div class="modal fade" id="mdLg" tabindex="-1" role="dialog" aria-labelledby="mdLgT"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdLgT">Large dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p class="m-0">800px wide, for a preview or a longer form.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Close</button></div></div></div></div>
+    <div class="modal fade" id="mdXl" tabindex="-1" role="dialog" aria-labelledby="mdXlT"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdXlT">Extra large dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p class="m-0">1140px wide, for a table or a side-by-side compare.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Close</button></div></div></div></div>
+    <div class="modal fade" id="mdFull" tabindex="-1" role="dialog" aria-labelledby="mdFullT"><div class="modal-dialog modal-fullscreen"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdFullT">Full-screen dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Takes the whole screen; good for an editor on a phone.</p></div><div class="modal-footer"><button type="button" class="btn btn-accent" data-bs-dismiss="modal">Done</button></div></div></div></div>
+    <div class="modal fade" id="mdConfirm" tabindex="-1" role="alertdialog" aria-labelledby="mdConfirmT" aria-describedby="mdConfirmD"><div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content text-center"><div class="modal-body pt-4"><span class="empty-i kit-danger mx-auto" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-trash-2"/></svg></span><h2 class="modal-title mt-3" id="mdConfirmT">Delete Arc floor lamp?</h2><p class="mt-2 mb-0" id="mdConfirmD">It disappears from your store and from past orders’ pages. This can’t be undone.</p></div><div class="modal-footer justify-content-center"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep it</button><button type="button" class="btn btn-critical" data-bs-dismiss="modal" data-toast="Nothing was deleted on this sample page">Delete</button></div></div></div></div>
+    <div class="modal fade" id="mdForm" tabindex="-1" role="dialog" aria-labelledby="mdFormT"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" action="#" novalidate data-validate data-done-toast="Invite sent"><div class="modal-header"><h2 class="modal-title" id="mdFormT">Invite a teammate</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>They get an email with a link to join Northwind.</p><label class="form-label" for="mdMail">Email</label><input type="email" class="form-control" id="mdMail" required placeholder="name@company.com"><div class="invalid-feedback">Enter an email like name@company.com.</div><label class="form-label mt-3" for="mdRole">Role</label><select class="form-select" id="mdRole"><option>Manager</option><option>Support</option></select></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Send invite</button></div></form></div></div>
+    <div class="modal fade" id="mdScroll" tabindex="-1" role="dialog" aria-labelledby="mdScrollT"><div class="modal-dialog modal-dialog-scrollable modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdScrollT">Seller terms</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><h3 class="kit-h">1. Your store</h3><p>You’re responsible for what you sell and the prices you set. Keep product details accurate and up to date.</p><h3 class="kit-h">2. Payments</h3><p>Payouts reach your bank 7 days after an order is delivered. We hold back refunds for 14 days.</p><h3 class="kit-h">3. Returns</h3><p>Customers can return most items within 30 days. You choose whether returns are free.</p><h3 class="kit-h">4. Fees</h3><p>Each plan has a monthly price and a card fee per order. We tell you 30 days before any change.</p><h3 class="kit-h">5. Leaving</h3><p>You can close your store at any time. We keep your records for 7 years, as the law asks.</p><h3 class="kit-h">6. Support</h3><p>We reply within one working day. Urgent payment problems are answered within 4 hours.</p></div><div class="modal-footer"><button type="button" class="btn btn-accent" data-bs-dismiss="modal">I’ve read them</button></div></div></div></div>
+    <div class="modal fade" id="mdStatic" tabindex="-1" role="dialog" aria-labelledby="mdStaticT" data-bs-backdrop="static" data-bs-keyboard="false"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdStaticT">Finish setting up</h2></div><div class="modal-body"><p class="m-0">Clicking outside or pressing Escape won’t close this. Choose one of the buttons.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Later</button><button type="button" class="btn btn-accent" data-bs-dismiss="modal">Continue</button></div></div></div></div>
+
+    <!-- Side sheets -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="ocEnd" role="dialog" aria-labelledby="ocEndT"><div class="offcanvas-header"><h2 class="offcanvas-title" id="ocEndT">Filters</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><label class="form-label" for="ocStatus">Status</label><select class="form-select" id="ocStatus"><option>Any status</option><option>Paid</option><option>Refunded</option></select><div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" role="switch" id="ocGift"><label class="form-check-label" for="ocGift">Gift orders only</label></div><button type="button" class="btn btn-accent w-100 mt-4" data-bs-dismiss="offcanvas">Show 214 orders</button></div></div>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="ocStart" role="dialog" aria-labelledby="ocStartT"><div class="offcanvas-header"><h2 class="offcanvas-title" id="ocStartT">Folders</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><div class="list-group"><a href="#sheets" class="list-group-item list-group-item-action active" aria-current="true">Inbox</a><a href="#sheets" class="list-group-item list-group-item-action">Sent</a><a href="#sheets" class="list-group-item list-group-item-action">Archive</a></div></div></div>
+    <div class="offcanvas offcanvas-top" tabindex="-1" id="ocTop" role="dialog" aria-labelledby="ocTopT"><div class="offcanvas-header"><h2 class="offcanvas-title" id="ocTopT">Announcement</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><p class="m-0">Holiday shipping deadlines: order by December 20 for delivery before Christmas.</p></div></div>
+    <div class="offcanvas offcanvas-bottom" tabindex="-1" id="ocBottom" role="dialog" aria-labelledby="ocBottomT"><div class="offcanvas-header"><h2 class="offcanvas-title" id="ocBottomT">Cookies</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><p>This sample page keeps your settings in your browser only.</p><button type="button" class="btn btn-accent" data-bs-dismiss="offcanvas">Got it</button></div></div>

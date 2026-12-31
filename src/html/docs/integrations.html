@@ -1,0 +1,129 @@
+<!--page {"file": "integrations.html", "title": "Libraries you already use · Ombri docs", "description": "Keep DataTables, Tom Select, FullCalendar, Leaflet or Quill while you move to Ombri: one optional stylesheet gives them Ombri's look in every scheme.", "current": "doc-integrations"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Libraries you already use</h1>
+        <p class="doc-lead">Ombri needs no plugins, but an app you are moving may already lean on one. Load <code>css/ombri-vendors.min.css</code> after the library's own stylesheet, and the library takes Ombri's colours, corners and type, in all four schemes.</p>
+
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Library</th><th scope="col">Version</th><th scope="col">Load its</th><th scope="col">Ombri's own instead</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#datatables">DataTables</a></td><td>2 and 3</td><td>Bootstrap 5 styling</td><td><a href="tables.html">Advance Table</a></td></tr>
+            <tr><td><a href="#tom-select">Tom Select</a></td><td>2</td><td>Bootstrap 5 stylesheet</td><td><a href="inputs.html#combo"><code>data-combo</code></a>, <a href="inputs.html#tags"><code>data-tags</code></a></td></tr>
+            <tr><td><a href="#fullcalendar">FullCalendar</a></td><td>7</td><td>Classic theme</td><td>The Calendar app page</td></tr>
+            <tr><td><a href="#leaflet">Leaflet</a></td><td>1.9</td><td><code>leaflet.css</code></td><td>The world map chart, for figures by country</td></tr>
+            <tr><td><a href="#quill">Quill</a></td><td>2</td><td>Snow theme</td><td><a href="inputs.html#editor"><code>data-editor</code></a></td></tr>
+          </tbody>
+        </table></div>
+        <p>The stylesheet only reaches inside each library's own parts, so it changes nothing else on the page. It takes every colour from Ombri's tokens, so a scheme change or a new seed colour reaches the library at once, with no reload.</p>
+
+        <h2 id="order">Load order</h2>
+        <p>Ombri's stylesheets first, then the library's, then the vendors sheet. Scripts follow the same order at the end of <code>&lt;body&gt;</code>, and your own page script comes last.</p>
+        <!-- @code {"lang": "html"} -->
+        <link rel="stylesheet" href="css/bootstrap-slim.min.css">
+        <link rel="stylesheet" href="css/ombri.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@3/css/dataTables.bootstrap5.min.css">
+        <link rel="stylesheet" href="css/ombri-vendors.min.css">
+        <!-- /@code -->
+        <p>A library that adds Bootstrap markup Ombri's pages don't use, such as DataTables' pagination, needs the full <code>css/bootstrap.min.css</code> in place of the slim one, or a build that includes the markup. See <a href="install.html#use-built">Use the built template</a>.</p>
+
+        <h2 id="datatables">DataTables</h2>
+        <p>Use DataTables' Bootstrap 5 styling. Its search box, page-size menu and pager then use Bootstrap's form and pagination classes, which Ombri already styles; the vendors sheet adds the header, the row lines, tabular figures for number columns and the selected-row colour.</p>
+        <!-- @code {"lang": "html"} -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@3/css/dataTables.bootstrap5.min.css">
+        <link rel="stylesheet" href="css/ombri-vendors.min.css">
+
+        <table id="customers" class="table">
+          <thead><tr><th>Name</th><th>City</th><th>Total</th></tr></thead>
+          <tbody>…</tbody>
+        </table>
+
+        <script src="https://cdn.jsdelivr.net/npm/datatables.net@3/js/dataTables.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@3/js/dataTables.bootstrap5.min.js"></script>
+        <script src="js/pages/customers.min.js"></script>
+        <!-- /@code -->
+        <!-- @code {"lang": "js"} -->
+        // src/js/pages/customers.js
+        new DataTable('#customers', { pageLength: 10 });
+        <!-- /@code -->
+        <p>DataTables calls its parts <code>dt-search</code>, <code>dt-length</code> and <code>dt-paging</code>, as Ombri's table does. Inside DataTables' own container the vendors sheet hands those names back to DataTables, so the two tables can share a page.</p>
+
+        <h2 id="tom-select">Tom Select</h2>
+        <p>Load Tom Select's Bootstrap 5 stylesheet. Picked items become Ombri chips in the accent colour, and the list opens in Ombri's menu style.</p>
+        <!-- @code {"lang": "html"} -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2/dist/css/tom-select.bootstrap5.min.css">
+        <link rel="stylesheet" href="css/ombri-vendors.min.css">
+
+        <label for="fruit" class="form-label">Fruit</label>
+        <select id="fruit" multiple>
+          <option value="apples" selected>Apples</option>
+          <option value="pears">Pears</option>
+        </select>
+
+        <script src="https://cdn.jsdelivr.net/npm/tom-select@2/dist/js/tom-select.complete.min.js"></script>
+        <!-- /@code -->
+        <!-- @code {"lang": "js"} -->
+        new TomSelect('#fruit', { plugins: ['remove_button'] });
+        <!-- /@code -->
+
+        <h2 id="fullcalendar">FullCalendar</h2>
+        <p>FullCalendar 7 draws with its Classic theme, which reads its colours from <code>--fc-classic-*</code> custom properties. The vendors sheet sets them from Ombri's tokens: events in the accent colour, today lightly tinted, buttons in Ombri's neutral surfaces. FullCalendar 7 needs the Temporal polyfill in browsers that don't have <code>Temporal</code> yet.</p>
+        <!-- @code {"lang": "html"} -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7/skeleton.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7/themes/classic/theme.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@7/themes/classic/palette.css">
+        <link rel="stylesheet" href="css/ombri-vendors.min.css">
+
+        <div id="calendar"></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/temporal-polyfill/global.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7/all/global.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7/themes/classic/global.js"></script>
+        <!-- /@code -->
+        <!-- @code {"lang": "js"} -->
+        new FullCalendar.Calendar(document.getElementById('calendar'), {
+          initialView: 'dayGridMonth',
+          headerToolbar: { start: 'title', end: 'today prev,next dayGridMonth,timeGridWeek' },
+          events: '/api/events',
+        }).render();
+        <!-- /@code -->
+
+        <h2 id="leaflet">Leaflet</h2>
+        <p>The map's zoom buttons, pop-ups, scale and credits take Ombri's surfaces and corners. Give the map's box a height in your page stylesheet, since Leaflet needs one.</p>
+        <!-- @code {"lang": "html"} -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9/dist/leaflet.css">
+        <link rel="stylesheet" href="css/ombri-vendors.min.css">
+
+        <div id="map" class="store-map"></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9/dist/leaflet.js"></script>
+        <!-- /@code -->
+        <!-- @code {"lang": "scss"} -->
+        // src/scss/pages/stores.scss
+        .store-map {
+          height: 320px;
+        }
+        <!-- /@code -->
+        <!-- @code {"lang": "js"} -->
+        const map = L.map('map').setView([51.505, -0.09], 12);
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors',
+        }).addTo(map);
+        L.marker([51.505, -0.09]).addTo(map).bindPopup('<b>Warehouse</b><br>Open 9 to 5');
+        <!-- /@code -->
+        <p>The map tiles themselves come from the tile server you choose, so they keep their own colours; a dark tile set suits the Dark scheme.</p>
+
+        <h2 id="quill">Quill</h2>
+        <p>With the Snow theme, the toolbar sits on Ombri's quiet surface, its icons turn the accent colour when on, and the writing area matches Ombri's fields.</p>
+        <!-- @code {"lang": "html"} -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.snow.css">
+        <link rel="stylesheet" href="css/ombri-vendors.min.css">
+
+        <div id="notes"><p>Write here…</p></div>
+
+        <script src="https://cdn.jsdelivr.net/npm/quill@2/dist/quill.js"></script>
+        <!-- /@code -->
+        <!-- @code {"lang": "js"} -->
+        new Quill('#notes', { theme: 'snow' });
+        <!-- /@code -->
+
+        <h2 id="others">Other libraries</h2>
+        <p>For a library not listed here, map its colours to Ombri's tokens in your own stylesheet: <code>var(--surface)</code> for panels, <code>var(--s1)</code> for quiet fills, <code>var(--line)</code> for borders, <code>var(--ink)</code> and <code>var(--muted)</code> for text, and <code>var(--pri)</code> with <code>var(--on-pri)</code> for the accent. Many libraries already expose custom properties for this; set them on the library's root element so they follow the scheme. See <a href="colours.html">Colours and helpers</a> for every token.</p>

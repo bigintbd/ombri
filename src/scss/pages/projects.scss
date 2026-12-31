@@ -1,0 +1,41 @@
+// Projects page: the about line, due line and late marks on the project cards and in the table.
+@use "../abstracts" as *;
+
+// its text sets its own direction (dir="auto"): in an Arabic page an English line reads left to right, and
+// the "…" where it is cut stays in view (with the page's direction it fell outside the box)
+.pj-about {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.pj-due {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.pj-due svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pj-due.is-late,
+.pj-late {
+  color: var(--err);
+  font-weight: 600;
+}
+
+.pj-of {
+  color: var(--muted);
+}

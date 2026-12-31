@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Start your trial · Northwind Trade · Ombri checkout</title>
+<meta name="description" content="Ombri template: a SaaS checkout with account, business and billing details, card or invoice payment with card formatting and checks, a plan and billing switch, a promo code, VAT and the total after the free trial, and a confirmation.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/checkout.min.css">
+</head>
+<body class="blank" data-content-lang="en">
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="fr">
+  <header class="fr-nav">
+  <div class="fr-wrap fr-nav-in">
+    <a class="auth-brand fr-brand" href="landing.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Northwind <span>Trade</span></b></a>
+    <div class="fr-tools">
+      <button type="button" class="ib" data-theme-toggle aria-label="Switch to dark mode" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+    </div>
+    <button class="ib fr-menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#frMenu" aria-controls="frMenu" aria-expanded="false" aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="collapse fr-menu" id="frMenu">
+      <nav class="fr-links" aria-label="Site">
+        <a href="landing.html#features">Features</a>
+        <a href="landing.html#pricing">Pricing</a>
+        <a href="landing.html#stories">Customers</a>
+        <a href="help.html">Help centre</a>
+      </nav>
+      <div class="fr-acts">
+        <a class="btn btn-sm btn-outline-neutral" href="auth-sign-in.html">Sign in</a>
+        <a class="btn btn-sm btn-accent" href="checkout.html">Start free trial</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <main id="main" tabindex="-1" class="fr-sec co">
+    <div class="fr-wrap">
+      <header class="co-h">
+        <a class="co-back" href="landing.html#pricing"><svg class="ico-sm flip-rtl" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to pricing</a>
+        <h1>Start your 14-day free trial</h1>
+        <p>Nothing is charged today. We email you three days before the trial ends.</p>
+      </header>
+
+      <div class="co-grid" id="coBody">
+        <form class="co-form" id="coForm" novalidate>
+          <section class="card co-step" aria-labelledby="coS1">
+            <h2 id="coS1"><span class="co-n" aria-hidden="true">1</span>Your account</h2>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="coFirst">First name</label><input type="text" class="form-control" id="coFirst" autocomplete="given-name" required aria-describedby="coFirstE"><div class="invalid-feedback" id="coFirstE">Enter your first name.</div></div>
+              <div class="col-md-6"><label class="form-label" for="coLast">Last name</label><input type="text" class="form-control" id="coLast" autocomplete="family-name" required aria-describedby="coLastE"><div class="invalid-feedback" id="coLastE">Enter your last name.</div></div>
+              <div class="col-12"><label class="form-label" for="coMail">Work email</label><input class="form-control" type="email" id="coMail" autocomplete="email" required aria-describedby="coMailH coMailE"><div class="form-text" id="coMailH">We send the order emails and the statement here.</div><div class="invalid-feedback" id="coMailE">Enter an email like name@yourshop.com.</div></div>
+            </div>
+          </section>
+
+          <section class="card co-step" aria-labelledby="coS2">
+            <h2 id="coS2"><span class="co-n" aria-hidden="true">2</span>Your business</h2>
+            <div class="row g-3">
+              <div class="col-md-7"><label class="form-label" for="coCo">Business name</label><input type="text" class="form-control" id="coCo" autocomplete="organization" required aria-describedby="coCoE"><div class="invalid-feedback" id="coCoE">Enter the name of your business.</div></div>
+              <div class="col-md-5"><label class="form-label" for="coVat">VAT number <span class="co-opt">optional</span></label><input type="text" class="form-control" id="coVat" pattern="[A-Za-z]{2}[A-Za-z0-9 ]{6,14}" aria-describedby="coVatH coVatE"><div class="form-text" id="coVatH">With it, invoices show no VAT outside your country.</div><div class="invalid-feedback" id="coVatE">Start with the country letters, like GB123456789.</div></div>
+              <div class="col-md-6"><label class="form-label" for="coCountry">Country</label><select class="form-select" id="coCountry" autocomplete="country-name" required aria-describedby="coCountryE"><option value="">Choose one</option><option value="GB" selected>United Kingdom</option><option value="IE">Ireland</option><option value="NL">Netherlands</option><option value="FR">France</option><option value="DE">Germany</option><option value="ES">Spain</option><option value="US">United States</option></select><div class="invalid-feedback" id="coCountryE">Choose a country.</div></div>
+              <div class="col-md-6"><label class="form-label" for="coType">Kind of business</label><select class="form-select" id="coType" required aria-describedby="coTypeE"><option value="">Choose one</option><option>Shop</option><option>Café or restaurant</option><option>Hotel or guest house</option><option>Studio</option></select><div class="invalid-feedback" id="coTypeE">Choose the kind of business.</div></div>
+              <div class="col-12"><label class="form-label" for="coAddr">Address</label><input type="text" class="form-control" id="coAddr" autocomplete="address-line1" required aria-describedby="coAddrE"><div class="invalid-feedback" id="coAddrE">Enter the street address.</div></div>
+              <div class="col-md-7"><label class="form-label" for="coCity">Town or city</label><input type="text" class="form-control" id="coCity" autocomplete="address-level2" required aria-describedby="coCityE"><div class="invalid-feedback" id="coCityE">Enter the town or city.</div></div>
+              <div class="col-md-5"><label class="form-label" for="coPost">Postcode</label><input type="text" class="form-control" id="coPost" autocomplete="postal-code" required aria-describedby="coPostE"><div class="invalid-feedback" id="coPostE">Enter the postcode.</div></div>
+            </div>
+          </section>
+
+          <section class="card co-step" aria-labelledby="coS3">
+            <h2 id="coS3"><span class="co-n" aria-hidden="true">3</span>Payment after the trial</h2>
+            <fieldset class="tiles co-pay">
+              <legend class="visually-hidden">How you pay</legend>
+              <div class="tile"><input class="form-check-input" type="radio" name="coPay" id="coPayCard" value="card" checked><label for="coPayCard"><span class="tile-t"><b>Card</b><small>Visa, Mastercard or Amex</small></span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="coPay" id="coPayInv" value="invoice"><label for="coPayInv"><span class="tile-t"><b>Monthly invoice</b><small>Bank transfer, Trade and Pro</small></span></label></div>
+            </fieldset>
+            <div class="row g-3 mt-1" id="coCard">
+              <div class="col-12"><label class="form-label" for="coName">Name on the card</label><input type="text" class="form-control" id="coName" autocomplete="cc-name" required aria-describedby="coNameE"><div class="invalid-feedback" id="coNameE">Enter the name on the card.</div></div>
+              <div class="col-12">
+                <label class="form-label" for="coNum">Card number</label>
+                <div class="co-num"><input type="text" class="form-control" id="coNum" inputmode="numeric" autocomplete="cc-number" required maxlength="23" placeholder="1234 1234 1234 1234" aria-describedby="coNumE"><span class="co-brand" id="coBrand" aria-live="polite"></span></div>
+                <div class="invalid-feedback" id="coNumE">Check the card number.</div>
+              </div>
+              <div class="col-6"><label class="form-label" for="coExp">Expiry</label><input type="text" class="form-control" id="coExp" inputmode="numeric" autocomplete="cc-exp" required maxlength="7" placeholder="MM / YY" aria-describedby="coExpE"><div class="invalid-feedback" id="coExpE">Enter a date in the future, like 08 / 29.</div></div>
+              <div class="col-6"><label class="form-label" for="coCvc">Security code</label><input type="text" class="form-control" id="coCvc" inputmode="numeric" autocomplete="cc-csc" required maxlength="4" placeholder="CVC" aria-describedby="coCvcE"><div class="invalid-feedback" id="coCvcE">Three digits, or four on Amex.</div></div>
+            </div>
+            <p class="co-inv" id="coInv" hidden>We send an invoice on the 1st of each month, payable by bank transfer within your plan’s terms. Starter accounts pay by card.</p>
+            <div class="form-check mt-3">
+              <input class="form-check-input" type="checkbox" id="coTerms" required aria-describedby="coTermsE">
+              <label class="form-check-label" for="coTerms">I agree to the <a href="legal.html">trade terms</a> and the <a href="legal.html#privacy">privacy notice</a></label>
+              <div class="invalid-feedback" id="coTermsE">Agree to the terms to open the account.</div>
+            </div>
+          </section>
+          <p class="co-demo"><svg class="ico-sm" aria-hidden="true"><use href="#i-info"/></svg>This is a template: the form checks what you type, but nothing is charged and nothing is sent.</p>
+        </form>
+
+        <aside class="co-side" aria-labelledby="coSumH">
+          <div class="card co-sum">
+            <h2 id="coSumH">Your plan</h2>
+            <fieldset class="co-plans" id="coPlans"><legend class="visually-hidden">Plan</legend></fieldset>
+            <div class="nav nav-seg co-cycle" role="group" aria-label="Billing period">
+              <button type="button" class="nav-link" data-cycle="monthly">Monthly</button>
+              <button type="button" class="nav-link" data-cycle="yearly">Yearly, save 20%</button>
+            </div>
+            <form class="co-promo" id="coPromo" novalidate>
+              <label class="form-label" for="coCode">Promo code</label>
+              <div class="input-group has-validation">
+                <input type="text" class="form-control" id="coCode" autocomplete="off" placeholder="Try WELCOME10" aria-describedby="coCodeM">
+                <button class="btn btn-outline-neutral" type="submit">Apply</button>
+              </div>
+              <p class="co-code-m" id="coCodeM" aria-live="polite"></p>
+            </form>
+            <dl class="co-lines" id="coLines"></dl>
+            <button type="submit" form="coForm" class="btn btn-accent btn-lg w-100"><svg class="ico-sm" aria-hidden="true"><use href="#i-lock"/></svg>Start free trial</button>
+            <ul class="co-safe list-unstyled">
+              <li><svg class="ico-sm" aria-hidden="true"><use href="#i-shield-check"/></svg>Card details go straight to the payment provider</li>
+              <li><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Cancel before the trial ends and pay nothing</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <section class="card co-done" id="coDone" hidden tabindex="-1" aria-labelledby="coDoneH">
+        <span class="co-done-i" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span>
+        <h2 id="coDoneH">Your trial has started</h2>
+        <p id="coDoneT"></p>
+        <dl class="co-lines co-done-lines" id="coDoneL"></dl>
+        <div class="fr-ctas"><a class="btn btn-accent" href="index.html">Go to your account</a><a class="btn btn-outline-neutral" href="help.html">Read the getting started guide</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="fr-foot">
+  <div class="fr-wrap">
+    <div class="fr-foot-top">
+      <div class="fr-foot-brand">
+        <a class="auth-brand fr-brand" href="landing.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Northwind <span>Trade</span></b></a>
+        <p>Wholesale homeware for independent shops, cafés and hotels, shipped from Leeds and Rotterdam.</p>
+      </div>
+      <nav class="fr-foot-col" aria-labelledby="frF1"><h2 id="frF1">Product</h2><a href="landing.html#features">Features</a><a href="landing.html#pricing">Pricing</a><a href="checkout.html">Start a trial</a><a href="index.html">Admin demo</a></nav>
+      <nav class="fr-foot-col" aria-labelledby="frF2"><h2 id="frF2">Help</h2><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a><a href="faq.html#status">Service status</a></nav>
+      <nav class="fr-foot-col" aria-labelledby="frF3"><h2 id="frF3">Company</h2><a href="landing.html#stories">Customers</a><a href="legal.html">Terms</a><a href="legal.html#privacy">Privacy</a></nav>
+    </div>
+    <p class="fr-foot-end">© 2026 Big Integer. Ombri is free and open source under the MIT licence. Northwind and every figure here are sample data.</p>
+  </div>
+</footer>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+<script src="js/pages/checkout.min.js"></script>
+</body>
+</html>

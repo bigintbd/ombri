@@ -1,0 +1,34 @@
+// Activity feed.
+.feed {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.feed-more {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.feed li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  font-size: calc(14px * var(--ts));
+}
+
+.feed .fi {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+
+.feed small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}

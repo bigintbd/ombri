@@ -1,0 +1,36 @@
+<!--page {"file": "upgrading.html", "title": "Upgrading · Ombri docs", "description": "What to change in your own pages when you move to a newer Ombri: renamed classes, files a page now loads, behaviour that moved into shared components, and new attributes, version by version.", "current": "doc-upgrading"} -->
+        <p class="doc-kicker">Reference</p>
+        <h1>Upgrading</h1>
+        <p class="doc-lead">What to change in your own pages when you move to a newer Ombri. Pages you didn't change need nothing: build again and they pick up the new version. The <a href="changelog.html">changelog</a> lists everything that changed; this page lists only what can touch your code. From 1.0 on, a class, attribute or option is renamed or removed only in a new major version (2.0), and minor versions only add; before 1.0 a minor version could rename a class, so read the section for each version you skip.</p>
+
+        <h2 id="v1-0">1.0</h2>
+        <ul>
+          <li><b>English content in a right-to-left page.</b> The layouts now put <code>data-content-lang="en"</code> on <code>&lt;main&gt;</code> (on <code>&lt;body&gt;</code> in the blank layout), so the demo's English text reads left to right in Arabic. Once your own pages' text is in Arabic or Hebrew, take it off your layout. See <a href="languages.html#english-content">Languages</a>.</li>
+          <li><b>Pointing icons turn round by themselves in right to left.</b> If you added your own flip (<code>transform: scaleX(-1)</code> or <code>scale: -1 1</code>) to an arrow, chevron, reply, forward, send, undo, redo or panel icon, remove it, or the icon turns twice. Use <code>.flip-rtl</code> for any other icon.</li>
+          <li><b>Arranging a dashboard is a shared component.</b> The Analytics page's own Arrange code is gone: <code>#anArrange</code>, <code>#anArrangeReset</code>, <code>#anArrangeHelp</code> and <code>.an-grip</code> no longer exist. Give the grid <code>data-arrange</code> and an id and use the <code>arrange-btns</code> block (see <a href="cards.html#arrange">Arranging a dashboard</a>). An order saved on the Analytics page starts afresh, as it is now kept under <code>ombri.arrange.analytics</code>.</li>
+          <li><b>Charts that redraw on resize.</b> If your own script redraws something with a <code>ResizeObserver</code>, use <code>Ombri.dom.onResize(el, redraw)</code> instead: it waits while the sidebar opens or closes (<code>html.is-moving</code>) and shares one redraw per frame with the charts and tables, so the sidebar doesn't stall.</li>
+          <li><b>Filled icons.</b> The icon sprite's shapes now take their fill from <code>--ico-fill</code>. A <code>fill</code> set on an icon's <code>&lt;svg&gt;</code> never reached its shapes; set <code>--ico-fill</code> or add <code>.ico-fill</code> instead (see <a href="avatars.html#icons">Icons</a>).</li>
+          <li><b>New, nothing to change:</b> <code>sync</code> on charts, <code>Ombri.viz.download</code> and <code>table</code>, <code>data-chart-save</code> buttons and the <code>chart-save</code> block.</li>
+        </ul>
+
+        <h2 id="v0-17">0.17</h2>
+        <ul>
+          <li><b>Crimson dark mode.</b> With Crimson as the light scheme, dark mode keeps Crimson's accents: <code>&lt;html&gt;</code> carries <code>data-light="crimson"</code> beside <code>data-scheme="dark"</code>. A dark-mode rule of your own that should not apply then can add <code>:not([data-light="crimson"])</code>.</li>
+          <li><b>The sidebar's motion.</b> The rail is now the full sidebar with its words faded, timed by <code>--sb-t</code>, <code>--sb-ease</code> and <code>--sb-wait</code> (see <a href="customize.html#motion">Customize</a>). Styles of your own that hid sidebar words in the rail can go.</li>
+        </ul>
+
+        <h2 id="v0-14">0.14</h2>
+        <ul>
+          <li><b>Bootstrap's heavier scripts moved.</b> Modals, offcanvas, tabs, toasts, dismissible alerts, toggle buttons, carousels and scrollspy are in <code>js/ombri-bs.min.js</code>. The build adds it to pages that use them; a page you build another way loads it after <code>js/ombri.min.js</code>.</li>
+          <li><b>A slimmer Bootstrap stylesheet.</b> Pages link <code>css/bootstrap-slim.min.css</code>, with only the Bootstrap rules the pages use. Using a Bootstrap class the template doesn't? Link <code>css/bootstrap.min.css</code>, which is still built.</li>
+        </ul>
+
+        <h2 id="v0-13">0.13</h2>
+        <ul>
+          <li><b>Renamed classes:</b> the term and detail list <code>.kv</code> is now <code>dl.dlist</code>; <code>.alert-accent</code> is <code>.alert-bar</code>; the invoice editor's <code>.ie-form</code> is <code>.ive-form</code>; the E-commerce <code>.rate</code> is <code>.ec-rate</code>.</li>
+          <li><b>The data add-on.</b> Charts, stat cards and data tables are in <code>js/ombri-data.min.js</code>, loaded after <code>js/ombri.min.js</code> by pages that use <code>Ombri.viz</code>, <code>Ombri.stats</code> or <code>Ombri.table</code>. The build adds it; a page you build another way loads it itself.</li>
+          <li><b>Role names for colours.</b> Variant classes answer to <code>accent</code>, <code>neutral</code>, <code>positive</code>, <code>note</code>, <code>caution</code>, <code>critical</code> and <code>ink</code> as well as Bootstrap's names, so <code>.btn-accent</code> and <code>.btn-primary</code> are the same button. Nothing to change.</li>
+        </ul>
+
+        <h2 id="older">Before 0.13</h2>
+        <p>Pages from versions before 0.13 used Ombri's own <code>.btn1</code> and <code>.btn2</code> buttons (now Bootstrap's <code>.btn btn-primary</code> and <code>.btn btn-secondary btn-sm</code>) and the <code>.mark</code> logo class (now <code>.logo-mark</code>). Start from the current <code>starter.html</code> and move your content in.</p>

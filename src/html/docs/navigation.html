@@ -1,0 +1,96 @@
+<!--page {"file": "navigation.html", "title": "Tabs and navigation · Ombri docs", "description": "Ombri's underline, pill, segmented and vertical tabs, breadcrumbs in five styles and pagination, all on Bootstrap's markup.", "current": "doc-navigation"} -->
+        <p class="doc-kicker">Components</p>
+        <h1>Tabs and navigation</h1>
+        <p class="doc-lead">Bootstrap's <code>.nav</code>, <code>.breadcrumb</code> and <code>.pagination</code>, drawn in Ombri's shapes, with two more kinds of tabs.</p>
+
+        <h2 id="tabs">Tabs</h2>
+        <p>Use Bootstrap's tab markup: buttons with <code>role="tab"</code>, <code>data-bs-toggle="tab"</code> and <code>aria-controls</code>, and panels with <code>role="tabpanel"</code>. The page gets Bootstrap's tab script by itself when its markup uses tabs.</p>
+        <!-- @example {"title": "Underline tabs with an icon and a count", "wide": true} -->
+        <ul class="nav nav-tabs" role="tablist">
+          <li class="nav-item" role="none"><button class="nav-link active" id="dxT1" data-bs-toggle="tab" data-bs-target="#dxP1" type="button" role="tab" aria-controls="dxP1" aria-selected="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Overview</button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="dxT2" data-bs-toggle="tab" data-bs-target="#dxP2" type="button" role="tab" aria-controls="dxP2" aria-selected="false">Orders <span class="badge badge-soft-accent">12</span></button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="dxT3" type="button" role="tab" aria-selected="false" disabled>Payouts</button></li>
+        </ul>
+        <div class="tab-content pt-3">
+          <div class="tab-pane fade show active" id="dxP1" role="tabpanel" aria-labelledby="dxT1" tabindex="0">Sales are up 12% on last month.</div>
+          <div class="tab-pane fade" id="dxP2" role="tabpanel" aria-labelledby="dxT2" tabindex="0">12 orders are waiting to be packed.</div>
+        </div>
+        <!-- /@example -->
+
+        <h3 id="seg">Pills and segmented tabs</h3>
+        <p><code>.nav-pills</code> for filters and <code>.nav-seg</code> for a small switch between views, on a tinted track.</p>
+        <!-- @example {"title": "Pills, then segmented"} -->
+        <ul class="nav nav-pills">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#seg">All</a></li>
+          <li class="nav-item"><a class="nav-link" href="#seg">Open</a></li>
+          <li class="nav-item"><a class="nav-link" href="#seg">Closed</a></li>
+        </ul>
+        <ul class="nav nav-seg" role="tablist" aria-label="Range">
+          <li class="nav-item" role="none"><button class="nav-link active" id="dxS1" data-bs-toggle="tab" data-bs-target="#dxSP1" type="button" role="tab" aria-controls="dxSP1" aria-selected="true">Day</button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="dxS2" data-bs-toggle="tab" data-bs-target="#dxSP2" type="button" role="tab" aria-controls="dxSP2" aria-selected="false">Week</button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="dxS3" data-bs-toggle="tab" data-bs-target="#dxSP3" type="button" role="tab" aria-controls="dxSP3" aria-selected="false">Month</button></li>
+        </ul>
+        <div class="tab-content w-100">
+          <div class="tab-pane fade show active" id="dxSP1" role="tabpanel" aria-labelledby="dxS1" tabindex="0">64 orders today.</div>
+          <div class="tab-pane fade" id="dxSP2" role="tabpanel" aria-labelledby="dxS2" tabindex="0">412 orders this week.</div>
+          <div class="tab-pane fade" id="dxSP3" role="tabpanel" aria-labelledby="dxS3" tabindex="0">1,780 orders this month.</div>
+        </div>
+        <!-- /@example -->
+
+        <h3 id="vertical">Vertical tabs</h3>
+        <p><code>.tabs-v</code> puts the tabs down the side and the panel beside them; on a phone the tabs go above.</p>
+        <!-- @example {"title": "Vertical tabs", "wide": true} -->
+        <div class="tabs-v">
+          <div class="nav nav-pills" role="tablist" aria-orientation="vertical">
+            <button class="nav-link active" id="dxV1" data-bs-toggle="tab" data-bs-target="#dxVP1" type="button" role="tab" aria-controls="dxVP1" aria-selected="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg>Account</button>
+            <button class="nav-link" id="dxV2" data-bs-toggle="tab" data-bs-target="#dxVP2" type="button" role="tab" aria-controls="dxVP2" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-bell"/></svg>Notifications</button>
+          </div>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="dxVP1" role="tabpanel" aria-labelledby="dxV1" tabindex="0">Your name, email and password.</div>
+            <div class="tab-pane fade" id="dxVP2" role="tabpanel" aria-labelledby="dxV2" tabindex="0">Which emails you get, and when.</div>
+          </div>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="closable">Tabs that close and open</h2>
+        <p>Put Bootstrap tabs in a <code>data-tabs-closable</code> box, give each tab a <code>.tab-x</code> button after it and add a <code>data-tab-add</code> button. A tab closes with its button or the <kbd>Delete</kbd> key, with Undo; the last one stays. New tabs take <code>data-tab-name</code> and their pane from a <code>&lt;template data-tab-template&gt;</code>, with <code>{n}</code> as their number. The close buttons are for the pointer only, since a tab list holds only tabs.</p>
+        <!-- @example {"title": "Open reports", "wide": true} -->
+        <div class="tabs-x" id="dxTabsX" data-tabs-closable data-tab-name="Report {n}">
+          <div class="tabs-x-bar">
+            <ul class="nav nav-tabs" role="tablist" aria-label="Open reports">
+              <li class="nav-item" role="none"><button class="nav-link active" id="dxTx1" data-bs-toggle="tab" data-bs-target="#dxTxP1" type="button" role="tab" aria-controls="dxTxP1" aria-selected="true" aria-keyshortcuts="Delete">Sales</button><button type="button" class="tab-x" tabindex="-1" aria-hidden="true" aria-label="Close Sales"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+              <li class="nav-item" role="none"><button class="nav-link" id="dxTx2" data-bs-toggle="tab" data-bs-target="#dxTxP2" type="button" role="tab" aria-controls="dxTxP2" aria-selected="false" aria-keyshortcuts="Delete" tabindex="-1">Refunds</button><button type="button" class="tab-x" tabindex="-1" aria-hidden="true" aria-label="Close Refunds"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+            </ul>
+            <button type="button" class="tab-add" data-tab-add aria-label="Open a new report"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="dxTxP1" role="tabpanel" aria-labelledby="dxTx1" tabindex="0"><p class="m-0">$31,480 this week.</p></div>
+            <div class="tab-pane fade" id="dxTxP2" role="tabpanel" aria-labelledby="dxTx2" tabindex="0"><p class="m-0">14 refunds for $1,212.</p></div>
+          </div>
+          <template data-tab-template><p class="m-0">Report {n} is empty.</p></template>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="crumbs">Breadcrumbs</h2>
+        <p>Chevrons by default, or <code>.bc-slash</code>, <code>.bc-dot</code>, <code>.bc-arrow</code> and <code>.bc-box</code>. The pages' trail comes from the <code>crumbs</code> list in their <a href="pages.html#front-matter">front matter</a>.</p>
+        <!-- @example {"title": "Three breadcrumb styles", "wide": true} -->
+        <div class="d-grid gap-3">
+        <nav aria-label="Chevron trail"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-house"/></svg>Home</a></li><li class="breadcrumb-item"><a href="#crumbs">Products</a></li><li class="breadcrumb-item active" aria-current="page">Linen tote</li></ol></nav>
+        <nav aria-label="Slash trail"><ol class="breadcrumb bc-slash"><li class="breadcrumb-item"><a href="index.html">Store</a></li><li class="breadcrumb-item"><a href="#crumbs">Orders</a></li><li class="breadcrumb-item active" aria-current="page">NW-1042</li></ol></nav>
+        <nav aria-label="Boxed trail"><ol class="breadcrumb bc-box"><li class="breadcrumb-item"><a href="index.html">Settings</a></li><li class="breadcrumb-item active" aria-current="page">Team</li></ol></nav>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="paging">Pagination</h2>
+        <p>Three sizes. Give the arrows a hidden name, and mark the current page with <code>aria-current="page"</code>.</p>
+        <!-- @example {"title": "Pagination with arrows"} -->
+        <nav aria-label="Order pages"><ul class="pagination m-0">
+          <li class="page-item disabled"><span class="page-link"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg><span class="visually-hidden">Previous</span></span></li>
+          <li class="page-item active"><a class="page-link" href="#paging" aria-current="page">1</a></li>
+          <li class="page-item"><a class="page-link" href="#paging">2</a></li>
+          <li class="page-item"><a class="page-link" href="#paging">3</a></li>
+          <li class="page-item"><a class="page-link" href="#paging"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg><span class="visually-hidden">Next</span></a></li>
+        </ul></nav>
+        <nav aria-label="Small pages"><ul class="pagination pagination-sm m-0"><li class="page-item active"><a class="page-link" href="#paging" aria-current="page">1</a></li><li class="page-item"><a class="page-link" href="#paging">2</a></li></ul></nav>
+        <!-- /@example -->
+        <p>For a step tracker, see <a href="cards.html#steps">Steps</a>. Menus and right-click menus are on <a href="overlays.html#menus">Modals and menus</a>.</p>

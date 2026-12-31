@@ -1,0 +1,96 @@
+<!--page {"file": "tables-data.html", "title": "Advance Table · Ombri", "description": "Ombri admin template: data tables with search, filters, sorting, column choice, rows per page, bulk actions, detail rows, CSV export, editing in place, column filters, row heights, groups, loading and empty states.", "current": "ui-table-data", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Tables", "tables-basic.html"], ["Data table", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Advance Table</h1><p>Ombri.table: everything a list of records needs, from one call</p></div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card" aria-labelledby="h-orders">
+        <div class="c-h"><div><h2 id="h-orders">Orders</h2><p>Search, filter, sort, choose columns, open a row, act on several at once, export what you see, and keep a set-up under a name in the View menu</p></div></div>
+        <div id="orders"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="h-customers">
+        <div class="c-h"><div><h2 id="h-customers">Customers</h2><p>The same table with fewer parts switched on</p></div></div>
+        <div id="customers"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="statesCard" aria-labelledby="h-states">
+        <div class="c-h"><div><h2 id="h-states">Loading and empty</h2><p>What the table shows while it waits, and with nothing to show</p></div>
+          <div class="end"><button type="button" class="btn btn-sm btn-outline-neutral" id="stReload"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Reload</button><button type="button" class="btn btn-sm btn-outline-neutral" id="stEmpty" aria-pressed="false">Show empty</button></div></div>
+        <div id="payouts"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="h-stock">
+        <div class="c-h"><div><h2 id="h-stock">Inline editing</h2><p>Press a price, a stock count or a status to change it, with a check before it saves; from the keyboard, move to a cell and start typing; add a product; the foot adds up the stock</p></div>
+          <div class="end"><button type="button" class="btn btn-sm btn-soft-accent" id="stockAdd"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add product</button></div></div>
+        <div id="stock"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="h-resize">
+        <div class="c-h"><div><h2 id="h-resize">Resize and move columns</h2><p>Drag a heading's edge to change its width (double-click to fit), drag a heading to move the column, and Shift-click a second heading to sort by both</p></div></div>
+        <div id="catalog"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="h-rowdrag">
+        <div class="c-h"><div><h2 id="h-rowdrag">Drag rows into order</h2><p>The order of the home page's featured products: drag a row by its grip, or focus the grip and use the arrow keys</p></div>
+          <div class="end"><button type="button" class="btn btn-sm btn-outline-neutral" id="featReset"><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Reset order</button></div></div>
+        <div id="featured"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="h-infinite">
+        <div class="c-h"><div><h2 id="h-infinite">Infinite scrolling</h2><p>1,000 transactions, fetched 25 at a time as the list nears its end; Load more does the same from the keyboard</p></div></div>
+        <div id="ledger"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="h-tree">
+        <div class="c-h"><div><h2 id="h-tree">Rows in a tree</h2><p>The year's budget by department, team and line: open a branch with its arrow or the arrow keys; a search keeps the branches that lead to a match</p></div>
+          <div class="end"><button type="button" class="btn btn-sm btn-outline-neutral" id="treeAll" aria-pressed="false">Open all</button></div></div>
+        <div id="budget"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="h-virtual">
+        <div class="c-h"><div><h2 id="h-virtual">Virtual scrolling</h2><p>50,000 order lines in one box: only the rows in sight are drawn, so search, sort and scroll stay quick</p></div></div>
+        <div id="lines"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="h-server">
+        <div class="c-h"><div><h2 id="h-server">Server paging</h2><p>2,480 accounts on a sample server: each page, sort, search and filter is asked for, so the browser holds one page; picks stay as you change pages</p></div>
+          <div class="end"><button type="button" class="btn btn-sm btn-outline-neutral" id="srvFail" aria-pressed="false">Fail the next request</button></div></div>
+        <div id="accounts"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="h-pinned">
+        <div class="c-h"><div><h2 id="h-pinned">Pinned columns, totals and cell keys</h2><p>Sales by store and month: the store and the actions stay put while the months scroll sideways, and the foot adds up each month. Click a cell or Tab in, move with the arrow keys, pick a block with Shift, and copy it into a spreadsheet with Control or Command and C</p></div></div>
+        <div id="monthly"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="h-tickets">
+        <div class="c-h"><div><h2 id="h-tickets">Support tickets in groups</h2><p>Rows sit under a heading for each status; fold a group away</p></div></div>
+        <div id="tickets"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card dt-code" aria-labelledby="h-usage">
+        <div class="c-h"><div><h2 id="h-usage">Switching parts on</h2><p>Each part is one option of <code>Ombri.table(host, options)</code></p></div></div>
+        <dl class="dt-opts">
+          <dt><code>search</code>, <code>filter</code></dt><dd>A search box over the keys you name, and one drop-down filter</dd>
+          <dt><code>select</code>, <code>bulk</code></dt><dd>Row boxes, and buttons that act on the chosen rows</dd>
+          <dt><code>columnsMenu</code></dt><dd>Show and hide columns; <code>hidden: true</code> starts one hidden</dd>
+          <dt><code>pageSizes</code></dt><dd>Rows per page, chosen in the footer</dd>
+          <dt><code>expand</code></dt><dd>A detail row that opens under each row</dd>
+          <dt><code>csv</code></dt><dd>Downloads the rows in view as a CSV file</dd>
+          <dt><code>actions</code></dt><dd>A menu of actions at the end of each row</dd>
+          <dt><code>density</code></dt><dd>Compact, default and roomy rows</dd>
+          <dt><code>columnFilters</code></dt><dd>A filter under each column: <code>filter: 'text'</code> or <code>'select'</code></dd>
+          <dt><code>edit</code>, <code>onEdit</code></dt><dd>Cells that change in place, with a check before saving</dd>
+          <dt><code>groupBy</code></dt><dd>Heading rows that group and fold the rows</dd>
+          <dt><code>resizable</code>, <code>reorder</code></dt><dd>Drag a heading's edge to resize, a heading to move it; arrow keys do both</dd>
+          <dt><code>multiSort</code></dt><dd>Shift-click to sort by a second and third column</dd>
+          <dt><code>rowDrag</code>, <code>onRowMove</code></dt><dd>A grip that drags each row into a new place</dd>
+          <dt><code>infinite</code></dt><dd>Rows a batch at a time as the box scrolls, in place of pages</dd>
+          <dt><code>tree</code></dt><dd>Rows under rows, in branches that open and close</dd>
+          <dt><code>virtual</code></dt><dd>Only the rows in sight are drawn, for tens of thousands of rows</dd>
+          <dt><code>pin</code></dt><dd>Columns that stay put while the rest scroll sideways</dd>
+          <dt><code>total</code></dt><dd>A totals row: a column's sum, average or count</dd>
+        </dl>
+      </article></div>
+    </div>

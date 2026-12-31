@@ -1,0 +1,349 @@
+// Checkout page: the heading, the numbered form sections, the card number with its brand, the plan summary
+// that stays in view on wide screens, the price lines and the confirmation.
+@use "../abstracts" as *;
+
+.co {
+  padding-block: clamp(24px, 4vw, 48px) clamp(48px, 6vw, 80px);
+}
+
+.co-h {
+  margin-bottom: 24px;
+}
+
+.co-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.co-back:hover {
+  color: var(--pri);
+}
+
+.co-h h1 {
+  margin: 12px 0 0;
+  font-size: clamp(calc(28px * var(--ts)), 3.6vw, calc(40px * var(--ts)));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.co-h p {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}
+
+.co-grid {
+  display: grid;
+  align-items: start;
+  gap: 20px;
+}
+
+@include up(lg) {
+  .co-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  }
+
+  .co-side {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.co-form {
+  display: grid;
+  gap: 16px;
+}
+
+.co-step h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+}
+
+.co-n {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  font-size: calc(14px * var(--ts));
+  font-weight: 800;
+}
+
+.co-opt {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.co-pay {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.co-num {
+  position: relative;
+}
+
+// room for the card's brand once the number shows one, so the empty field shows its whole example number
+.co-num:has(.co-brand:not(:empty)) .form-control {
+  padding-inline-end: 110px;
+}
+
+.co-brand {
+  position: absolute;
+  inset: 50% 12px auto auto;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+  transform: translateY(-50%);
+}
+
+[dir="rtl"] .co-brand {
+  inset: 50% auto auto 12px;
+}
+
+// the feedback sits after the wrapper, so show it when the field inside is wrong
+.co-num:has(.is-invalid) + .invalid-feedback {
+  display: block;
+}
+
+.co-inv {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  font-size: calc(14px * var(--ts));
+}
+
+.co-demo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- Summary ----------
+.co-sum {
+  gap: 16px;
+}
+
+.co-sum h2 {
+  margin: 0;
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+}
+
+.co-plans {
+  display: grid;
+  gap: 8px;
+}
+
+.co-plan input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.co-plan label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.co-plan label > span:first-child {
+  display: grid;
+  padding-inline-start: 22px;
+  position: relative;
+}
+
+.co-plan label > span:first-child::before {
+  position: absolute;
+  inset: 4px auto auto 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--c);
+  content: "";
+}
+
+[dir="rtl"] .co-plan label > span:first-child::before {
+  inset: 4px 0 auto auto;
+}
+
+.co-plan small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.co-plan-p {
+  font-weight: 700;
+}
+
+.co-plan label:hover {
+  border-color: color-mix(in oklch, var(--pri) 50%, var(--line));
+}
+
+.co-plan input:checked + label {
+  border-color: var(--pri);
+  box-shadow: inset 0 0 0 1px var(--pri);
+  background: color-mix(in oklch, var(--pri-c) 30%, var(--surface));
+}
+
+.co-plan input:focus-visible + label {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.co-cycle {
+  display: flex;
+}
+
+.co-cycle .nav-link {
+  flex: 1;
+}
+
+.co-code-m {
+  margin: 6px 0 0;
+  color: var(--ok);
+  font-size: calc(13px * var(--ts));
+}
+
+.co-code-m:empty {
+  display: none;
+}
+
+.co-code-m.is-bad {
+  color: var(--bad);
+}
+
+.co-lines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.co-lines > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: calc(14px * var(--ts));
+}
+
+.co-lines dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.co-lines dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.co-off dd,
+.co-off dt {
+  color: var(--ok);
+}
+
+.co-off svg {
+  width: 14px;
+  height: 14px;
+}
+
+.co-later {
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.co-later small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.co-today dt,
+.co-today dd {
+  color: var(--ink);
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+}
+
+.co-safe {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.co-safe li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.co-safe svg {
+  flex: none;
+  color: var(--ok);
+}
+
+// ---------- Confirmation ----------
+.co-done {
+  align-items: center;
+  max-width: 640px;
+  margin: 24px auto 0;
+  padding: clamp(28px, 5vw, 48px);
+  text-align: center;
+}
+
+.co-done-i {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: var(--ok-c);
+  color: var(--ok);
+}
+
+.co-done h2 {
+  margin: 20px 0 0;
+  font-size: calc(28px * var(--ts));
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.co-done > p {
+  max-width: 48ch;
+  margin: 10px 0 0;
+  color: var(--ink-2);
+}
+
+.co-done-lines {
+  width: 100%;
+  margin-top: 24px;
+  text-align: start;
+}
+
+.co-done .fr-ctas {
+  justify-content: center;
+}

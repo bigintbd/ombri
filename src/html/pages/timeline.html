@@ -1,0 +1,77 @@
+<!--page {"file": "timeline.html", "title": "Timeline · Ombri", "description": "Ombri admin template: five timelines: an activity feed with filters, order tracking, a horizontal project roadmap, a story told on both sides of a line, and release notes.", "current": "pg-timeline", "crumbs": [["Northwind", "index.html"], ["Pages", "profile.html"], ["Timeline", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Timeline</h1><p>Five ways to show what happened, and what comes next</p></div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="tlFeedH">
+        <div class="c-h">
+          <div><h2 id="tlFeedH">Store activity</h2><p>Who did what, newest first</p></div>
+          <div class="seg seg-sm" role="radiogroup" aria-label="Show activity from">
+            <input type="radio" name="tlWho" id="tlAll" value="all" checked><label for="tlAll">Everyone</label>
+            <input type="radio" name="tlWho" id="tlTeam" value="team"><label for="tlTeam">Team</label>
+            <input type="radio" name="tlWho" id="tlCust" value="customer"><label for="tlCust">Customers</label>
+          </div>
+        </div>
+        <ol class="tlf" id="tlFeed">
+          <li class="tlf-day"><h3>Today</h3></li>
+          <li data-who="customer"><span class="tlf-ic tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-shopping-bag"/></svg></span><div class="tlf-b"><p><b>Priya Nair</b> placed <a href="order.html?id=4931">order #4931</a> for <b>$248.00</b></p><time datetime="2026-12-20T15:02">15:02</time></div></li>
+          <li data-who="team"><span class="tlf-ic tone-2" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-truck"/></svg></span><div class="tlf-b"><p><b>Leo Kim</b> shipped 6 orders with DPD</p><span class="tlf-chips"><span class="badge rounded-pill badge-soft-neutral">#4924</span><span class="badge rounded-pill badge-soft-neutral">#4922</span><span class="badge rounded-pill badge-soft-neutral">+4</span></span><time datetime="2026-12-20T13:40">13:40</time></div></li>
+          <li data-who="team"><span class="tlf-ic tone-3" data-shape="clover" aria-hidden="true"><svg class="ico-sm"><use href="#i-pencil"/></svg></span><div class="tlf-b"><p><b>Maya Reyes</b> changed the price of <a href="product.html?id=NW-1042">Linen tote</a></p><p class="tlf-diff"><del>$38.00</del><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg><ins>$34.00</ins></p><time datetime="2026-12-20T11:12">11:12</time></div></li>
+          <li data-who="customer"><span class="tlf-ic tone-4" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-star"/></svg></span><div class="tlf-b"><p><b>Hana Novak</b> reviewed <a href="product.html?id=NW-7004">Waffle bath towel</a></p><blockquote class="tlf-q">“Soft from the first wash, and the colour held.”</blockquote><time datetime="2026-12-20T09:47">09:47</time></div></li>
+          <li class="tlf-day"><h3>Yesterday</h3></li>
+          <li data-who="team"><span class="tlf-ic tone-5" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-file-text"/></svg></span><div class="tlf-b"><p><b>Sara Patel</b> sent invoice <a href="invoice.html">INV-2041</a> to Loom Works</p><span class="tlf-file"><svg class="ico-sm" aria-hidden="true"><use href="#i-file-text"/></svg>INV-2041.pdf<small>84 KB</small></span><time datetime="2026-12-19T17:30">17:30</time></div></li>
+          <li data-who="customer"><span class="tlf-ic tone-1" data-shape="clover" aria-hidden="true"><svg class="ico-sm"><use href="#i-rotate-ccw"/></svg></span><div class="tlf-b"><p><b>Ravi Mehta</b> asked to return <a href="order.html?id=4844">order #4844</a></p><time datetime="2026-12-19T12:05">12:05</time></div></li>
+          <li data-who="team"><span class="tlf-ic tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-user-plus"/></svg></span><div class="tlf-b"><p><b>Alex Morgan</b> invited <b>Ben Adeyemi</b> as a support agent</p><time datetime="2026-12-19T09:00">09:00</time></div></li>
+        </ol>
+        <p class="tlf-none" id="tlNone" hidden>Nothing from this group yet.</p>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="tlTrackH">
+        <div class="c-h"><div><h2 id="tlTrackH">Order #4918</h2><p>Clara Jensen · Express with DPD</p></div><span class="badge badge-dot rounded-pill badge-soft-accent">Shipped</span></div>
+        <ol class="tlk">
+          <li class="is-done"><span class="tlk-d" aria-hidden="true"><svg class="ico-sm"><use href="#i-check"/></svg></span><div><b>Order placed</b><small>Dec 18 · 10:14</small></div></li>
+          <li class="is-done"><span class="tlk-d" aria-hidden="true"><svg class="ico-sm"><use href="#i-check"/></svg></span><div><b>Payment received</b><small>Visa ending 4242 · $127.50</small></div></li>
+          <li class="is-done"><span class="tlk-d" aria-hidden="true"><svg class="ico-sm"><use href="#i-check"/></svg></span><div><b>Packed</b><small>Dec 18 · 16:30 · Rotterdam warehouse</small></div></li>
+          <li class="is-now" aria-current="step"><span class="tlk-d" aria-hidden="true"><svg class="ico-sm"><use href="#i-truck"/></svg></span><div><b>On the way</b><small>Left the Leeds hub this morning</small><span class="tlk-bar" role="progressbar" aria-label="Distance covered" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" data-var-p="70%"><span></span></span></div></li>
+          <li><span class="tlk-d" aria-hidden="true"><svg class="ico-sm"><use href="#i-house"/></svg></span><div><b>Delivered</b><small>Expected Dec 21, by 18:00</small></div></li>
+        </ol>
+        <div class="tlk-foot">
+          <span class="tlk-code"><small>Tracking number</small><b class="tn" id="tkNo">JD014600003828GB</b></span>
+          <button type="button" class="btn btn-sm btn-soft-accent" data-copy="tkNo"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="tlRoadH">
+        <div class="c-h"><div><h2 id="tlRoadH">Spring launch plan</h2><p>Four milestones, January to April</p></div><span class="tlr-key"><span class="tlr-k is-done">Done</span><span class="tlr-k is-now">In progress</span><span class="tlr-k">Planned</span></span></div>
+        <div class="tlr-scroll" role="region" tabindex="0" aria-label="Milestones, scroll sideways for more">
+          <ol class="tlr">
+            <li class="is-done"><span class="tlr-when">Jan 8</span><span class="tlr-d" aria-hidden="true"></span><b>Pick the range</b><small>40 products from 6 makers</small></li>
+            <li class="is-done"><span class="tlr-when">Jan 26</span><span class="tlr-d" aria-hidden="true"></span><b>Photograph</b><small>Studio days in Lisbon</small></li>
+            <li class="is-now" aria-current="step"><span class="tlr-when">Feb 14</span><span class="tlr-d" aria-hidden="true"></span><b>Build the pages</b><small>3 of 5 collections ready</small><span class="tlr-bar" role="progressbar" aria-label="Pages built" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" data-var-p="60%"><span></span></span></li>
+            <li><span class="tlr-when">Mar 10</span><span class="tlr-d" aria-hidden="true"></span><b>Stock arrives</b><small>Two shipments to Rotterdam</small></li>
+            <li><span class="tlr-when">Apr 1</span><span class="tlr-d" aria-hidden="true"></span><b>Launch</b><small>Email, social and the shop window</small></li>
+          </ol>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="tlStoryH">
+        <div class="c-h"><div><h2 id="tlStoryH">The Northwind story</h2><p>Told on both sides of the line on wide screens</p></div></div>
+        <ol class="tls">
+          <li><span class="tls-y">2019</span><div class="tls-c"><b>A market stall in Leeds</b><p>Two friends sell linen they wove themselves, every Saturday.</p></div></li>
+          <li><span class="tls-y">2021</span><div class="tls-c"><b>The first online store</b><p>800 orders in the first month, packed on a kitchen table.</p></div></li>
+          <li><span class="tls-y">2023</span><div class="tls-c"><b>A warehouse in Rotterdam</b><p>Faster shipping to the rest of Europe, and a team of twelve.</p></div></li>
+          <li class="is-now"><span class="tls-y">2026</span><div class="tls-c"><b>40,000 customers</b><p>Sold in 18 countries, still woven by the same makers.</p></div></li>
+        </ol>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="tlRelH">
+        <div class="c-h"><div><h2 id="tlRelH">Release notes</h2><p>What changed in the store app</p></div></div>
+        <ol class="tln">
+          <li><span class="tln-v"><b>v4.2</b><small>Dec 16</small></span><div><span class="badge rounded-pill badge-soft-positive">New</span><b>Saved views on every list</b><p>Keep a search, filter and sort under a name.</p></div></li>
+          <li><span class="tln-v"><b>v4.1</b><small>Nov 28</small></span><div><span class="badge rounded-pill badge-soft-accent">Better</span><b>Faster order search</b><p>Results show while you type, even on large stores.</p></div></li>
+          <li><span class="tln-v"><b>v4.0</b><small>Nov 3</small></span><div><span class="badge rounded-pill badge-soft-caution">Changed</span><b>A new sidebar</b><p>Apps and pages are grouped, and it folds to icons.</p></div></li>
+          <li><span class="tln-v"><b>v3.9</b><small>Oct 12</small></span><div><span class="badge rounded-pill badge-soft-critical">Fixed</span><b>Refund totals in reports</b><p>Partial refunds now count once, not twice.</p></div></li>
+        </ol>
+      </article></div>
+    </div>

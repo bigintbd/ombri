@@ -1,0 +1,70 @@
+// Data table page only: the order detail row and the list of options.
+@use "../abstracts" as *;
+
+.od {
+  display: grid;
+  gap: 12px 24px;
+  padding: 14px 16px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+@include up(md) {
+  .od {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.od h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.od-lines {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(13px * var(--ts));
+}
+
+.od-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.od-lines .num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.od-ship {
+  margin: 0;
+  font-size: calc(13px * var(--ts));
+}
+
+.od-ship small {
+  display: block;
+  color: var(--muted);
+}
+
+.dt-opts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 16px 0 0;
+  font-size: calc(13px * var(--ts));
+}
+
+.dt-opts dt {
+  font-weight: 600;
+}
+
+.dt-opts dd {
+  margin: 0;
+  color: var(--muted);
+}

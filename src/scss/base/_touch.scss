@@ -1,0 +1,25 @@
+// Touch screens: text you type in is never under 16px.
+// iPhone and iPad zoom the whole page in when a field with smaller text takes focus, and leave it zoomed.
+// Loaded last, with :root in front, so it wins over the smaller sizes that fields, filters and editors set.
+@media (pointer: coarse) {
+  :root
+    :is(
+      input:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="color"],
+        [type="file"],
+        [type="hidden"],
+        [type="submit"],
+        [type="button"],
+        [type="reset"],
+        [type="image"]
+      ),
+      select,
+      textarea,
+      [contenteditable="true"]
+    ) {
+    font-size: max(16px, 1em);
+  }
+}

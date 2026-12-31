@@ -1,0 +1,8 @@
+// Basic tables page only: the stock levels drawn in the products table.
+@use "../abstracts" as *;
+
+@each $w in 12, 46, 64, 82, 100 {
+  .t-w#{$w} {
+    width: #{$w * 1%};
+  }
+}

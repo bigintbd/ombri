@@ -1,0 +1,7 @@
+// Shadow colours come from the scheme's shadow tone, so the warm scheme casts brown shadows.
+// --shadow-c is the neutral tone (black outside the warm scheme), --shadow-cool the slate-tinted one.
+@use "sass:math";
+
+@function shadow($alpha, $tone: "c") {
+  @return unquote("color-mix(in srgb, var(--shadow-#{$tone}) #{math.percentage($alpha)}, transparent)");
+}

@@ -1,0 +1,369 @@
+<!--page {"file": "product-edit.html", "title": "Add product · Ombri", "description": "Ombri admin template: add or edit a product with a text editor, pictures, prices with live margin, stock per location, shipping, a variant builder, a search preview, status, sales channels and organisation, with a save bar that follows the page.", "current": "app-products", "crumbs": [["Northwind", "index.html"], ["Products", "products.html"], ["Add product", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="peTitle">Add product</h1><p id="peSub">Fill in what you know. Everything except the title can wait.</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="products.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All products</span></a>
+        <a class="btn btn-neutral btn-sm" id="peView" href="product.html" hidden><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg><span class="lbl-md">View product</span></a>
+      </div>
+    </section>
+
+    <form id="peForm" data-validate data-summary="peSum" data-live data-done-event data-busy="Saving…" novalidate>
+      <div class="row bento">
+        <div class="col-12 col-xl-8 pe-main">
+          <div class="form-sum" id="peSum" tabindex="-1" role="alert" hidden>
+            <p class="form-sum-t"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-alert"/></svg><span class="form-sum-t-text"></span></p>
+            <ul></ul>
+          </div>
+
+          <!-- Basics -->
+          <article class="card pe-card" aria-labelledby="peBasicsH">
+            <div class="c-h"><div><h2 id="peBasicsH">Basics</h2><p>What shoppers see first</p></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-12">
+                <label class="form-label" for="peName">Title</label>
+                <input type="text" class="form-control" id="peName" name="name" required maxlength="80" placeholder="Linen cushion cover" aria-describedby="peNameErr">
+                <div class="invalid-feedback" id="peNameErr">Give the product a title.</div>
+              </div>
+              <div class="col-12">
+                <span class="form-label d-block" id="peDescL">Description</span>
+                <div class="ed" data-editor>
+                  <div class="ed-bar" role="toolbar" aria-label="Formatting" aria-controls="peDesc">
+                    <button type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold"><svg class="ico-sm" aria-hidden="true"><use href="#i-bold"/></svg></button>
+                    <button type="button" data-cmd="italic" aria-pressed="false" aria-label="Italic"><svg class="ico-sm" aria-hidden="true"><use href="#i-italic"/></svg></button>
+                    <button type="button" data-cmd="underline" aria-pressed="false" aria-label="Underline"><svg class="ico-sm" aria-hidden="true"><use href="#i-underline"/></svg></button>
+                    <span class="ed-sep" aria-hidden="true"></span>
+                    <button type="button" data-cmd="h3" aria-pressed="false" aria-label="Heading"><svg class="ico-sm" aria-hidden="true"><use href="#i-heading"/></svg></button>
+                    <button type="button" data-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg></button>
+                    <button type="button" data-cmd="insertOrderedList" aria-pressed="false" aria-label="Numbered list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list-ordered"/></svg></button>
+                    <span class="ed-sep" aria-hidden="true"></span>
+                    <button type="button" data-cmd="link" aria-label="Add a link"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg></button>
+                    <button type="button" data-cmd="removeFormat" aria-label="Clear formatting"><svg class="ico-sm" aria-hidden="true"><use href="#i-remove-formatting"/></svg></button>
+                    <span class="ed-sep" aria-hidden="true"></span>
+                    <button type="button" data-cmd="undo" aria-label="Undo"><svg class="ico-sm" aria-hidden="true"><use href="#i-undo-2"/></svg></button>
+                    <button type="button" data-cmd="redo" aria-label="Redo"><svg class="ico-sm" aria-hidden="true"><use href="#i-redo-2"/></svg></button>
+                  </div>
+                  <div class="ed-link" hidden><input type="url" class="form-control form-control-sm" aria-label="Link address"><button type="button" class="btn btn-accent btn-sm ed-link-ok">Add link</button><button type="button" class="btn btn-outline-neutral btn-sm ed-link-no">Cancel</button></div>
+                  <!-- [html-validate-disable-next prefer-native-element: formatted text needs an editable region, not a textarea] -->
+                  <div class="ed-area" id="peDesc" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="peDescL" data-placeholder="What is it made of, how does it feel, how should it be cared for?"></div>
+                  <div class="ed-foot"><span class="ed-count" aria-live="polite"></span></div>
+                  <input type="hidden" name="description">
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Pictures -->
+          <article class="card pe-card" aria-labelledby="pePicsH">
+            <div class="c-h"><div><h2 id="pePicsH">Pictures</h2><p>The first one shows in lists and search results</p></div><div class="end"><span class="app-count" id="pePicN">0 pictures</span></div></div>
+            <ul class="pe-pics" id="pePics"></ul>
+            <div class="dz mt-3" data-dropzone="peFiles" data-max-mb="20">
+              <span class="dz-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-image-plus"/></svg></span>
+              <b>Drop pictures here</b>
+              <small>or <span class="dz-pick">choose files</span>. JPG, PNG or WebP, at least 1200 pixels wide.</small>
+              <input type="file" id="pePicIn" multiple accept="image/png,image/jpeg,image/webp" aria-label="Choose product pictures">
+            </div>
+            <ul class="dz-list" id="peFiles" aria-live="polite"></ul>
+            <p class="form-text dz-none">New files stay in your browser on this sample page.</p>
+          </article>
+
+          <!-- Pricing -->
+          <article class="card pe-card" aria-labelledby="pePriceH">
+            <div class="c-h"><div><h2 id="pePriceH">Pricing</h2><p>Margin and profit update as you type</p></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-4">
+                <label class="form-label" for="pePrice">Price</label>
+                <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="pePrice" name="price" min="0.01" step="0.01" required inputmode="decimal" aria-describedby="pePriceErr"><div class="invalid-feedback" id="pePriceErr">Enter a price above $0.</div></div>
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label" for="peCompare">Price before a sale</label>
+                <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="peCompare" name="compare" min="0" step="0.01" inputmode="decimal" aria-describedby="peCompareHelp peCompareErr"><div class="invalid-feedback" id="peCompareErr">It has to be higher than the price.</div></div>
+                <div class="form-text" id="peCompareHelp">Shown crossed out next to the price.</div>
+              </div>
+              <div class="col-sm-4">
+                <label class="form-label" for="peCost">Cost per item</label>
+                <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="peCost" name="cost" min="0" step="0.01" inputmode="decimal" aria-describedby="peCostHelp"></div>
+                <div class="form-text" id="peCostHelp">Customers never see this.</div>
+              </div>
+            </div>
+            <dl class="pe-calc" aria-live="polite">
+              <div><dt>Margin</dt><dd id="peMargin">–</dd></div>
+              <div><dt>Profit per item</dt><dd id="peProfit">–</dd></div>
+              <div><dt>Discount shown</dt><dd id="peOff">None</dd></div>
+              <div><dt>Price with 20% VAT</dt><dd id="peVat">–</dd></div>
+            </dl>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="peTax" name="tax" checked><label class="form-check-label" for="peTax">Charge VAT on this product</label></div></div>
+              <div class="col-sm-6">
+                <label class="visually-hidden" for="peTaxClass">VAT rate</label>
+                <select class="form-select" id="peTaxClass" name="taxClass"><option value="20">Standard rate, 20%</option><option value="5">Reduced rate, 5%</option><option value="0">Zero rate, 0%</option></select>
+              </div>
+            </div>
+          </article>
+
+          <!-- Inventory -->
+          <article class="card pe-card" aria-labelledby="peInvH">
+            <div class="c-h"><div><h2 id="peInvH">Inventory</h2><p>Codes and stock at each place</p></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6">
+                <label class="form-label" for="peSku">SKU</label>
+                <input type="text" class="form-control mono" id="peSku" name="sku" pattern="[A-Za-z0-9\-]{3,20}" placeholder="NW-0000" aria-describedby="peSkuErr" autocomplete="off">
+                <div class="invalid-feedback" id="peSkuErr">Use 3 to 20 letters, numbers or dashes.</div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="peBarcode">Barcode</label>
+                <input type="text" class="form-control mono" id="peBarcode" name="barcode" inputmode="numeric" pattern="[0-9]{8,14}" placeholder="EAN, UPC or GTIN" aria-describedby="peBarErr" autocomplete="off">
+                <div class="invalid-feedback" id="peBarErr">A barcode is 8 to 14 digits.</div>
+              </div>
+            </div>
+            <div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" role="switch" id="peTrack" name="track" checked><label class="form-check-label" for="peTrack">Track how many are in stock</label></div>
+            <div class="num-rows pe-locs" id="peLocs">
+              <div class="num-row">
+                <label for="peQ1"><b>Leeds warehouse</b><small>Ships online orders</small></label>
+                <div class="stepper" data-stepper>
+                  <button type="button" aria-label="One fewer at Leeds"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <input type="number" id="peQ1" name="q1" value="0" min="0" max="9999" inputmode="numeric">
+                  <button type="button" aria-label="One more at Leeds"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+              <div class="num-row">
+                <label for="peQ2"><b>Rotterdam hub</b><small>Ships to the EU</small></label>
+                <div class="stepper" data-stepper>
+                  <button type="button" aria-label="One fewer at Rotterdam"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <input type="number" id="peQ2" name="q2" value="0" min="0" max="9999" inputmode="numeric">
+                  <button type="button" aria-label="One more at Rotterdam"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+              <div class="num-row">
+                <label for="peQ3"><b>Shop floor</b><small>Sold in person</small></label>
+                <div class="stepper" data-stepper>
+                  <button type="button" aria-label="One fewer on the shop floor"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <input type="number" id="peQ3" name="q3" value="0" min="0" max="9999" inputmode="numeric">
+                  <button type="button" aria-label="One more on the shop floor"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+              <p class="pe-total">Total in stock: <b id="peTotal">0</b></p>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6">
+                <label class="form-label" for="peAlert">Warn me when stock falls below</label>
+                <div class="range-out"><input type="range" class="form-range" id="peAlert" name="alert" min="0" max="50" step="5" value="15" data-range-out="peAlertOut"><output id="peAlertOut" for="peAlert">15</output></div>
+              </div>
+              <div class="col-sm-6 d-flex align-items-end">
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="peOversell" name="oversell"><label class="form-check-label" for="peOversell">Keep selling when it runs out</label></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Shipping -->
+          <article class="card pe-card" aria-labelledby="peShipH">
+            <div class="c-h"><div><h2 id="peShipH">Shipping</h2><p>Used to work out postage at checkout</p></div><div class="end"><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="pePhysical" name="physical" checked aria-controls="peShipBody"><label class="form-check-label" for="pePhysical">A physical product</label></div></div></div>
+            <div id="peShipBody">
+              <div class="row g-3 mt-1">
+                <div class="col-sm-6 col-lg-4">
+                  <label class="form-label" for="peWeight">Weight</label>
+                  <div class="input-group"><input type="number" class="form-control" id="peWeight" name="weight" min="0" step="0.1" inputmode="decimal"><select class="form-select pe-unit" id="peWeightU" name="weightUnit" aria-label="Weight unit"><option>kg</option><option>g</option><option>lb</option></select></div>
+                </div>
+                <div class="col-sm-6 col-lg-8">
+                  <span class="form-label d-block" id="peDimL">Packed size, in cm</span>
+                  <div class="pe-dims" role="group" aria-labelledby="peDimL">
+                    <input type="number" class="form-control" id="peL" name="length" min="0" placeholder="Length" aria-label="Length in cm"><span aria-hidden="true">×</span>
+                    <input type="number" class="form-control" id="peW" name="width" min="0" placeholder="Width" aria-label="Width in cm"><span aria-hidden="true">×</span>
+                    <input type="number" class="form-control" id="peH" name="height" min="0" placeholder="Height" aria-label="Height in cm">
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="peOrigin">Made in</label>
+                  <select class="form-select" id="peOrigin" name="origin"><option>United Kingdom</option><option>Portugal</option><option>Netherlands</option><option>Denmark</option><option>Japan</option><option>India</option></select>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="peHs">Customs code</label>
+                  <input type="text" class="form-control mono" id="peHs" name="hs" inputmode="numeric" pattern="[0-9.]{6,12}" placeholder="6301.20" aria-describedby="peHsErr">
+                  <div class="invalid-feedback" id="peHsErr">Use 6 to 12 digits and dots.</div>
+                </div>
+              </div>
+              <fieldset class="mt-3">
+                <legend class="form-label">Postage</legend>
+                <div class="tiles pe-post"><div class="tile"><input class="form-check-input" type="radio" name="post" id="pePostStd" value="std" checked><label for="pePostStd"><span class="tile-t"><b>Standard parcel</b><small>From $4.95</small></span></label></div><div class="tile"><input class="form-check-input" type="radio" name="post" id="pePostBig" value="big"><label for="pePostBig"><span class="tile-t"><b>Large item</b><small>Two-person delivery</small></span></label></div><div class="tile"><input class="form-check-input" type="radio" name="post" id="pePostFree" value="free"><label for="pePostFree"><span class="tile-t"><b>Always free</b><small>Postage is on us</small></span></label></div></div>
+              </fieldset>
+            </div>
+          </article>
+
+          <!-- Variants -->
+          <article class="card pe-card" aria-labelledby="peVarH">
+            <div class="c-h"><div><h2 id="peVarH">Variants</h2><p>Options such as colour or size. Every mix becomes a variant.</p></div></div>
+            <div class="pe-opts" id="peOpts">
+              <div class="pe-opt" data-opt="0">
+                <div class="pe-opt-n"><label class="form-label" for="peOpt0">Option</label><input type="text" class="form-control" id="peOpt0" value="Colour" list="peOptNames" autocomplete="off"></div>
+                <div class="pe-opt-v">
+                  <label class="form-label" for="peOpt0V">Values</label>
+                  <div class="tags" data-tags data-max="8" data-placeholder="Type a value and press Enter">
+                    <ul class="tag-list"></ul>
+                    <input class="tag-in" id="peOpt0V" type="text" autocomplete="off">
+                    <input type="hidden" name="opt0" value="Sand,Moss">
+                    <span class="tag-live visually-hidden" aria-live="polite"></span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-light btn-icon pe-opt-x" data-opt-x="0" aria-label="Remove this option"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+              </div>
+              <div class="pe-opt" data-opt="1">
+                <div class="pe-opt-n"><label class="form-label" for="peOpt1">Option</label><input type="text" class="form-control" id="peOpt1" value="Size" list="peOptNames" autocomplete="off"></div>
+                <div class="pe-opt-v">
+                  <label class="form-label" for="peOpt1V">Values</label>
+                  <div class="tags" data-tags data-max="8" data-placeholder="Type a value and press Enter">
+                    <ul class="tag-list"></ul>
+                    <input class="tag-in" id="peOpt1V" type="text" autocomplete="off">
+                    <input type="hidden" name="opt1" value="Standard,Large">
+                    <span class="tag-live visually-hidden" aria-live="polite"></span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-light btn-icon pe-opt-x" data-opt-x="1" aria-label="Remove this option"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+              </div>
+              <div class="pe-opt" data-opt="2" hidden>
+                <div class="pe-opt-n"><label class="form-label" for="peOpt2">Option</label><input type="text" class="form-control" id="peOpt2" value="Material" list="peOptNames" autocomplete="off"></div>
+                <div class="pe-opt-v">
+                  <label class="form-label" for="peOpt2V">Values</label>
+                  <div class="tags" data-tags data-max="8" data-placeholder="Type a value and press Enter">
+                    <ul class="tag-list"></ul>
+                    <input class="tag-in" id="peOpt2V" type="text" autocomplete="off">
+                    <input type="hidden" name="opt2" value="">
+                    <span class="tag-live visually-hidden" aria-live="polite"></span>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-light btn-icon pe-opt-x" data-opt-x="2" aria-label="Remove this option"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+              </div>
+              <datalist id="peOptNames"><option value="Colour"></option><option value="Size"></option><option value="Material"></option><option value="Style"></option><option value="Scent"></option></datalist>
+            </div>
+            <button type="button" class="btn btn-outline-neutral btn-sm mt-3" id="peOptAdd"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add another option</button>
+            <div class="table-responsive mt-3" tabindex="0" role="region" aria-label="Variants">
+              <table class="table align-middle pe-vt">
+                <caption class="visually-hidden">Each variant with its own price, stock and SKU</caption>
+                <thead><tr><th scope="col">Variant</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">SKU</th></tr></thead>
+                <tbody id="peVars"></tbody>
+              </table>
+            </div>
+            <p class="app-count" id="peVarSay" aria-live="polite"></p>
+          </article>
+
+          <!-- Search -->
+          <article class="card pe-card" aria-labelledby="peSeoH">
+            <div class="c-h"><div><h2 id="peSeoH">Search engine listing</h2><p>How the product could look in search results</p></div></div>
+            <div class="pe-seo-prev" aria-live="polite">
+              <span class="pe-seo-u">northwind.store › products › <span id="peSeoSlug">new-product</span></span>
+              <b id="peSeoT">New product</b>
+              <span id="peSeoD">Add a description to see how it reads in search results.</span>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-12">
+                <label class="form-label" for="peSeoTitle">Page title</label>
+                <input type="text" class="form-control" id="peSeoTitle" name="seoTitle" data-count="70" aria-describedby="peSeoTitleN">
+                <div class="form-text count" id="peSeoTitleN"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="peSeoDesc">Meta description</label>
+                <textarea class="form-control" id="peSeoDesc" name="seoDesc" rows="2" data-count="160" data-autosize aria-describedby="peSeoDescN"></textarea>
+                <div class="form-text count" id="peSeoDescN"></div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="peSlug">Web address</label>
+                <div class="input-group"><span class="input-group-text"><span class="pe-host">northwind.store</span>/products/</span><input type="text" class="form-control" id="peSlug" name="slug" pattern="[a-z0-9\-]+" aria-describedby="peSlugErr" autocomplete="off"><div class="invalid-feedback" id="peSlugErr">Use small letters, numbers and dashes only.</div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Side -->
+        <div class="col-12 col-xl-4 pe-side">
+          <article class="card pe-card" aria-labelledby="peStateH">
+            <div class="c-h"><div><h2 id="peStateH">Status</h2></div></div>
+            <div class="tiles pe-states mt-3" role="radiogroup" aria-labelledby="peStateH"><div class="tile"><input class="form-check-input" type="radio" name="status" id="peSActive" value="Active"><label for="peSActive"><span class="tile-t"><b>Active</b><small>On sale now</small></span></label></div><div class="tile"><input class="form-check-input" type="radio" name="status" id="peSDraft" value="Draft" checked><label for="peSDraft"><span class="tile-t"><b>Draft</b><small>Only the team sees it</small></span></label></div><div class="tile"><input class="form-check-input" type="radio" name="status" id="peSLater" value="Scheduled"><label for="peSLater"><span class="tile-t"><b>Scheduled</b><small>Goes on sale later</small></span></label></div></div>
+            <div class="row g-2 mt-1" id="peWhen" hidden>
+              <div class="col-7"><label class="form-label" for="peDate">Date</label><input type="date" class="form-control" id="peDate" name="date" value="2027-01-05"></div>
+              <div class="col-5"><label class="form-label" for="peTime">Time</label><input type="time" class="form-control" id="peTime" name="time" value="09:00"></div>
+            </div>
+            <h3 class="side-h">Sold through</h3>
+            <div class="pe-chan">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="peChWeb" name="chan[]" value="web" checked><label class="form-check-label" for="peChWeb">Online store</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="peChMkt" name="chan[]" value="market" checked><label class="form-check-label" for="peChMkt">Marketplace</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="peChPos" name="chan[]" value="pos"><label class="form-check-label" for="peChPos">In person</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="peChTrade" name="chan[]" value="trade"><label class="form-check-label" for="peChTrade">Wholesale</label></div>
+            </div>
+          </article>
+
+          <article class="card pe-card" aria-labelledby="peOrgH">
+            <div class="c-h"><div><h2 id="peOrgH">Organise</h2></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-12">
+                <label class="form-label" for="peCat">Category</label>
+                <select class="form-select" id="peCat" name="cat" required aria-describedby="peCatErr">
+                  <option value="">Choose a category</option>
+                  <option>Home</option><option>Kitchen</option><option>Apparel</option><option>Lighting</option><option>Furniture</option><option>Books</option><option>Garden</option><option>Bath</option>
+                </select>
+                <div class="invalid-feedback" id="peCatErr">Choose where it belongs.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="peVendor">Maker</label>
+                <div class="combo" data-combo>
+                  <input class="form-control combo-in" id="peVendor" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="peVendorList" autocomplete="off" placeholder="Search makers">
+                  <!-- [html-validate-disable-next prefer-native-element: a searchable list needs the ARIA combobox pattern] -->
+                  <ul class="combo-list" id="peVendorList" role="listbox" aria-label="Makers">
+                    <li role="option" data-value="Northwind Studio" data-label="Northwind Studio">Northwind Studio<small>Leeds, in house</small></li>
+                    <li role="option" data-value="Fjord &amp; Co" data-label="Fjord &amp; Co">Fjord &amp; Co<small>Bergen, Norway</small></li>
+                    <li role="option" data-value="Kiln House" data-label="Kiln House">Kiln House<small>Stoke-on-Trent</small></li>
+                    <li role="option" data-value="Loom Works" data-label="Loom Works">Loom Works<small>Porto, Portugal</small></li>
+                    <li role="option" data-value="Oakline" data-label="Oakline">Oakline<small>Utrecht, Netherlands</small></li>
+                  </ul>
+                  <p class="combo-none" hidden>No maker by that name.</p>
+                  <input type="hidden" name="vendor" value="">
+                </div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="peTagIn">Tags</label>
+                <div class="tags" data-tags data-max="6" data-suggest="Bestseller|New in|Handmade|Gift idea|Eco|Limited|Sale" data-placeholder="Add a tag">
+                  <ul class="tag-list"></ul>
+                  <input class="tag-in" id="peTagIn" type="text" list="peTagHints" autocomplete="off" aria-describedby="peTagHelp">
+                  <input type="hidden" name="tags" value="">
+                  <span class="tag-live visually-hidden" aria-live="polite"></span>
+                </div>
+                <datalist id="peTagHints"><option value="Bestseller"></option><option value="New in"></option><option value="Handmade"></option><option value="Gift idea"></option><option value="Eco"></option><option value="Limited"></option><option value="Sale"></option></datalist>
+                <div class="form-text" id="peTagHelp">Tags help shoppers filter. Up to 6.</div>
+              </div>
+              <fieldset class="col-12">
+                <legend class="form-label">Collections</legend>
+                <div class="pe-cols">
+                  <input type="checkbox" class="btn-check" id="peCol1" name="col[]" value="winter"><label class="btn btn-outline-neutral btn-sm" for="peCol1">Winter warmers</label>
+                  <input type="checkbox" class="btn-check" id="peCol2" name="col[]" value="kitchen"><label class="btn btn-outline-neutral btn-sm" for="peCol2">Kitchen gifts</label>
+                  <input type="checkbox" class="btn-check" id="peCol3" name="col[]" value="u30"><label class="btn btn-outline-neutral btn-sm" for="peCol3">Under $30</label>
+                  <input type="checkbox" class="btn-check" id="peCol4" name="col[]" value="spring"><label class="btn btn-outline-neutral btn-sm" for="peCol4">Spring garden</label>
+                </div>
+              </fieldset>
+            </div>
+          </article>
+
+          <article class="card pe-card pe-sticky" aria-labelledby="pePrevH">
+            <div class="c-h"><div><h2 id="pePrevH">Preview</h2><p>As it shows in the store</p></div></div>
+            <ul class="list-unstyled mb-0 mt-3" id="pePrev"></ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="app-bar" id="peBar">
+        <span class="app-bar-note" id="peBarNote" aria-live="polite">No changes yet</span>
+        <button type="button" class="btn btn-outline-neutral" id="peDiscard">Discard</button>
+        <button type="submit" class="btn btn-neutral" name="as" value="draft">Save as draft</button>
+        <button type="submit" class="btn btn-accent" name="as" value="save">Save product</button>
+      </div>
+    </form>
+
+    <!-- Leave without saving -->
+    <div class="modal fade" id="peLeave" tabindex="-1" aria-labelledby="peLeaveH" role="alertdialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title" id="peLeaveH">Discard your changes?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body"><p class="mb-0">Everything you changed since the last save goes back to how it was.</p></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep editing</button>
+            <button type="button" class="btn btn-critical" id="peDiscardGo">Discard changes</button>
+          </div>
+        </div>
+      </div>
+    </div>

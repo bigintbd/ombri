@@ -1,0 +1,351 @@
+// Stat cards (a figure, its change and a sparkline), goal bars and small list rows shared by the dashboards.
+@use "../abstracts" as *;
+
+// ---------- Stat card ----------
+.stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head head"
+    "val delta"
+    "spark spark";
+  gap: 4px 12px;
+  align-content: start;
+}
+
+.stat-h {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.stat-i {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.stat-v {
+  grid-area: val;
+  align-self: end;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: calc(24px * var(--ts));
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.stat .delta {
+  grid-area: delta;
+  align-self: end;
+}
+
+.stat-sp {
+  grid-area: spark;
+  height: 44px;
+  margin-top: 8px;
+}
+
+.stat-f {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+[data-figures="sans"] .stat-v {
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+// a change against the last period: up is good unless .inv says lower is better
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border-radius: var(--r-tag);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--good) 14%, transparent);
+
+  // text a step towards the ink, so it keeps 4.5:1 on its own tint
+  color: color-mix(in oklch, var(--good) 72%, var(--ink));
+}
+
+.delta.down {
+  background: color-mix(in srgb, var(--bad) 14%, transparent);
+  color: color-mix(in oklch, var(--bad) 72%, var(--ink));
+}
+
+.delta.flat {
+  background: var(--s1);
+  color: var(--ink-2);
+}
+
+.delta svg {
+  width: 14px;
+  height: 14px;
+}
+
+[dir="rtl"] :is(.stat-v, .delta, .mini-v) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+// a strip of stat cards that share one card: four columns on wide screens, two on tablets and phones
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+
+.stats-row > .stat {
+  padding-inline: 20px;
+  border-inline-start: 1px solid var(--line);
+}
+
+.stats-row > .stat:first-child {
+  padding-inline-start: 0;
+  border-inline-start: 0;
+}
+
+@include down(xl) {
+  .stats-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+
+  .stats-row > .stat:nth-child(odd) {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
+// on phones the strip keeps two columns, so four figures take one short block and the list below them starts
+// on the first screen: a smaller figure with its change under it, and a shorter sparkline
+@include phone {
+  .stats-row {
+    row-gap: 16px;
+  }
+
+  .stats-row > .stat {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "val"
+      "delta"
+      "spark";
+    padding-inline: 12px 0;
+  }
+
+  .stats-row > .stat:nth-child(odd) {
+    padding-inline: 0 12px;
+  }
+
+  .stats-row > .stat:nth-child(n + 3) {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stats-row .stat-h {
+    gap: 8px;
+    font-size: calc(12px * var(--ts));
+  }
+
+  .stats-row .stat-i {
+    width: 26px;
+    height: 26px;
+  }
+
+  .stats-row .stat-v {
+    margin-top: 6px;
+    font-size: calc(20px * var(--ts));
+  }
+
+  .stats-row .delta {
+    justify-self: start;
+  }
+
+  .stats-row .stat-sp {
+    height: 28px;
+    margin-top: 4px;
+  }
+
+  .stats-row .stat-f {
+    font-size: calc(11px * var(--ts));
+    line-height: 1.35;
+  }
+}
+
+// ---------- Goal bars ----------
+.goals {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.goal-t {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: calc(14px * var(--ts));
+  font-weight: 600;
+}
+
+.goal-t span:last-child {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 550;
+}
+
+.meter {
+  --p: 50%;
+
+  position: relative;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 99px;
+  background: var(--s1);
+  overflow: hidden;
+}
+
+.meter::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p);
+  border-radius: inherit;
+  background: var(--c, var(--pri));
+  animation: v-grow-x 0.9s cubic-bezier(0.2, 0, 0, 1) both;
+  transform-origin: left center;
+}
+
+[dir="rtl"] .meter::after {
+  inset: 0 0 0 auto;
+  transform-origin: right center;
+}
+
+.meter.sm {
+  height: 6px;
+  margin-top: 0;
+}
+
+// ---------- Small list rows (a name, a figure and an optional bar) ----------
+.mini {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+}
+
+.mini > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+  font-size: calc(14px * var(--ts));
+}
+
+.mini > li:first-child {
+  border-top: 0;
+}
+
+.mini b {
+  display: block;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-v {
+  text-align: end;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mini-v small {
+  font-family: var(--f);
+}
+
+.pos {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-row);
+  background: var(--s1);
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+  font-weight: 800;
+}
+
+.pos.p1 {
+  background: var(--pri);
+  color: var(--on-pri);
+}
+
+.thumb {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-ctl);
+  flex: none;
+}
+
+// the stock level pill on product rows
+.lvl {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--r-tag);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  background: color-mix(in srgb, var(--bad) 14%, transparent);
+  color: color-mix(in oklch, var(--bad) 72%, var(--ink));
+}
+
+.lvl.warn {
+  background: color-mix(in srgb, var(--ch-6) 18%, transparent);
+  color: var(--ink);
+}
+
+// a small colour swatch before a legend-like label
+.sw {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  align-self: center;
+  border-radius: 3px;
+  background: var(--c, var(--pri));
+}

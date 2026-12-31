@@ -1,0 +1,177 @@
+// Badges, alerts, progress bars, spinners and placeholders in Ombri's shape.
+@use "../abstracts" as *;
+
+// ---------- Badges: small pills; pair with .text-bg-* or .bg-*-subtle ----------
+.badge {
+  --bs-badge-padding-x: 8px;
+  --bs-badge-padding-y: 0;
+  --bs-badge-font-size: calc(12px * var(--ts));
+  --bs-badge-font-weight: 700;
+  --bs-badge-color: var(--on-pri);
+  --bs-badge-border-radius: var(--r-tag);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 22px;
+  line-height: 1;
+  background-color: var(--pri);
+}
+
+.badge.rounded-pill {
+  padding-inline: 9px;
+}
+
+// a badge in a button or heading sits on the text line
+.btn .badge,
+:is(h1, h2, h3, h4, h5, h6) .badge {
+  min-height: 18px;
+  padding-inline: 6px;
+  font-size: calc(11px * var(--ts));
+}
+
+// ---------- Alerts: tonal panels with no border ----------
+.alert {
+  --bs-alert-padding-x: 16px;
+  --bs-alert-padding-y: 12px;
+  --bs-alert-margin-bottom: 16px;
+  --bs-alert-border-radius: var(--r-ctl);
+  --bs-alert-border: 0;
+
+  font-size: calc(14px * var(--ts));
+}
+
+.alert-heading {
+  margin-bottom: 4px;
+  color: inherit;
+  font-size: calc(15px * var(--ts));
+  font-weight: 700;
+}
+
+.alert-link {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+$ombri-alerts: (
+  "primary": (
+    var(--pri-c),
+    var(--on-pri-c),
+  ),
+  "secondary": (
+    var(--s1),
+    var(--ink-2),
+  ),
+  "success": (
+    var(--ok-c),
+    var(--on-ok-c),
+  ),
+  "info": (
+    var(--info-c),
+    var(--on-info-c),
+  ),
+  "warning": (
+    var(--warn-c),
+    var(--on-warn-c),
+  ),
+  "danger": (
+    var(--err-c),
+    var(--on-err-c),
+  ),
+  "light": (
+    var(--s1),
+    var(--ink),
+  ),
+  "dark": (
+    var(--ink),
+    var(--surface),
+  ),
+);
+
+@each $name, $pair in $ombri-alerts {
+  #{variant(".alert-", $name)} {
+    --bs-alert-color: #{nth($pair, 2)};
+    --bs-alert-bg: #{nth($pair, 1)};
+    --bs-alert-link-color: #{nth($pair, 2)};
+  }
+}
+
+.alert-dismissible {
+  padding-inline-end: 56px;
+}
+
+.alert-dismissible .btn-close {
+  inset-block-start: 50%;
+  inset-inline-end: 10px;
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+// ---------- Progress ----------
+.progress,
+.progress-stacked {
+  --bs-progress-height: 8px;
+  --bs-progress-font-size: calc(11px * var(--ts));
+  --bs-progress-bg: var(--s1);
+  --bs-progress-border-radius: 99px;
+  --bs-progress-bar-color: var(--on-pri);
+  --bs-progress-bar-bg: var(--pri);
+}
+
+.progress-bar {
+  border-radius: 99px;
+  font-weight: 700;
+}
+
+.progress-stacked > .progress > .progress-bar {
+  border-radius: 0;
+}
+
+.progress-stacked > .progress + .progress > .progress-bar {
+  box-shadow: inset 2px 0 0 var(--surface);
+}
+
+// ---------- Spinners: a light track with a turning arc ----------
+.spinner-border {
+  --bs-spinner-width: 24px;
+  --bs-spinner-height: 24px;
+  --bs-spinner-border-width: 2.5px;
+  --bs-spinner-animation-speed: 0.8s;
+
+  border-color: color-mix(in srgb, currentcolor 20%, transparent);
+  border-top-color: currentcolor;
+  border-right-color: color-mix(in srgb, currentcolor 20%, transparent);
+}
+
+.spinner-border-sm {
+  --bs-spinner-width: 16px;
+  --bs-spinner-height: 16px;
+  --bs-spinner-border-width: 2px;
+}
+
+.spinner-grow {
+  --bs-spinner-width: 20px;
+  --bs-spinner-height: 20px;
+}
+
+.spinner-grow-sm {
+  --bs-spinner-width: 12px;
+  --bs-spinner-height: 12px;
+}
+
+// ---------- Placeholders: soft blocks with a passing shimmer ----------
+.placeholder {
+  border-radius: var(--r-tag);
+  background-color: var(--s2);
+  opacity: 1;
+}
+
+.placeholder-glow .placeholder {
+  animation: placeholder-glow 1.6s ease-in-out infinite;
+}
+
+.placeholder-wave {
+  mask-image: linear-gradient(110deg, $black 40%, rgba($black, 0.5) 50%, $black 60%);
+}

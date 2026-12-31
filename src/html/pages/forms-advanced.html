@@ -1,0 +1,365 @@
+<!--page {"file": "forms-advanced.html", "title": "Advanced inputs · Ombri", "description": "Ombri admin template: tags, searchable select, steppers, ranges, rating, date range, formatted fields, click-to-edit, transfer list, linked selects and a text editor.", "current": "ui-form-advanced", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Forms", "forms-elements.html"], ["Advanced inputs", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Advanced inputs</h1><p>Richer fields that work with the keyboard and a screen reader</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#tagging">Tags and people</a><a href="#security">Security fields</a><a href="#numbers">Numbers and ranges</a><a href="#picks">Rating and segments</a><a href="#dates">Dates</a><a href="#masks">Formatted fields</a><a href="#inline">Click to edit</a><a href="#transfer">Transfer list</a><a href="#cascade">Linked selects</a><a href="#editor">Text editor</a><a href="#repeater">Repeating fields</a><a href="#signature">Signature</a>
+    </nav>
+
+    <div class="row bento">
+      <!-- Tags and searchable select -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="tagging" aria-labelledby="h-tagging">
+        <div class="c-h"><div><h2 id="h-tagging">Tags and people</h2><p>A tag field and a searchable select, in one product form</p></div></div>
+        <form class="row g-3 cp-form" action="#" novalidate data-validate data-done-toast="Product saved on this sample page only">
+          <div class="col-12">
+            <label class="form-label" for="faTagIn">Product tags</label>
+            <div class="tags" data-tags data-required data-max="8" data-suggest="Bestseller|New in|Handmade|Gift idea|Eco|Limited|Sale" data-placeholder="Type a tag and press Enter">
+              <ul class="tag-list"></ul>
+              <input class="tag-in" id="faTagIn" type="text" list="faTagHints" autocomplete="off" aria-describedby="faTagHelp faTagErr">
+              <input type="hidden" name="tags" value="Handmade,Eco">
+              <span class="tag-live visually-hidden" aria-live="polite"></span>
+            </div>
+            <datalist id="faTagHints"><option value="Bestseller"></option><option value="New in"></option><option value="Handmade"></option><option value="Gift idea"></option><option value="Eco"></option><option value="Limited"></option><option value="Sale"></option></datalist>
+            <div class="invalid-feedback" id="faTagErr">Add at least one tag.</div>
+            <div class="form-text" id="faTagHelp">Up to 8. Enter or a comma adds a tag; Backspace removes the last one.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="faOwner">Assign to</label>
+            <div class="combo" data-combo>
+              <input class="form-control combo-in" id="faOwner" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="faOwnerList" autocomplete="off" required placeholder="Search the team" aria-describedby="faOwnerErr">
+              <!-- [html-validate-disable-next prefer-native-element: a searchable list needs the ARIA combobox pattern] -->
+              <ul class="combo-list" id="faOwnerList" role="listbox" aria-label="Team members">
+                <li role="option" data-value="mia" data-label="Mia Reyes"><span class="av tone-1" data-shape="clover" aria-hidden="true">MR</span><span>Mia Reyes<small>Store manager</small></span></li>
+                <li role="option" data-value="leo" data-label="Leo Kim"><span class="av tone-2" data-shape="flower" aria-hidden="true">LK</span><span>Leo Kim<small>Buyer</small></span></li>
+                <li role="option" data-value="sara" data-label="Sara Patel"><span class="av tone-3" data-shape="cookie" aria-hidden="true">SP</span><span>Sara Patel<small>Photographer</small></span></li>
+                <li role="option" data-value="jordan" data-label="Jordan Lee"><span class="av tone-4" data-shape="clover" aria-hidden="true">JL</span><span>Jordan Lee<small>Support agent</small></span></li>
+                <li role="option" data-value="noor" data-label="Noor Haddad"><span class="av tone-5" data-shape="flower" aria-hidden="true">NH</span><span>Noor Haddad<small>Copywriter</small></span></li>
+                <li role="option" data-value="tom" data-label="Tom Okafor"><span class="av tone-1" data-shape="cookie" aria-hidden="true">TO</span><span>Tom Okafor<small>Warehouse lead</small></span></li>
+              </ul>
+              <p class="combo-none" hidden>No one by that name.</p>
+              <input type="hidden" name="owner" value="">
+            </div>
+            <div class="invalid-feedback" id="faOwnerErr">Pick someone from the list.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="faCountry">Ships to</label>
+            <div class="combo" data-combo>
+              <input class="form-control combo-in" id="faCountry" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="faCountryList" autocomplete="off">
+              <!-- [html-validate-disable-next prefer-native-element: a searchable list needs the ARIA combobox pattern] -->
+              <ul class="combo-list" id="faCountryList" role="listbox" aria-label="Countries">
+                <li role="option" data-value="au">Australia</li><li role="option" data-value="ca">Canada</li><li role="option" data-value="dk">Denmark</li><li role="option" data-value="fr">France</li><li role="option" data-value="de">Germany</li><li role="option" data-value="ie">Ireland</li><li role="option" data-value="jp">Japan</li><li role="option" data-value="nl">Netherlands</li><li role="option" data-value="nz">New Zealand</li><li role="option" data-value="es">Spain</li><li role="option" data-value="gb">United Kingdom</li><li role="option" data-value="us">United States</li>
+              </ul>
+              <p class="combo-none" hidden>No country by that name.</p>
+              <input type="hidden" name="country" value="gb">
+            </div>
+          </div>
+          <div class="col-12"><button type="submit" class="btn btn-accent">Save product</button></div>
+        </form>
+      </article></div>
+
+      <!-- Security fields -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="security" aria-labelledby="h-security">
+        <div class="c-h"><div><h2 id="h-security">Security fields</h2><p>From the sign-in pages: password strength and a one-time code</p></div></div>
+        <form class="cp-form auth-form" action="#" novalidate data-validate data-done-toast="Code checked on this sample page only">
+          <div>
+            <label class="form-label" for="faPw">New password</label>
+            <div class="pw">
+              <input class="form-control" type="password" id="faPw" autocomplete="new-password" minlength="8" aria-describedby="faPwHelp">
+              <button type="button" class="pw-eye" data-pw-toggle="faPw" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+            </div>
+            <div class="pw-meter" data-pw-meter="faPw" data-level="0">
+              <span class="pw-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pw-say" id="faPwHelp" aria-live="polite">Use 8 or more characters with letters, numbers and a symbol.</span>
+            </div>
+          </div>
+          <fieldset class="otp" data-otp>
+            <legend class="form-label">Code from your app</legend>
+            <div class="otp-row">
+              <input class="form-control otp-i" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" required aria-label="Digit 1 of 6" name="c1">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 2 of 6" name="c2">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 3 of 6" name="c3">
+              <span class="otp-gap" aria-hidden="true"></span>
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 4 of 6" name="c4">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 5 of 6" name="c5">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 6 of 6" name="c6">
+            </div>
+            <div class="invalid-feedback">Enter all 6 digits.</div>
+          </fieldset>
+          <div><button class="btn btn-accent" type="submit">Check code</button></div>
+        </form>
+      </article></div>
+
+      <!-- Numbers and ranges -->
+      <div class="col-12 col-md-6 rv"><article class="card" id="numbers" aria-labelledby="h-numbers">
+        <div class="c-h"><div><h2 id="h-numbers">Numbers and ranges</h2><p>Steppers that stop at their limits, and a two-handle range</p></div></div>
+        <div class="cp-form">
+          <div class="num-rows">
+            <div class="num-row">
+              <label for="faQty"><b>Quantity</b><small>1 to 20 a customer</small></label>
+              <div class="stepper" data-stepper>
+                <button type="button" aria-label="One fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input type="number" id="faQty" value="2" min="1" max="20" inputmode="numeric">
+                <button type="button" aria-label="One more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+            <div class="num-row">
+              <label for="faSeats"><b>Team seats</b><small>Steps of 5, up to 50</small></label>
+              <div class="stepper" data-stepper>
+                <button type="button" aria-label="5 fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <input type="number" id="faSeats" value="10" min="5" max="50" step="5" inputmode="numeric">
+                <button type="button" aria-label="5 more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <fieldset class="cp-form">
+          <legend class="form-label">Price between</legend>
+          <div class="dual" data-dual-range data-prefix="$" data-gap="10">
+            <input type="range" class="form-range" min="0" max="500" step="10" value="40" aria-label="Lowest price">
+            <input type="range" class="form-range" min="0" max="500" step="10" value="320" aria-label="Highest price">
+            <div class="dual-out" aria-hidden="true"><output data-low>$40</output><output data-high>$320</output></div>
+          </div>
+        </fieldset>
+      </article></div>
+
+      <!-- Rating and segments -->
+      <div class="col-12 col-md-6 rv"><article class="card" id="picks" aria-labelledby="h-picks">
+        <div class="c-h"><div><h2 id="h-picks">Rating and segments</h2><p>Radios underneath, so arrow keys work</p></div></div>
+        <fieldset class="rating cp-form">
+          <legend class="form-label w-100">How was the delivery?</legend>
+          <input type="radio" name="faRate" id="faRate5" value="5"><label for="faRate5"><span class="visually-hidden">5 stars</span></label>
+          <input type="radio" name="faRate" id="faRate4" value="4" checked><label for="faRate4"><span class="visually-hidden">4 stars</span></label>
+          <input type="radio" name="faRate" id="faRate3" value="3"><label for="faRate3"><span class="visually-hidden">3 stars</span></label>
+          <input type="radio" name="faRate" id="faRate2" value="2"><label for="faRate2"><span class="visually-hidden">2 stars</span></label>
+          <input type="radio" name="faRate" id="faRate1" value="1"><label for="faRate1"><span class="visually-hidden">1 star</span></label>
+        </fieldset>
+        <fieldset class="cp-form">
+          <legend class="form-label">Billing</legend>
+          <div class="seg">
+            <input type="radio" name="faBill" id="faBillM" checked><label for="faBillM">Monthly</label>
+            <input type="radio" name="faBill" id="faBillY"><label for="faBillY">Yearly <span class="seg-save">2 months free</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="cp-form">
+          <legend class="form-label">Chart view</legend>
+          <div class="seg">
+            <input type="radio" name="faView" id="faViewD"><label for="faViewD">Day</label>
+            <input type="radio" name="faView" id="faViewW" checked><label for="faViewW">Week</label>
+            <input type="radio" name="faView" id="faViewM"><label for="faViewM">Month</label>
+            <input type="radio" name="faView" id="faViewQ"><label for="faViewQ">Quarter</label>
+          </div>
+        </fieldset>
+      </article></div>
+
+      <!-- Dates -->
+      <div class="col-12 rv"><article class="card" id="dates" aria-labelledby="h-dates">
+        <div class="c-h"><div><h2 id="h-dates">Dates</h2><p>The dashboards’ date-range picker, and the browser’s own date and time fields</p></div></div>
+        <div class="row g-3 align-items-end cp-form">
+          <div class="col-md-6 col-xl-3"><h3 class="cp-h mt-0">Report period</h3><div id="faRange" class="fa-range"></div></div>
+          <div class="col-sm-4 col-md-6 col-xl-3"><label class="form-label" for="faDate">Ship on</label><input type="date" class="form-control" id="faDate" value="2027-01-08"></div>
+          <div class="col-sm-4 col-md-6 col-xl-3"><label class="form-label" for="faTime">At</label><input type="time" class="form-control" id="faTime" value="14:00"></div>
+          <div class="col-sm-4 col-md-6 col-xl-3"><label class="form-label" for="faMonth">Billing month</label><input type="month" class="form-control" id="faMonth" value="2027-01"></div>
+        </div>
+      </article></div>
+      <!-- Input masks -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="masks" aria-labelledby="h-masks">
+        <div class="c-h"><div><h2 id="h-masks">Formatted fields</h2><p>Spaces, slashes and commas go in as you type</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-12">
+            <label class="form-label" for="mkCard">Card number</label>
+            <div class="card-no"><input type="text" class="form-control" id="mkCard" data-mask="card" data-mask-brand="mkBrand" autocomplete="cc-number" placeholder="4242 4242 4242 4242" aria-describedby="mkBrand"><span class="card-brand" id="mkBrand" aria-live="polite">Card</span></div>
+          </div>
+          <div class="col-6"><label class="form-label" for="mkExp">Expiry</label><input type="text" class="form-control" id="mkExp" data-mask="expiry" autocomplete="cc-exp" placeholder="MM / YY"></div>
+          <div class="col-6"><label class="form-label" for="mkCvc">Security code</label><input type="text" class="form-control" id="mkCvc" data-mask="cvc" autocomplete="cc-csc" placeholder="123"></div>
+          <div class="col-md-6"><label class="form-label" for="mkPhone">Phone</label><input type="tel" class="form-control" id="mkPhone" data-mask="phone" autocomplete="tel" value="+442079460000"><span class="mask-hint">Spaces go in as you type</span></div>
+          <div class="col-md-6"><label class="form-label" for="mkMoney">Amount</label><div class="input-group"><span class="input-group-text">$</span><input type="text" class="form-control" id="mkMoney" data-mask="money" value="1250000.5"></div><span class="mask-hint">Commas for thousands, two decimals at most</span></div>
+          <div class="col-md-6"><label class="form-label" for="mkDate">Date</label><input type="text" class="form-control" id="mkDate" data-mask="date" placeholder="DD/MM/YYYY"><span class="mask-hint">DD/MM/YYYY</span></div>
+          <div class="col-md-6"><label class="form-label" for="mkTime">Time</label><input type="text" class="form-control" id="mkTime" data-mask="time" placeholder="HH:MM"><span class="mask-hint">24-hour, HH:MM</span></div>
+        </div>
+      </article></div>
+
+      <!-- Click to edit -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="inline" aria-labelledby="h-inline">
+        <div class="c-h"><div><h2 id="h-inline">Click to edit</h2><p>Values read as text until you choose Edit</p></div></div>
+        <div class="cp-form">
+          <div class="ie" data-inline-edit="Store name">
+            <span class="ie-label" id="ieL1">Store name</span>
+            <div class="ie-view"><span class="ie-value">Northwind Home</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit store name"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+            <form class="ie-form" action="#" hidden><input type="text" class="form-control" required maxlength="60" aria-labelledby="ieL1"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+          </div>
+          <div class="ie" data-inline-edit="Support email">
+            <span class="ie-label" id="ieL2">Support email</span>
+            <div class="ie-view"><span class="ie-value">help@northwind.co</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit support email"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+            <form class="ie-form" action="#" hidden><input type="email" class="form-control" required aria-labelledby="ieL2"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+          </div>
+          <div class="ie" data-inline-edit="Order prefix">
+            <span class="ie-label" id="ieL3">Order prefix</span>
+            <div class="ie-view"><span class="ie-value">NW-</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit order prefix"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+            <form class="ie-form" action="#" hidden><input type="text" class="form-control" required pattern="[A-Z]{1,4}-?" aria-labelledby="ieL3" title="One to four capital letters, then an optional dash"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+          </div>
+        </div>
+      </article></div>
+
+      <!-- Transfer list -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="transfer" aria-labelledby="h-transfer">
+        <div class="c-h"><div><h2 id="h-transfer">Transfer list</h2><p>Tick items and move them across; double-click moves one</p></div></div>
+        <div class="xfer cp-form" data-transfer>
+          <div class="xfer-pane">
+            <div class="xfer-h"><b id="xfA">Available</b><span class="xfer-n"></span></div>
+            <input type="search" class="form-control form-control-sm" placeholder="Filter" aria-label="Filter available permissions">
+            <ul class="xfer-list" aria-labelledby="xfA">
+              <li class="xfer-item" data-value="orders.view"><label><input class="form-check-input" type="checkbox">View orders<small>Orders</small></label></li>
+              <li class="xfer-item" data-value="orders.refund"><label><input class="form-check-input" type="checkbox">Refund orders<small>Orders</small></label></li>
+              <li class="xfer-item" data-value="products.edit"><label><input class="form-check-input" type="checkbox">Edit products<small>Catalogue</small></label></li>
+              <li class="xfer-item" data-value="products.price"><label><input class="form-check-input" type="checkbox">Change prices<small>Catalogue</small></label></li>
+              <li class="xfer-item" data-value="customers.export"><label><input class="form-check-input" type="checkbox">Export customers<small>Customers</small></label></li>
+              <li class="xfer-item" data-value="reports.view"><label><input class="form-check-input" type="checkbox">See reports<small>Reports</small></label></li>
+              <li class="xfer-item" data-value="team.invite"><label><input class="form-check-input" type="checkbox">Invite teammates<small>Team</small></label></li>
+            </ul>
+            <p class="xfer-empty" hidden>Nothing here matches.</p>
+          </div>
+          <div class="xfer-ctl" role="group" aria-label="Move permissions">
+            <button type="button" class="btn btn-outline-neutral" data-xfer="add" aria-label="Move ticked to Granted"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="add-all" aria-label="Move all shown to Granted"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="remove" aria-label="Move ticked back to Available"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="remove-all" aria-label="Move all shown back to Available"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button>
+          </div>
+          <div class="xfer-pane">
+            <div class="xfer-h"><b id="xfB">Granted</b><span class="xfer-n"></span></div>
+            <input type="search" class="form-control form-control-sm" placeholder="Filter" aria-label="Filter granted permissions">
+            <ul class="xfer-list" aria-labelledby="xfB">
+              <li class="xfer-item" data-value="dashboard.view"><label><input class="form-check-input" type="checkbox">See the dashboard<small>General</small></label></li>
+              <li class="xfer-item" data-value="orders.ship"><label><input class="form-check-input" type="checkbox">Ship orders<small>Orders</small></label></li>
+            </ul>
+            <p class="xfer-empty" hidden>Nothing granted yet.</p>
+          </div>
+          <input type="hidden" name="permissions">
+          <p class="visually-hidden xfer-live" aria-live="polite"></p>
+        </div>
+      </article></div>
+
+      <!-- Cascading selects -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="cascade" aria-labelledby="h-cascade">
+        <div class="c-h"><div><h2 id="h-cascade">Linked selects</h2><p>Each choice fills the next list</p></div></div>
+        <div class="cascade cp-form" id="faCascade">
+          <div><label class="form-label" for="csCountry">Country</label><select class="form-select" id="csCountry"><option value="">Choose a country</option></select></div>
+          <div><label class="form-label" for="csRegion">Region</label><select class="form-select" id="csRegion" disabled><option value="">Choose a country first</option></select></div>
+          <div><label class="form-label" for="csCity">City</label><select class="form-select" id="csCity" disabled><option value="">Choose a region first</option></select></div>
+        </div>
+        <p class="form-text mt-3" id="csOut" aria-live="polite">Ships to: nowhere yet.</p>
+      </article></div>
+
+      <!-- Editor -->
+      <div class="col-12 rv"><article class="card" id="editor" aria-labelledby="h-editor">
+        <div class="c-h"><div><h2 id="h-editor">Text editor</h2><p>Bold, lists, headings, quotes and links, with Ctrl or Command shortcuts</p></div></div>
+        <div class="cp-form">
+          <span class="form-label" id="edLabel">Product description</span>
+          <div class="ed" data-editor>
+            <div class="ed-bar" role="toolbar" aria-label="Formatting" aria-controls="edArea">
+              <button type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold"><svg class="ico-sm" aria-hidden="true"><use href="#i-bold"/></svg></button>
+              <button type="button" data-cmd="italic" aria-pressed="false" aria-label="Italic"><svg class="ico-sm" aria-hidden="true"><use href="#i-italic"/></svg></button>
+              <button type="button" data-cmd="underline" aria-pressed="false" aria-label="Underline"><svg class="ico-sm" aria-hidden="true"><use href="#i-underline"/></svg></button>
+              <button type="button" data-cmd="strikeThrough" aria-pressed="false" aria-label="Strikethrough"><svg class="ico-sm" aria-hidden="true"><use href="#i-strikethrough"/></svg></button>
+              <span class="ed-sep" aria-hidden="true"></span>
+              <button type="button" data-cmd="h3" aria-pressed="false" aria-label="Heading"><svg class="ico-sm" aria-hidden="true"><use href="#i-heading"/></svg></button>
+              <button type="button" data-cmd="blockquote" aria-pressed="false" aria-label="Quote"><svg class="ico-sm" aria-hidden="true"><use href="#i-quote"/></svg></button>
+              <button type="button" data-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg></button>
+              <button type="button" data-cmd="insertOrderedList" aria-pressed="false" aria-label="Numbered list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list-ordered"/></svg></button>
+              <span class="ed-sep" aria-hidden="true"></span>
+              <button type="button" data-cmd="link" aria-label="Add a link"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg></button>
+              <button type="button" data-cmd="removeFormat" aria-label="Clear formatting"><svg class="ico-sm" aria-hidden="true"><use href="#i-remove-formatting"/></svg></button>
+              <span class="ed-sep" aria-hidden="true"></span>
+              <button type="button" data-cmd="undo" aria-label="Undo"><svg class="ico-sm" aria-hidden="true"><use href="#i-undo-2"/></svg></button>
+              <button type="button" data-cmd="redo" aria-label="Redo"><svg class="ico-sm" aria-hidden="true"><use href="#i-redo-2"/></svg></button>
+            </div>
+            <div class="ed-link" hidden><input type="url" class="form-control form-control-sm" aria-label="Link address"><button type="button" class="btn btn-accent btn-sm ed-link-ok">Add link</button><button type="button" class="btn btn-outline-neutral btn-sm ed-link-cancel">Cancel</button></div>
+            <!-- [html-validate-disable-next prefer-native-element: formatted text needs an editable region, not a textarea] -->
+            <div class="ed-area" id="edArea" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="edLabel" data-placeholder="Write about this product…"><h3>Linen cushion cover</h3><p>Stonewashed <b>European linen</b> that softens with every wash. Hidden zip, fits a 45 cm insert.</p><ul><li>Five colours, dyed in small batches</li><li>Machine washable at 40°C</li></ul><blockquote>“The nicest cushion I own.” — Priya, Sydney</blockquote></div>
+            <div class="ed-foot"><span class="ed-count" aria-live="polite"></span></div>
+            <input type="hidden" name="description">
+          </div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="repeater" aria-labelledby="h-repeater">
+        <div class="c-h"><div><h2 id="h-repeater">Repeating fields</h2><p>Add up to six contacts; move or remove any of them, and the fields number themselves again</p></div></div>
+        <form class="mt-3" novalidate data-validate data-done-toast="Contacts saved">
+          <div data-repeater data-repeater-min="1" data-repeater-max="6" data-repeater-name="Contact">
+            <ol class="rep-list" aria-label="Contacts"></ol>
+            <template><span class="rep-n" aria-hidden="true">__n__</span>
+              <div class="row g-2">
+                <div class="col-12 col-md-4"><label class="form-label" for="ct__n__-name">Name</label><input class="form-control" type="text" id="ct__n__-name" name="contact[__n__][name]" required autocomplete="off"><div class="invalid-feedback">Add a name</div></div>
+                <div class="col-12 col-md-5"><label class="form-label" for="ct__n__-mail">Email</label><input class="form-control" type="email" id="ct__n__-mail" name="contact[__n__][email]" required autocomplete="off"><div class="invalid-feedback">Add a valid email</div></div>
+                <div class="col-12 col-md-3"><label class="form-label" for="ct__n__-role">Role</label><select class="form-select" id="ct__n__-role" name="contact[__n__][role]"><option>Billing</option><option>Shipping</option><option>Owner</option></select></div>
+              </div>
+              <div class="rep-acts"><button type="button" class="btn btn-sm btn-neutral" data-repeater-up aria-label="Move contact __n__ up"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><button type="button" class="btn btn-sm btn-neutral" data-repeater-down aria-label="Move contact __n__ down"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-down"/></svg></button><button type="button" class="btn btn-sm btn-soft-critical" data-repeater-remove aria-label="Remove contact __n__"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></template>
+            <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-outline-neutral" data-repeater-add><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add a contact</button><button type="submit" class="btn btn-accent">Save contacts</button></div>
+          </div>
+        </form>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="signature" aria-labelledby="h-signature">
+        <div class="c-h"><div><h2 id="h-signature">Signature</h2><p>Sign with a mouse, pen or finger, or type your name instead</p></div></div>
+        <div class="sig is-empty mt-3" data-signature>
+          <div class="sig-surface"><canvas class="sig-pad" role="img" aria-label="Signature pad: draw here, or choose Type instead"></canvas><span class="sig-typed" aria-hidden="true"></span><span class="sig-hint" aria-hidden="true">Sign above the line</span></div>
+          <div class="sig-type"><label class="form-label" for="sigName">Your full name</label><input class="form-control" type="text" id="sigName" autocomplete="name"></div>
+          <input type="hidden" name="signature">
+          <div class="sig-tools"><button type="button" class="btn btn-sm btn-neutral" data-sig="undo"><svg class="ico-sm" aria-hidden="true"><use href="#i-undo-2"/></svg>Undo</button><button type="button" class="btn btn-sm btn-neutral" data-sig="clear"><svg class="ico-sm" aria-hidden="true"><use href="#i-eraser"/></svg>Clear</button><button type="button" class="btn btn-sm btn-outline-neutral" data-sig="type" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-keyboard"/></svg>Type instead</button><span class="sig-state ms-auto small" id="sigState" aria-live="polite">Not signed yet</span></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="cropper" aria-labelledby="h-cropper">
+        <div class="c-h"><div><h2 id="h-cropper">Image cropper</h2><p>Frame a picture for a product card or a profile: drag the frame or its corners, or use the arrow keys (Alt changes the size); pick a shape and see the result as you go</p></div></div>
+        <div class="row g-4 mt-1">
+          <div class="col-12 col-lg-8">
+            <div class="crop" id="faCrop" data-cropper data-crop-ratio="1" data-crop-out="#faCropOut">
+              <div class="fa-crop-tools">
+                <div class="view-sw is-text" role="group" aria-label="Frame shape">
+                  <button type="button" data-crop-ratio="1" aria-pressed="true">Square</button>
+                  <button type="button" data-crop-ratio="4:3" aria-pressed="false">4:3</button>
+                  <button type="button" data-crop-ratio="16:9" aria-pressed="false">16:9</button>
+                  <button type="button" data-crop-ratio="free" aria-pressed="false">Free</button>
+                </div>
+                <button type="button" class="btn btn-light btn-sm" data-crop-reset><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Reset</button>
+                <label class="btn btn-neutral btn-sm fa-crop-pick" for="faCropFile"><svg class="ico-sm" aria-hidden="true"><use href="#i-image-up"/></svg>Choose a picture</label>
+                <input class="visually-hidden" type="file" id="faCropFile" accept="image/*">
+              </div>
+              <div class="crop-stage mt-3"><img src="img/sample-shop.svg" alt="A shop window with a lamp, a chair and plants" width="1200" height="800"></div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-4">
+            <h3 class="side-h">Result</h3>
+            <canvas class="fa-crop-out" id="faCropOut" width="240" height="240" data-crop-size="240" role="img" aria-label="The picture as cropped"></canvas>
+            <p class="fa-crop-size" id="faCropSize" aria-live="polite"></p>
+            <button type="button" class="btn btn-accent btn-sm" id="faCropSave"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Save the crop</button>
+          </div>
+        </div>
+      </article></div>
+          <div class="col-12 rv"><article class="card" id="autosave" aria-labelledby="h-autosave">
+        <div class="c-h"><div><h2 id="h-autosave">Autosave a draft</h2><p>Start a request, then reload the page or come back later: the draft is kept in this browser until you send it or discard it</p></div></div>
+        <form class="as-demo mt-3" data-autosave="support-request" data-validate data-done-toast="Request sent. The draft is cleared." novalidate>
+          <div data-autosave-note hidden></div>
+          <div class="row g-3">
+            <div class="col-12 col-md-7"><label class="form-label" for="asSubject">Subject</label><input class="form-control" type="text" id="asSubject" name="subject" required maxlength="80" autocomplete="off"><div class="invalid-feedback">Add a subject</div></div>
+            <div class="col-12 col-md-5"><label class="form-label" for="asArea">Area</label><select class="form-select" id="asArea" name="area"><option>Orders and shipping</option><option>Billing</option><option>Products</option><option>Something else</option></select></div>
+            <div class="col-12"><fieldset><legend class="form-label">How soon</legend>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="form-check"><input class="form-check-input" type="radio" name="soon" id="asSoon1" value="Today" checked><label class="form-check-label" for="asSoon1">Today</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="soon" id="asSoon2" value="This week"><label class="form-check-label" for="asSoon2">This week</label></div>
+                <div class="form-check"><input class="form-check-input" type="radio" name="soon" id="asSoon3" value="No rush"><label class="form-check-label" for="asSoon3">No rush</label></div>
+              </div></fieldset></div>
+            <div class="col-12"><label class="form-label" for="asText">What happened</label><textarea class="form-control" id="asText" name="text" rows="4" required maxlength="2000"></textarea><div class="invalid-feedback">Say what happened</div></div>
+            <div class="col-12 col-md-6"><fieldset><legend class="form-label">Tell me by</legend>
+              <div class="form-check"><input class="form-check-input" type="checkbox" name="tell[]" id="asTell1" value="Email" checked><label class="form-check-label" for="asTell1">Email</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" name="tell[]" id="asTell2" value="Text message"><label class="form-check-label" for="asTell2">Text message</label></div></fieldset></div>
+            <div class="col-12 col-md-6" data-autosave-skip><label class="form-label" for="asCode">Order code (not kept in the draft)</label><input class="form-control" type="text" id="asCode" name="code" autocomplete="off"></div>
+          </div>
+          <div class="as-foot">
+            <p class="as-status" data-autosave-status></p>
+            <button type="reset" class="btn btn-outline-neutral">Clear the form</button>
+            <button type="submit" class="btn btn-accent">Send request</button>
+          </div>
+        </form>
+      </article></div>
+    </div>

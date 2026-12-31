@@ -1,0 +1,101 @@
+// Ombri's flat drawings: product pictures (js/apps/art.js), people (js/core/faces.js) and scenes (js/core/scenes.js).
+// Every shape carries a role class instead of a colour, so a drawing follows the colour its box sets as --pic
+// (a product colour, the avatar's tone, the seed or a status colour) and the scheme:
+//   o  the main colour   d  its shade   l  its light   w  paper and cloth white   k  ink details
+//   m  wood   md  dark wood   mt  steel   mtd  dark steel   g  glass   lf / lf2  leaves   fl  warm light
+//   rd  a red accent   sh  the floor shadow   so, sd, sl, sk, smd  the same roles as strokes
+
+// the drawing itself draws outside its box a little (the floor shadow and the tips)
+.pic {
+  overflow: visible;
+}
+
+.pic .o {
+  fill: var(--pic);
+}
+
+.pic .d {
+  fill: color-mix(in oklch, var(--pic) 72%, oklch(0.2 0.02 60));
+}
+
+.pic .l {
+  fill: color-mix(in oklch, var(--pic) 48%, white);
+}
+
+.pic .w {
+  fill: oklch(0.97 0.012 85);
+}
+
+.pic .k {
+  fill: oklch(0.32 0.02 60);
+}
+
+.pic .m {
+  fill: oklch(0.72 0.08 68);
+}
+
+.pic .md {
+  fill: oklch(0.52 0.07 55);
+}
+
+.pic .mt {
+  fill: oklch(0.9 0.008 250);
+}
+
+.pic .mtd {
+  fill: oklch(0.7 0.01 250);
+}
+
+.pic .g {
+  fill: oklch(0.97 0.02 220 / 55%);
+  stroke: oklch(0.5 0.02 230 / 45%);
+  stroke-width: 1.5;
+}
+
+.pic .lf {
+  fill: oklch(0.64 0.13 145);
+}
+
+.pic .lf2 {
+  fill: oklch(0.5 0.11 150);
+}
+
+.pic .fl {
+  fill: oklch(0.87 0.15 85);
+}
+
+.pic .rd {
+  fill: oklch(0.6 0.17 25);
+}
+
+.pic .sh {
+  fill: oklch(0.2 0.02 60 / 14%);
+}
+
+.pic :is(.so, .sd, .sl, .sk, .smd) {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pic .so {
+  stroke: var(--pic);
+}
+
+.pic .sd {
+  stroke: color-mix(in oklch, var(--pic) 72%, oklch(0.2 0.02 60));
+}
+
+.pic .sl {
+  stroke: color-mix(in oklch, var(--pic) 40%, white);
+  stroke-width: 2.5;
+}
+
+.pic .sk {
+  stroke: oklch(0.32 0.02 60);
+}
+
+.pic .smd {
+  stroke: oklch(0.52 0.07 55);
+}

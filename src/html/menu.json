@@ -1,0 +1,693 @@
+{
+  "_about": "The one sidebar every Ombri page shares. tools/build.mjs writes it into each page as plain HTML and marks the page's own item. An item without href is a placeholder for a page that is not built yet. An item can hold children, and a child can hold its own children (three levels at most); \"i18n\" names the translation key when it isn't nav.<id>.",
+  "groups": [
+    {
+      "label": "Dashboards",
+      "items": [
+        {
+          "id": "dash-ecommerce",
+          "label": "E-commerce",
+          "icon": "shopping-bag",
+          "href": "index.html"
+        },
+        {
+          "id": "dash-analytics",
+          "label": "Analytics",
+          "icon": "chart-line",
+          "href": "analytics.html"
+        },
+        {
+          "id": "dash-crm",
+          "label": "CRM",
+          "icon": "handshake",
+          "href": "crm.html"
+        },
+        {
+          "id": "dash-projects",
+          "label": "Projects",
+          "icon": "folder-kanban",
+          "href": "dashboard-projects.html"
+        },
+        {
+          "id": "dash-finance",
+          "label": "Finance",
+          "icon": "landmark",
+          "href": "dashboard-finance.html",
+          "tag": "New"
+        }
+      ]
+    },
+    {
+      "label": "Apps",
+      "items": [
+        {
+          "id": "app-shop",
+          "label": "E-commerce",
+          "icon": "store",
+          "children": [
+            {
+              "id": "app-products",
+              "label": "Products",
+              "href": "products.html"
+            },
+            {
+              "id": "app-orders",
+              "label": "Orders",
+              "href": "orders.html"
+            },
+            {
+              "id": "app-customers",
+              "label": "Customers",
+              "href": "customers.html"
+            },
+            {
+              "id": "app-categories",
+              "label": "Categories",
+              "href": "categories.html"
+            },
+            {
+              "id": "app-cart",
+              "label": "Shopping cart",
+              "href": "cart.html"
+            }
+          ]
+        },
+        {
+          "id": "app-invoices",
+          "label": "Invoices",
+          "href": "invoices.html",
+          "icon": "file-text"
+        },
+        {
+          "id": "app-subscriptions",
+          "label": "Subscriptions",
+          "href": "subscriptions.html",
+          "icon": "repeat"
+        },
+        {
+          "id": "app-projects",
+          "label": "Projects",
+          "icon": "folder-kanban",
+          "children": [
+            {
+              "id": "app-project-list",
+              "label": "Projects",
+              "href": "projects.html"
+            },
+            {
+              "id": "app-tasks",
+              "label": "Tasks",
+              "href": "tasks.html"
+            }
+          ]
+        },
+        {
+          "id": "app-crm",
+          "label": "CRM",
+          "icon": "contact",
+          "children": [
+            {
+              "id": "app-contacts",
+              "label": "Contacts",
+              "href": "contacts.html"
+            },
+            {
+              "id": "app-companies",
+              "label": "Companies",
+              "href": "companies.html"
+            },
+            {
+              "id": "app-deals",
+              "label": "Deals",
+              "href": "deals.html"
+            },
+            {
+              "id": "app-leads",
+              "label": "Leads",
+              "href": "leads.html"
+            }
+          ]
+        },
+        {
+          "id": "app-support",
+          "label": "Support",
+          "icon": "life-buoy",
+          "children": [
+            {
+              "id": "app-tickets",
+              "label": "Tickets",
+              "href": "tickets.html"
+            }
+          ]
+        },
+        {
+          "id": "app-email",
+          "label": "Email",
+          "href": "email.html",
+          "icon": "mail",
+          "count": 12
+        },
+        {
+          "id": "app-chat",
+          "label": "Chat",
+          "href": "chat.html",
+          "icon": "message-circle"
+        },
+        {
+          "id": "app-calendar",
+          "label": "Calendar",
+          "href": "calendar.html",
+          "icon": "calendar"
+        },
+        {
+          "id": "app-kanban",
+          "label": "Kanban",
+          "href": "kanban.html",
+          "icon": "square-kanban"
+        },
+        {
+          "id": "app-files",
+          "label": "File manager",
+          "href": "file-manager.html",
+          "icon": "folder-open"
+        },
+        {
+          "id": "app-users",
+          "label": "Users",
+          "icon": "users",
+          "children": [
+            {
+              "id": "app-user-list",
+              "label": "User list",
+              "href": "users.html"
+            },
+            {
+              "id": "app-user",
+              "label": "User details",
+              "href": "user.html"
+            },
+            {
+              "id": "app-roles",
+              "label": "Roles and permissions",
+              "href": "roles.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Pages",
+      "items": [
+        {
+          "id": "pg-auth",
+          "label": "Auth",
+          "icon": "lock",
+          "children": [
+            {
+              "id": "pg-signin-set",
+              "label": "Sign in",
+              "i18n": "nav.pg-signin",
+              "children": [
+                {
+                  "id": "pg-signin",
+                  "label": "Cover",
+                  "i18n": "nav.v-cover",
+                  "href": "auth-sign-in.html"
+                },
+                {
+                  "id": "pg-signin-card",
+                  "label": "Centred",
+                  "i18n": "nav.v-centred",
+                  "href": "auth-sign-in-card.html"
+                }
+              ]
+            },
+            {
+              "id": "pg-register-set",
+              "label": "Register",
+              "i18n": "nav.pg-register",
+              "children": [
+                {
+                  "id": "pg-register",
+                  "label": "Cover",
+                  "i18n": "nav.v-cover",
+                  "href": "auth-register.html"
+                },
+                {
+                  "id": "pg-register-card",
+                  "label": "Centred",
+                  "i18n": "nav.v-centred",
+                  "href": "auth-register-card.html"
+                }
+              ]
+            },
+            {
+              "id": "pg-signup-steps",
+              "label": "Sign up in steps",
+              "href": "auth-register-steps.html"
+            },
+            {
+              "id": "pg-onboarding",
+              "label": "Welcome steps",
+              "href": "onboarding.html"
+            },
+            {
+              "id": "pg-verify-set",
+              "label": "Verify email",
+              "i18n": "nav.pg-verify",
+              "children": [
+                {
+                  "id": "pg-verify",
+                  "label": "Cover",
+                  "i18n": "nav.v-cover",
+                  "href": "auth-verify.html"
+                },
+                {
+                  "id": "pg-verify-card",
+                  "label": "Centred",
+                  "i18n": "nav.v-centred",
+                  "href": "auth-verify-card.html"
+                }
+              ]
+            },
+            {
+              "id": "pg-forgot-set",
+              "label": "Forgot password",
+              "i18n": "nav.pg-forgot",
+              "children": [
+                {
+                  "id": "pg-forgot",
+                  "label": "Cover",
+                  "i18n": "nav.v-cover",
+                  "href": "auth-forgot.html"
+                },
+                {
+                  "id": "pg-forgot-card",
+                  "label": "Centred",
+                  "i18n": "nav.v-centred",
+                  "href": "auth-forgot-card.html"
+                }
+              ]
+            },
+            {
+              "id": "pg-reset-set",
+              "label": "Reset password",
+              "i18n": "nav.pg-reset",
+              "children": [
+                {
+                  "id": "pg-reset",
+                  "label": "Cover",
+                  "i18n": "nav.v-cover",
+                  "href": "auth-reset.html"
+                },
+                {
+                  "id": "pg-reset-card",
+                  "label": "Centred",
+                  "i18n": "nav.v-centred",
+                  "href": "auth-reset-card.html"
+                }
+              ]
+            },
+            {
+              "id": "pg-2fa-set",
+              "label": "Two-step check",
+              "i18n": "nav.pg-2fa",
+              "children": [
+                {
+                  "id": "pg-2fa",
+                  "label": "Cover",
+                  "i18n": "nav.v-cover",
+                  "href": "auth-two-step.html"
+                },
+                {
+                  "id": "pg-2fa-card",
+                  "label": "Centred",
+                  "i18n": "nav.v-centred",
+                  "href": "auth-two-step-card.html"
+                }
+              ]
+            },
+            {
+              "id": "pg-lock",
+              "label": "Lock screen",
+              "href": "auth-lock.html"
+            },
+            {
+              "id": "pg-signed-out-set",
+              "label": "Signed out",
+              "i18n": "nav.pg-signed-out",
+              "children": [
+                {
+                  "id": "pg-signed-out",
+                  "label": "Cover",
+                  "i18n": "nav.v-cover",
+                  "href": "auth-signed-out.html"
+                },
+                {
+                  "id": "pg-signed-out-card",
+                  "label": "Centred",
+                  "i18n": "nav.v-centred",
+                  "href": "auth-signed-out-card.html"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pg-errors",
+          "label": "Errors",
+          "icon": "triangle-alert",
+          "children": [
+            {
+              "id": "pg-400",
+              "label": "400 Bad request",
+              "href": "error-400.html"
+            },
+            {
+              "id": "pg-401",
+              "label": "401 Sign in needed",
+              "href": "error-401.html"
+            },
+            {
+              "id": "pg-404",
+              "label": "404 Not found",
+              "href": "error-404.html"
+            },
+            {
+              "id": "pg-403",
+              "label": "403 No access",
+              "href": "error-403.html"
+            },
+            {
+              "id": "pg-500",
+              "label": "500 Server error",
+              "href": "error-500.html"
+            },
+            {
+              "id": "pg-maint",
+              "label": "Maintenance",
+              "href": "maintenance.html"
+            },
+            {
+              "id": "pg-soon",
+              "label": "Coming soon",
+              "href": "coming-soon.html"
+            }
+          ]
+        },
+        {
+          "id": "pg-layouts",
+          "label": "Layouts",
+          "icon": "layout-template",
+          "children": [
+            {
+              "id": "pg-layout-sidebar",
+              "label": "Sidebar",
+              "href": "layout-sidebar.html"
+            },
+            {
+              "id": "pg-layout-top",
+              "label": "Top menu",
+              "href": "layout-top.html"
+            },
+            {
+              "id": "pg-layout-detached",
+              "label": "Detached",
+              "href": "layout-detached.html"
+            },
+            {
+              "id": "pg-layout-rail",
+              "label": "Icon rail",
+              "href": "layout-rail.html"
+            },
+            {
+              "id": "pg-layout-hover",
+              "label": "Opens on hover",
+              "href": "layout-hover.html"
+            },
+            {
+              "id": "pg-layout-boxed",
+              "label": "Boxed",
+              "href": "layout-boxed.html"
+            },
+            {
+              "id": "pg-layout-sticky",
+              "label": "Sticky top bar",
+              "href": "layout-sticky.html"
+            },
+            {
+              "id": "pg-layout-rtl",
+              "label": "Right to left",
+              "href": "layout-rtl.html"
+            }
+          ]
+        },
+        {
+          "id": "pg-front",
+          "label": "Front pages",
+          "icon": "panels-top-left",
+          "children": [
+            {
+              "id": "pg-landing",
+              "label": "Landing page",
+              "href": "landing.html"
+            },
+            {
+              "id": "pg-checkout",
+              "label": "Checkout",
+              "href": "checkout.html"
+            },
+            {
+              "id": "pg-help",
+              "label": "Help centre",
+              "href": "help.html"
+            }
+          ]
+        },
+        {
+          "id": "pg-profile",
+          "label": "Profile",
+          "icon": "user",
+          "href": "profile.html"
+        },
+        {
+          "id": "pg-settings",
+          "label": "Settings",
+          "icon": "settings",
+          "href": "settings.html"
+        },
+        {
+          "id": "pg-search",
+          "label": "Search results",
+          "icon": "search",
+          "href": "search.html"
+        },
+        {
+          "id": "pg-notifications",
+          "label": "Notifications",
+          "icon": "bell",
+          "href": "notifications.html"
+        },
+        {
+          "id": "pg-timeline",
+          "label": "Timeline",
+          "icon": "git-commit-vertical",
+          "href": "timeline.html"
+        },
+        {
+          "id": "pg-activity",
+          "label": "Activity feed",
+          "icon": "rss",
+          "href": "activity.html"
+        },
+        {
+          "id": "pg-gallery",
+          "label": "Gallery",
+          "icon": "images",
+          "href": "gallery.html"
+        },
+        {
+          "id": "pg-pricing",
+          "label": "Pricing",
+          "icon": "tag",
+          "href": "pricing.html"
+        },
+        {
+          "id": "pg-faq",
+          "label": "FAQ",
+          "icon": "circle-help",
+          "href": "faq.html"
+        },
+        {
+          "id": "pg-legal",
+          "label": "Terms and privacy",
+          "icon": "scale",
+          "href": "legal.html"
+        },
+        {
+          "id": "pg-starter",
+          "label": "Starter page",
+          "icon": "file",
+          "href": "starter.html"
+        }
+      ]
+    },
+    {
+      "label": "UI",
+      "items": [
+        {
+          "id": "ui-foundations",
+          "label": "Foundations",
+          "icon": "palette",
+          "children": [
+            {
+              "id": "ui-typography",
+              "label": "Typography",
+              "href": "ui-typography.html"
+            },
+            {
+              "id": "ui-colours",
+              "label": "Colours",
+              "href": "ui-colours.html"
+            }
+          ]
+        },
+        {
+          "id": "ui-kit",
+          "label": "Components",
+          "icon": "component",
+          "children": [
+            {
+              "id": "ui-components",
+              "label": "Overview",
+              "href": "components.html"
+            },
+            {
+              "id": "ui-buttons",
+              "label": "Buttons",
+              "href": "ui-buttons.html"
+            },
+            {
+              "id": "ui-badges",
+              "label": "Badges and avatars",
+              "href": "ui-badges.html"
+            },
+            {
+              "id": "ui-alerts",
+              "label": "Alerts and toasts",
+              "href": "ui-alerts.html"
+            },
+            {
+              "id": "ui-cards",
+              "label": "Cards",
+              "href": "ui-cards.html"
+            },
+            {
+              "id": "ui-carousel",
+              "label": "Carousel",
+              "href": "ui-carousel.html"
+            },
+            {
+              "id": "ui-navs",
+              "label": "Tabs and navigation",
+              "href": "ui-navs.html"
+            },
+            {
+              "id": "ui-overlays",
+              "label": "Modals and menus",
+              "href": "ui-overlays.html"
+            },
+            {
+              "id": "ui-lists",
+              "label": "Lists and accordions",
+              "href": "ui-lists.html"
+            },
+            {
+              "id": "ui-progress",
+              "label": "Progress and loading",
+              "href": "ui-progress.html"
+            },
+            {
+              "id": "ui-media",
+              "label": "Images and video",
+              "href": "ui-media.html"
+            }
+          ]
+        },
+        {
+          "id": "ui-widgets",
+          "label": "Widgets",
+          "icon": "layout-dashboard",
+          "href": "widgets.html"
+        },
+        {
+          "id": "ui-forms",
+          "label": "Forms",
+          "icon": "text-cursor-input",
+          "children": [
+            {
+              "id": "ui-form-elements",
+              "label": "Form elements",
+              "href": "forms-elements.html"
+            },
+            {
+              "id": "ui-form-advanced",
+              "label": "Advanced inputs",
+              "href": "forms-advanced.html"
+            },
+            {
+              "id": "ui-form-layouts",
+              "label": "Form layouts",
+              "href": "forms-layouts.html"
+            },
+            {
+              "id": "ui-form-validation",
+              "label": "Validation",
+              "href": "forms-validation.html"
+            },
+            {
+              "id": "ui-form-wizard",
+              "label": "Wizard",
+              "href": "forms-wizard.html"
+            }
+          ]
+        },
+        {
+          "id": "ui-tables",
+          "label": "Tables",
+          "icon": "table",
+          "children": [
+            {
+              "id": "ui-table-basic",
+              "label": "Basic tables",
+              "href": "tables-basic.html"
+            },
+            {
+              "id": "ui-table-data",
+              "label": "Advance Table",
+              "href": "tables-data.html"
+            }
+          ]
+        },
+        {
+          "id": "ui-charts",
+          "label": "Charts",
+          "icon": "chart-pie",
+          "href": "charts.html"
+        },
+        {
+          "id": "ui-maps",
+          "label": "Maps",
+          "icon": "map",
+          "href": "maps.html"
+        },
+        {
+          "id": "ui-icons",
+          "label": "Icons",
+          "icon": "shapes",
+          "href": "icons.html"
+        }
+      ]
+    }
+  ]
+}

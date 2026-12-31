@@ -1,0 +1,154 @@
+// Bootstrap 5.3, built from its own Sass with every component, so normal Bootstrap markup works in Ombri.
+// Ombri's look comes from src/scss/skin/ (in css/ombri.min.css, loaded after this file), which sets
+// Bootstrap's CSS variables from Ombri's tokens. The Sass colours here stay Bootstrap's defaults on purpose:
+// nothing in this file decides how Ombri looks.
+
+// One change to Bootstrap's output: colour utilities read the theme colours as plain CSS variables
+// (var(--bs-primary)) instead of RGB triplets, because Ombri's colours are oklch() values turned from
+// one seed hue and have no fixed RGB triplet. The coloured helpers are written in skin/_helpers.scss.
+
+@import "../abstracts/config";
+
+// Configuration
+$enable-shadows: false;
+$enable-gradients: false;
+$enable-negative-margins: true;
+
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+
+// A colour utility value from a plain CSS variable; the opacity utilities still work
+@function ombri-color($name, $opacity-var) {
+  @return unquote("color-mix(in srgb, var(--#{$prefix}#{$name}) calc(var(--#{$prefix}#{$opacity-var}-opacity, 1) * 100%), transparent)");
+}
+
+@function ombri-color-map($opacity-var, $extra: ()) {
+  $out: ();
+
+  @each $name, $value in $theme-colors {
+    $out: map-merge(
+      $out,
+      (
+        $name: ombri-color($name, $opacity-var),
+      )
+    );
+  }
+
+  @return map-merge($out, $extra);
+}
+
+$utilities-text-colors: ombri-color-map(
+  "text",
+  (
+    "black": rgba($black, var(--#{$prefix}text-opacity)),
+    "white": rgba($white, var(--#{$prefix}text-opacity)),
+    "body": ombri-color("body-color", "text"),
+  )
+);
+$utilities-bg-colors: ombri-color-map(
+  "bg",
+  (
+    "black": rgba($black, var(--#{$prefix}bg-opacity)),
+    "white": rgba($white, var(--#{$prefix}bg-opacity)),
+    "body": ombri-color("body-bg", "bg"),
+  )
+);
+$utilities-border-colors: ombri-color-map(
+  "border",
+  (
+    "black": rgba($black, var(--#{$prefix}border-opacity)),
+    "white": rgba($white, var(--#{$prefix}border-opacity)),
+  )
+);
+$utilities-links-underline: ombri-color-map("link-underline");
+
+@import "bootstrap/scss/utilities";
+
+// The utilities that still read RGB triplets
+$utilities: map-merge(
+  $utilities,
+  (
+    "focus-ring": map-merge(
+        map-get($utilities, "focus-ring"),
+        (
+          values: ombri-color-map("focus-ring"),
+        )
+      ),
+    "link-underline": map-merge(
+        map-get($utilities, "link-underline"),
+        (
+          values: map-merge(
+              $utilities-links-underline,
+              (
+                null: ombri-color("link-color", "link-underline"),
+              )
+            ),
+        )
+      ),
+    "background-color": map-merge(
+        map-get($utilities, "background-color"),
+        (
+          values: map-merge(
+              $utilities-bg-colors,
+              (
+                "transparent": transparent,
+                "body-secondary": ombri-color("secondary-bg", "bg"),
+                "body-tertiary": ombri-color("tertiary-bg", "bg"),
+              )
+            ),
+        )
+      ),
+  )
+);
+
+// Layout and content
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+
+// Components
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/list-group";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/tooltip";
+@import "bootstrap/scss/popover";
+@import "bootstrap/scss/carousel";
+@import "bootstrap/scss/spinners";
+@import "bootstrap/scss/offcanvas";
+@import "bootstrap/scss/placeholders";
+
+// Helpers: Bootstrap's own, except the coloured ones (skin/_helpers.scss)
+@import "bootstrap/scss/helpers/clearfix";
+@import "bootstrap/scss/helpers/icon-link";
+@import "bootstrap/scss/helpers/ratio";
+@import "bootstrap/scss/helpers/position";
+@import "bootstrap/scss/helpers/stacks";
+@import "bootstrap/scss/helpers/visually-hidden";
+@import "bootstrap/scss/helpers/stretched-link";
+@import "bootstrap/scss/helpers/text-truncation";
+@import "bootstrap/scss/helpers/vr";
+
+// The full utility API: spacing, display, flex, order, colour and more
+@import "bootstrap/scss/utilities/api";

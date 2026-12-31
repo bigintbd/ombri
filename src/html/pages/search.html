@@ -1,0 +1,58 @@
+<!--page {"file": "search.html", "title": "Search results · Ombri", "description": "Ombri admin template: search results across pages, orders, customers, products and help articles, with a count per kind, filters, sorting, highlighted matches and paging.", "current": "pg-search", "crumbs": [["Northwind", "index.html"], ["Pages", "profile.html"], ["Search results", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Search results</h1><p>One search across the whole store</p></div>
+    </section>
+
+    <section class="card sr-hero rv" aria-labelledby="srH">
+      <h2 class="visually-hidden" id="srH">Search</h2>
+      <form class="sr-form" role="search" action="search.html" id="srForm">
+        <label class="visually-hidden" for="srQ">Search the store</label>
+        <svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" class="form-control" id="srQ" name="q" value="linen" autocomplete="off" aria-describedby="srSum">
+        <button type="submit" class="btn btn-accent btn-sm">Search</button>
+      </form>
+      <p class="sr-sum" id="srSum" aria-live="polite"></p>
+      <div class="sr-kinds seg seg-sm" role="radiogroup" aria-label="Show results of one kind" id="srKinds"></div>
+    </section>
+
+    <div class="sr">
+      <section class="card sr-main rv" aria-labelledby="srListH">
+        <div class="c-h sr-bar">
+          <h2 id="srListH" class="visually-hidden">Results</h2>
+          <label class="sr-sel"><span>Sort</span><select class="form-select form-select-sm" id="srSort">
+            <option value="best">Best match</option>
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+          </select></label>
+          <label class="sr-sel"><span>When</span><select class="form-select form-select-sm" id="srWhen">
+            <option value="all">Any time</option>
+            <option value="7">Past 7 days</option>
+            <option value="30">Past 30 days</option>
+            <option value="365">Past year</option>
+          </select></label>
+        </div>
+        <ol class="sr-list" id="srList" aria-labelledby="srListH"></ol>
+        <div class="empty sr-none" id="srNone" hidden>
+          <span class="empty-pic" data-scene="search"></span>
+          <b>Nothing matches</b>
+          <p>Check the spelling, try a shorter word, or search every kind and any time.</p>
+          <button type="button" class="btn btn-neutral btn-sm" id="srReset">Search everything</button>
+        </div>
+        <nav class="sr-pager" aria-label="Result pages" id="srPager"></nav>
+      </section>
+
+      <aside class="sr-side" aria-label="More to search">
+        <section class="card rv" aria-labelledby="srRelH">
+          <div class="c-h"><div><h2 id="srRelH">Related searches</h2><p>What others looked for next</p></div></div>
+          <ul class="sr-rel" id="srRel"></ul>
+        </section>
+        <section class="card rv" aria-labelledby="srTipH">
+          <div class="c-h"><div><h2 id="srTipH">Search tips</h2></div></div>
+          <ul class="sr-tips">
+            <li><kbd>#4896</kbd><span>jumps to an order by number</span></li>
+            <li><kbd>"linen throw"</kbd><span>matches the exact words</span></li>
+            <li><kbd>Ctrl</kbd><kbd>K</kbd><span>opens quick search on any page</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>

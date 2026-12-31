@@ -1,0 +1,7 @@
+.wz-card {
+  padding: calc(var(--pad) + 8px);
+}
+
+.was-validated .wz-plans:has(input:invalid) + .wz-plan-err {
+  display: block;
+}

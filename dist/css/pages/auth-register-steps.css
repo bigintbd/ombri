@@ -1,0 +1,192 @@
+.auth-show > .rg-ws {
+  top: 4%;
+  inset-inline-start: 4%;
+  width: min(60%, 300px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  rotate: -2deg;
+}
+
+.auth-show > .rg-team {
+  top: 24%;
+  inset-inline-end: 2%;
+  width: min(64%, 330px);
+  rotate: 3deg;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.auth-show > .rg-look {
+  bottom: 14%;
+  inset-inline-start: 2%;
+  width: min(48%, 240px);
+  rotate: -3deg;
+  animation-duration: 10s;
+  animation-delay: -5s;
+}
+
+.auth-show > .rg-done {
+  bottom: 0;
+  inset-inline-end: 8%;
+  width: min(48%, 250px);
+  rotate: 2deg;
+  animation-duration: 7s;
+  animation-delay: -1s;
+}
+
+.rg-logo {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--sec-c);
+  color: var(--on-sec-c);
+  font-weight: 800;
+}
+
+.rg-ws .as-chip {
+  margin-inline-start: auto;
+}
+
+.rg-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rg-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rg-list .av {
+  width: 32px;
+  height: 32px;
+}
+
+.rg-st {
+  margin-inline-start: auto;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--s2);
+  color: var(--ink-2);
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+}
+
+.rg-st.is-in {
+  background: var(--ok-c);
+  color: var(--on-ok-c);
+}
+
+.rg-sws {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rg-sw {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.rg-slate {
+  background: linear-gradient(135deg, oklch(95% 0.01 250deg) 50%, oklch(30% 0.03 250deg) 50%);
+}
+
+.rg-white {
+  background: linear-gradient(135deg, #fff 50%, oklch(20% 0.01 250deg) 50%);
+}
+
+.rg-warm {
+  background: linear-gradient(135deg, oklch(96% 0.025 80deg) 50%, oklch(47% 0.12 42deg) 50%);
+}
+
+.rg-crimson {
+  background: linear-gradient(135deg, oklch(97% 0.012 15deg) 50%, oklch(40% 0.16 20deg) 50%);
+}
+
+.rg-dark {
+  background: linear-gradient(135deg, oklch(22% 0.01 250deg) 50%, oklch(78% 0.13 165deg) 50%);
+}
+
+.rg-look small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.auth-box.su-box {
+  width: min(520px, 100%);
+}
+
+.su-wz {
+  margin-top: 8px;
+}
+
+.su-wz .wz-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.su-wz .wz-panel[hidden] {
+  display: none;
+}
+
+.su-wz .wz-ph {
+  margin: 0;
+  font-size: calc(17px * var(--ts));
+}
+
+.su-size,
+.su-plan {
+  margin: 0;
+}
+
+.su-size {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 575.98px) {
+  .su-size {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.su-review {
+  margin: 0;
+  padding: 12px 14px;
+  display: grid;
+  gap: 8px;
+  border-radius: var(--r-card);
+  background: color-mix(in oklch, var(--ink) 4%, transparent);
+  font-size: calc(13px * var(--ts));
+}
+
+.su-review div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.su-review dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.su-review dd {
+  margin: 0;
+  min-width: 0;
+  font-weight: 600;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.su-box .wz-done {
+  text-align: center;
+}

@@ -1,0 +1,61 @@
+.in-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.in-side > * {
+  flex: none;
+}
+
+.in-due {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.in-due small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.in-due b {
+  font-size: calc(34px * var(--ts));
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.in-due span {
+  font-weight: 600;
+}
+
+.in-due span.late {
+  color: var(--bad);
+}
+
+.in-acts {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.in-acts:empty {
+  display: none;
+}
+
+.in-client {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media print {
+  html body .head,
+  html body .in-side {
+    display: none;
+  }
+  html body .main .bento > .col-xl-8 {
+    width: 100%;
+  }
+}

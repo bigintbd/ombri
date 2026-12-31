@@ -1,0 +1,388 @@
+// Colour schemes on <html data-scheme="slate|white|warm|crimson|dark">. Values measured for contrast (concepts/tools/palettes_spec.py).
+html[data-scheme="slate"] {
+  // light schemes get depth from a tinted page under white cards, a ring with a soft drop, and darker labels
+  --bg: #edf0f5;
+  --surface: #fff;
+  --s1: #edf1f5;
+  --s2: #e2e8ef;
+  --line: #dbe2ea;
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #4b566c;
+  --field-line: #7d8a9f;
+  --nav-bg: #0f172a;
+  --nav-strong: #f8fafc;
+  --nav-ink: #cbd5e1;
+  --nav-muted: #8f9bb0;
+  --nav-hover: #18223a;
+  --nav-hover-ink: #fff;
+  --nav-hover-icon: oklch(0.8 0.13 var(--h));
+  --nav-on: #1f2b47;
+  --nav-on-ink: #fff;
+  --nav-ind: oklch(0.8 0.13 var(--h));
+  --nav-sub: #16203a;
+  --nav-sub-on: #18223a;
+  --nav-sub-on-ink: #fff;
+  --nav-dot: oklch(0.8 0.13 var(--h));
+  --nav-line: #263350;
+  --card-ring: 0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 16px -8px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.06);
+  --nav-panel: #0f172a;
+  --nav-on-icon: oklch(0.8 0.13 var(--h));
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --nav-icon: #94a3b8;
+  --nav-edge: transparent;
+  --ok: oklch(0.52 0.14 150);
+  --ok-c: oklch(0.93 0.05 150);
+  --on-ok-c: oklch(0.3 0.08 150);
+  --warn: oklch(0.52 0.14 75);
+  --warn-c: oklch(0.93 0.05 75);
+  --on-warn-c: oklch(0.3 0.08 75);
+  --err: oklch(0.52 0.14 28);
+  --err-c: oklch(0.93 0.05 28);
+  --on-err-c: oklch(0.3 0.08 28);
+  --info: oklch(0.52 0.14 240);
+  --info-c: oklch(0.93 0.05 240);
+  --on-info-c: oklch(0.3 0.08 240);
+  --good: oklch(0.52 0.14 150);
+  --bad: oklch(0.55 0.18 28);
+  --on-bad: #fff;
+  --ter: oklch(0.52 0.14 calc(var(--h) + 70));
+}
+
+html[data-scheme="white"] {
+  --bg: #f3f3f4;
+  --surface: #fff;
+  --s1: #f3f3f3;
+  --s2: #ebebeb;
+  --line: #e5e5e5;
+  --ink: #171717;
+  --ink-2: #3f3f3f;
+  --muted: #575757;
+  --field-line: #8f8f8f;
+  --nav-bg: transparent;
+  --nav-strong: #171717;
+  --nav-ink: #3f3f3f;
+  --nav-muted: #666;
+  --nav-hover: #f0f0f0;
+  --nav-hover-ink: #0a0a0a;
+  --nav-hover-icon: oklch(0.5 0.15 var(--h));
+  --nav-on: #fff;
+  --nav-on-ink: #0a0a0a;
+  --nav-ind: oklch(0.5 0.15 var(--h));
+  --nav-sub: #f3f3f3;
+  --nav-sub-on: #efefef;
+  --nav-sub-on-ink: #0a0a0a;
+  --nav-dot: oklch(0.5 0.15 var(--h));
+  --nav-line: #e5e5e5;
+  --card-ring: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 16px -8px rgba(0, 0, 0, 0.12), 0 0 0 1px #e4e4e7;
+  --nav-on-icon: oklch(0.5 0.15 var(--h));
+  --nav-on-lift: 0 0 0 1px #e5e5e5, 0 1px 2px rgba(0, 0, 0, 0.06);
+  --nav-icon: #737373;
+  --nav-edge: #ebebeb;
+  --ok: oklch(0.52 0.14 150);
+  --ok-c: oklch(0.93 0.05 150);
+  --on-ok-c: oklch(0.3 0.08 150);
+  --warn: oklch(0.52 0.14 75);
+  --warn-c: oklch(0.93 0.05 75);
+  --on-warn-c: oklch(0.3 0.08 75);
+  --err: oklch(0.52 0.14 28);
+  --err-c: oklch(0.93 0.05 28);
+  --on-err-c: oklch(0.3 0.08 28);
+  --info: oklch(0.52 0.14 240);
+  --info-c: oklch(0.93 0.05 240);
+  --on-info-c: oklch(0.3 0.08 240);
+  --good: oklch(0.52 0.14 150);
+  --bad: oklch(0.55 0.18 28);
+  --on-bad: #fff;
+  --ter: oklch(0.52 0.14 calc(var(--h) + 70));
+
+  // White is ink and paper: actions, links and the current place are near-black, and the seed colour is kept
+  // for data (charts, the sidebar marker), so the page reads calm and the figures carry the colour
+  --pri: oklch(0.22 0.012 var(--h));
+  --on-pri: #fff;
+  --pri-c: oklch(0.94 0.008 var(--h));
+  --on-pri-c: oklch(0.22 0.012 var(--h));
+  --ch-1: oklch(0.5 0.15 var(--h));
+  --hero: oklch(0.2 0.012 var(--h));
+  --press: oklch(0.6 0.01 var(--h));
+}
+
+html[data-scheme="warm"] {
+  // Cream surfaces, warm borders, brown ink and brown-tinted shadows, at the same density as the other schemes
+  --bg: #f6eddd;
+  --surface: #fffdf8;
+  --s1: #f6eddf;
+  --s2: #eee2cf;
+  --line: #e9dbc6;
+  --ink: #2e1d14;
+  --ink-2: #4c3628;
+  --muted: #5e4838;
+  --field-line: #9c8570;
+  --nav-bg: transparent;
+  --nav-strong: #2e1d14;
+  --nav-ink: #4c3628;
+  --nav-muted: #6b5443;
+  --nav-hover: #f3e9d8;
+  --nav-hover-ink: #1f130c;
+  --nav-hover-icon: oklch(0.5 0.15 var(--h));
+  --nav-on: #fffdf8;
+  --nav-on-ink: #1f130c;
+  --nav-ind: oklch(0.5 0.15 var(--h));
+  --nav-sub: #f6eddf;
+  --nav-sub-on: #f1e5d2;
+  --nav-sub-on-ink: #1f130c;
+  --nav-dot: oklch(0.5 0.15 var(--h));
+  --nav-line: #e9dbc6;
+  --card-ring: 0 1px 2px rgba(74, 46, 31, 0.07), 0 6px 16px -8px rgba(74, 46, 31, 0.16), 0 0 0 1px #e8d9c3;
+  --nav-on-icon: oklch(0.5 0.15 var(--h));
+  --nav-on-lift: 0 0 0 1px #e9dbc6, 0 1px 2px rgba(74, 46, 31, 0.08);
+  --nav-icon: #86705d;
+  --nav-edge: #efe4d2;
+  --shadow-c: #4a2e1f;
+  --shadow-cool: #4a2e1f;
+  --ok: oklch(0.52 0.14 150);
+  --ok-c: oklch(0.93 0.05 150);
+  --on-ok-c: oklch(0.3 0.08 150);
+  --warn: oklch(0.52 0.14 75);
+  --warn-c: oklch(0.93 0.06 75);
+  --on-warn-c: oklch(0.3 0.08 75);
+  --err: oklch(0.52 0.14 28);
+  --err-c: oklch(0.93 0.05 28);
+  --on-err-c: oklch(0.3 0.08 28);
+  --info: oklch(0.52 0.14 240);
+  --info-c: oklch(0.93 0.05 240);
+  --on-info-c: oklch(0.3 0.08 240);
+  --good: oklch(0.52 0.14 150);
+  --bad: oklch(0.55 0.18 28);
+  --on-bad: #fff;
+  --ter: oklch(0.52 0.14 calc(var(--h) + 70));
+
+  // Warm's own accents: a terracotta hero and a clay spark, whatever the seed
+  --hero: oklch(0.47 0.12 42);
+  --spark: oklch(0.58 0.14 42);
+  --spark-c: oklch(0.92 0.05 60);
+  --on-spark-c: oklch(0.32 0.08 42);
+}
+
+html[data-scheme="dark"] {
+  --bg: #0a0a0a;
+  --surface: #141414;
+  --s1: #1a1a1a;
+  --s2: #232323;
+  --line: #2a2a2a;
+  --ink: #ededed;
+  --ink-2: #c4c4c4;
+  --muted: #a1a1a1;
+  --field-line: #6e6e6e;
+  --nav-bg: transparent;
+  --nav-strong: #ededed;
+  --nav-ink: #c4c4c4;
+  --nav-muted: #a1a1a1;
+  --nav-hover: #171717;
+  --nav-hover-ink: #fff;
+  --nav-hover-icon: oklch(0.8 0.13 var(--h));
+  --nav-on: #1f1f1f;
+  --nav-on-ink: #fff;
+  --nav-ind: oklch(0.8 0.13 var(--h));
+  --nav-sub: #141414;
+  --nav-sub-on: #171717;
+  --nav-sub-on-ink: #fff;
+  --nav-dot: oklch(0.8 0.13 var(--h));
+  --nav-line: #262626;
+  --card-ring: 0 0 0 1px #222;
+  --nav-on-icon: oklch(0.8 0.13 var(--h));
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px #262626;
+  --nav-icon: #8f8f8f;
+  --nav-edge: #1c1c1c;
+  --ok: oklch(0.8 0.13 150);
+  --ok-c: oklch(0.32 0.06 150);
+  --on-ok-c: oklch(0.9 0.05 150);
+  --warn: oklch(0.8 0.13 75);
+  --warn-c: oklch(0.32 0.06 75);
+  --on-warn-c: oklch(0.9 0.05 75);
+  --err: oklch(0.8 0.13 28);
+  --err-c: oklch(0.32 0.06 28);
+  --on-err-c: oklch(0.9 0.05 28);
+  --info: oklch(0.8 0.13 240);
+  --info-c: oklch(0.32 0.06 240);
+  --on-info-c: oklch(0.9 0.05 240);
+  --good: oklch(0.8 0.14 150);
+  --bad: oklch(0.76 0.14 28);
+  --on-bad: oklch(0.22 0.06 28);
+  --ter: oklch(0.8 0.12 calc(var(--h) + 70));
+}
+
+html[data-scheme="crimson"] {
+  // Crimson: the deep crimson he picked (#840021, with #850023 and #84001a) is the sidebar, the accent and the
+  // hero, on a rose-white page with wine-brown ink. Gold is the second accent: the sidebar's marker and icons
+  // and the spark. The accent is the scheme's own, whatever the seed; the charts use a palette built round it
+  --bg: #f7f2f3;
+  --surface: #fff;
+  --s1: #f6eef0;
+  --s2: #eee2e5;
+  --line: #ead9dd;
+  --ink: #24070e;
+  --ink-2: #4a1f29;
+  --muted: #6b4650;
+  --field-line: #a88690;
+  --nav-bg: #840021;
+  --nav-panel: #840021;
+  --nav-strong: #fff;
+  --nav-ink: #fbe3e8;
+  --nav-muted: #f0b8c4;
+  --nav-icon: #f4c3ce;
+  --nav-hover: #94102f;
+  --nav-hover-ink: #fff;
+  --nav-hover-icon: #ffd27a;
+  --nav-on: #a01a3c;
+  --nav-on-ink: #fff;
+  --nav-on-icon: #ffd27a;
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(40, 0, 10, 0.4);
+  --nav-ind: #ffd27a;
+  --nav-sub: #7a001e;
+  --nav-sub-on: #94102f;
+  --nav-sub-on-ink: #fff;
+  --nav-dot: #ffd27a;
+  --nav-line: #9e2e49;
+  --nav-edge: transparent;
+  --nav-logo: #ffd27a;
+  --nav-logo-ink: #5a0014;
+  --card-ring: 0 1px 2px rgba(74, 0, 20, 0.06), 0 6px 16px -8px rgba(74, 0, 20, 0.14), 0 0 0 1px rgba(74, 0, 20, 0.07);
+  --shadow-c: #3a0010;
+  --shadow-cool: #3a0010;
+  --pri: #840021;
+  --on-pri: #fff;
+  --pri-c: #f8dfe5;
+  --on-pri-c: #6b001a;
+  --sec-c: #f3e4e7;
+  --on-sec-c: #4a1f29;
+  --ter: oklch(0.55 0.12 75);
+  --ter-c: oklch(0.93 0.05 80);
+  --on-ter-c: oklch(0.32 0.07 70);
+  --qua: oklch(0.52 0.09 200);
+  --qua-c: oklch(0.93 0.03 200);
+  --on-qua-c: oklch(0.3 0.06 200);
+  --spark: #a86f08;
+  --spark-c: #f8ecd2;
+  --on-spark-c: #5a3d05;
+  --hero: #84001a;
+  --hero-alt: #4d0715;
+  --hero-ink: #26070d;
+  --press: #c76a80;
+  --ch-1: #840021;
+  --ch-2: oklch(0.62 0.13 72);
+  --ch-3: oklch(0.54 0.09 200);
+  --ch-4: oklch(0.58 0.14 38);
+  --ch-5: oklch(0.52 0.1 265);
+  --ch-6: oklch(0.56 0.08 140);
+  --ok: oklch(0.52 0.14 150);
+  --ok-c: oklch(0.93 0.05 150);
+  --on-ok-c: oklch(0.3 0.08 150);
+  --warn: oklch(0.52 0.14 75);
+  --warn-c: oklch(0.93 0.05 75);
+  --on-warn-c: oklch(0.3 0.08 75);
+  --err: oklch(0.52 0.16 25);
+  --err-c: oklch(0.93 0.04 25);
+  --on-err-c: oklch(0.3 0.09 25);
+  --info: oklch(0.52 0.14 240);
+  --info-c: oklch(0.93 0.05 240);
+  --on-info-c: oklch(0.3 0.08 240);
+  --good: oklch(0.52 0.14 150);
+  --bad: oklch(0.55 0.18 28);
+  --on-bad: #fff;
+}
+
+// Crimson at night: when Crimson is the light scheme, dark mode keeps its accent on wine-black surfaces,
+// with a lighter crimson for text and lines and the same gold
+html[data-scheme="dark"][data-light="crimson"] {
+  --bg: #120709;
+  --surface: #1b0d10;
+  --s1: #221115;
+  --s2: #2c161b;
+  --line: #3a1d24;
+  --ink: #f5e9eb;
+  --ink-2: #dcc3c8;
+  --muted: #b5979e;
+  --field-line: #7d5a63;
+  --nav-panel: #120709;
+  --nav-strong: #f5e9eb;
+  --nav-ink: #dcc3c8;
+  --nav-muted: #b5979e;
+  --nav-icon: #a7858d;
+  --nav-hover: #22101a;
+  --nav-hover-icon: #f27a92;
+  --nav-on: #2f1219;
+  --nav-on-icon: #f27a92;
+  --nav-ind: #f27a92;
+  --nav-sub: #1b0d10;
+  --nav-sub-on: #22101a;
+  --nav-dot: #f27a92;
+  --nav-line: #3a1d24;
+  --nav-edge: #24111a;
+  --card-ring: 0 0 0 1px #2e161c;
+  --pri: #f27a92;
+  --on-pri: #2a0510;
+  --pri-c: #5a0f22;
+  --on-pri-c: #ffd9e0;
+  --sec-c: #3a1a21;
+  --on-sec-c: #f5dde2;
+  --ter: oklch(0.8 0.12 75);
+  --ter-c: oklch(0.36 0.07 70);
+  --on-ter-c: oklch(0.93 0.05 80);
+  --spark: #f0b84a;
+  --spark-c: #4a3410;
+  --on-spark-c: #fbe6bd;
+  --hero: #84001a;
+  --hero-alt: #4d0715;
+  --hero-ink: #1f0a0f;
+  --press: #4a0a1c;
+  --ch-1: #f27a92;
+  --ch-2: oklch(0.8 0.12 75);
+  --ch-3: oklch(0.76 0.09 200);
+  --ch-4: oklch(0.76 0.12 40);
+  --ch-5: oklch(0.74 0.1 265);
+  --ch-6: oklch(0.78 0.08 140);
+}
+
+html[data-scheme] {
+  --nav-panel: var(--bg);
+}
+
+html[data-scheme="slate"] {
+  --nav-panel: #0f172a;
+}
+
+html[data-scheme="dark"] {
+  --nav-panel: #0a0a0a;
+}
+
+// Customizer previews: sidebar, page and card
+.pv-c-slate {
+  --pv-side: color-mix(in oklch, #0f172a 86%, oklch(0.42 0.1 var(--h)));
+  --pv-main: #f4f6f9;
+  --pv-card: #fff;
+}
+
+.pv-c-white {
+  --pv-side: #fafafa;
+  --pv-main: #fff;
+  --pv-card: #f2f2f2;
+}
+
+.pv-c-warm {
+  --pv-side: #fbf5ea;
+  --pv-main: #fffdf8;
+  --pv-card: #f1e5d2;
+}
+
+.pv-c-crimson {
+  --pv-side: #840021;
+  --pv-main: #f7f2f3;
+  --pv-card: #fff;
+}
+
+.pv-c-dark {
+  --pv-side: #0a0a0a;
+  --pv-main: #111;
+  --pv-card: #1c1c1c;
+}

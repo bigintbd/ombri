@@ -1,0 +1,55 @@
+// Dropdown menus (Bootstrap dropdown, Ombri look).
+@use "../abstracts" as *;
+
+.dropdown-menu {
+  --bs-dropdown-bg: var(--s1);
+  --bs-dropdown-color: var(--ink);
+  --bs-dropdown-border-width: 0;
+  --bs-dropdown-link-color: var(--ink-2);
+  --bs-dropdown-link-hover-bg: var(--s2);
+  --bs-dropdown-link-hover-color: var(--ink);
+  --bs-dropdown-divider-bg: var(--line);
+  --bs-dropdown-font-size: calc(14px * var(--ts));
+
+  padding: 6px;
+  border-radius: var(--r-ctl);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 40px -12px shadow(0.28);
+  min-width: 250px;
+}
+
+.dropdown-menu.show {
+  animation: pop 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+// The entrance of every panel that opens from a control (menus, pickers, suggestion lists). Popper places a
+// panel with a transform on the panel itself, so the entrance fades it in and moves only the separate translate
+// property, which adds to that transform instead of replacing it: a panel never flies in from a corner of the
+// window. It eases 4px down into place under its control, or up into place when Popper opens it above. (No zoom:
+// scale would apply after Popper's move and pull the panel towards the window's corner.)
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 var(--pop-dy, -4px);
+  }
+}
+
+[data-popper-placement^="top"] {
+  --pop-dy: 4px;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--r-row);
+  font-weight: 550;
+}
+
+.dropdown-item:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: -2px;
+}

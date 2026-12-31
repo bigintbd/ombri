@@ -1,0 +1,61 @@
+<!--page {"file": "dashboard-projects.html", "title": "Projects dashboard · Ombri", "description": "Ombri admin template: the projects dashboard with delivery on time, project health, work done against the plan, tasks by status, each person's planned hours against their week, deadlines ahead and recent activity.", "current": "dash-projects", "crumbs": [["Northwind", "index.html"], ["Dashboards", ""], ["Projects", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Delivery</h1><p>Every project, this quarter</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="tasks.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-list-checks"/></svg><span class="lbl-md">Tasks</span></a>
+        <!-- @include arrange-btns {"grid": "dpGrid", "size": " btn-sm"} -->
+        <a class="btn btn-accent btn-sm" href="projects.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-folder-kanban"/></svg>All projects</a>
+      </div>
+    </section>
+
+    <div class="row bento" id="dpGrid" data-arrange="projects">
+      <div class="col-12 col-xl-7 rv"><div class="card hero hero-alt">
+        <svg class="hero-art" viewBox="0 0 400 400" fill="none" aria-hidden="true"></svg>
+        <div class="lab"><svg class="ico-sm" aria-hidden="true"><use href="#i-calendar-check"/></svg>Tasks finished on time<span class="chip"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>6 pts</span></div>
+        <div class="amt"><span id="dpOnTime">0%</span></div>
+        <div class="note" id="dpNote">Of the tasks finished this quarter</div>
+        <div class="stats" id="dpStats"></div>
+        <div class="dp-health">
+          <div class="wave-top"><span>Projects by health</span><span class="tn" id="dpLive">8 live</span></div>
+          <div class="dp-strip" id="dpStrip" role="img"></div>
+          <ul class="dp-strip-l" id="dpStripL"></ul>
+        </div>
+      </div></div>
+
+      <div class="col-12 col-xl-5"><div class="kgrid">
+        <div class="kpi k1 rv"><span class="shape" data-shape="cookie" data-hover="clover"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg></span><div class="kv tn" id="dpK1">8</div><div class="kl"><span>Live projects</span><span id="dpK1d">+2</span></div></div>
+        <div class="kpi k2 rv"><span class="shape" data-shape="flower" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg></span><div class="kv tn" id="dpK2">14</div><div class="kl"><span>Done this week</span><span>+3</span></div></div>
+        <div class="kpi k3 rv"><span class="shape" data-shape="clover" data-hover="soft"><svg class="ico" aria-hidden="true"><use href="#i-alarm-clock"/></svg></span><div class="kv tn" id="dpK3">5</div><div class="kl"><span>Late tasks</span><span id="dpK3d">−2</span></div></div>
+        <div class="kpi k4 rv"><span class="shape" data-shape="soft" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-timer"/></svg></span><div class="kv tn" id="dpK4">212</div><div class="kl"><span>Hours logged</span><span>+9%</span></div></div>
+      </div></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card" aria-labelledby="dpBurnH">
+        <div class="c-h"><div><h2 id="dpBurnH">Work done against the plan</h2><p>Tasks finished each week, all projects</p></div></div>
+        <div class="vbox" id="dpBurn"></div>
+        <div class="vlegend" id="dpBurnL"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="dpStatusH">
+        <div class="c-h"><div><h2 id="dpStatusH">Tasks by status</h2><p>Across every live project</p></div></div>
+        <div class="vbox vbox-sm" id="dpStatus"></div>
+        <ul class="vlist" id="dpStatusL"></ul>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card" aria-labelledby="dpTableH">
+        <div class="c-h"><div><h2 id="dpTableH">Project health</h2><p>Live projects, nearest deadline first</p></div><div class="end"><a class="btn btn-neutral btn-sm" href="projects.html">All projects</a></div></div>
+        <div id="dpTable" class="mt-2"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="dpDueH">
+        <div class="c-h"><div><h2 id="dpDueH">Deadlines</h2><p>Milestones in the next two weeks</p></div></div>
+        <ol class="dated" id="dpDue"></ol>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="dpCapH">
+        <div class="c-h"><div><h2 id="dpCapH">Planned hours this week</h2><p>Against a 32-hour week for each person</p></div></div>
+        <div class="vbox" id="dpCap"></div>
+        <div class="vlegend" id="dpCapL"></div>
+      </article></div>
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="dpFeedH">
+        <div class="c-h"><div><h2 id="dpFeedH">Recent activity</h2><p>What changed today</p></div></div>
+        <ol class="feed" id="dpFeed"></ol>
+      </article></div>
+    </div>

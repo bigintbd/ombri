@@ -1,0 +1,105 @@
+// Timeline: dated entries joined by a line, for meetings, deliveries and audit trails.
+@use "../abstracts" as *;
+
+.tl {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+}
+
+.tl > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 12px minmax(0, 1fr);
+  gap: 0 12px;
+  padding-bottom: 18px;
+  font-size: calc(14px * var(--ts));
+}
+
+.tl > li:last-child {
+  padding-bottom: 0;
+}
+
+// the joining line runs through the dot column
+.tl > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(56px + 12px + 5px);
+  top: 16px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+
+.tl > li:last-child::before {
+  display: none;
+}
+
+.tl-t {
+  padding-top: 1px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.tl-d {
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 3px var(--c, var(--pri));
+  position: relative;
+  z-index: 1;
+}
+
+.tl > li.now .tl-d {
+  background: var(--c, var(--pri));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--pri)) 24%, transparent);
+}
+
+.tl b {
+  display: block;
+  font-weight: 600;
+}
+
+.tl small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.tl .avs {
+  margin-top: 8px;
+}
+
+// a row of overlapping avatars
+.avs {
+  display: flex;
+}
+
+.avs .av {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 11px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.avs .av + .av {
+  margin-inline-start: -6px;
+}
+
+.tl > li.next .tl-d {
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.tl > li.next b {
+  color: var(--muted);
+}

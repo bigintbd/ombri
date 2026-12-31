@@ -1,0 +1,143 @@
+<!--page {"file": "crm.html", "title": "CRM dashboard · Ombri", "description": "Ombri admin template: the CRM dashboard with pipeline, forecast, stage funnel, deals closing soon, today's tasks and the sales team.", "current": "dash-crm", "crumbs": [["Northwind", "index.html"], ["Dashboards", "index.html"], ["CRM", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Sales pipeline</h1><p>Q4 2026, all teams</p></div>
+      <div class="head-acts">
+        <div id="range"></div>
+        <!-- @include arrange-btns {"grid": "crmGrid", "size": ""} -->
+        <button class="btn btn-accent" type="button" data-bs-toggle="modal" data-bs-target="#dealNew"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl-md">New deal</span></button>
+      </div>
+    </section>
+
+    <div class="row bento" id="crmGrid" data-arrange="crm">
+      <div class="col-12 col-xl-7 rv"><div class="card hero hero-alt">
+        <svg class="hero-art" viewBox="0 0 400 400" fill="none" aria-hidden="true"></svg>
+        <div class="lab"><svg class="ico-sm" aria-hidden="true"><use href="#i-briefcase-business"/></svg>Open pipeline<span class="chip"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>14.2%</span></div>
+        <div class="amt"><span>$<span id="amt">2<i class="sep">,</i>418<i class="sep">,</i>600</span></span></div>
+        <div class="note">Across 186 open deals, up from $2.12M last quarter</div>
+        <div class="stats"><div><small>Weighted</small><b>$1<i class="sep">,</i>052<i class="sep">,</i>400</b></div><div><small>Won this quarter</small><b>$684<i class="sep">,</i>200</b></div><div><small>Quota reached</small><b>78%</b></div></div>
+        <div class="stages">
+          <div class="wave-top"><span>Value by stage</span><span class="tn">5 stages</span></div>
+          <div class="stages-bar" id="stages" role="img" aria-label="Pipeline value by stage"></div>
+          <div class="stages-lab" id="stagesLab" aria-hidden="true"></div>
+        </div>
+      </div></div>
+
+      <div class="col-12 col-xl-5"><div class="kgrid">
+        <div class="kpi k1 rv"><span class="shape" data-shape="cookie" data-hover="clover"><svg class="ico" aria-hidden="true"><use href="#i-user-plus"/></svg></span><div class="kv tn">342</div><div class="kl"><span>New leads</span><span>+18%</span></div></div>
+        <div class="kpi k2 rv"><span class="shape" data-shape="flower" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg></span><div class="kv tn">47</div><div class="kl"><span>Deals won</span><span>+9</span></div></div>
+        <div class="kpi k3 rv"><span class="shape" data-shape="clover" data-hover="soft"><svg class="ico" aria-hidden="true"><use href="#i-percent"/></svg></span><div class="kv tn">31<i class="sep">.</i>4%</div><div class="kl"><span>Win rate</span><span>+2.6 pt</span></div></div>
+        <div class="kpi k4 rv"><span class="shape" data-shape="soft" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-circle-dollar-sign"/></svg></span><div class="kv tn">$14<i class="sep">.</i>6k</div><div class="kl"><span>Avg. deal</span><span>−3.1%</span></div></div>
+      </div></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Revenue forecast</h2><p>Won against target, with the next quarter forecast</p></div>
+          <div class="end"><div class="tabs" id="tabs"><span class="ind"></span><button type="button" class="on" data-r="m">Monthly</button><button type="button" data-r="q">Quarterly</button></div></div></div>
+        <div class="lgd"><span><i class="l3"></i>Won</span><span><i class="l4"></i>Target</span></div>
+        <div class="chart" id="bars"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Stage funnel</h2><p>Deals that moved on this quarter</p></div></div>
+        <ul class="funnel" id="funnel"></ul>
+        <div class="funnel-f"><span>Lead to won</span><b>13.7%</b></div>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Closing soon</h2><p>Deals expected to close in the next 30 days</p></div><div class="end"><a href="#allDeals" class="btn btn-neutral btn-sm">All deals<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-down"/></svg></a></div></div>
+        <div class="tbl" id="deals"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Today</h2><p>Calls, meetings and follow-ups</p></div><div class="end"><span class="tasks-n" id="tasksN">2 of 6 done</span></div></div>
+        <ul class="tasks" id="tasks"></ul>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-7 rv"><article class="card">
+        <div class="c-h"><div><h2>Sales team</h2><p>Revenue won and quota this quarter</p></div></div>
+        <ul class="rank" id="rank"></ul>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-5 rv"><article class="card">
+        <div class="c-h"><div><h2>Recent activity</h2><p>Across all deals</p></div></div>
+        <ul class="feed" id="feed"></ul>
+        <button type="button" class="btn btn-neutral btn-sm feed-more" id="feedMore" aria-expanded="false" aria-controls="feed">Older activity<svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Pipeline health</h2>
+        <div class="stats-row" id="crmStats"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Pipeline by owner</h2><p>Open deal value at each stage</p></div></div>
+        <div class="vlegend" id="ownersL"></div>
+        <div class="vbox" id="owners"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Win rate</h2><p>Closed deals this quarter</p></div></div>
+        <div class="vbox vbox-sm" id="winRate"></div>
+        <div class="crm-wl">
+          <div><small>Won</small><b class="tn">47 deals</b><span class="tn">$1.18M</span></div>
+          <div><small>Lost</small><b class="tn">124 deals</b><span class="tn">$2.06M</span></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Lead sources</h2><p>New leads this quarter</p></div></div>
+        <div class="vbox vbox-sm" id="sources"></div>
+        <ul class="vlist" id="sourcesL"></ul>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Quota attainment</h2><p>Each team against its Q4 quota</p></div></div>
+        <div class="vbox vbox-sm" id="quota"></div>
+        <ul class="goals" id="quotaL"></ul>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Why deals were lost</h2><p>124 lost deals this quarter</p></div></div>
+        <div class="vbox" id="lost"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card">
+        <div class="c-h"><div><h2>All deals</h2><p>Every open deal, with its owner, stage and chance to close</p></div>
+          <div class="end"><button class="btn btn-accent" type="button" data-bs-toggle="modal" data-bs-target="#dealNew"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New deal</button></div></div>
+        <div id="allDeals"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card">
+        <div class="c-h"><div><h2>Deal velocity</h2><p>Days in the pipeline against deal value</p></div><div class="end"><!-- @include chart-save {"chart": "velocity", "name": "the deal velocity chart", "file": "deal-velocity"} --></div></div>
+        <div class="vlegend" id="velocityL"></div>
+        <div class="vbox vbox-lg" id="velocity"></div>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card">
+        <div class="c-h"><div><h2>Revenue by industry</h2><p>Won this year, by customer industry</p></div></div>
+        <div class="vbox vbox-lg fill" id="industry"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Team activity</h2><p>Calls, emails and meetings logged, last two weeks</p></div><div class="end"><span class="vscale" id="actKey"></span></div></div>
+        <div class="vbox fill" id="activity"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Upcoming meetings</h2><p>Monday, December 21</p></div></div>
+        <ol class="tl" id="meetings"></ol>
+      </article></div>
+    </div>
+
+    <div class="modal fade" id="dealNew" tabindex="-1" aria-labelledby="dealNewH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="dealForm" novalidate>
+          <div class="modal-header"><h2 class="modal-title h5" id="dealNewH">New deal</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <label class="form-label" for="dnCo">Company</label>
+            <input type="text" class="form-control" id="dnCo" maxlength="60" required autocomplete="organization" aria-describedby="dnCoErr">
+            <div class="invalid-feedback" id="dnCoErr">Name the company.</div>
+            <div class="row g-2 mt-1">
+              <div class="col-sm-6"><label class="form-label" for="dnWhat">What they buy</label><select class="form-select" id="dnWhat"></select></div>
+              <div class="col-sm-6"><label class="form-label" for="dnInd">Industry</label><select class="form-select" id="dnInd"></select></div>
+              <div class="col-sm-6"><label class="form-label" for="dnOwner">Owner</label><select class="form-select" id="dnOwner"></select></div>
+              <div class="col-sm-6"><label class="form-label" for="dnStage">Stage</label><select class="form-select" id="dnStage"></select></div>
+              <div class="col-sm-6"><label class="form-label" for="dnValue">Value, in dollars</label><input class="form-control" type="number" id="dnValue" min="100" step="100" required inputmode="numeric" aria-describedby="dnValueErr"><div class="invalid-feedback" id="dnValueErr">Enter a value of $100 or more.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="dnClose">Expected to close</label><input class="form-control" type="date" id="dnClose" value="2027-01-31"></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Add the deal</button></div>
+        </form>
+      </div>
+    </div>

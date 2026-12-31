@@ -1,0 +1,200 @@
+<!--page {"file": "ui-typography.html", "title": "Typography · Ombri", "description": "Ombri admin template: headings and display headings, the lead and body text, inline text, lists, quotes, long-form text, tabular figures, a live tester for the variable font and Bootstrap's text helpers.", "current": "ui-typography", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Foundations", "ui-typography.html"], ["Typography", ""]], "about": "Typography: headings, display, body and inline text, lists, quotes, long-form text, figures and a live font tester"} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Typography</h1><p>One variable font, Roboto Flex, tuned for every size from a 12px label to a hero headline</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#headings">Headings</a><a href="#display">Display</a><a href="#body">Body text</a><a href="#inline">Inline text</a><a href="#lists">Lists</a><a href="#quotes">Quotes</a><a href="#prose">Long-form text</a><a href="#figures">Figures</a><a href="#tester">Font tester</a><a href="#helpers">Text helpers</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-7 rv"><article class="card" id="headings" aria-labelledby="h-headings">
+        <div class="c-h"><div><h2 id="h-headings">Headings</h2><p><code>.h1</code> to <code>.h6</code> on any element; headings inside <code>.prose</code> take the scale by themselves</p></div></div>
+        <ul class="ty-scale">
+          <li><span class="h1">Northwind spring range</span><small><b>.h1</b>32 px · narrow</small></li>
+          <li><span class="h2">Orders this week</span><small><b>.h2</b>26 px · narrow</small></li>
+          <li><span class="h3">Delivery and returns</span><small><b>.h3</b>21 px</small></li>
+          <li><span class="h4">Payment methods</span><small><b>.h4</b>18 px</small></li>
+          <li><span class="h5">Shipping address</span><small><b>.h5</b>16 px</small></li>
+          <li><span class="h6">Order notes</span><small><b>.h6</b>14 px</small></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="body" aria-labelledby="h-body">
+        <div class="c-h"><div><h2 id="h-body">Body text</h2><p><code>.lead</code>, the 14 px body, <code>small</code> and muted text</p></div></div>
+        <div class="ty-body">
+          <p class="lead">A lead paragraph opens a page or a section, a little larger and softer than the text that follows it.</p>
+          <p>Body text sits at 14 px with a 1.5 line height, the size that reads well in tables, forms and cards. It follows the text size you pick in Customize, so every page grows or shrinks together.</p>
+          <p class="text-body-secondary">Secondary text, for help under a field or a date beside a name, uses <code>.text-body-secondary</code>.</p>
+          <p class="mb-0"><small>Small print, such as a footnote or a caption.</small> It uses <code>&lt;small&gt;</code> or <code>.small</code>.</p>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="display" aria-labelledby="h-display">
+        <div class="c-h"><div><h2 id="h-display">Display headings</h2><p><code>.display-1</code> to <code>.display-6</code>, for a hero or one big number; they shrink smoothly on phones</p></div></div>
+        <ul class="ty-scale ty-display">
+          <li><span class="display-1">Spring</span><small><b>.display-1</b>88 px</small></li>
+          <li><span class="display-2">$48,290</span><small><b>.display-2</b>76 px</small></li>
+          <li><span class="display-3">1,284 orders</span><small><b>.display-3</b>64 px</small></li>
+          <li><span class="display-4">Ready to ship</span><small><b>.display-4</b>54 px</small></li>
+          <li><span class="display-5">Welcome back, Alex</span><small><b>.display-5</b>44 px</small></li>
+          <li><span class="display-6">Your store at a glance</span><small><b>.display-6</b>36 px</small></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="inline" aria-labelledby="h-inline">
+        <div class="c-h"><div><h2 id="h-inline">Inline text</h2><p>The HTML elements for meaning inside a sentence</p></div></div>
+        <dl class="ty-inline">
+          <dt><code>strong</code></dt><dd>The refund is <strong>final once sent</strong>.</dd>
+          <dt><code>em</code></dt><dd>Please check the address <em>before</em> you pay.</dd>
+          <dt><code>mark</code></dt><dd>Search found <mark>walnut</mark> in three products.</dd>
+          <dt><code>del</code> <code>ins</code></dt><dd>Price <del>$129</del> <ins>$99</ins> until Sunday.</dd>
+          <dt><code>s</code></dt><dd><s>Ships in two days</s>, now back in stock.</dd>
+          <dt><code>u</code></dt><dd>A <u>spelling mistake</u> the editor found.</dd>
+          <dt><code>abbr</code></dt><dd>Prices include <abbr title="Value added tax">VAT</abbr> and <abbr title="Stock keeping unit" class="initialism">sku</abbr> codes.</dd>
+          <dt><code>kbd</code></dt><dd>Press <kbd><kbd>Ctrl</kbd> + <kbd>K</kbd></kbd> to search anywhere.</dd>
+          <dt><code>code</code></dt><dd>Add <code>.btn-accent</code> to a button.</dd>
+          <dt><code>sub</code> <code>sup</code></dt><dd>CO<sub>2</sub> saved by 2<sup>nd</sup> day delivery.</dd>
+          <dt><code>a</code></dt><dd>Read the <a href="#prose">returns policy</a> first.</dd>
+          <dt><code>samp</code></dt><dd>The server said <samp>402 Payment required</samp>.</dd>
+        </dl>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="lists" aria-labelledby="h-lists">
+        <div class="c-h"><div><h2 id="h-lists">Lists</h2><p>Bulleted, numbered, unstyled, inline and description lists</p></div></div>
+        <div class="ty-lists">
+          <div>
+            <h3 class="cp-h">Bulleted</h3>
+            <ul><li>Linen throws</li><li>Stoneware<ul><li>Bowls</li><li>Mugs</li></ul></li><li>Candles</li></ul>
+          </div>
+          <div>
+            <h3 class="cp-h">Numbered</h3>
+            <ol><li>Pack the item</li><li>Print the label</li><li>Book a pickup</li></ol>
+          </div>
+          <div>
+            <h3 class="cp-h"><code>.list-unstyled</code></h3>
+            <ul class="list-unstyled"><li>Monday to Friday</li><li>9:00 to 17:00</li><li>Closed on holidays</li></ul>
+          </div>
+          <div>
+            <h3 class="cp-h"><code>.list-inline</code></h3>
+            <ul class="list-inline"><li class="list-inline-item">Home</li><li class="list-inline-item">Kitchen</li><li class="list-inline-item">Garden</li></ul>
+          </div>
+        </div>
+        <h3 class="cp-h">Description list in a grid, <code>dl.row</code></h3>
+        <dl class="row ty-dl">
+          <dt class="col-sm-4">Order</dt><dd class="col-sm-8">#10482, placed 14 December</dd>
+          <dt class="col-sm-4">Ship to</dt><dd class="col-sm-8">Alex Morgan, 18 Harbour Street, Leith</dd>
+          <dt class="col-sm-4 text-truncate">Delivery instructions</dt><dd class="col-sm-8">Leave with the neighbour at number 20 if no one answers.</dd>
+        </dl>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="quotes" aria-labelledby="h-quotes">
+        <div class="c-h"><div><h2 id="h-quotes">Quotes</h2><p><code>.blockquote</code> with <code>.blockquote-footer</code>, and a pull quote</p></div></div>
+        <figure class="mt-3">
+          <blockquote class="blockquote"><p>We moved our whole shop to Ombri in a weekend, and the team found everything on the first day.</p></blockquote>
+          <figcaption class="blockquote-footer">Priya Shah, <cite title="Northwind">Northwind</cite></figcaption>
+        </figure>
+        <figure class="ty-pull">
+          <svg class="ico" aria-hidden="true"><use href="#i-quote"/></svg>
+          <blockquote><p>Every number on the dashboard is one click from the orders behind it.</p></blockquote>
+          <figcaption><span class="av av-sm tone-3" data-shape="flower" aria-hidden="true">LK</span><span><b>Leo Kim</b><small>Operations lead</small></span></figcaption>
+        </figure>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="prose" aria-labelledby="h-prose">
+        <div class="c-h"><div><h2 id="h-prose">Long-form text</h2><p><code>.prose</code> sets the rhythm for an article, a help page or a policy, at a comfortable line length</p></div></div>
+        <div class="prose mt-3">
+          <h3>Returns made simple</h3>
+          <p>You can send anything back within <strong>30 days</strong> of delivery. We pay for the label, and the refund goes to the card you paid with as soon as the parcel reaches us.</p>
+          <h4>Before you send it</h4>
+          <ol>
+            <li>Open <a href="#prose">your orders</a> and choose <em>Return an item</em>.</li>
+            <li>Pick a reason; it helps us improve, and it never changes the refund.</li>
+            <li>Print the label, or show the code at a drop-off point.</li>
+          </ol>
+          <blockquote>Items made to order, such as engraved stoneware, can only be returned if they arrive damaged.</blockquote>
+          <p>Questions? Write to <a href="#prose">help@northwind.example</a> and we answer within one working day.</p>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="figures" aria-labelledby="h-figures">
+        <div class="c-h"><div><h2 id="h-figures">Figures</h2><p><code>.tn</code> sets numbers in Geist Mono, where every digit has the same width, so a column of amounts lines up</p></div></div>
+        <div class="ty-figs">
+          <div>
+            <h3 class="cp-h">Roboto Flex, the default</h3>
+            <ul class="ty-nums"><li>$1,111.11</li><li>$8,048.90</li><li>$40,710.00</li></ul>
+          </div>
+          <div>
+            <h3 class="cp-h">Geist Mono, <code>.tn</code></h3>
+            <ul class="ty-nums tn"><li>$1,111.11</li><li>$8,048.90</li><li>$40,710.00</li></ul>
+          </div>
+        </div>
+        <h3 class="cp-h">In a table, amounts and dates take <code>.tn</code> and the end alignment</h3>
+        <div class="table-responsive ty-table">
+          <table class="table table-sm mb-0">
+            <thead><tr><th scope="col">Order</th><th scope="col">Placed</th><th scope="col" class="text-end">Total</th></tr></thead>
+            <tbody>
+              <tr><td>Alex Morgan</td><td class="tn">14 Dec</td><td class="tn text-end">$129.00</td></tr>
+              <tr><td>Priya Shah</td><td class="tn">13 Dec</td><td class="tn text-end">$1,048.50</td></tr>
+              <tr><td>Leo Kim</td><td class="tn">11 Dec</td><td class="tn text-end">$86.20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="tester" aria-labelledby="h-tester">
+        <div class="c-h"><div><h2 id="h-tester">Font tester</h2><p>Roboto Flex is one variable font: move its weight, width and size</p></div></div>
+        <textarea class="ty-try" id="tyTry" rows="2" spellcheck="false" aria-label="Sample text to try the font on">Quiet linen, warm light</textarea>
+        <div class="ty-axes">
+          <label class="form-label" for="tyWght">Weight</label>
+          <div class="range-out"><input type="range" class="form-range" id="tyWght" min="400" max="900" step="50" value="700" data-range-out="tyWghtOut"><output id="tyWghtOut" for="tyWght">700</output></div>
+          <label class="form-label" for="tyWdth">Width</label>
+          <div class="range-out"><input type="range" class="form-range" id="tyWdth" min="60" max="112" step="1" value="72" data-range-out="tyWdthOut"><output id="tyWdthOut" for="tyWdth">72</output></div>
+          <label class="form-label" for="tySize">Size</label>
+          <div class="range-out"><input type="range" class="form-range" id="tySize" min="14" max="72" step="1" value="44" data-range-out="tySizeOut" data-unit=" px"><output id="tySizeOut" for="tySize">44 px</output></div>
+        </div>
+        <div class="ty-css">
+          <code id="tyCss">font-weight: 700; font-variation-settings: "wdth" 72; font-size: 44px;</code>
+          <button type="button" class="btn btn-neutral btn-sm" data-copy="tyCss"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="helpers" aria-labelledby="h-helpers">
+        <div class="c-h"><div><h2 id="h-helpers">Text helpers</h2><p>Bootstrap's text classes, in Ombri's colours</p></div></div>
+        <div class="ty-help">
+          <section aria-labelledby="h-th-weight">
+            <h3 class="cp-h" id="h-th-weight">Weight and style</h3>
+            <p class="fw-normal mb-1">.fw-normal Northwind</p>
+            <p class="fw-medium mb-1">.fw-medium Northwind</p>
+            <p class="fw-semibold mb-1">.fw-semibold Northwind</p>
+            <p class="fw-bold mb-1">.fw-bold Northwind</p>
+            <p class="fst-italic mb-0">.fst-italic Northwind</p>
+          </section>
+          <section aria-labelledby="h-th-case">
+            <h3 class="cp-h" id="h-th-case">Case and wrapping</h3>
+            <p class="text-uppercase mb-1">.text-uppercase</p>
+            <p class="text-capitalize mb-1">.text-capitalize each word</p>
+            <p class="text-truncate mb-1">.text-truncate cuts a long line like this one with an ellipsis</p>
+            <p class="text-nowrap mb-1">.text-nowrap keeps one line</p>
+            <p class="text-break mb-0">.text-break northwind-linen-throw-oatmeal-large</p>
+          </section>
+          <section aria-labelledby="h-th-colour">
+            <h3 class="cp-h" id="h-th-colour">Colour</h3>
+            <p class="text-accent mb-1">.text-accent</p>
+            <p class="text-positive mb-1">.text-positive</p>
+            <p class="text-note mb-1">.text-note</p>
+            <p class="text-caution mb-1">.text-caution</p>
+            <p class="text-critical mb-1">.text-critical</p>
+            <p class="text-body-secondary mb-0">.text-body-secondary</p>
+          </section>
+          <section aria-labelledby="h-th-align">
+            <h3 class="cp-h" id="h-th-align">Alignment and line height</h3>
+            <p class="text-start ty-box mb-1">.text-start</p>
+            <p class="text-center ty-box mb-1">.text-center</p>
+            <p class="text-end ty-box mb-1">.text-end</p>
+            <p class="lh-sm ty-box mb-1">.lh-sm tight lines for short labels that wrap onto a second line</p>
+            <p class="lh-lg ty-box mb-0">.lh-lg loose lines for reading text that wraps</p>
+          </section>
+        </div>
+      </article></div>
+    </div>

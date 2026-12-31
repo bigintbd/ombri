@@ -1,0 +1,411 @@
+// Step-by-step form (components/wizard.js): the step list with a progress line, the panels and the actions.
+@use "../abstracts" as *;
+
+.wz-head {
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.wz-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// the line behind the step marks, filled up to the current step
+.wz-bar {
+  --done: 0%;
+
+  position: absolute;
+  top: 19px;
+  inset-inline: calc(50% / var(--n, 4));
+  height: 3px;
+  border-radius: 2px;
+  background: var(--s2);
+}
+
+.wz-bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--done);
+  border-radius: inherit;
+  background: var(--pri);
+  transition: width 0.5s var(--spring);
+}
+
+.wz-step {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: center;
+}
+
+.wz-step:disabled {
+  cursor: default;
+}
+
+.wz-dot {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--s2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+
+.wz-dot .ico-sm {
+  display: none;
+}
+
+.wz-name {
+  display: grid;
+  line-height: 1.3;
+}
+
+.wz-name b {
+  font-size: calc(13px * var(--ts));
+}
+
+.wz-name small {
+  font-size: calc(12px * var(--ts));
+}
+
+.is-now .wz-step {
+  color: var(--ink);
+}
+
+.is-now .wz-dot {
+  background: var(--pri);
+  color: var(--on-pri);
+  box-shadow: 0 0 0 5px color-mix(in oklch, var(--pri) 20%, transparent);
+}
+
+.is-done:not(.is-now) .wz-step {
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.is-done:not(.is-now) .wz-dot {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  box-shadow: none;
+}
+
+.is-done:not(.is-now) .wz-dot span {
+  display: none;
+}
+
+.is-done:not(.is-now) .wz-dot .ico-sm {
+  display: block;
+}
+
+.is-done:not(.is-now) .wz-step:hover .wz-dot {
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--pri) 25%, transparent);
+}
+
+// on a phone only the current step's name shows
+@include phone {
+  .wz-name small {
+    display: none;
+  }
+
+  .wz-steps li:not(.is-now) .wz-name {
+    @include visually-hidden;
+  }
+}
+
+.wz-panel h2,
+.wz-panel .wz-ph {
+  margin: 0 0 4px;
+  font-size: calc(20px * var(--ts));
+  font-weight: 700;
+}
+
+.wz-panel h2:focus,
+.wz-panel .wz-ph:focus {
+  outline: 0;
+}
+
+.wz-panel > p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+
+.wz-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.wz-acts .btn {
+  gap: 8px;
+}
+
+.wz-count {
+  margin-inline-end: auto;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+// the summary on the last step
+.wz-review {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.wz-review > div {
+  padding: 14px 16px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.wz-review h3,
+.wz-review h4 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.wz-review dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  margin: 0;
+  font-size: calc(13px * var(--ts));
+}
+
+.wz-review dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.wz-review dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wz-done {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.wz-done[hidden] {
+  display: none;
+}
+
+.wz-done h2 {
+  margin: 8px 0 0;
+  font-size: calc(24px * var(--ts));
+  font-weight: 700;
+}
+
+.wz-done h2:focus {
+  outline: 0;
+}
+
+.wz-done p {
+  max-width: 44ch;
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+// ---------- Step counts other than four: .wz-n3, .wz-n5 on the form ----------
+.wz-n3 {
+  --n: 3;
+}
+
+.wz-n5 {
+  --n: 5;
+}
+
+// ---------- Vertical: steps down the side, the panel beside them (.wz-v on the form) ----------
+.wz-v {
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+  column-gap: 40px;
+}
+
+.wz-v > .wz-head {
+  grid-row: 1 / span 20;
+  align-self: start;
+  margin: 0;
+  padding-inline-end: 24px;
+  border-inline-end: 1px solid var(--line);
+}
+
+.wz-v .wz-steps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.wz-v .wz-bar {
+  top: 20px;
+  bottom: 20px;
+  inset-inline: 19px auto;
+  width: 3px;
+  height: auto;
+}
+
+.wz-v .wz-bar::after {
+  width: 100%;
+  height: var(--done);
+  transition: height 0.5s var(--spring);
+}
+
+.wz-v .wz-step {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  text-align: start;
+}
+
+.wz-v .wz-panel,
+.wz-v .wz-acts {
+  grid-column: 2;
+}
+
+@include down(lg) {
+  .wz-v {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wz-v > .wz-head {
+    grid-row: auto;
+    margin-bottom: 24px;
+    padding: 0 0 20px;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .wz-v .wz-steps {
+    grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .wz-v .wz-bar {
+    top: 19px;
+    bottom: auto;
+    inset-inline: calc(50% / var(--n, 4));
+    width: auto;
+    height: 3px;
+  }
+
+  .wz-v .wz-bar::after {
+    width: var(--done);
+    height: auto;
+  }
+
+  .wz-v .wz-step {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 8px;
+    padding: 0 4px;
+    text-align: center;
+  }
+
+  .wz-v .wz-panel,
+  .wz-v .wz-acts {
+    grid-column: 1;
+  }
+}
+
+// a step mark that shows an icon instead of a number
+.wz-dot .wz-ico {
+  display: block;
+}
+
+.is-done:not(.is-now) .wz-dot .wz-ico {
+  display: none;
+}
+
+// ---------- Tabs: steps as a row of tabs over a progress line (.wz-t on the form) ----------
+.wz-t .wz-head {
+  margin-bottom: 24px;
+}
+
+.wz-t .wz-bar {
+  position: relative;
+  top: 0;
+  inset-inline: 0;
+  display: block;
+  height: 4px;
+  margin-bottom: 12px;
+}
+
+.wz-t .wz-steps {
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.wz-t .wz-step {
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 12px;
+  border-radius: calc(var(--r-ctl) - 2px);
+  text-align: start;
+}
+
+.wz-t .wz-dot {
+  width: 28px;
+  height: 28px;
+  font-size: calc(13px * var(--ts));
+}
+
+.wz-t .is-now .wz-step {
+  background: var(--surface);
+  box-shadow: 0 1px 3px shadow(0.12);
+}
+
+.wz-t .is-now .wz-dot {
+  box-shadow: none;
+}
+
+.wz-t .is-done:not(.is-now) .wz-step:hover {
+  background: color-mix(in oklch, var(--surface) 60%, transparent);
+}
+
+@include phone {
+  .wz-t .wz-step {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 6px 4px;
+  }
+}

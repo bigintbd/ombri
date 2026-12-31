@@ -1,0 +1,76 @@
+<!--page {"file": "invoice-edit.html", "title": "New invoice · Ombri", "description": "Ombri admin template: an invoice editor with a client picker, dates and terms, line items with product suggestions, discount, VAT and notes, beside a live preview of the printed invoice.", "current": "app-invoices", "crumbs": [["Northwind", "index.html"], ["Invoices", "invoices.html"], ["New invoice", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="ieTitle">New invoice</h1><p id="ieSub">The preview updates as you type</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="invoices.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All invoices</span></a>
+        <div class="view-sw is-text ie-sw d-none d-xl-inline-flex" role="group" aria-label="Layout">
+          <button type="button" data-lay="split" aria-pressed="true">Side by side</button>
+          <button type="button" data-lay="form" aria-pressed="false">Form only</button>
+          <button type="button" data-lay="paper" aria-pressed="false">Preview only</button>
+        </div>
+      </div>
+    </section>
+
+    <form id="ieForm" data-validate data-summary="ieSum" data-done-event data-busy="Saving…" novalidate>
+      <div class="row bento ie-wrap" id="ieWrap">
+        <div class="col-12 col-xl-6 ive-form">
+          <div class="form-sum" id="ieSum" tabindex="-1" role="alert" hidden>
+            <p class="form-sum-t"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-alert"/></svg><span class="form-sum-t-text"></span></p>
+            <ul></ul>
+          </div>
+          <article class="card" aria-labelledby="ieWhoH">
+            <div class="c-h"><div><h2 id="ieWhoH">Client and dates</h2></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-7">
+                <label class="form-label" for="ieClient">Client</label>
+                <select class="form-select" id="ieClient" name="client" required aria-describedby="ieClientErr"><option value="">Choose a client</option></select>
+                <div class="invalid-feedback" id="ieClientErr">Choose who the invoice is for.</div>
+              </div>
+              <div class="col-sm-5"><label class="form-label" for="iePo">Their order number</label><input type="text" class="form-control" id="iePo" name="po" autocomplete="off" placeholder="Optional"></div>
+              <div class="col-sm-5"><label class="form-label" for="ieIssued">Issued</label><input type="date" class="form-control" id="ieIssued" name="issued" required value="2026-12-20"></div>
+              <div class="col-sm-4">
+                <label class="form-label" for="ieTerms">Pay within</label>
+                <select class="form-select" id="ieTerms" name="terms"><option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option></select>
+              </div>
+              <div class="col-sm-3"><span class="form-label d-block" id="ieDueL">Due</span><output class="ie-due" id="ieDue" aria-labelledby="ieDueL">Jan 19</output></div>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="ieLinesH">
+            <div class="c-h"><div><h2 id="ieLinesH">Items</h2><p>Type a product name for its trade price</p></div></div>
+            <ol class="ie-lines" id="ieLines"></ol>
+            <datalist id="ieProducts"></datalist>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <button type="button" class="btn btn-outline-neutral btn-sm" id="ieAdd"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add a line</button>
+              <button type="button" class="btn btn-light btn-sm" data-add="Delivery and set-up|85"><svg class="ico-sm" aria-hidden="true"><use href="#i-truck"/></svg>Delivery</button>
+              <button type="button" class="btn btn-light btn-sm" data-add="Room styling, half day|240"><svg class="ico-sm" aria-hidden="true"><use href="#i-sofa"/></svg>Styling</button>
+              <button type="button" class="btn btn-light btn-sm" data-add="Gift wrapping, per box|4.5"><svg class="ico-sm" aria-hidden="true"><use href="#i-gift"/></svg>Gift wrap</button>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="ieMoreH">
+            <div class="c-h"><div><h2 id="ieMoreH">Discount, VAT and notes</h2></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6">
+                <label class="form-label" for="ieOff">Trade discount</label>
+                <div class="range-out"><input type="range" class="form-range" id="ieOff" name="discount" min="0" max="25" step="5" value="0" data-range-out="ieOffOut" data-unit="%"><output id="ieOffOut" for="ieOff">0%</output></div>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="ieTax">VAT</label>
+                <select class="form-select" id="ieTax" name="tax"><option value="20">20%, standard</option><option value="5">5%, reduced</option><option value="0">0%, outside the UK</option></select>
+              </div>
+              <div class="col-12"><label class="form-label" for="ieNotes">Notes on the invoice</label><textarea class="form-control" id="ieNotes" name="notes" rows="2" data-autosize data-count="240" aria-describedby="ieNotesN">Thank you for your order. Trade prices include a 30% discount on the shop price.</textarea><div class="form-text count" id="ieNotesN"></div></div>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-xl-6 ie-prev">
+          <div class="ie-sticky" id="iePaper" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="app-bar" id="ieBar">
+        <span class="app-bar-note" id="ieBarNote">Draft, not saved yet</span>
+        <button type="submit" class="btn btn-neutral" name="as" value="draft">Save draft</button>
+        <button type="submit" class="btn btn-accent" name="as" value="send"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Save and send</button>
+      </div>
+    </form>

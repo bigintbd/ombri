@@ -1,0 +1,268 @@
+<!--page {"file": "product.html", "title": "Product · Ombri", "description": "Ombri admin template: one product's page with a picture gallery, variant pickers, prices, stock by location, sales figures, and tabs for details, variants, inventory, reviews, analytics and orders.", "current": "app-products", "crumbs": [["Northwind", "index.html"], ["Products", "products.html"], ["Product", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 data-f="name">Wool throw</h1><p><span data-f="cat">Home</span> by <span data-f="vendor">Kiln House</span> · SKU <span class="mono" data-f="sku">NW-1170</span></p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="products.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All products</span></a>
+        <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="modal" data-bs-target="#pvStore"><svg class="ico-sm" aria-hidden="true"><use href="#i-external-link"/></svg><span class="lbl-md">Preview in store</span></button>
+        <div class="dropdown">
+          <button type="button" class="btn btn-neutral btn-sm btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button" data-copy="pvLink"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg>Copy store link</button></li>
+            <li><a class="dropdown-item" id="pvCopy" href="product-edit.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Duplicate</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item danger" type="button" data-bs-toggle="modal" data-bs-target="#pvArchive"><svg class="ico-sm" aria-hidden="true"><use href="#i-archive"/></svg>Archive</button></li>
+          </ul>
+        </div>
+        <a class="btn btn-accent btn-sm" href="product-edit.html" id="pvEdit"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit product</a>
+        <span class="visually-hidden" id="pvLink">https://northwind.store/products/wool-throw</span>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <!-- Gallery -->
+      <div class="col-12 col-lg-5 rv"><article class="card pv-gal" aria-label="Pictures">
+        <div class="pv-big" id="pvBig"></div>
+        <div class="pv-thumbs" id="pvThumbs" role="group" aria-label="Pictures by colour"></div>
+        <p class="pv-cap" id="pvCap" aria-live="polite"></p>
+      </article></div>
+
+      <!-- Buy box -->
+      <div class="col-12 col-lg-7 rv"><article class="card pv-info" aria-labelledby="pvInfoH">
+        <div class="pv-top">
+          <span id="pvState"></span>
+          <span class="pv-tags" id="pvTags"></span>
+        </div>
+        <h2 id="pvInfoH" class="pv-name" data-f="name">Wool throw</h2>
+        <p class="pv-rate"><span id="pvStars"></span><b data-f="rating">4.9</b><button type="button" class="btn btn-link p-0" data-tab-go="#pvT4"><span data-f="reviews">120</span> reviews</button></p>
+        <p class="pv-price"><b id="pvPrice">$89.50</b><span class="was" id="pvWas" hidden></span><span class="badge badge-soft-critical" id="pvSave" hidden></span></p>
+        <p class="pv-lead" id="pvLead">A heavy, soft wool throw woven on old looms in small runs. Warm enough for a cold evening, light enough to fold over a chair.</p>
+
+        <fieldset class="pv-pick">
+          <legend>Colour <b id="pvColourName"></b></legend>
+          <div class="swatches" id="pvColours"></div>
+        </fieldset>
+        <fieldset class="pv-pick">
+          <legend>Size</legend>
+          <div class="seg" id="pvSizes"></div>
+        </fieldset>
+
+        <div class="pv-var" aria-live="polite">
+          <dl class="pv-var-kv">
+            <div><dt>Variant SKU</dt><dd class="mono" id="pvVarSku">NW-1170</dd></div>
+            <div><dt>Price</dt><dd id="pvVarPrice">$89.50</dd></div>
+            <div><dt>In stock</dt><dd id="pvVarStock">12</dd></div>
+          </dl>
+          <ul class="pv-locs" id="pvLocs"></ul>
+        </div>
+
+        <div class="pv-acts">
+          <button type="button" class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#pvAdjust"><svg class="ico-sm" aria-hidden="true"><use href="#i-package-plus"/></svg>Adjust stock</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#pvSale" id="pvSaleOn"><svg class="ico-sm" aria-hidden="true"><use href="#i-badge-percent"/></svg>Put on sale</button>
+          <div class="form-check form-switch pv-live"><input class="form-check-input" type="checkbox" role="switch" id="pvVisible" checked><label class="form-check-label" for="pvVisible">Shown in the store</label></div>
+        </div>
+      </article></div>
+
+      <!-- Figures -->
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">This year in numbers</h2>
+        <dl class="ent-figs mt-0" id="pvFigs"></dl>
+      </article></div>
+
+      <!-- Tabs -->
+      <div class="col-12 rv"><article class="card" aria-label="Product details">
+        <nav class="app-tabs" aria-label="Product sections">
+          <div class="nav nav-tabs nav-underline" role="tablist">
+            <button class="nav-link active" id="pvT1" data-bs-toggle="tab" data-bs-target="#pvP1" type="button" role="tab" aria-controls="pvP1" aria-selected="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-file-text"/></svg>Details</button>
+            <button class="nav-link" id="pvT2" data-bs-toggle="tab" data-bs-target="#pvP2" type="button" role="tab" aria-controls="pvP2" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-layers"/></svg>Variants<span class="badge badge-soft-neutral" id="pvVarN">6</span></button>
+            <button class="nav-link" id="pvT3" data-bs-toggle="tab" data-bs-target="#pvP3" type="button" role="tab" aria-controls="pvP3" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-warehouse"/></svg>Inventory</button>
+            <button class="nav-link" id="pvT4" data-bs-toggle="tab" data-bs-target="#pvP4" type="button" role="tab" aria-controls="pvP4" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-star"/></svg>Reviews</button>
+            <button class="nav-link" id="pvT5" data-bs-toggle="tab" data-bs-target="#pvP5" type="button" role="tab" aria-controls="pvP5" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-chart-line"/></svg>Analytics</button>
+            <button class="nav-link" id="pvT6" data-bs-toggle="tab" data-bs-target="#pvP6" type="button" role="tab" aria-controls="pvP6" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-receipt-text"/></svg>Orders</button>
+          </div>
+        </nav>
+
+        <div class="tab-content app-panes">
+          <!-- Details -->
+          <div class="tab-pane fade show active" id="pvP1" role="tabpanel" aria-labelledby="pvT1" tabindex="0">
+            <div class="row g-4">
+              <div class="col-lg-7">
+                <h3 class="app-h">About this product</h3>
+                <div class="pv-desc" id="pvDesc"></div>
+                <h3 class="app-h">Highlights</h3>
+                <ul class="pv-ticks" id="pvHigh"></ul>
+              </div>
+              <div class="col-lg-5">
+                <h3 class="app-h">Specifications</h3>
+                <dl class="dlist" id="pvSpecs"></dl>
+                <h3 class="app-h">Search preview</h3>
+                <div class="pv-seo">
+                  <span class="pv-seo-u">northwind.store › products › <span id="pvSlug">wool-throw</span></span>
+                  <b id="pvSeoT">Wool throw · Northwind Home</b>
+                  <span id="pvSeoD">A heavy, soft wool throw woven on old looms in small runs.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Variants -->
+          <div class="tab-pane fade" id="pvP2" role="tabpanel" aria-labelledby="pvT2" tabindex="0">
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Variants">
+              <table class="table align-middle pv-vt">
+                <caption class="visually-hidden">Every colour and size, with its price and stock. Change a stock count with the − and + buttons.</caption>
+                <thead><tr><th scope="col">Variant</th><th scope="col">SKU</th><th scope="col" class="text-end">Price</th><th scope="col">Stock</th><th scope="col"><span class="visually-hidden">Shown in the store</span></th></tr></thead>
+                <tbody id="pvVariants"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Inventory -->
+          <div class="tab-pane fade" id="pvP3" role="tabpanel" aria-labelledby="pvT3" tabindex="0">
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <h3 class="app-h">Stock by location</h3>
+                <ul class="pv-wh" id="pvWh"></ul>
+                <div class="pv-note"><svg class="ico-sm" aria-hidden="true"><use href="#i-info"/></svg><span id="pvCover">At the current pace, stock lasts about 6 weeks.</span></div>
+              </div>
+              <div class="col-lg-6">
+                <h3 class="app-h">Stock movements</h3>
+                <ol class="tl pv-moves" id="pvMoves"></ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviews -->
+          <div class="tab-pane fade" id="pvP4" role="tabpanel" aria-labelledby="pvT4" tabindex="0">
+            <div class="row g-4">
+              <div class="col-lg-4">
+                <div class="pv-score"><b id="pvScore">4.9</b><span id="pvScoreStars"></span><small id="pvScoreN">120 reviews</small></div>
+                <ul class="pv-bars" id="pvBars"></ul>
+              </div>
+              <div class="col-lg-8">
+                <div class="pv-rv-tools">
+                  <div class="nav-seg" role="group" aria-label="Show reviews">
+                    <button type="button" class="nav-link active" data-rv="all" aria-pressed="true">All</button>
+                    <button type="button" class="nav-link" data-rv="5" aria-pressed="false">5 stars</button>
+                    <button type="button" class="nav-link" data-rv="low" aria-pressed="false">3 or fewer</button>
+                    <button type="button" class="nav-link" data-rv="open" aria-pressed="false">Needs a reply</button>
+                  </div>
+                </div>
+                <ul class="pv-rvs" id="pvReviews"></ul>
+                <p class="pv-none" id="pvRvNone" hidden>No reviews like that yet.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics -->
+          <div class="tab-pane fade" id="pvP5" role="tabpanel" aria-labelledby="pvT5" tabindex="0">
+            <div class="row g-4">
+              <div class="col-lg-8">
+                <h3 class="app-h">Units sold and revenue, last 12 weeks</h3>
+                <div class="vlegend" id="pvSalesL"></div>
+                <div class="vbox" id="pvSales"></div>
+              </div>
+              <div class="col-lg-4">
+                <h3 class="app-h">From view to order</h3>
+                <div class="vbox" id="pvFunnel"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orders -->
+          <div class="tab-pane fade" id="pvP6" role="tabpanel" aria-labelledby="pvT6" tabindex="0">
+            <ul class="mini mt-0" id="pvOrders"></ul>
+          </div>
+        </div>
+      </article></div>
+
+      <!-- Related -->
+      <div class="col-12 rv"><article class="card" aria-labelledby="pvRelH">
+        <div class="c-h"><div><h2 id="pvRelH">From the same category</h2><p>Often bought together</p></div><div class="end"><a class="btn btn-light btn-sm" href="products.html">See all<svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></div></div>
+        <ul class="pgrid list-unstyled mb-0" id="pvRelated"></ul>
+      </article></div>
+    </div>
+
+    <!-- Adjust stock -->
+    <div class="modal fade" id="pvAdjust" tabindex="-1" aria-labelledby="pvAdjustH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="pvAdjustForm" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="pvAdjustH">Adjust stock</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="pv-adj-for" id="pvAdjFor"></p>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="pvAdjLoc">Location</label>
+                <select class="form-select" id="pvAdjLoc"><option>Leeds warehouse</option><option>Rotterdam hub</option><option>Shop floor</option></select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="pvAdjWhy">Reason</label>
+                <select class="form-select" id="pvAdjWhy"><option>Received a delivery</option><option>Counted the shelf</option><option>Damaged</option><option>Returned by a customer</option></select>
+              </div>
+              <div class="col-12">
+                <span class="form-label d-block" id="pvAdjQtyL">Change by</span>
+                <div class="stepper" data-stepper>
+                  <button type="button" aria-label="One fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <input type="number" id="pvAdjQty" value="12" min="-200" max="500" inputmode="numeric" aria-labelledby="pvAdjQtyL">
+                  <button type="button" aria-label="One more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+                <p class="form-text" id="pvAdjSay">Stock goes from 12 to 24.</p>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-accent">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Archive -->
+    <div class="modal fade" id="pvSale" tabindex="-1" aria-labelledby="pvSaleH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="pvSaleForm" novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="pvSaleH">Put on sale</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="seg seg-sm mb-3" role="radiogroup" aria-label="Kind of discount">
+              <input type="radio" name="kind" id="pvSalePct" value="pct" checked><label for="pvSalePct">Percent off</label>
+              <input type="radio" name="kind" id="pvSaleAmt" value="amt"><label for="pvSaleAmt">Amount off</label>
+            </div>
+            <label class="form-label" for="pvSaleV" id="pvSaleVL">Percent off</label>
+            <input class="form-control" type="number" id="pvSaleV" min="1" max="90" step="1" value="20" inputmode="decimal" required aria-describedby="pvSaleErr pvSaleNew">
+            <div class="invalid-feedback" id="pvSaleErr">Choose a discount between 1 and 90%.</div>
+            <div class="row g-2 mt-1">
+              <div class="col-sm-6"><label class="form-label" for="pvSaleFrom">Starts</label><input class="form-control" type="date" id="pvSaleFrom" value="2026-12-26"></div>
+              <div class="col-sm-6"><label class="form-label" for="pvSaleTo">Ends</label><input class="form-control" type="date" id="pvSaleTo" value="2027-01-10"></div>
+            </div>
+            <div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="pvSaleWas" checked><label class="form-check-label" for="pvSaleWas">Show the old price crossed out</label></div>
+            <p class="pv-sale-new" id="pvSaleNew" aria-live="polite"></p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Start the sale</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal fade" id="pvStore" tabindex="-1" aria-labelledby="pvStoreH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title" id="pvStoreH">How shoppers see it</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body"><div class="pv-store" id="pvStoreBody"></div></div>
+          <div class="modal-footer"><span class="pv-store-url mono me-auto" id="pvStoreUrl"></span><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Close</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="pvArchive" tabindex="-1" aria-labelledby="pvArchiveH" role="alertdialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title" id="pvArchiveH">Archive this product?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body"><p class="mb-0">It leaves the store and its search results. Past orders keep it, and you can bring it back from the Archived list.</p></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep it</button>
+            <button type="button" class="btn btn-critical" id="pvArchiveGo">Archive</button>
+          </div>
+        </div>
+      </div>
+    </div>

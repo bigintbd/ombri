@@ -1,0 +1,103 @@
+// Searchable select (components/combo.js): a text field that opens a list of choices under it.
+@use "../abstracts" as *;
+
+.combo {
+  position: relative;
+}
+
+.combo .combo-in {
+  padding-inline-end: 40px;
+  background-image: var(--mark-chevron);
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 12px;
+}
+
+[dir="rtl"] .combo .combo-in {
+  background-position: left 14px center;
+}
+
+.combo-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  z-index: 20;
+  max-height: 264px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 18px 40px -16px #{shadow(0.4)};
+  display: none;
+}
+
+.combo.open .combo-list {
+  display: block;
+}
+
+// no room under the field: the list opens over it (components/combo.js sets .up)
+.combo.up .combo-list {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+
+.combo-list [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: var(--r-row);
+  cursor: pointer;
+}
+
+.combo-list [role="option"][hidden] {
+  display: none;
+}
+
+.combo-list [role="option"]:hover,
+.combo-list [role="option"].active {
+  background: var(--s1);
+}
+
+.combo-list [role="option"][aria-selected="true"] {
+  color: var(--pri);
+  font-weight: 700;
+}
+
+.combo-list [role="option"][aria-selected="true"]::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  margin-inline-start: auto;
+  background: currentcolor;
+  mask: var(--mark-on) center / 18px no-repeat;
+}
+
+.combo-list .av {
+  width: 28px;
+  height: 28px;
+  font-size: calc(11px * var(--ts));
+}
+
+.combo-list small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 450;
+}
+
+.combo-none {
+  padding: 12px 10px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// the field's message sits after the whole combo box, so it is shown from here
+.was-validated .combo:has(.combo-in:invalid) + .invalid-feedback {
+  display: block;
+}

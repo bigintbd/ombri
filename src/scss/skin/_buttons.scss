@@ -1,0 +1,329 @@
+// Buttons: Bootstrap's .btn and its variants in Ombri's shape. Pills (or the corner setting's radius),
+// 13px bold labels, solid primary, tonal secondary, and a pressable depth: a light edge along the top,
+// a darker edge along the bottom and a soft shadow in the button's own colour, which drops away on press.
+@use "../abstracts" as *;
+
+.btn {
+  --bs-btn-padding-x: 16px;
+  --bs-btn-padding-y: 0;
+  --bs-btn-font-family: var(--f);
+  --bs-btn-font-size: calc(13px * var(--ts));
+  --bs-btn-font-weight: 700;
+  --bs-btn-line-height: 1.2;
+  --bs-btn-border-width: 0;
+  --bs-btn-border-radius: var(--r-btn);
+  --bs-btn-box-shadow: none;
+  --bs-btn-focus-box-shadow: var(--btn-edge), var(--btn-drop), 0 0 0 2px var(--surface), 0 0 0 4px var(--pri);
+  --bs-btn-disabled-opacity: 0.45;
+
+  // Depth, in parts so each variant, group and state can change one of them.
+  // --btn-tone: the colour the shadow takes; --btn-cast: that tone pulled towards the scheme's shadow colour.
+  --btn-tone: var(--shadow-c);
+  --btn-gloss: #{rgba($white, 0.4)};
+  --btn-floor: #{shadow(0.16)};
+  --btn-cast: color-mix(in oklch, var(--btn-tone) 72%, var(--shadow-c));
+  --btn-edge: inset 0 1px 0 var(--btn-gloss), inset 0 -1.5px 0 var(--btn-floor);
+  --btn-drop:
+    0 2px 2px -1px color-mix(in srgb, var(--btn-cast) 42%, transparent),
+    0 8px 14px -8px color-mix(in srgb, var(--btn-cast) 58%, transparent);
+  --btn-drop-hover:
+    0 3px 3px -1px color-mix(in srgb, var(--btn-cast) 42%, transparent),
+    0 12px 18px -8px color-mix(in srgb, var(--btn-cast) 62%, transparent);
+  --btn-sunk: inset 0 1.5px 3px #{shadow(0.22)};
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  white-space: nowrap; // a label never breaks onto two lines: the row around it wraps whole buttons instead
+  box-shadow: var(--btn-edge), var(--btn-drop);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1);
+}
+
+// Dark: a fainter top edge, a deeper bottom edge, and shadows pulled further towards black
+[data-bs-theme="dark"] .btn {
+  --btn-gloss: #{rgba($white, 0.16)};
+  --btn-floor: #{shadow(0.34)};
+  --btn-cast: color-mix(in oklch, var(--btn-tone) 38%, var(--shadow-c));
+  --btn-sunk: inset 0 1.5px 3px #{shadow(0.5)};
+}
+
+.btn:hover {
+  box-shadow: var(--btn-edge), var(--btn-drop-hover);
+}
+
+.btn:focus-visible {
+  outline: 0;
+  box-shadow: var(--bs-btn-focus-box-shadow);
+}
+
+// Pressed: the shadow goes and the button sits 1px lower; a toggled-on button stays sunk
+.btn:active,
+.btn.active,
+.btn.show,
+.btn-check:checked + .btn {
+  box-shadow: var(--btn-sunk);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn.disabled,
+fieldset:disabled .btn {
+  box-shadow: none;
+}
+
+.press:active {
+  transform: scale(0.97);
+}
+
+.btn-sm {
+  --bs-btn-padding-x: 12px;
+  --bs-btn-font-size: calc(12px * var(--ts));
+
+  min-height: 32px;
+  gap: 6px;
+}
+
+.btn-lg {
+  --bs-btn-padding-x: 22px;
+  --bs-btn-font-size: calc(15px * var(--ts));
+
+  min-height: 44px;
+  gap: 10px;
+}
+
+// Square buttons that hold only an icon
+.btn-icon {
+  --bs-btn-padding-x: 0;
+
+  width: 36px;
+}
+
+.btn-icon.btn-sm {
+  width: 32px;
+}
+
+.btn-icon.btn-lg {
+  width: 44px;
+}
+
+// Solid buttons: colour, text on it, and the hover a step towards the ink
+$ombri-solid: (
+  "primary": (
+    var(--pri),
+    var(--on-pri),
+  ),
+  "success": (
+    var(--ok),
+    var(--on-ok),
+  ),
+  "info": (
+    var(--info),
+    var(--on-info),
+  ),
+  "warning": (
+    var(--warn),
+    var(--on-warn),
+  ),
+  "danger": (
+    var(--err),
+    var(--on-err),
+  ),
+  "dark": (
+    var(--ink),
+    var(--surface),
+  ),
+);
+
+@each $name, $pair in $ombri-solid {
+  $c: nth($pair, 1);
+  $on: nth($pair, 2);
+
+  #{variant(".btn-", $name)} {
+    --btn-tone: #{$c};
+    --bs-btn-color: #{$on};
+    --bs-btn-bg: #{$c};
+    --bs-btn-hover-color: #{$on};
+    --bs-btn-hover-bg: color-mix(in oklch, #{$c} 86%, var(--ink));
+    --bs-btn-active-color: #{$on};
+    --bs-btn-active-bg: color-mix(in oklch, #{$c} 78%, var(--ink));
+    --bs-btn-disabled-color: #{$on};
+    --bs-btn-disabled-bg: #{$c};
+  }
+
+  // Outline: a ring in the colour, filling with a tint on hover
+  #{variant(".btn-outline-", $name)} {
+    --bs-btn-color: #{if($name == "warning", var(--on-warn-c), $c)};
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-color: #{if($name == "warning", var(--on-warn-c), $c)};
+    --bs-btn-hover-bg: color-mix(in srgb, #{$c} 12%, transparent);
+    --bs-btn-active-color: #{$on};
+    --bs-btn-active-bg: #{$c};
+    --bs-btn-disabled-color: #{$c};
+    --bs-btn-disabled-bg: transparent;
+    --btn-edge: inset 0 0 0 1.5px #{$c}, inset 0 -2px 0 color-mix(in srgb, #{$c} 30%, transparent);
+    --btn-drop: 0 1px 2px #{shadow(0.08)};
+    --btn-drop-hover: 0 4px 10px -4px color-mix(in srgb, #{$c} 40%, transparent);
+  }
+}
+
+// Secondary and light (Ombri's name: neutral): the neutral tonal button
+.btn-secondary,
+.btn-neutral,
+.btn-light {
+  --bs-btn-color: var(--ink-2);
+  --bs-btn-bg: var(--s1);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--s2);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--s2);
+  --bs-btn-disabled-color: var(--ink-2);
+  --bs-btn-disabled-bg: var(--s1);
+  --btn-gloss: #{rgba($white, 0.7)};
+  --btn-drop: 0 1px 2px #{shadow(0.1)}, 0 6px 12px -8px #{shadow(0.24)};
+  --btn-drop-hover: 0 2px 3px #{shadow(0.1)}, 0 10px 16px -8px #{shadow(0.28)};
+}
+
+.btn-outline-secondary,
+.btn-outline-neutral,
+.btn-outline-light {
+  --bs-btn-color: var(--ink-2);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--s1);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--s2);
+  --bs-btn-disabled-color: var(--muted);
+  --bs-btn-disabled-bg: transparent;
+  --btn-edge: inset 0 0 0 1.5px var(--field-line), inset 0 -2px 0 #{shadow(0.08)};
+  --btn-drop: 0 1px 2px #{shadow(0.08)};
+  --btn-drop-hover: 0 4px 10px -4px #{shadow(0.2)};
+}
+
+// Tonal: Ombri's own soft variants, for actions that sit beside a primary one
+$ombri-tonal: (
+  "primary": (
+    var(--pri-c),
+    var(--on-pri-c),
+  ),
+  "success": (
+    var(--ok-c),
+    var(--on-ok-c),
+  ),
+  "info": (
+    var(--info-c),
+    var(--on-info-c),
+  ),
+  "warning": (
+    var(--warn-c),
+    var(--on-warn-c),
+  ),
+  "danger": (
+    var(--err-c),
+    var(--on-err-c),
+  ),
+);
+
+@each $name, $pair in $ombri-tonal {
+  #{variant(".btn-soft-", $name)} {
+    --btn-tone: #{nth($pair, 2)};
+    --btn-gloss: #{rgba($white, 0.6)};
+    --btn-drop:
+      0 1px 2px color-mix(in srgb, var(--btn-cast) 16%, transparent), 0 6px 12px -8px color-mix(in srgb, var(--btn-cast) 34%, transparent);
+    --btn-drop-hover:
+      0 2px 3px color-mix(in srgb, var(--btn-cast) 18%, transparent), 0 10px 16px -8px color-mix(in srgb, var(--btn-cast) 40%, transparent);
+    --bs-btn-color: #{nth($pair, 2)};
+    --bs-btn-bg: #{nth($pair, 1)};
+    --bs-btn-hover-color: #{nth($pair, 2)};
+    --bs-btn-hover-bg: color-mix(in oklch, #{nth($pair, 1)} 88%, var(--ink));
+    --bs-btn-active-color: #{nth($pair, 2)};
+    --bs-btn-active-bg: color-mix(in oklch, #{nth($pair, 1)} 80%, var(--ink));
+    --bs-btn-disabled-color: #{nth($pair, 2)};
+    --bs-btn-disabled-bg: #{nth($pair, 1)};
+  }
+}
+
+.btn-link {
+  --bs-btn-color: var(--pri);
+  --bs-btn-hover-color: color-mix(in oklch, var(--pri) 78%, var(--ink));
+  --bs-btn-active-color: var(--pri);
+  --bs-btn-disabled-color: var(--muted);
+  --btn-edge: 0 0 transparent;
+  --btn-drop: 0 0 transparent;
+  --btn-drop-hover: 0 0 transparent;
+  --btn-sunk: 0 0 transparent;
+
+  text-decoration: none;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+// A busy button keeps its width and shows a spinner in place of its icon
+.btn[aria-busy="true"] {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+// Button groups: one rounded shape, no seams between members; the group casts one shadow
+.btn-group,
+.btn-group-vertical {
+  border-radius: var(--r-btn);
+}
+
+.btn-group:has(> .btn:not(.btn-link)),
+.btn-group-vertical:has(> .btn:not(.btn-link)) {
+  box-shadow:
+    0 1px 2px #{shadow(0.1)},
+    0 6px 12px -8px #{shadow(0.22)};
+}
+
+:is(.btn-group, .btn-group-vertical) > .btn {
+  --btn-drop: 0 0 transparent;
+  --btn-drop-hover: 0 0 transparent;
+}
+
+.btn-group > .btn-check:checked + .btn,
+.btn-group > .btn.active {
+  --bs-btn-active-bg: var(--sec-c);
+  --bs-btn-active-color: var(--on-sec-c);
+}
+
+.btn-check:checked + :is(.btn-secondary, .btn-neutral, .btn-outline-secondary, .btn-outline-neutral) {
+  background: var(--sec-c);
+  color: var(--on-sec-c);
+}
+
+.btn-check:focus-visible + .btn {
+  box-shadow: var(--bs-btn-focus-box-shadow);
+}
+
+.btn-check:checked:focus-visible + .btn {
+  box-shadow:
+    var(--btn-sunk),
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--pri);
+}
+
+.btn-toolbar {
+  gap: 8px;
+}
+
+// A stacked group keeps soft corners even when buttons are pills, so its ends don't bulge
+.btn-group-vertical {
+  border-radius: min(var(--r-btn), 14px);
+}
+
+.btn-group-vertical > .btn {
+  --bs-btn-border-radius: min(var(--r-btn), 14px);
+}

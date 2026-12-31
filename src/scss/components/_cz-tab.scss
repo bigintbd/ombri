@@ -1,0 +1,183 @@
+// Floating customizer tab at the right edge.
+@use "../abstracts" as *;
+
+// The customizer tab: an upright tab on the end edge with the sliders icon and a vertical
+// "Customize" label, pulsing to draw the eye. The page keeps an end gutter as wide as the tab
+// (layout/_shell.scss reads --cz-w), so the tab never covers content.
+:root {
+  --cz-w: 32px;
+}
+
+@include down(lg) {
+  :root {
+    --cz-w: 26px;
+  }
+}
+
+.cz-tab {
+  position: fixed;
+  z-index: 35;
+  top: 50%;
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: var(--cz-w);
+  padding: 12px 0;
+  border: 0;
+  border-start-start-radius: 12px;
+  border-end-start-radius: 12px;
+  background: var(--pri);
+  color: var(--on-pri);
+  font-weight: 700;
+  font-size: calc(12px * var(--ts));
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow:
+    0 8px 20px -8px color-mix(in oklch, var(--pri) 75%, transparent),
+    0 0 0 1px color-mix(in oklch, var(--pri), $black 12%);
+  transform: translateY(-50%);
+  transition:
+    filter 0.2s,
+    box-shadow 0.2s;
+}
+
+.cz-tab:hover {
+  filter: brightness(1.08);
+}
+
+.cz-tab:focus-visible {
+  outline-offset: 3px;
+}
+
+.cz-tab-t {
+  writing-mode: vertical-rl;
+  line-height: 1;
+}
+
+.cz-tab-i {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.cz-tab-i .ico-sm {
+  width: 18px;
+  height: 18px;
+  animation: czSpin 6s linear infinite;
+}
+
+// A quick, clear pulse: a ring that swells and fades every 1.6s (off with reduced motion); --cz-ring sets
+// its colour where the page behind is the primary colour too
+.cz-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in oklch, var(--cz-ring, var(--pri)) 70%, transparent);
+  animation: czPulse 1.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+  pointer-events: none;
+}
+
+.cz-tab[aria-expanded="true"]::before,
+.cz-tab:hover::before {
+  animation: none;
+}
+
+@keyframes czPulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--cz-ring, var(--pri)) 70%, transparent);
+  }
+
+  75%,
+  100% {
+    box-shadow: 0 0 0 12px color-mix(in oklch, var(--cz-ring, var(--pri)) 0%, transparent);
+  }
+}
+
+@keyframes czSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@include down(lg) {
+  .cz-tab {
+    gap: 6px;
+    padding: 10px 0;
+    font-size: calc(11px * var(--ts));
+  }
+
+  .cz-tab-i,
+  .cz-tab-i .ico-sm {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.cz-tabs {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  margin: 0 16px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--s1);
+
+  // tabs share the row by their own width; when a language's labels are longer than a narrow panel,
+  // the row scrolls sideways instead of drawing one label over the next
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cz-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.cz-tabs [role="tab"] {
+  position: relative;
+  z-index: 1;
+  flex: 1 0 auto;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 550;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.cz-tabs [role="tab"]:hover {
+  color: var(--ink);
+}
+
+.cz-tabs [aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+// On a phone the edge tab would take width from every page, so it goes: Customize is in the account
+// menu, and on the sign-in and error pages a button beside the theme button (partials/cz-btn.html)
+.cz-open {
+  display: none;
+}
+
+@include phone {
+  :root {
+    --cz-w: 0px;
+  }
+
+  .cz-tab {
+    display: none;
+  }
+
+  .cz-open {
+    display: inline-grid;
+  }
+}

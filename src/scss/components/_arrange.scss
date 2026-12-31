@@ -1,0 +1,36 @@
+// Arrange (components/arrange.js): while a dashboard's cards can be moved, each shows a dashed edge and a grip
+// on its top edge, over no content
+@use "../abstracts" as *;
+
+[data-arrange].is-arranging > * {
+  position: relative;
+  padding-top: 6px;
+}
+
+[data-arrange].is-arranging > * > :is(.card, .kgrid, section, article) {
+  outline: 2px dashed color-mix(in oklab, var(--pri) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.arr-grip {
+  position: absolute;
+  z-index: 3;
+  top: -12px;
+  left: 50%;
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 26px;
+  translate: -50% 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--pri);
+  color: var(--on-pri);
+  box-shadow: 0 6px 16px -6px shadow(0.4);
+  cursor: grab;
+}
+
+.arr-grip:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

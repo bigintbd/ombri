@@ -1,0 +1,47 @@
+// Advanced inputs page only. (Rows of steppers, .num-row, live in components/_fields.scss.)
+@use "../abstracts" as *;
+
+.fa-range {
+  margin-top: 8px;
+}
+
+// ---------- Image cropper ----------
+.fa-crop-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fa-crop-pick {
+  margin-inline-start: auto;
+}
+
+.fa-crop-out {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin-top: 10px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.fa-crop-size {
+  margin: 10px 0 12px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// Autosave a draft: the saved line at the start of the buttons' row
+.as-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.as-foot .as-status {
+  margin-inline-end: auto;
+}

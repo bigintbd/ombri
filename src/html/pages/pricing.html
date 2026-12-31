@@ -1,0 +1,171 @@
+<!--page {"file": "pricing.html", "title": "Pricing · Ombri", "description": "Ombri admin template: pricing with a monthly or yearly switch and three currencies, three plan cards and an enterprise plan, plans as a list, a full comparison table, a price calculator, add-ons, reviews and questions.", "current": "pg-pricing", "crumbs": [["Northwind", "index.html"], ["Pages", "profile.html"], ["Pricing", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Pricing</h1><p>Plans for every size of store; change or cancel at any time</p></div>
+    </section>
+
+    <section class="card pr-hero rv" aria-labelledby="prH">
+      <span class="badge badge-soft-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-sparkles"/></svg>14 days free on every paid plan</span>
+      <h2 id="prH">Plans that grow with your store</h2>
+      <p>Start free, then pay for what you use. No set-up fees and no card fees on top of your payment provider’s.</p>
+      <div class="pr-ctrls">
+        <div class="nav nav-seg pr-cycle" role="group" aria-label="Billing period">
+          <button type="button" class="nav-link active" data-cycle="m" aria-pressed="true">Monthly</button>
+          <button type="button" class="nav-link" data-cycle="y" aria-pressed="false">Yearly <span class="badge text-bg-positive">Save 20%</span></button>
+        </div>
+        <label class="visually-hidden" for="prCur">Currency</label>
+        <select class="form-select form-select-sm pr-cur" id="prCur">
+          <option value="usd" selected>USD $</option>
+          <option value="gbp">GBP £</option>
+          <option value="eur">EUR €</option>
+        </select>
+      </div>
+      <p class="visually-hidden" aria-live="polite" id="prSay"></p>
+    </section>
+
+    <div class="row bento pr-plans">
+      <div class="col-12 col-lg-4 rv"><article class="card pr-plan" aria-labelledby="pp1">
+        <span class="pr-i tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-sprout"/></svg></span>
+        <h3 id="pp1">Starter</h3>
+        <p class="pr-for">For a first shop and a side project</p>
+        <p class="pr-price"><b data-price="0">$0</b><span>forever</span></p>
+        <a class="btn btn-outline-neutral w-100" href="auth-register.html">Start free</a>
+        <ul class="pr-ticks">
+          <li>Up to 50 products</li>
+          <li>1 team seat</li>
+          <li>Online store and checkout</li>
+          <li>Email support</li>
+          <li class="is-no">Discount codes</li>
+          <li class="is-no">Reports</li>
+        </ul>
+      </article></div>
+      <div class="col-12 col-lg-4 rv"><article class="card pr-plan is-pick" aria-labelledby="pp2">
+        <span class="pr-flag">Most popular</span>
+        <span class="pr-i tone-1" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-rocket"/></svg></span>
+        <h3 id="pp2">Growth</h3>
+        <p class="pr-for">For a store that sells every day</p>
+        <p class="pr-price"><b data-price="29">$29</b><span data-per>a month</span></p>
+        <p class="pr-note" data-yearly-note hidden>Billed <span data-price-year="29">$278</span> a year</p>
+        <a class="btn btn-accent w-100" href="auth-register.html">Try Growth free</a>
+        <ul class="pr-ticks">
+          <li>Up to 500 products</li>
+          <li>5 team seats</li>
+          <li>Discount codes and gift cards</li>
+          <li>Reports and exports</li>
+          <li>Abandoned cart emails</li>
+          <li>Chat and email support</li>
+        </ul>
+      </article></div>
+      <div class="col-12 col-lg-4 rv"><article class="card pr-plan" aria-labelledby="pp3">
+        <span class="pr-i tone-4" data-shape="clover" aria-hidden="true"><svg class="ico"><use href="#i-building-2"/></svg></span>
+        <h3 id="pp3">Scale</h3>
+        <p class="pr-for">For several stores and a bigger team</p>
+        <p class="pr-price"><b data-price="79">$79</b><span data-per>a month</span></p>
+        <p class="pr-note" data-yearly-note hidden>Billed <span data-price-year="79">$758</span> a year</p>
+        <a class="btn btn-outline-neutral w-100" href="auth-register.html">Try Scale free</a>
+        <ul class="pr-ticks">
+          <li>Unlimited products</li>
+          <li>15 team seats</li>
+          <li>Up to 3 stores</li>
+          <li>Wholesale prices</li>
+          <li>API and webhooks</li>
+          <li>Priority support, 4-hour reply</li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card pr-ent" aria-labelledby="ppE">
+        <span class="pr-i" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-infinity"/></svg></span>
+        <div class="pr-ent-t"><h3 id="ppE">Enterprise</h3><p>Single sign-on, your own contract, a named account manager and help moving from another platform.</p></div>
+        <ul class="pr-ent-l"><li>Unlimited stores and seats</li><li>99.99% uptime promise</li><li>Audit log for 7 years</li></ul>
+        <a class="btn btn-light" href="mailto:sales@example.com">Talk to sales</a>
+      </article></div>
+    </div>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="h-list">
+        <div class="c-h"><div><h2 id="h-list">Plans as a list</h2><p>The same plans to pick from, as in a checkout</p></div></div>
+        <fieldset class="pr-list">
+          <legend class="visually-hidden">Choose a plan</legend>
+          <div class="pr-row"><input type="radio" name="prPick" id="prPick1" value="Starter"><label for="prPick1"><span class="pr-row-t"><b>Starter</b><small>50 products, 1 seat</small></span><span class="pr-row-p"><b data-price="0">$0</b></span></label></div>
+          <div class="pr-row"><input type="radio" name="prPick" id="prPick2" value="Growth" checked><label for="prPick2"><span class="pr-row-t"><b>Growth <span class="badge badge-soft-accent">Popular</span></b><small>500 products, 5 seats</small></span><span class="pr-row-p"><b data-price="29">$29</b><small data-per>a month</small></span></label></div>
+          <div class="pr-row"><input type="radio" name="prPick" id="prPick3" value="Scale"><label for="prPick3"><span class="pr-row-t"><b>Scale</b><small>Unlimited products, 15 seats</small></span><span class="pr-row-p"><b data-price="79">$79</b><small data-per>a month</small></span></label></div>
+        </fieldset>
+        <button type="button" class="btn btn-accent w-100 mt-3" data-pick-go>Continue with Growth</button>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="h-calc">
+        <div class="c-h"><div><h2 id="h-calc">What would I pay?</h2><p>Move the sliders; we’ll pick the cheapest plan that fits</p></div></div>
+        <div class="pr-calc">
+          <div class="pr-calc-f">
+            <label class="form-label" for="prProducts">Products</label>
+            <div class="range-out"><input type="range" class="form-range" id="prProducts" min="10" max="1000" step="10" value="120" data-range-out="prProductsOut"><output id="prProductsOut" for="prProducts">120</output></div>
+            <label class="form-label mt-3" for="prSeats">Team seats</label>
+            <div class="range-out"><input type="range" class="form-range" id="prSeats" min="1" max="20" value="3" data-range-out="prSeatsOut"><output id="prSeatsOut" for="prSeats">3</output></div>
+            <div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" role="switch" id="prApi"><label class="form-check-label" for="prApi">I need the API</label></div>
+          </div>
+          <div class="pr-calc-r" aria-live="polite">
+            <small>Best fit</small>
+            <b class="pr-calc-plan" id="prFit">Growth</b>
+            <span class="pr-calc-price"><b id="prFitPrice">$29</b> <span data-per>a month</span></span>
+            <small id="prFitWhy">500 products and 5 seats cover you.</small>
+          </div>
+        </div>
+      </article></div>
+    </div>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card" aria-labelledby="h-compare">
+        <div class="c-h"><div><h2 id="h-compare">Compare every feature</h2><p>What each plan includes</p></div></div>
+        <div class="table-responsive pr-cmp-w" tabindex="0" role="region" aria-label="Feature comparison">
+          <table class="table align-middle pr-cmp">
+            <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">Starter</th><th scope="col" class="is-pick">Growth</th><th scope="col">Scale</th><th scope="col">Enterprise</th></tr></thead>
+            <tbody>
+              <tr class="pr-grp"><th scope="colgroup" colspan="5">Selling</th></tr>
+              <tr><th scope="row">Products</th><td>50</td><td class="is-pick">500</td><td>Unlimited</td><td>Unlimited</td></tr>
+              <tr><th scope="row">Stores</th><td>1</td><td class="is-pick">1</td><td>3</td><td>Unlimited</td></tr>
+              <tr><th scope="row">Discount codes</th><td><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td class="is-pick"><span class="pr-yes"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Yes</span></span></td><td><span class="pr-yes"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Yes</span></span></td><td><span class="pr-yes"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Yes</span></span></td></tr>
+              <tr><th scope="row">Wholesale prices</th><td><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td class="is-pick"><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td><span class="pr-yes"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Yes</span></span></td><td><span class="pr-yes"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Yes</span></span></td></tr>
+              <tr class="pr-grp"><th scope="colgroup" colspan="5">Team</th></tr>
+              <tr><th scope="row">Seats</th><td>1</td><td class="is-pick">5</td><td>15</td><td>Unlimited</td></tr>
+              <tr><th scope="row">Roles and permissions</th><td><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td class="is-pick">3 roles</td><td>Custom</td><td>Custom</td></tr>
+              <tr><th scope="row">Single sign-on</th><td><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td class="is-pick"><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td><span class="pr-yes"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Yes</span></span></td></tr>
+              <tr class="pr-grp"><th scope="colgroup" colspan="5">Support</th></tr>
+              <tr><th scope="row">Reply within</th><td>2 days</td><td class="is-pick">1 day</td><td>4 hours</td><td>1 hour</td></tr>
+              <tr><th scope="row">Account manager</th><td><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td class="is-pick"><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td><span class="pr-no"><span aria-hidden="true">–</span><span class="visually-hidden">No</span></span></td><td><span class="pr-yes"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Yes</span></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article></div>
+    </div>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="h-addons">
+        <div class="c-h"><div><h2 id="h-addons">Add-ons</h2><p>Add to any paid plan</p></div><div class="end"><span class="pr-addsum" aria-live="polite">Add-ons: <b id="prAddSum">$0</b> <span data-per>a month</span></span></div></div>
+        <fieldset class="tiles pr-adds">
+          <legend class="visually-hidden">Add-ons</legend>
+          <div class="tile"><input class="form-check-input" type="checkbox" id="prAdd1" data-addon="9"><label for="prAdd1"><span class="tile-i tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-users"/></svg></span><span class="tile-t"><b>5 more seats</b><small><span data-price="9">$9</span> a month</small></span></label></div>
+          <div class="tile"><input class="form-check-input" type="checkbox" id="prAdd2" data-addon="19"><label for="prAdd2"><span class="tile-i tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-headset"/></svg></span><span class="tile-t"><b>Priority support</b><small><span data-price="19">$19</span> a month</small></span></label></div>
+          <div class="tile"><input class="form-check-input" type="checkbox" id="prAdd3" data-addon="5"><label for="prAdd3"><span class="tile-i tone-3" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-globe"/></svg></span><span class="tile-t"><b>Second language</b><small><span data-price="5">$5</span> a month</small></span></label></div>
+          <div class="tile"><input class="form-check-input" type="checkbox" id="prAdd4" data-addon="12"><label for="prAdd4"><span class="tile-i tone-4" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-database"/></svg></span><span class="tile-t"><b>Daily backups</b><small><span data-price="12">$12</span> a month</small></span></label></div>
+        </fieldset>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="h-said">
+        <div class="c-h"><div><h2 id="h-said">What store owners say</h2><p>From stores on Growth and Scale</p></div></div>
+        <div class="pr-quotes">
+          <figure class="pr-q"><blockquote><p>“We moved two stores over in a weekend. The reports alone pay for Growth.”</p></blockquote><figcaption><span class="av tone-1 is-round" aria-hidden="true">HS</span><span><b>Hana Sato</b><small>Owner, Paper &amp; Pine</small></span></figcaption></figure>
+          <figure class="pr-q"><blockquote><p>“Support answered in twenty minutes on a Sunday. That never happened before.”</p></blockquote><figcaption><span class="av tone-3 is-round" aria-hidden="true">DO</span><span><b>Daniel Okafor</b><small>Founder, Kettle Goods</small></span></figcaption></figure>
+        </div>
+      </article></div>
+    </div>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card" aria-labelledby="h-pqa">
+        <div class="c-h"><div><h2 id="h-pqa">Questions about pricing</h2><p>More in the <a href="faq.html">help centre</a></p></div></div>
+        <div class="accordion accordion-flush mt-2 pr-qa" id="prQa">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prQ1" aria-expanded="false" aria-controls="prQ1">Can I change plans later?</button></h3><div id="prQ1" class="accordion-collapse collapse" data-bs-parent="#prQa"><div class="accordion-body">Yes. Moving up starts at once and we charge the difference for the rest of the month. Moving down starts on your next bill.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prQ2" aria-expanded="false" aria-controls="prQ2">What happens after the free 14 days?</button></h3><div id="prQ2" class="accordion-collapse collapse" data-bs-parent="#prQa"><div class="accordion-body">We email you 3 days before. If you don’t add a card, the store moves to Starter and keeps its products.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prQ3" aria-expanded="false" aria-controls="prQ3">Do you charge a fee on each sale?</button></h3><div id="prQ3" class="accordion-collapse collapse" data-bs-parent="#prQa"><div class="accordion-body">No. You pay only your payment provider’s card fee.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prQ4" aria-expanded="false" aria-controls="prQ4">Is there a discount for charities?</button></h3><div id="prQ4" class="accordion-collapse collapse" data-bs-parent="#prQa"><div class="accordion-body">Registered charities get 50% off any plan. Write to us with your charity number.</div></div></div>
+        </div>
+      </article></div>
+    </div>

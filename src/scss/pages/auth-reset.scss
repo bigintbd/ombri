@@ -1,0 +1,96 @@
+// Reset password: its showcase is a strong new password and the other devices signing out
+// (partials/auth-show-reset.html).
+
+.auth-show > .rs-pw {
+  top: 4%;
+  inset-inline-start: 4%;
+  width: min(62%, 310px);
+  rotate: -2deg;
+}
+
+.auth-show > .rs-dev {
+  top: 34%;
+  inset-inline-end: 2%;
+  width: min(56%, 280px);
+  rotate: 3deg;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.auth-show > .rs-safe {
+  bottom: 2%;
+  inset-inline-start: 8%;
+  width: min(50%, 250px);
+  rotate: -2deg;
+  animation-duration: 7s;
+  animation-delay: -1s;
+}
+
+.rs-dots {
+  display: flex;
+  gap: 5px;
+  padding: 12px;
+  border-radius: var(--r-ctl);
+  box-shadow: inset 0 0 0 1.5px var(--pri);
+}
+
+.rs-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.rs-meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.rs-meter i {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ok);
+}
+
+.rs-strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--ok);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.rs-rules,
+.rs-devs {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(12px * var(--ts));
+}
+
+.rs-rules li,
+.rs-devs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rs-rules .ico-sm {
+  color: var(--ok);
+}
+
+.rs-devs li {
+  padding: 8px 10px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  font-weight: 600;
+}
+
+.rs-out {
+  margin-inline-start: auto;
+  color: var(--err);
+}

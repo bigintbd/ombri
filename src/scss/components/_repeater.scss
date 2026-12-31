@@ -1,0 +1,57 @@
+// Repeating groups of fields (components/repeater.js): numbered groups with move and remove buttons.
+@use "../abstracts" as *;
+
+.rep-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.rep-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  animation: 0.3s var(--spring) backwards v-item;
+}
+
+.rep-n {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  margin-top: 26px;
+  border-radius: 50%;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  font: 700 calc(12px * var(--ts)) var(--mono);
+}
+
+.rep-acts {
+  display: flex;
+  gap: 2px;
+  margin-top: 24px;
+}
+
+.rep-acts .btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+}
+
+@include phone {
+  .rep-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rep-n {
+    display: none;
+  }
+}

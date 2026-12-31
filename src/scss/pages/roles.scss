@@ -1,0 +1,465 @@
+// Roles and permissions: role cards with a reach strip, the level key and the permission grid, where each
+// cell is tinted by its level (data-level: none, view, edit, full).
+@use "../abstracts" as *;
+
+[data-level] {
+  --lv: transparent;
+}
+
+[data-level="view"] {
+  --lv: color-mix(in oklch, var(--ch-2) 18%, transparent);
+}
+
+[data-level="edit"] {
+  --lv: color-mix(in oklch, var(--ch-1) 22%, transparent);
+}
+
+[data-level="full"] {
+  --lv: color-mix(in oklch, var(--ch-1) 46%, transparent);
+}
+
+[data-scheme="dark"] [data-level="full"] {
+  --lv: color-mix(in oklch, var(--ch-1) 26%, transparent);
+}
+
+// ---------- Cards ----------
+.ro-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--gap);
+}
+
+.ro-card {
+  gap: 8px;
+  border-top: 3px solid var(--rt, var(--line));
+}
+
+.ro-danger {
+  --rt: var(--bad);
+}
+
+.ro-primary {
+  --rt: var(--pri);
+}
+
+.ro-info {
+  --rt: var(--ch-2);
+}
+
+.ro-success {
+  --rt: var(--ok);
+}
+
+.ro-warning {
+  --rt: var(--warn);
+}
+
+.ro-secondary {
+  --rt: var(--muted);
+}
+
+.ro-card-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: calc(16px * var(--ts));
+}
+
+.ro-card-h .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ro-card p {
+  min-height: 2.6em;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+}
+
+.ro-reach {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+
+.ro-reach i {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--lv);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.ro-reach-t {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.ro-card-f {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ro-card-f small {
+  color: var(--muted);
+}
+
+.ro-stack {
+  display: flex;
+}
+
+.ro-stack .av {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.ro-stack .av + .av {
+  margin-inline-start: -8px;
+}
+
+// ---------- Key ----------
+.ro-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ro-key li {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 160px;
+  padding: 8px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--lv);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+}
+
+.ro-key b {
+  color: var(--ink);
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- Grid ----------
+.ro-grid {
+  min-width: 860px;
+}
+
+.ro-grid th[scope="col"] {
+  white-space: nowrap;
+}
+
+.ro-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+}
+
+.ro-area small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 400;
+}
+
+.ro-grid td {
+  background: var(--lv);
+  transition: background-color 0.2s;
+}
+
+.ro-sel {
+  min-width: 110px;
+  background-color: var(--surface);
+}
+
+.ro-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.ro-grid .is-hi {
+  box-shadow:
+    inset 2px 0 0 var(--pri),
+    inset -2px 0 0 var(--pri);
+}
+
+// a cell set page by page in the tree carries a dot that opens it there
+.ro-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ro-dot {
+  position: relative;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.ro-dot::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: var(--pri);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--pri) 22%, transparent);
+}
+
+.ro-custom-key {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+span.ro-dot {
+  display: inline-block;
+}
+
+// ---------- Views ----------
+.ro-head-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ro-head-end .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// ---------- Tree: modules, then pages, then actions ----------
+.ro-tbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ro-tbar-role {
+  flex: 0 1 220px;
+}
+
+.ro-tbar-find {
+  flex: 1 1 240px;
+}
+
+.ro-tbar .form-label {
+  margin-bottom: 4px;
+  font-size: calc(12px * var(--ts));
+}
+
+.ro-tbar-acts {
+  display: flex;
+  gap: 6px;
+}
+
+.ro-tbar-acts .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ro-tnote {
+  margin: 12px 0 8px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.ro-tree,
+.ro-pages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ro-mod {
+  border-top: 1px solid var(--line);
+}
+
+.ro-mod:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.ro-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+
+.ro-twist {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: none;
+  color: var(--muted);
+}
+
+.ro-twist:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.ro-twist .ico {
+  width: 18px;
+  height: 18px;
+  transition: rotate 0.2s var(--spring);
+  rotate: -90deg;
+}
+
+[dir="rtl"] .ro-twist .ico {
+  rotate: 90deg;
+}
+
+.ro-mod.is-open > .ro-mod-row .ro-twist .ico {
+  rotate: 0deg;
+}
+
+.ro-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ro-check .form-check-input {
+  flex: none;
+  margin: 0;
+}
+
+.ro-mod-row .form-check-label {
+  font-weight: 650;
+}
+
+.ro-n {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+}
+
+.ro-lv {
+  flex: none;
+  min-width: 76px;
+  padding: 2px 10px;
+  border-radius: var(--r-tag);
+  background: var(--lv);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  text-align: center;
+}
+
+// the pages hang from their module on a guide line, each with its actions after its name
+.ro-pages {
+  margin-inline-start: 15px;
+  padding-inline-start: 23px;
+  padding-bottom: 8px;
+  border-inline-start: 1px solid var(--line);
+}
+
+.ro-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  padding-block: 8px;
+}
+
+.ro-page + .ro-page {
+  border-top: 1px dashed var(--line);
+}
+
+// the names take one column, so every page's actions start at the same place
+.ro-page > .ro-check {
+  flex: 0 0 220px;
+}
+
+.ro-page > .ro-acts {
+  flex: 1 1 260px;
+}
+
+.ro-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ro-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.ro-act .form-check-input {
+  margin: 0;
+}
+
+.ro-act:hover {
+  background: var(--s1);
+}
+
+.ro-act:has(:checked) {
+  background: var(--pri-c);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--pri) 40%, transparent);
+  color: var(--on-pri-c);
+}
+
+.ro-act:has(:disabled) {
+  cursor: default;
+}
+
+.ro-tree-empty {
+  padding: 24px 0;
+}
+
+@include down(sm) {
+  .ro-lv {
+    display: none;
+  }
+
+  .ro-pages {
+    margin-inline-start: 8px;
+    padding-inline-start: 12px;
+  }
+}

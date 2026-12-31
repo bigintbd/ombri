@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Colours and helpers · Ombri docs</title>
+<meta name="description" content="Ombri's colour roles and their names, the Bootstrap variants that answer to them, and the background and text helpers.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Get started</p>
+        <h1>Colours and helpers</h1>
+        <p class="doc-lead">Ombri names colours for what they do, not what they look like. Each of Bootstrap's colour variants answers to Ombri's role name as well as its own, so both kinds of markup work.</p>
+
+        <h2 id="roles">Role names</h2>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Ombri</th><th scope="col">Bootstrap</th><th scope="col">Use it for</th></tr></thead>
+          <tbody>
+            <tr><td><code>accent</code></td><td><code>primary</code></td><td>The main action and the current place: the seed colour.</td></tr>
+            <tr><td><code>neutral</code></td><td><code>secondary</code></td><td>Quiet actions and labels.</td></tr>
+            <tr><td><code>positive</code></td><td><code>success</code></td><td>Done, paid, healthy, up.</td></tr>
+            <tr><td><code>note</code></td><td><code>info</code></td><td>Something to know, with no action needed.</td></tr>
+            <tr><td><code>caution</code></td><td><code>warning</code></td><td>Needs a look soon.</td></tr>
+            <tr><td><code>critical</code></td><td><code>danger</code></td><td>Failed, overdue, destructive.</td></tr>
+            <tr><td><code>ink</code></td><td><code>dark</code></td><td>Strong neutral emphasis.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Both names work on buttons (<code>.btn-*</code>, <code>.btn-outline-*</code>, <code>.btn-soft-*</code>), badges and helpers (<code>.text-bg-*</code>, <code>.badge-soft-*</code>, <code>.badge-outline-*</code>, <code>.dot-*</code>), alerts (<code>.alert-*</code>, <code>.alert-solid-*</code>, <code>.alert-line-*</code>), cards (<code>.card-tint-*</code>, <code>.card-solid-*</code>, <code>.card-top-*</code>), <code>.list-group-item-*</code>, <code>.table-*</code>, <code>.link-*</code>, <code>.bg-*</code>, <code>.text-*</code> and <code>.text-*-emphasis</code>. The pairs are set in <code>src/scss/abstracts/_roles.scss</code>.</p>
+        <figure class="dx" aria-labelledby="dx-colours-1-cap"><div class="dx-live">
+        <button type="button" class="btn btn-positive">btn-positive</button>
+        <button type="button" class="btn btn-success">btn-success</button>
+        <button type="button" class="btn btn-soft-critical">btn-soft-critical</button>
+        <button type="button" class="btn btn-soft-danger">btn-soft-danger</button>
+</div><p class="dx-cap" id="dx-colours-1-cap">The same buttons under both names</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-colours-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-colours-1" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;btn btn-positive&quot;</span>&gt;btn-positive&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;btn btn-success&quot;</span>&gt;btn-success&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;btn btn-soft-critical&quot;</span>&gt;btn-soft-critical&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;btn btn-soft-danger&quot;</span>&gt;btn-soft-danger&lt;/<span class="tk-t">button</span>&gt;</code></pre></div></figure>
+
+        <h2 id="status">Status colours</h2>
+        <p>Use a status colour to report a state, never to decorate. A soft badge reads quietly in a table; a solid one stands out on its own.</p>
+        <figure class="dx" aria-labelledby="dx-colours-2-cap"><div class="dx-live">
+        <span class="badge badge-soft-accent">Draft</span>
+        <span class="badge badge-soft-positive">Paid</span>
+        <span class="badge badge-soft-note">Shipped</span>
+        <span class="badge badge-soft-caution">Low stock</span>
+        <span class="badge badge-soft-critical">Overdue</span>
+        <span class="badge badge-soft-neutral">Archived</span>
+        <span class="badge text-bg-positive">Paid</span>
+        <span class="badge text-bg-critical">Overdue</span>
+        <span class="badge text-bg-ink">Owner</span>
+</div><p class="dx-cap" id="dx-colours-2-cap">Soft and solid badges</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-colours-2" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-colours-2" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge badge-soft-accent&quot;</span>&gt;Draft&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge badge-soft-positive&quot;</span>&gt;Paid&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge badge-soft-note&quot;</span>&gt;Shipped&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge badge-soft-caution&quot;</span>&gt;Low stock&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge badge-soft-critical&quot;</span>&gt;Overdue&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge badge-soft-neutral&quot;</span>&gt;Archived&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge text-bg-positive&quot;</span>&gt;Paid&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge text-bg-critical&quot;</span>&gt;Overdue&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge text-bg-ink&quot;</span>&gt;Owner&lt;/<span class="tk-t">span</span>&gt;</code></pre></div></figure>
+
+        <h2 id="helpers">Background and text helpers</h2>
+        <p><code>.text-*</code> colours text, <code>.text-*-emphasis</code> gives the darker tone for text on a soft background, and <code>.bg-*</code> fills a block (a progress bar too). <code>.text-bg-*</code> sets a fill with the text colour that reads on it.</p>
+        <figure class="dx" aria-labelledby="dx-colours-3-cap"><div class="dx-live">
+        <span class="text-positive">Up 12%</span>
+        <span class="text-critical">Down 3%</span>
+        <span class="text-caution-emphasis">Needs review</span>
+        <span class="p-2 rounded text-bg-accent">text-bg-accent</span>
+        <span class="p-2 rounded text-bg-note">text-bg-note</span>
+        <span class="p-2 rounded text-bg-neutral">text-bg-neutral</span>
+</div><p class="dx-cap" id="dx-colours-3-cap">Text and fills</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-colours-3" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-colours-3" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;text-positive&quot;</span>&gt;Up 12%&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;text-critical&quot;</span>&gt;Down 3%&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;text-caution-emphasis&quot;</span>&gt;Needs review&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;p-2 rounded text-bg-accent&quot;</span>&gt;text-bg-accent&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;p-2 rounded text-bg-note&quot;</span>&gt;text-bg-note&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;p-2 rounded text-bg-neutral&quot;</span>&gt;text-bg-neutral&lt;/<span class="tk-t">span</span>&gt;</code></pre></div></figure>
+        <p>Bootstrap's colour utilities (<code>.text-primary</code>, <code>.bg-success</code>, <code>.border-danger</code>) are rebuilt on Ombri's tokens, because Ombri's colours are OKLCH values with no fixed RGB triplet. The opacity utilities still work.</p>
+
+        <h2 id="seed">The seed and the accents</h2>
+        <p>The <a href="../ui-colours.html">Colours</a> page shows every token live in the scheme and seed in use, with its value and the contrast of the text that goes on it.</p>
+        <p>The seed hue themes <code>--pri</code> and, from it, the soft container <code>--pri-c</code>, the second accent <code>--spark</code> (the opposite hue) and the six chart colours. Change the seed in the customizer, with <code>Ombri.settings.set({ seed: 240 })</code>, or as the default in <code>src/js/ombri-settings.js</code>.</p>
+        <figure class="dx" aria-labelledby="dx-colours-4-cap"><div class="dx-live">
+        <span class="badge badge-soft-accent">Soft seed container</span>
+        <span class="badge text-bg-accent">Solid seed</span>
+        <button type="button" class="btn btn-sm btn-soft-accent">Soft action</button>
+</div><p class="dx-cap" id="dx-colours-4-cap">Accent containers</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-colours-4" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-colours-4" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge badge-soft-accent&quot;</span>&gt;Soft seed container&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge text-bg-accent&quot;</span>&gt;Solid seed&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;btn btn-sm btn-soft-accent&quot;</span>&gt;Soft action&lt;/<span class="tk-t">button</span>&gt;</code></pre></div></figure>
+
+        <h2 id="hero">Hero cards</h2>
+        <p>A <code>.card.hero</code> takes the scheme's hero colour. Add <code>.hero-ink</code> or <code>.hero-alt</code> for the other two.</p>
+        <figure class="dx dx-wide" aria-labelledby="dx-colours-5-cap"><div class="dx-live">
+        <div class="row g-3">
+          <div class="col-12 col-md-4"><article class="card hero" aria-labelledby="hx1"><h3 class="h6 mb-1" id="hx1">Revenue</h3><p class="mb-0">$48,290 this month</p></article></div>
+          <div class="col-12 col-md-4"><article class="card hero hero-ink" aria-labelledby="hx2"><h3 class="h6 mb-1" id="hx2">Visitors</h3><p class="mb-0">58,020 this month</p></article></div>
+          <div class="col-12 col-md-4"><article class="card hero hero-alt" aria-labelledby="hx3"><h3 class="h6 mb-1" id="hx3">Pipeline</h3><p class="mb-0">$214,000 open</p></article></div>
+        </div>
+</div><p class="dx-cap" id="dx-colours-5-cap">Hero colours</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-colours-5" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-colours-5" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;row g-3&quot;</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;col-12 col-md-4&quot;</span>&gt;&lt;<span class="tk-t">article</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;card hero&quot;</span> <span class="tk-a">aria-labelledby</span>=<span class="tk-s">&quot;hx1&quot;</span>&gt;&lt;<span class="tk-t">h3</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;h6 mb-1&quot;</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;hx1&quot;</span>&gt;Revenue&lt;/<span class="tk-t">h3</span>&gt;&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;mb-0&quot;</span>&gt;$48,290 this month&lt;/<span class="tk-t">p</span>&gt;&lt;/<span class="tk-t">article</span>&gt;&lt;/<span class="tk-t">div</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;col-12 col-md-4&quot;</span>&gt;&lt;<span class="tk-t">article</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;card hero hero-ink&quot;</span> <span class="tk-a">aria-labelledby</span>=<span class="tk-s">&quot;hx2&quot;</span>&gt;&lt;<span class="tk-t">h3</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;h6 mb-1&quot;</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;hx2&quot;</span>&gt;Visitors&lt;/<span class="tk-t">h3</span>&gt;&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;mb-0&quot;</span>&gt;58,020 this month&lt;/<span class="tk-t">p</span>&gt;&lt;/<span class="tk-t">article</span>&gt;&lt;/<span class="tk-t">div</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;col-12 col-md-4&quot;</span>&gt;&lt;<span class="tk-t">article</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;card hero hero-alt&quot;</span> <span class="tk-a">aria-labelledby</span>=<span class="tk-s">&quot;hx3&quot;</span>&gt;&lt;<span class="tk-t">h3</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;h6 mb-1&quot;</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;hx3&quot;</span>&gt;Pipeline&lt;/<span class="tk-t">h3</span>&gt;&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;mb-0&quot;</span>&gt;$214,000 open&lt;/<span class="tk-t">p</span>&gt;&lt;/<span class="tk-t">article</span>&gt;&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;</code></pre></div></figure>
+
+        <h2 id="type">Type</h2>
+        <p>Ombri sets its text in Roboto Flex, one variable font whose weight, width and optical size change with the job: big headings narrow, small labels at normal width. <code>.h1</code> to <code>.h6</code> give any element the heading scale, <code>.display-1</code> to <code>.display-6</code> are for a hero or one big number and shrink smoothly on phones, and <code>.lead</code> opens a section. <code>.prose</code> sets the rhythm of an article, a help page or a policy written as plain HTML. <code>kbd</code>, <code>mark</code>, <code>.blockquote</code> and <code>.initialism</code> have Ombri's look too. Every Ombri component sets its own heading sizes, so plain <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> elements keep Bootstrap's. See them all on the <a href="../ui-typography.html">Typography</a> page, with a tester for the font's axes.</p>
+        <figure class="dx" aria-labelledby="dx-colours-6-cap"><div class="dx-live">
+        <p class="h2 mb-1">Orders this week</p>
+        <p class="lead mb-2">Every order, from payment to the door.</p>
+        <p class="mb-0">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search, or find <mark>walnut</mark> in three products.</p>
+</div><p class="dx-cap" id="dx-colours-6-cap">Headings, lead and inline text</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-colours-6" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-colours-6" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;h2 mb-1&quot;</span>&gt;Orders this week&lt;/<span class="tk-t">p</span>&gt;
+&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;lead mb-2&quot;</span>&gt;Every order, from payment to the door.&lt;/<span class="tk-t">p</span>&gt;
+&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;mb-0&quot;</span>&gt;Press &lt;<span class="tk-t">kbd</span>&gt;Ctrl&lt;/<span class="tk-t">kbd</span>&gt; + &lt;<span class="tk-t">kbd</span>&gt;K&lt;/<span class="tk-t">kbd</span>&gt; to search, or find &lt;<span class="tk-t">mark</span>&gt;walnut&lt;/<span class="tk-t">mark</span>&gt; in three products.&lt;/<span class="tk-t">p</span>&gt;</code></pre></div></figure>
+
+        <h2 id="shadows">Shadows</h2>
+        <p>Every shadow mixes from <code>--shadow-c</code>, which each scheme sets (Warm casts brown shadows). In Sass, write a shadow colour as <code>shadow(0.2)</code> rather than <code>rgba(0, 0, 0, 0.2)</code>, so it follows the scheme.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="customize.html"><small>Previous</small>Customize</a><a class="is-next" href="languages.html"><small>Next</small>Languages and right to left</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#roles">Role names</a></li><li><a href="#status">Status colours</a></li><li><a href="#helpers">Background and text helpers</a></li><li><a href="#seed">The seed and the accents</a></li><li><a href="#hero">Hero cards</a></li><li><a href="#type">Type</a></li><li><a href="#shadows">Shadows</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+
+</body>
+</html>

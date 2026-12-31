@@ -1,0 +1,180 @@
+<!--page {"file": "order.html", "title": "Order · Ombri", "description": "Ombri admin template: one order with its progress, items, payment summary, a timeline with notes, the customer and addresses, delivery tracking, a fraud check, and dialogs to fulfil, refund or cancel.", "current": "app-orders", "crumbs": [["Northwind", "index.html"], ["Orders", "orders.html"], ["Order", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 class="or-h1"><span id="orTitle">Order #4931</span><span class="or-tags" id="orTags"></span></h1><p id="orSub">Dec 19 at 20:25 · Online store</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="orders.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All orders</span></a>
+        <button type="button" class="btn btn-neutral btn-sm" id="orPrint"><svg class="ico-sm" aria-hidden="true"><use href="#i-printer"/></svg><span class="lbl-md">Print</span></button>
+        <button type="button" class="btn btn-neutral btn-sm" id="orRefundBtn" data-bs-toggle="modal" data-bs-target="#orRefund"><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span class="lbl-md">Refund</span></button>
+        <div class="dropdown">
+          <button type="button" class="btn btn-neutral btn-sm btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" id="orAgain" href="order-edit.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Order again</a></li>
+            <li><button class="dropdown-item" type="button" id="orSlip"><svg class="ico-sm" aria-hidden="true"><use href="#i-printer"/></svg>Print packing slip</button></li>
+            <li><button class="dropdown-item" type="button" id="orInvoice"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg>Email the invoice</button></li>
+            <li><button class="dropdown-item" type="button" data-copy="orLink"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg>Copy tracking page link</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item danger" type="button" data-bs-toggle="modal" data-bs-target="#orCancel" id="orCancelBtn"><svg class="ico-sm" aria-hidden="true"><use href="#i-ban"/></svg>Cancel order</button></li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" id="orNext"><svg class="ico-sm" aria-hidden="true"><use href="#i-package-check"/></svg><span id="orNextT">Fulfil items</span></button>
+        <span class="visually-hidden" id="orLink">https://northwind.store/track/4931</span>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card or-track" aria-labelledby="orTrackH">
+        <h2 class="visually-hidden" id="orTrackH">Progress</h2>
+        <ol class="steps" id="orSteps" aria-label="Order progress"></ol>
+      </article></div>
+
+      <div class="col-12 col-xl-8 or-main">
+        <!-- Items -->
+        <article class="card rv" aria-labelledby="orItemsH">
+          <div class="c-h"><div><h2 id="orItemsH">Items</h2><p id="orItemsSub">3 items from 1 location</p></div><div class="end" id="orShipTag"></div></div>
+          <ul class="or-lines" id="orLines"></ul>
+          <div class="or-items-f" id="orItemsF"></div>
+        </article>
+
+        <!-- Payment -->
+        <article class="card rv" aria-labelledby="orPayH">
+          <div class="c-h"><div><h2 id="orPayH">Payment</h2><p id="orPaySub">Paid with Visa</p></div><div class="end" id="orPayTag"></div></div>
+          <div class="row g-4 mt-0">
+            <div class="col-lg-7"><dl class="sums" id="orSums"></dl></div>
+            <div class="col-lg-5">
+              <div class="or-card-pay" id="orCard"></div>
+              <dl class="dlist or-pay-kv" id="orPayKv"></dl>
+            </div>
+          </div>
+        </article>
+
+        <!-- Timeline -->
+        <article class="card rv" aria-labelledby="orTlH">
+          <div class="c-h"><div><h2 id="orTlH">Timeline</h2><p>What happened and who did it. Notes stay inside the team.</p></div></div>
+          <form class="note-form" id="orNoteForm">
+            <span class="av av-sm tone-4 is-round" aria-hidden="true">AM</span>
+            <label class="visually-hidden" for="orNote">Add a note</label>
+            <textarea class="form-control" id="orNote" rows="1" data-autosize data-max-rows="6" placeholder="Add a note for the team" required></textarea>
+            <button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg><span class="lbl-md">Post</span></button>
+          </form>
+          <ol class="tl or-tl" id="orTl"></ol>
+        </article>
+      </div>
+
+      <div class="col-12 col-xl-4 or-side">
+        <!-- Customer -->
+        <article class="card rv" aria-labelledby="orCustH">
+          <h2 class="visually-hidden" id="orCustH">Customer</h2>
+          <div class="or-cust" id="orCust"></div>
+          <h3 class="side-h">Contact<a class="btn btn-link" id="orContactEdit" href="customer-edit.html">Edit</a></h3>
+          <ul class="contact-list" id="orContact"></ul>
+          <h3 class="side-h">Ships to</h3>
+          <address class="addr" id="orShipTo"></address>
+          <h3 class="side-h">Bills to</h3>
+          <p class="or-same" id="orBillTo">Same as the shipping address</p>
+        </article>
+
+        <!-- Delivery -->
+        <article class="card rv" aria-labelledby="orDelH">
+          <div class="c-h"><div><h2 id="orDelH">Delivery</h2><p id="orDelSub">Standard, Royal Mail</p></div></div>
+          <div class="or-parcel" id="orParcel"></div>
+        </article>
+
+        <!-- Risk -->
+        <article class="card rv" aria-labelledby="orRiskH">
+          <div class="c-h"><div><h2 id="orRiskH">Fraud check</h2><p>From payment and address signals</p></div></div>
+          <div class="vbox vbox-xs or-gauge" id="orGauge"></div>
+          <ul class="or-checks" id="orChecks"></ul>
+        </article>
+
+        <!-- Tags and note -->
+        <article class="card rv" aria-labelledby="orTagH">
+          <div class="c-h"><div><h2 id="orTagH">Tags and note</h2></div></div>
+          <div class="mt-3">
+            <label class="form-label" for="orTagIn">Tags</label>
+            <div class="tags" data-tags data-max="6" data-suggest="Gift|Priority|Wholesale|Repeat buyer|Check address|Fragile" data-placeholder="Add a tag">
+              <ul class="tag-list"></ul>
+              <input class="tag-in" id="orTagIn" type="text" list="orTagHints" autocomplete="off">
+              <input type="hidden" name="tags" value="Repeat buyer">
+              <span class="tag-live visually-hidden" aria-live="polite"></span>
+            </div>
+            <datalist id="orTagHints"><option value="Gift"></option><option value="Priority"></option><option value="Wholesale"></option><option value="Repeat buyer"></option><option value="Check address"></option><option value="Fragile"></option></datalist>
+          </div>
+          <div class="ie mt-3" data-inline-edit="Note from the customer">
+            <span class="ie-label" id="orNoteL">Note from the customer</span>
+            <div class="ie-view"><span class="ie-value" id="orCustNote">No note</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit the note from the customer"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+            <form class="ie-form" action="#" hidden><input type="text" class="form-control" maxlength="200" aria-labelledby="orNoteL"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Fulfil -->
+    <div class="modal fade" id="orFulfil" tabindex="-1" aria-labelledby="orFulfilH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form class="modal-content" id="orFulfilForm" novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="orFulfilH">Fulfil items</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <fieldset>
+              <legend class="form-label">Items in this parcel</legend>
+              <ul class="or-pick" id="orPick"></ul>
+            </fieldset>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-5">
+                <label class="form-label" for="orCarrier">Carrier</label>
+                <select class="form-select" id="orCarrier"><option>Royal Mail</option><option>DPD</option><option>UPS</option><option>DHL</option><option>Other</option></select>
+              </div>
+              <div class="col-sm-7">
+                <label class="form-label" for="orTracking">Tracking number</label>
+                <input type="text" class="form-control mono" id="orTracking" required pattern="[A-Za-z0-9]{8,30}" aria-describedby="orTrackErr" autocomplete="off">
+                <div class="invalid-feedback" id="orTrackErr">Enter the 8 to 30 letters and numbers on the label.</div>
+              </div>
+              <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="orNotify" checked><label class="form-check-label" for="orNotify">Email the customer the tracking link</label></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent" id="orFulfilGo">Mark as shipped</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Refund -->
+    <div class="modal fade" id="orRefund" tabindex="-1" aria-labelledby="orRefundH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form class="modal-content" id="orRefundForm" novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="orRefundH">Refund</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <ul class="or-rf" id="orRf"></ul>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6">
+                <label class="form-label" for="orRfWhy">Reason</label>
+                <select class="form-select" id="orRfWhy"><option>Customer changed their mind</option><option>Arrived damaged</option><option>Wrong item sent</option><option>Lost in the post</option><option>Other</option></select>
+              </div>
+              <div class="col-sm-6 d-flex flex-column justify-content-end gap-1">
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="orRfShip"><label class="form-check-label" for="orRfShip">Refund the postage too</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="orRfStock" checked><label class="form-check-label" for="orRfStock">Put the items back in stock</label></div>
+              </div>
+            </div>
+            <dl class="sums or-rf-sum" aria-live="polite">
+              <div><dt>Items</dt><dd id="orRfItems">$0.00</dd></div>
+              <div><dt>Postage</dt><dd id="orRfPost">$0.00</dd></div>
+              <div class="is-total"><dt>Refund to <span id="orRfTo">Visa</span></dt><dd id="orRfTotal">$0.00</dd></div>
+            </dl>
+          </div>
+          <div class="modal-footer"><span class="me-auto app-count" id="orRfLeft"></span><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-critical" id="orRfGo" disabled>Refund $0.00</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Cancel -->
+    <div class="modal fade" id="orCancel" tabindex="-1" aria-labelledby="orCancelH" role="alertdialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title" id="orCancelH">Cancel this order?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p>The customer gets their money back and an email saying so. Items go back into stock.</p>
+            <label class="form-label" for="orCancelWhy">Reason</label>
+            <select class="form-select" id="orCancelWhy"><option>The customer asked</option><option>Out of stock</option><option>Looks like fraud</option><option>Payment failed</option></select>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep the order</button><button type="button" class="btn btn-critical" id="orCancelGo">Cancel order</button></div>
+        </div>
+      </div>
+    </div>

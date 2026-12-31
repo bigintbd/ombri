@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Form elements · Ombri</title>
+<meta name="description" content="Ombri admin template: text fields, floating labels, input groups, checks, switches, sliders, pickers, text areas and uploads, in Ombri's look.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+
+</head>
+<body>
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#content" data-i18n="shell.skip">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Main navigation" data-i18n-attr="aria-label:shell.sideLabel">
+    <div class="brand"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></div>
+    <nav class="nav-scroll" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <div class="grp" data-i18n="nav.group.dashboards">Dashboards</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span class="lbl" data-i18n="nav.dash-ecommerce">E-commerce</span></a></li><li class="ni"><a href="analytics.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-line"/></svg><span class="lbl" data-i18n="nav.dash-analytics">Analytics</span></a></li><li class="ni"><a href="crm.html"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg><span class="lbl" data-i18n="nav.dash-crm">CRM</span></a></li><li class="ni"><a href="dashboard-projects.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.dash-projects">Projects</span></a></li><li class="ni"><a href="dashboard-finance.html"><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span class="lbl" data-i18n="nav.dash-finance">Finance</span><span class="new" data-i18n="nav.tag.new">New</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.apps">Apps</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span class="lbl" data-i18n="nav.app-shop">E-commerce</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="products.html"><span class="lbl" data-i18n="nav.app-products">Products</span></a></li><li class="ni"><a href="orders.html"><span class="lbl" data-i18n="nav.app-orders">Orders</span></a></li><li class="ni"><a href="customers.html"><span class="lbl" data-i18n="nav.app-customers">Customers</span></a></li><li class="ni"><a href="categories.html"><span class="lbl" data-i18n="nav.app-categories">Categories</span></a></li><li class="ni"><a href="cart.html"><span class="lbl" data-i18n="nav.app-cart">Shopping cart</span></a></li></ul></div></li><li class="ni"><a href="invoices.html"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span class="lbl" data-i18n="nav.app-invoices">Invoices</span></a></li><li class="ni"><a href="subscriptions.html"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span class="lbl" data-i18n="nav.app-subscriptions">Subscriptions</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.app-projects">Projects</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="projects.html"><span class="lbl" data-i18n="nav.app-project-list">Projects</span></a></li><li class="ni"><a href="tasks.html"><span class="lbl" data-i18n="nav.app-tasks">Tasks</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-contact"/></svg><span class="lbl" data-i18n="nav.app-crm">CRM</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="contacts.html"><span class="lbl" data-i18n="nav.app-contacts">Contacts</span></a></li><li class="ni"><a href="companies.html"><span class="lbl" data-i18n="nav.app-companies">Companies</span></a></li><li class="ni"><a href="deals.html"><span class="lbl" data-i18n="nav.app-deals">Deals</span></a></li><li class="ni"><a href="leads.html"><span class="lbl" data-i18n="nav.app-leads">Leads</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg><span class="lbl" data-i18n="nav.app-support">Support</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tickets.html"><span class="lbl" data-i18n="nav.app-tickets">Tickets</span></a></li></ul></div></li><li class="ni"><a href="email.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl" data-i18n="nav.app-email">Email</span><span class="cnt">12</span></a></li><li class="ni"><a href="chat.html"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg><span class="lbl" data-i18n="nav.app-chat">Chat</span></a></li><li class="ni"><a href="calendar.html"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="lbl" data-i18n="nav.app-calendar">Calendar</span></a></li><li class="ni"><a href="kanban.html"><svg class="ico" aria-hidden="true"><use href="#i-square-kanban"/></svg><span class="lbl" data-i18n="nav.app-kanban">Kanban</span></a></li><li class="ni"><a href="file-manager.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="lbl" data-i18n="nav.app-files">File manager</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span class="lbl" data-i18n="nav.app-users">Users</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="users.html"><span class="lbl" data-i18n="nav.app-user-list">User list</span></a></li><li class="ni"><a href="user.html"><span class="lbl" data-i18n="nav.app-user">User details</span></a></li><li class="ni"><a href="roles.html"><span class="lbl" data-i18n="nav.app-roles">Roles and permissions</span></a></li></ul></div></li></ul>
+      <div class="grp" data-i18n="nav.group.pages">Pages</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="lbl" data-i18n="nav.pg-auth">Auth</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signin">Sign in</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-sign-in.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-sign-in-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-register">Register</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-register.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-register-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-register-steps.html"><span class="lbl" data-i18n="nav.pg-signup-steps">Sign up in steps</span></a></li><li class="ni"><a href="onboarding.html"><span class="lbl" data-i18n="nav.pg-onboarding">Welcome steps</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-verify">Verify email</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-verify.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-verify-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-forgot">Forgot password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-forgot.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-forgot-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-reset">Reset password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-reset.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-reset-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-2fa">Two-step check</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-two-step.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-two-step-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-lock.html"><span class="lbl" data-i18n="nav.pg-lock">Lock screen</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signed-out">Signed out</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-signed-out.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-signed-out-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span class="lbl" data-i18n="nav.pg-errors">Errors</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="error-400.html"><span class="lbl" data-i18n="nav.pg-400">400 Bad request</span></a></li><li class="ni"><a href="error-401.html"><span class="lbl" data-i18n="nav.pg-401">401 Sign in needed</span></a></li><li class="ni"><a href="error-404.html"><span class="lbl" data-i18n="nav.pg-404">404 Not found</span></a></li><li class="ni"><a href="error-403.html"><span class="lbl" data-i18n="nav.pg-403">403 No access</span></a></li><li class="ni"><a href="error-500.html"><span class="lbl" data-i18n="nav.pg-500">500 Server error</span></a></li><li class="ni"><a href="maintenance.html"><span class="lbl" data-i18n="nav.pg-maint">Maintenance</span></a></li><li class="ni"><a href="coming-soon.html"><span class="lbl" data-i18n="nav.pg-soon">Coming soon</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-layout-template"/></svg><span class="lbl" data-i18n="nav.pg-layouts">Layouts</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="layout-sidebar.html"><span class="lbl" data-i18n="nav.pg-layout-sidebar">Sidebar</span></a></li><li class="ni"><a href="layout-top.html"><span class="lbl" data-i18n="nav.pg-layout-top">Top menu</span></a></li><li class="ni"><a href="layout-detached.html"><span class="lbl" data-i18n="nav.pg-layout-detached">Detached</span></a></li><li class="ni"><a href="layout-rail.html"><span class="lbl" data-i18n="nav.pg-layout-rail">Icon rail</span></a></li><li class="ni"><a href="layout-hover.html"><span class="lbl" data-i18n="nav.pg-layout-hover">Opens on hover</span></a></li><li class="ni"><a href="layout-boxed.html"><span class="lbl" data-i18n="nav.pg-layout-boxed">Boxed</span></a></li><li class="ni"><a href="layout-sticky.html"><span class="lbl" data-i18n="nav.pg-layout-sticky">Sticky top bar</span></a></li><li class="ni"><a href="layout-rtl.html"><span class="lbl" data-i18n="nav.pg-layout-rtl">Right to left</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl" data-i18n="nav.pg-front">Front pages</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="landing.html"><span class="lbl" data-i18n="nav.pg-landing">Landing page</span></a></li><li class="ni"><a href="checkout.html"><span class="lbl" data-i18n="nav.pg-checkout">Checkout</span></a></li><li class="ni"><a href="help.html"><span class="lbl" data-i18n="nav.pg-help">Help centre</span></a></li></ul></div></li><li class="ni"><a href="profile.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="lbl" data-i18n="nav.pg-profile">Profile</span></a></li><li class="ni"><a href="settings.html"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span class="lbl" data-i18n="nav.pg-settings">Settings</span></a></li><li class="ni"><a href="search.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl" data-i18n="nav.pg-search">Search results</span></a></li><li class="ni"><a href="notifications.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="lbl" data-i18n="nav.pg-notifications">Notifications</span></a></li><li class="ni"><a href="timeline.html"><svg class="ico" aria-hidden="true"><use href="#i-git-commit-vertical"/></svg><span class="lbl" data-i18n="nav.pg-timeline">Timeline</span></a></li><li class="ni"><a href="activity.html"><svg class="ico" aria-hidden="true"><use href="#i-rss"/></svg><span class="lbl" data-i18n="nav.pg-activity">Activity feed</span></a></li><li class="ni"><a href="gallery.html"><svg class="ico" aria-hidden="true"><use href="#i-images"/></svg><span class="lbl" data-i18n="nav.pg-gallery">Gallery</span></a></li><li class="ni"><a href="pricing.html"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span class="lbl" data-i18n="nav.pg-pricing">Pricing</span></a></li><li class="ni"><a href="faq.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-help"/></svg><span class="lbl" data-i18n="nav.pg-faq">FAQ</span></a></li><li class="ni"><a href="legal.html"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span class="lbl" data-i18n="nav.pg-legal">Terms and privacy</span></a></li><li class="ni"><a href="starter.html"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="lbl" data-i18n="nav.pg-starter">Starter page</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.ui">UI</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl" data-i18n="nav.ui-foundations">Foundations</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="ui-typography.html"><span class="lbl" data-i18n="nav.ui-typography">Typography</span></a></li><li class="ni"><a href="ui-colours.html"><span class="lbl" data-i18n="nav.ui-colours">Colours</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-component"/></svg><span class="lbl" data-i18n="nav.ui-kit">Components</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="components.html"><span class="lbl" data-i18n="nav.ui-components">Overview</span></a></li><li class="ni"><a href="ui-buttons.html"><span class="lbl" data-i18n="nav.ui-buttons">Buttons</span></a></li><li class="ni"><a href="ui-badges.html"><span class="lbl" data-i18n="nav.ui-badges">Badges and avatars</span></a></li><li class="ni"><a href="ui-alerts.html"><span class="lbl" data-i18n="nav.ui-alerts">Alerts and toasts</span></a></li><li class="ni"><a href="ui-cards.html"><span class="lbl" data-i18n="nav.ui-cards">Cards</span></a></li><li class="ni"><a href="ui-carousel.html"><span class="lbl" data-i18n="nav.ui-carousel">Carousel</span></a></li><li class="ni"><a href="ui-navs.html"><span class="lbl" data-i18n="nav.ui-navs">Tabs and navigation</span></a></li><li class="ni"><a href="ui-overlays.html"><span class="lbl" data-i18n="nav.ui-overlays">Modals and menus</span></a></li><li class="ni"><a href="ui-lists.html"><span class="lbl" data-i18n="nav.ui-lists">Lists and accordions</span></a></li><li class="ni"><a href="ui-progress.html"><span class="lbl" data-i18n="nav.ui-progress">Progress and loading</span></a></li><li class="ni"><a href="ui-media.html"><span class="lbl" data-i18n="nav.ui-media">Images and video</span></a></li></ul></div></li><li class="ni"><a href="widgets.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl" data-i18n="nav.ui-widgets">Widgets</span></a></li><li class="ni open has-cur"><button type="button" aria-expanded="true"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl" data-i18n="nav.ui-forms">Forms</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="forms-elements.html" class="cur" aria-current="page"><span class="lbl" data-i18n="nav.ui-form-elements">Form elements</span></a></li><li class="ni"><a href="forms-advanced.html"><span class="lbl" data-i18n="nav.ui-form-advanced">Advanced inputs</span></a></li><li class="ni"><a href="forms-layouts.html"><span class="lbl" data-i18n="nav.ui-form-layouts">Form layouts</span></a></li><li class="ni"><a href="forms-validation.html"><span class="lbl" data-i18n="nav.ui-form-validation">Validation</span></a></li><li class="ni"><a href="forms-wizard.html"><span class="lbl" data-i18n="nav.ui-form-wizard">Wizard</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl" data-i18n="nav.ui-tables">Tables</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tables-basic.html"><span class="lbl" data-i18n="nav.ui-table-basic">Basic tables</span></a></li><li class="ni"><a href="tables-data.html"><span class="lbl" data-i18n="nav.ui-table-data">Advance Table</span></a></li></ul></div></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-pie"/></svg><span class="lbl" data-i18n="nav.ui-charts">Charts</span></a></li><li class="ni"><a href="maps.html"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="lbl" data-i18n="nav.ui-maps">Maps</span></a></li><li class="ni"><a href="icons.html"><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg><span class="lbl" data-i18n="nav.ui-icons">Icons</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main" data-content-lang="en">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu" data-i18n-attr="aria-label:top.menu;data-tip:top.menuTip"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri home" data-i18n-attr="aria-label:top.home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="top.search">Search or jump to…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <button type="button" class="ib top-opt" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <div class="dropdown top-lang">
+        <button type="button" class="ib" id="langBtn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language" data-tip="Language" data-i18n-attr="aria-label:top.language;data-tip:top.language"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg></button>
+        <div class="dropdown-menu dropdown-menu-end pop pop-lang" role="menu" aria-labelledby="langBtn" id="langMenu"></div>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="msgBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Messages" data-tip="Messages" data-i18n-attr="aria-label:top.messages;data-tip:top.messages"><svg class="ico" aria-hidden="true"><use href="#i-message-square"/></svg><span class="dot" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="msgTitle">
+          <div class="pop-h"><h2 id="msgTitle" class="pop-title" data-i18n="top.messages">Messages</h2><span class="pop-c" id="msgCount"></span><button type="button" class="pop-ib" aria-label="New message" title="New message" data-i18n-attr="aria-label:top.newMessage;title:top.newMessage"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-pen"/></svg></button></div>
+          <div class="pop-list" id="msgList"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="chat.html"><span data-i18n="top.openChat">Open chat</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="noteBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications" data-tip="Notifications" data-i18n-attr="data-tip:top.notifications"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="pip" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="noteTitle">
+          <div class="pop-h"><h2 id="noteTitle" class="pop-title" data-i18n="top.notifications">Notifications</h2><span class="pop-c" id="noteCount"></span><button type="button" class="pop-link" id="noteAll"><svg class="ico-sm" aria-hidden="true"><use href="#i-check-check"/></svg><span data-i18n="top.markAllRead">Mark all read</span></button></div>
+          <div class="pop-seg" role="group" aria-label="Show" data-i18n-attr="aria-label:top.show"><button type="button" aria-pressed="true" data-f="all" data-i18n="top.all">All</button><button type="button" aria-pressed="false" data-f="unread" data-i18n="top.unread">Unread</button></div>
+          <div class="pop-list" id="noteList" aria-live="polite"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="settings.html#notifications"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings-2"/></svg><span data-i18n="top.notificationSettings">Notification settings</span></a><a class="dropdown-item pop-more" href="notifications.html"><span data-i18n="top.viewAll">View all</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown top-me">
+        <button type="button" class="me-chip" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden" data-i18n="top.accountMenu">Account menu:</span><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="me-chip-t"><b>Alex Morgan</b><small data-i18n="top.owner">Owner</small></span><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="dropdown-menu pop pop-me dropdown-menu-end">
+        <div class="pop-h pop-who"><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="pop-who-t"><b class="pop-title">Alex Morgan</b><small>alex@northwind.example</small></span><span class="pop-c" data-i18n="top.owner">Owner</span></div>
+        <div class="pop-list">
+          <a class="dropdown-item pop-i" href="profile.html"><span class="fi tone-1" data-shape="cookie"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg></span><span class="txt"><b data-i18n="top.profile">Profile</b><small data-i18n="top.profileText">Your details and activity</small></span></a>
+          <a class="dropdown-item pop-i" href="settings.html"><span class="fi tone-2" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="txt"><b data-i18n="top.accountSettings">Account settings</b><small data-i18n="top.accountSettingsText">Password, sign-in and alerts</small></span></a>
+          <button type="button" class="dropdown-item pop-i" data-customizer-open><span class="fi tone-3" data-shape="clover"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="txt"><b data-i18n="top.customize">Customize</b><small data-i18n="top.customizeText">Colours, layout and type</small></span></button>
+          <button type="button" class="dropdown-item pop-i" data-theme-toggle><span class="fi tone-4" data-shape="soft"><svg class="ico-sm" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="txt"><b data-theme-label>Dark mode</b><small data-i18n="top.themeText">Switch between light and dark</small></span></button>
+          <a class="dropdown-item pop-i" href="faq.html"><span class="fi tone-5" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-help"/></svg></span><span class="txt"><b data-i18n="top.help">Help and docs</b><small data-i18n="top.helpText">Guides, answers and contact</small></span></a>
+        </div>
+        <div class="pop-f"><a class="dropdown-item pop-more pop-danger" href="auth-signed-out.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-log-out"/></svg><span data-i18n="top.signOut">Sign out</span></a></div>
+      </div>
+      </div>
+    </header>
+
+    <div class="skip-to" id="content" tabindex="-1"></div>
+    <section class="head rv">
+      <div><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Northwind</a></li><li><a href="components.html">UI</a></li><li><a href="forms-elements.html">Forms</a></li><li><span aria-current="page">Form elements</span></li></ol></nav><h1>Form elements</h1><p>Every field a product form needs, ready to copy</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#text">Text fields</a><a href="#choices">Choice tiles</a><a href="#floating">Floating labels</a><a href="#groups">Input groups</a><a href="#states">Field states</a><a href="#checks">Checks and radios</a><a href="#switches">Switches</a><a href="#switch-styles">Switch styles</a><a href="#sliders">Sliders</a><a href="#selects">Selects</a><a href="#pickers">Dates and colours</a><a href="#textareas">Text areas</a><a href="#uploads">Uploads</a><a href="#files">Pictures and files</a>
+    </nav>
+
+    <div class="row bento">
+      <!-- Text fields -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="text" aria-labelledby="h-text">
+        <div class="c-h"><div><h2 id="h-text">Text fields</h2><p>Icons, add-ons, sizes, help and a character count</p></div></div>
+        <form class="row g-3 cp-form" action="#" novalidate data-validate data-done-toast="Saved on this sample page only">
+          <div class="col-md-6">
+            <label class="form-label" for="feName">Full name</label>
+            <div class="field-i"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg><input type="text" class="form-control" id="feName" autocomplete="name" value="Alex Morgan" required></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="feEmail">Work email</label>
+            <div class="field-i"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" class="form-control" id="feEmail" autocomplete="email" placeholder="name@company.com" aria-describedby="feEmailHelp"></div>
+            <div class="form-text" id="feEmailHelp">Receipts and sign-in links go here.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="feSite">Store address</label>
+            <div class="input-group"><span class="input-group-text">https://</span><input type="text" class="form-control" id="feSite" value="northwind" aria-describedby="feSiteEnd"><span class="input-group-text" id="feSiteEnd">.ombri.store</span></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="fePrice">Price</label>
+            <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="fePrice" value="49" min="0" step="0.01" inputmode="decimal"><span class="input-group-text">USD</span></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="feSearch">Search with a shortcut</label>
+            <div class="field-i"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><input type="search" class="form-control" id="feSearch" placeholder="Search orders"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="fePhone">Phone</label>
+            <div class="field-i"><svg class="ico-sm" aria-hidden="true"><use href="#i-phone"/></svg><input type="tel" class="form-control" id="fePhone" autocomplete="tel" placeholder="+44 20 7946 0000"></div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="feBio">Store description</label>
+            <textarea class="form-control" id="feBio" rows="3" data-count="160" aria-describedby="feBioCount">Hand-picked homeware from small makers, shipped from Leeds.</textarea>
+            <span class="count" id="feBioCount" aria-live="polite"></span>
+          </div>
+          <div class="col-md-4"><label class="form-label" for="feSm">Small</label><input type="text" class="form-control form-control-sm" id="feSm" value="32px tall"></div>
+          <div class="col-md-4"><label class="form-label" for="feMd">Default</label><input type="text" class="form-control" id="feMd" value="40px tall"></div>
+          <div class="col-md-4"><label class="form-label" for="feLg">Large</label><input type="text" class="form-control form-control-lg" id="feLg" value="48px tall"></div>
+          <div class="col-md-6">
+            <label class="form-label" for="feSku">With a problem</label>
+            <input type="text" class="form-control is-invalid" id="feSku" value="NW 1042" aria-describedby="feSkuErr">
+            <div class="invalid-feedback" id="feSkuErr">SKUs can’t have spaces. Try NW-1042.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="feOk">Looks right</label>
+            <input type="text" class="form-control is-valid" id="feOk" value="NW-1042" aria-describedby="feOkMsg">
+            <div class="valid-feedback" id="feOkMsg">This SKU is free.</div>
+          </div>
+          <div class="col-12"><button type="submit" class="btn btn-accent">Save details</button></div>
+        </form>
+      </article></div>
+
+      <!-- Choice tiles -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="choices" aria-labelledby="h-choices">
+        <div class="c-h"><div><h2 id="h-choices">Choice tiles</h2><p>Radios and checkboxes drawn as cards</p></div></div>
+        <fieldset class="tiles cp-form">
+          <legend class="form-label">Plan</legend>
+          <div class="tile"><input class="form-check-input" type="radio" name="fePlan" id="fePlan1" value="starter"><label for="fePlan1"><span class="tile-i tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-sprout"/></svg></span><span class="tile-t"><b>Starter</b><small>One store, up to 500 orders a month</small></span><span class="tile-price">$0 <small>a month</small></span></label></div>
+          <div class="tile"><input class="form-check-input" type="radio" name="fePlan" id="fePlan2" value="growth" checked><label for="fePlan2"><span class="tile-i tone-4" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-rocket"/></svg></span><span class="tile-t"><b>Growth</b><small>Three stores and every report</small></span><span class="tile-price">$29 <small>a month</small></span></label></div>
+        </fieldset>
+        <fieldset class="tiles cp-form">
+          <legend class="form-label">Sell on</legend>
+          <div class="tile"><input class="form-check-input" type="checkbox" id="feCh1" checked><label for="feCh1"><span class="tile-t"><b>Online store</b><small>Your own site</small></span></label></div>
+          <div class="tile"><input class="form-check-input" type="checkbox" id="feCh2"><label for="feCh2"><span class="tile-t"><b>In person</b><small>Card reader and till</small></span></label></div>
+          <div class="tile"><input class="form-check-input" type="checkbox" id="feCh3" checked><label for="feCh3"><span class="tile-t"><b>Marketplaces</b><small>Listings kept in sync</small></span></label></div>
+          <div class="tile"><input class="form-check-input" type="checkbox" id="feCh4"><label for="feCh4"><span class="tile-t"><b>Wholesale</b><small>Trade prices by account</small></span></label></div>
+        </fieldset>
+      </article></div>
+
+      <!-- Floating labels -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="floating" aria-labelledby="h-floating">
+        <div class="c-h"><div><h2 id="h-floating">Floating labels</h2><p>The label sits in the field and moves up as you type</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-md-6"><div class="form-floating"><input type="text" class="form-control" id="flFirst" placeholder="First name" autocomplete="given-name"><label for="flFirst">First name</label></div></div>
+          <div class="col-md-6"><div class="form-floating"><input type="text" class="form-control" id="flLast" placeholder="Last name" value="Morgan" autocomplete="family-name"><label for="flLast">Last name</label></div></div>
+          <div class="col-md-6"><div class="form-floating"><input type="email" class="form-control" id="flEmailF" placeholder="Email" autocomplete="email"><label for="flEmailF">Email address</label></div></div>
+          <div class="col-md-6"><div class="form-floating"><input type="password" class="form-control" id="flPassF" placeholder="Password" autocomplete="new-password"><label for="flPassF">Password</label></div></div>
+          <div class="col-md-6"><div class="form-floating"><select class="form-select" id="flRole"><option>Owner</option><option selected>Manager</option><option>Staff</option></select><label for="flRole">Role</label></div></div>
+          <div class="col-md-6"><div class="form-floating"><input type="text" class="form-control" id="flLocked" placeholder="Workspace" value="northwind" disabled><label for="flLocked">Workspace (locked)</label></div></div>
+          <div class="col-12"><div class="form-floating"><textarea class="form-control fl-note" id="flNote" placeholder="Note"></textarea><label for="flNote">Note for the team</label></div></div>
+          <div class="col-md-6"><div class="form-floating"><input type="text" class="form-control is-invalid" id="flBad" placeholder="Code" value="NW 42" aria-describedby="flBadMsg"><label for="flBad">Discount code</label><div class="invalid-feedback" id="flBadMsg">Codes don’t have spaces.</div></div></div>
+          <div class="col-md-6"><div class="form-floating"><input type="text" class="form-control is-valid" id="flGood" placeholder="Code" value="WINTER25" aria-describedby="flGoodMsg"><label for="flGood">Discount code</label><div class="valid-feedback" id="flGoodMsg">25% off, valid until 31 January.</div></div></div>
+        </div>
+      </article></div>
+
+      <!-- Input groups -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="groups" aria-labelledby="h-groups">
+        <div class="c-h"><div><h2 id="h-groups">Input groups</h2><p>Text, buttons, menus and checks beside a field</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-md-6">
+            <label class="form-label" for="igUser">Username</label>
+            <div class="input-group"><span class="input-group-text">@</span><input type="text" class="form-control" id="igUser" value="alexm" autocomplete="username"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igWeight">Weight</label>
+            <div class="input-group"><input type="number" class="form-control" id="igWeight" value="1.2" step="0.1" min="0" inputmode="decimal"><select class="form-select ig-unit" aria-label="Weight unit"><option>kg</option><option>g</option><option>lb</option></select></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igLink">Share link</label>
+            <div class="input-group"><input type="text" class="form-control" id="igLink" value="northwind.ombri.store/p/1042" readonly><button class="btn btn-outline-neutral" type="button" data-copy="igLink"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igFind">Find an order</label>
+            <div class="input-group"><input type="search" class="form-control" id="igFind" placeholder="Order number"><button class="btn btn-accent" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search</span></button></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igPhone">Phone</label>
+            <div class="input-group">
+              <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="igCc" aria-label="Country code, United Kingdom +44">+44</button>
+              <ul class="dropdown-menu" aria-labelledby="igCc"><li><button class="dropdown-item" type="button">United Kingdom +44</button></li><li><button class="dropdown-item" type="button">Netherlands +31</button></li><li><button class="dropdown-item" type="button">United States +1</button></li></ul>
+              <input type="tel" class="form-control" id="igPhone" placeholder="20 7946 0000" autocomplete="tel">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igCoupon">Coupon</label>
+            <div class="input-group"><input type="text" class="form-control" id="igCoupon" placeholder="Code"><button class="btn btn-outline-neutral" type="button">Apply</button><button class="btn btn-outline-neutral" type="button">Clear</button></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igNote">Gift note</label>
+            <div class="input-group"><div class="input-group-text"><input class="form-check-input mt-0" type="checkbox" id="igGift" aria-label="Add a gift note" checked></div><input type="text" class="form-control" id="igNote" value="Happy birthday, Sam!"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igRange">Price range</label>
+            <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="igRange" value="20" aria-label="Lowest price"><span class="input-group-text">to</span><input type="number" class="form-control" value="80" aria-label="Highest price"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igSm">Small group</label>
+            <div class="input-group input-group-sm"><span class="input-group-text">SKU</span><input type="text" class="form-control" id="igSm" value="NW-1042"></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="igLg">Large group</label>
+            <div class="input-group input-group-lg"><span class="input-group-text">$</span><input type="text" class="form-control" id="igLg" value="1,250.00"></div>
+          </div>
+        </div>
+      </article></div>
+
+      <!-- Field states -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="states" aria-labelledby="h-states">
+        <div class="c-h"><div><h2 id="h-states">Field states</h2><p>Read-only, disabled, plain text, busy and with help</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-md-6"><label class="form-label" for="stRo">Read-only</label><input type="text" class="form-control" id="stRo" value="INV-2048" readonly></div>
+          <div class="col-md-6"><label class="form-label" for="stDis">Disabled</label><input type="text" class="form-control" id="stDis" value="Set by your admin" disabled></div>
+          <div class="col-md-6"><label class="form-label" for="stPlain">Plain text</label><input type="text" class="form-control-plaintext" id="stPlain" value="alex@northwind.co" readonly></div>
+          <div class="col-md-6"><label class="form-label" for="stSelDis">Disabled select</label><select class="form-select" id="stSelDis" disabled><option>Rotterdam</option></select></div>
+          <div class="col-md-6">
+            <label class="form-label" for="stBusy">Checking</label>
+            <div class="field-busy"><input type="text" class="form-control" id="stBusy" value="northwind-shop" aria-describedby="stBusyMsg"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span></div>
+            <div class="form-text" id="stBusyMsg" aria-live="polite">Checking whether this name is free…</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="stReq">Required <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" class="form-control" id="stReq" required aria-describedby="stReqMsg">
+            <div class="form-text" id="stReqMsg">Fields marked * are required.</div>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="stHelp">With a hint and a link</label>
+            <input type="url" class="form-control" id="stHelp" placeholder="https://" aria-describedby="stHelpMsg">
+            <div class="form-text" id="stHelpMsg">Where customers go after paying. <a href="forms-layouts.html">See an example</a>.</div>
+          </div>
+        </div>
+      </article></div>
+
+      <!-- Checks and radios -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="checks" aria-labelledby="h-checks">
+        <div class="c-h"><div><h2 id="h-checks">Checks and radios</h2><p>Colours, sizes, a tick-all box, inline rows and help text</p></div></div>
+        <div class="row g-4 cp-form">
+          <div class="col-md-6">
+            <h3 class="cp-h mt-0">Colours</h3>
+            <div class="cp-row">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ckC1" checked><label class="form-check-label" for="ckC1">Accent</label></div>
+              <div class="form-check"><input class="form-check-input check-ok" type="checkbox" id="ckC2" checked><label class="form-check-label" for="ckC2">Success</label></div>
+              <div class="form-check"><input class="form-check-input check-info" type="checkbox" id="ckC3" checked><label class="form-check-label" for="ckC3">Info</label></div>
+              <div class="form-check"><input class="form-check-input check-warn" type="checkbox" id="ckC4" checked><label class="form-check-label" for="ckC4">Warning</label></div>
+              <div class="form-check"><input class="form-check-input check-err" type="checkbox" id="ckC5" checked><label class="form-check-label" for="ckC5">Danger</label></div>
+              <div class="form-check"><input class="form-check-input check-ter" type="checkbox" id="ckC6" checked><label class="form-check-label" for="ckC6">Second accent</label></div>
+            </div>
+            <div class="cp-row">
+              <div class="form-check"><input class="form-check-input" type="radio" name="rdC" id="rdC1" checked><label class="form-check-label" for="rdC1">Accent</label></div>
+              <div class="form-check"><input class="form-check-input check-ok" type="radio" name="rdC2" id="rdC2" checked><label class="form-check-label" for="rdC2">Success</label></div>
+              <div class="form-check"><input class="form-check-input check-info" type="radio" name="rdC3" id="rdC3" checked><label class="form-check-label" for="rdC3">Info</label></div>
+              <div class="form-check"><input class="form-check-input check-warn" type="radio" name="rdC4" id="rdC4" checked><label class="form-check-label" for="rdC4">Warning</label></div>
+              <div class="form-check"><input class="form-check-input check-err" type="radio" name="rdC5" id="rdC5" checked><label class="form-check-label" for="rdC5">Danger</label></div>
+            </div>
+            <h3 class="cp-h">Sizes</h3>
+            <div class="cp-row">
+              <div class="form-check form-check-sm"><input class="form-check-input" type="checkbox" id="ckS1" checked><label class="form-check-label" for="ckS1">Small</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ckS2" checked><label class="form-check-label" for="ckS2">Default</label></div>
+              <div class="form-check form-check-lg"><input class="form-check-input" type="checkbox" id="ckS3" checked><label class="form-check-label" for="ckS3">Large</label></div>
+            </div>
+            <h3 class="cp-h">States</h3>
+            <div class="cp-row">
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ckD1" data-indeterminate><label class="form-check-label" for="ckD1">Some</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ckD2" disabled><label class="form-check-label" for="ckD2">Off</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ckD3" checked disabled><label class="form-check-label" for="ckD3">Locked on</label></div>
+              <div class="form-check form-check-reverse"><input class="form-check-input" type="checkbox" id="ckD4"><label class="form-check-label" for="ckD4">Box after</label></div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <fieldset>
+              <legend class="form-label">Notify me about</legend>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="ckAll" data-check-all="notify[]"><label class="form-check-label" for="ckAll"><b>Everything</b></label></div>
+              <div class="check-kids">
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="notify[]" id="ckN1" checked><label class="form-check-label" for="ckN1">New orders<small>An email for each order</small></label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="notify[]" id="ckN2"><label class="form-check-label" for="ckN2">Refunds<small>When a customer asks for money back</small></label></div>
+                <div class="form-check"><input class="form-check-input" type="checkbox" name="notify[]" id="ckN3" checked><label class="form-check-label" for="ckN3">Reviews<small>New ratings and comments</small></label></div>
+              </div>
+            </fieldset>
+            <fieldset class="mt-3">
+              <legend class="form-label">Delivery speed</legend>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="ckSpeed" id="ckSp1" checked><label class="form-check-label" for="ckSp1">Standard</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="ckSpeed" id="ckSp2"><label class="form-check-label" for="ckSp2">Express</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="ckSpeed" id="ckSp3" disabled><label class="form-check-label" for="ckSp3">Same day</label></div>
+            </fieldset>
+            <fieldset class="mt-3">
+              <legend class="form-label">Button-style choices</legend>
+              <div class="cp-row mt-0">
+                <input type="checkbox" class="btn-check" id="ckB1" checked><label class="btn btn-outline-accent btn-sm" for="ckB1">Gift wrap</label>
+                <input type="checkbox" class="btn-check" id="ckB2"><label class="btn btn-outline-accent btn-sm" for="ckB2">Insurance</label>
+                <input type="radio" class="btn-check" name="ckBr" id="ckB3" checked><label class="btn btn-outline-neutral btn-sm" for="ckB3">Monthly</label>
+                <input type="radio" class="btn-check" name="ckBr" id="ckB4"><label class="btn btn-outline-neutral btn-sm" for="ckB4">Yearly</label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </article></div>
+
+      <!-- Switches -->
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" id="switches" aria-labelledby="h-switches">
+        <div class="c-h"><div><h2 id="h-switches">Switches</h2><p>One setting a row, with a line of help</p></div></div>
+        <ul class="sw-rows cp-form">
+          <li class="sw-row"><label for="feSw1"><b>Order emails</b><small>A note for every new order</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="feSw1" checked></div></li>
+          <li class="sw-row"><label for="feSw2"><b>Low-stock alerts</b><small>When an item drops under 20</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="feSw2" checked></div></li>
+          <li class="sw-row"><label for="feSw3"><b>Weekly digest</b><small>Mondays at 8:00</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="feSw3"></div></li>
+          <li class="sw-row"><label for="feSw4"><b>Holiday mode</b><small>Pauses checkout, keeps the store open</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="feSw4"></div></li>
+        </ul>
+      </article></div>
+
+      <!-- Switch styles -->
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" id="switch-styles" aria-labelledby="h-switch-styles">
+        <div class="c-h"><div><h2 id="h-switch-styles">Switch styles</h2><p>Sizes, colours and the label on either side</p></div></div>
+        <div class="cp-form">
+          <h3 class="cp-h mt-0">Sizes</h3>
+          <div class="form-check form-switch form-check-sm"><input class="form-check-input" type="checkbox" role="switch" id="swS1" checked><label class="form-check-label" for="swS1">Small</label></div>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="swS2" checked><label class="form-check-label" for="swS2">Default</label></div>
+          <div class="form-check form-switch form-check-lg"><input class="form-check-input" type="checkbox" role="switch" id="swS3" checked><label class="form-check-label" for="swS3">Large</label></div>
+          <h3 class="cp-h">Colours</h3>
+          <div class="cp-row">
+            <div class="form-check form-switch"><input class="form-check-input check-ok" type="checkbox" role="switch" id="swC1" checked><label class="form-check-label" for="swC1">Live</label></div>
+            <div class="form-check form-switch"><input class="form-check-input check-info" type="checkbox" role="switch" id="swC2" checked><label class="form-check-label" for="swC2">Sync</label></div>
+            <div class="form-check form-switch"><input class="form-check-input check-warn" type="checkbox" role="switch" id="swC3" checked><label class="form-check-label" for="swC3">Beta</label></div>
+            <div class="form-check form-switch"><input class="form-check-input check-err" type="checkbox" role="switch" id="swC4" checked><label class="form-check-label" for="swC4">Block</label></div>
+          </div>
+          <h3 class="cp-h">States</h3>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="swD1" disabled><label class="form-check-label" for="swD1">Off and locked</label></div>
+          <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="swD2" checked disabled><label class="form-check-label" for="swD2">On and locked</label></div>
+          <div class="form-check form-switch form-check-reverse"><input class="form-check-input" type="checkbox" role="switch" id="swD3" checked><label class="form-check-label" for="swD3">Label first</label></div>
+        </div>
+      </article></div>
+
+      <!-- Sliders and colours -->
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" id="sliders" aria-labelledby="h-sliders">
+        <div class="c-h"><div><h2 id="h-sliders">Sliders and colours</h2><p>Values that read out as you move them</p></div></div>
+        <div class="cp-form">
+          <label class="form-label" for="feVol">Discount</label>
+          <div class="range-out"><input type="range" class="form-range" id="feVol" min="0" max="50" step="5" value="15" data-range-out="feVolOut" data-unit="%"><output id="feVolOut" for="feVol">15%</output></div>
+        </div>
+        <div class="cp-form">
+          <label class="form-label" for="feDay">Weekly report on</label>
+          <input type="range" class="form-range" id="feDay" min="1" max="5" value="1" data-range-out="feDayOut" data-labels="Monday|Tuesday|Wednesday|Thursday|Friday" aria-describedby="feDayOut">
+          <div class="range-ticks" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+          <output class="visually-hidden" id="feDayOut" for="feDay">Monday</output>
+        </div>
+        <fieldset class="swatches cp-form">
+          <legend class="form-label">Label colour</legend>
+          <div class="swatch"><input type="radio" name="feSw" id="feSwA" checked><label for="feSwA" class="sw-1"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Green</span></label></div>
+          <div class="swatch"><input type="radio" name="feSw" id="feSwB"><label for="feSwB" class="sw-2"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Teal</span></label></div>
+          <div class="swatch"><input type="radio" name="feSw" id="feSwC"><label for="feSwC" class="sw-3"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Blue</span></label></div>
+          <div class="swatch"><input type="radio" name="feSw" id="feSwD"><label for="feSwD" class="sw-4"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Violet</span></label></div>
+          <div class="swatch"><input type="radio" name="feSw" id="feSwE"><label for="feSwE" class="sw-5"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Rose</span></label></div>
+          <div class="swatch"><input type="radio" name="feSw" id="feSwF"><label for="feSwF" class="sw-6"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Amber</span></label></div>
+        </fieldset>
+      </article></div>
+
+      <!-- Selects -->
+      <div class="col-12 col-xl-4 rv"><article class="card" id="selects" aria-labelledby="h-selects">
+        <div class="c-h"><div><h2 id="h-selects">Selects</h2><p>Grouped options, several at once, sizes and locked options</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-12">
+            <label class="form-label" for="feWh">Ships from</label>
+            <select class="form-select" id="feWh">
+              <optgroup label="Europe"><option>Leeds</option><option selected>Rotterdam</option></optgroup>
+              <optgroup label="Americas"><option>Newark</option><option>Toronto</option></optgroup>
+              <optgroup label="Asia Pacific"><option>Sydney</option><option>Singapore</option></optgroup>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="feTags">Categories</label>
+            <select class="form-select" id="feTags" multiple size="4" aria-describedby="feTagsHelp">
+              <option selected>Home</option><option>Kitchen</option><option selected>Lighting</option><option>Textiles</option><option>Outdoor</option>
+            </select>
+            <div class="form-text" id="feTagsHelp">Hold Ctrl or Command to pick more than one.</div>
+          </div>
+          <div class="col-sm-6"><label class="form-label" for="feSelSm">Small</label><select class="form-select form-select-sm" id="feSelSm"><option>Newest first</option><option>Oldest first</option></select></div>
+          <div class="col-sm-6"><label class="form-label" for="feSelDis">With a locked option</label><select class="form-select" id="feSelDis"><option>Standard</option><option disabled>Same day (not in your area)</option><option>Express</option></select></div>
+          <div class="col-12"><label class="form-label" for="feSelLg">Large</label><select class="form-select form-select-lg" id="feSelLg"><option>All warehouses</option><option>Leeds</option><option>Rotterdam</option></select></div>
+        </div>
+      </article></div>
+
+      <!-- Dates and times -->
+      <div class="col-12 col-xl-8 rv"><article class="card" id="pickers" aria-labelledby="h-pickers">
+        <div class="c-h"><div><h2 id="h-pickers">Dates, times and colours</h2><p>Ombri’s calendar and clock on every date and time field, and its colour picker</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-sm-6 col-lg-4"><label class="form-label" for="pkDate">Date</label><input type="date" class="form-control" id="pkDate" value="2027-01-12"></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label" for="pkTime">Time</label><input type="time" class="form-control" id="pkTime" value="09:30"></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label" for="pkDt">Date and time</label><input type="datetime-local" class="form-control" id="pkDt" value="2027-01-12T09:30"></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label" for="pkMonth">Month</label><input type="month" class="form-control" id="pkMonth" value="2027-01"></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label" for="pkWeek">Week</label><input type="week" class="form-control" id="pkWeek" value="2027-W02"></div>
+          <div class="col-sm-6 col-lg-4"><label class="form-label" for="pkMin">Opening hours from</label><input type="time" class="form-control" id="pkMin" value="08:00" min="06:00" max="12:00" step="900" aria-describedby="pkMinMsg"><div class="form-text" id="pkMinMsg">Between 06:00 and 12:00, in 15-minute steps.</div></div>
+          <div class="col-12 color-box">
+            <label class="form-label" for="pkColorHex">Brand colour</label>
+            <div class="color-field"><input type="color" class="form-control form-control-color" id="pkColor" value="#1e7a5f" data-color-sync="pkColorHex" aria-label="Pick the brand colour"><input type="text" class="form-control" id="pkColorHex" value="#1e7a5f" spellcheck="false" autocomplete="off"></div>
+            <div class="color-presets" data-color-for="pkColor" role="group" aria-label="Preset colours">
+              <button type="button" class="cp-c1" data-color-pick="#1e7a5f" aria-label="Green"></button>
+              <button type="button" class="cp-c2" data-color-pick="#2563eb" aria-label="Blue"></button>
+              <button type="button" class="cp-c3" data-color-pick="#7c3aed" aria-label="Violet"></button>
+              <button type="button" class="cp-c4" data-color-pick="#db2777" aria-label="Pink"></button>
+              <button type="button" class="cp-c5" data-color-pick="#ea580c" aria-label="Orange"></button>
+              <button type="button" class="cp-c6" data-color-pick="#0f172a" aria-label="Navy"></button>
+            </div>
+            <div class="color-sample" aria-hidden="true"></div>
+          </div>
+        </div>
+      </article></div>
+
+      <!-- Text areas -->
+      <div class="col-12 rv"><article class="card" id="textareas" aria-labelledby="h-textareas">
+        <div class="c-h"><div><h2 id="h-textareas">Text areas</h2><p>Growing, counted, fixed and read-only</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-md-6">
+            <label class="form-label" for="taGrow">Grows as you type</label>
+            <textarea class="form-control" id="taGrow" rows="2" data-autosize data-max-rows="8" aria-describedby="taGrowMsg">Thanks for your order! It ships from Rotterdam within two working days.</textarea>
+            <div class="form-text" id="taGrowMsg">Up to eight lines, then it scrolls.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="taCount">Short summary</label>
+            <textarea class="form-control" id="taCount" rows="2" data-count="120" maxlength="140" aria-describedby="taCountN">Linen cushions in five colours.</textarea>
+            <span class="count" id="taCountN" aria-live="polite"></span>
+          </div>
+          <div class="col-md-6"><label class="form-label" for="taRo">Read-only</label><textarea class="form-control" id="taRo" rows="3" readonly>Terms agreed on 12 December 2026 by Alex Morgan.</textarea></div>
+          <div class="col-md-6"><label class="form-label" for="taDis">Disabled</label><textarea class="form-control" id="taDis" rows="3" disabled>Notes are off for archived orders.</textarea></div>
+        </div>
+      </article></div>
+
+      <!-- Uploads -->
+      <div class="col-12 rv"><article class="card" id="uploads" aria-labelledby="h-uploads">
+        <div class="c-h"><div><h2 id="h-uploads">Uploads</h2><p>Drop files or choose them; each one is listed with its size</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-lg-7">
+            <div class="dz" data-dropzone="feFiles" data-max-mb="10">
+              <span class="dz-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-cloud-upload"/></svg></span>
+              <b>Drop product photos here</b>
+              <small>or <span class="dz-pick">choose files</span>. PNG, JPG or PDF, up to 10 MB each.</small>
+              <input type="file" id="feUpload" multiple accept="image/png,image/jpeg,application/pdf" aria-label="Choose product photos or PDFs, up to 10 MB each">
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <h3 class="cp-h mt-0">Files</h3>
+            <ul class="dz-list" id="feFiles" aria-live="polite"></ul>
+            <p class="form-text dz-none">Nothing added yet. Files stay in your browser on this sample page.</p>
+          </div>
+        </div>
+      </article></div>
+          <!-- Pictures and file fields -->
+      <div class="col-12 rv"><article class="card" id="files" aria-labelledby="h-files">
+        <div class="c-h"><div><h2 id="h-files">Pictures and file fields</h2><p>A picture with a live preview, and plain file fields in three sizes</p></div></div>
+        <div class="row g-4 cp-form">
+          <div class="col-lg-6">
+            <h3 class="cp-h mt-0">Profile picture</h3>
+            <div class="avatar-up is-round mt-2">
+              <img id="feAvatarImg" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2072%2072'%3E%3Crect%20width='72'%20height='72'%20fill='%23cfe3da'/%3E%3Ccircle%20cx='36'%20cy='28'%20r='13'%20fill='%231e7a5f'/%3E%3Cpath%20d='M12%2070c3-15%2013-22%2024-22s21%207%2024%2022z'%20fill='%231e7a5f'/%3E%3C/svg%3E" alt="Current profile picture" width="72" height="72">
+              <div class="avatar-up-b">
+                <span class="btn btn-accent btn-sm file-btn"><svg class="ico-sm" aria-hidden="true"><use href="#i-upload"/></svg>Upload<input type="file" id="feAvatar" accept="image/*" data-avatar="feAvatarImg" data-max-mb="2" aria-describedby="feAvatarMsg" aria-label="Upload a profile picture"></span>
+                <button type="button" class="btn btn-outline-neutral btn-sm" data-avatar-clear="feAvatar">Reset</button>
+                <p class="form-text" id="feAvatarMsg">A square JPG or PNG, up to 2 MB.</p>
+              </div>
+            </div>
+            <h3 class="cp-h">Store logo</h3>
+            <div class="avatar-up mt-2">
+              <img id="feLogoImg" src="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2072%2072'%3E%3Crect%20width='72'%20height='72'%20fill='%23e3e7ef'/%3E%3Cpath%20d='M20%2050V24l16%2014%2016-14v26'%20fill='none'%20stroke='%2356627a'%20stroke-width='5'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E" alt="Current store logo" width="72" height="72">
+              <div class="avatar-up-b">
+                <span class="btn btn-outline-neutral btn-sm file-btn"><svg class="ico-sm" aria-hidden="true"><use href="#i-image"/></svg>Choose logo<input type="file" id="feLogo" accept="image/*" data-avatar="feLogoImg" data-max-mb="1" aria-describedby="feLogoMsg" aria-label="Choose a store logo"></span>
+                <button type="button" class="btn btn-link btn-sm" data-avatar-clear="feLogo">Remove</button>
+                <p class="form-text" id="feLogoMsg">SVG or PNG on a clear background, up to 1 MB.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <h3 class="cp-h mt-0">File fields</h3>
+            <div class="mt-2"><label class="form-label" for="ffSm">Small</label><input class="form-control form-control-sm" type="file" id="ffSm"></div>
+            <div class="mt-3"><label class="form-label" for="ffMd">Default, several files</label><input class="form-control" type="file" id="ffMd" multiple></div>
+            <div class="mt-3"><label class="form-label" for="ffLg">Large</label><input class="form-control form-control-lg" type="file" id="ffLg"></div>
+            <div class="mt-3"><label class="form-label" for="ffDis">Disabled</label><input class="form-control" type="file" id="ffDis" disabled></div>
+          </div>
+        </div>
+      </article></div>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t" data-i18n="foot.text">© 2026 Big Integer. Free and open source under the MIT licence. All figures are sample data.</span>
+      <nav aria-label="Footer" data-i18n-attr="aria-label:foot.label"><a href="https://documentation.bigintbd.com/ombri/" data-i18n="foot.docs">Docs</a><a href="faq.html" data-i18n="foot.help">Help</a><a href="legal.html" data-i18n="foot.terms">Terms</a><a href="legal.html#privacy" data-i18n="foot.privacy">Privacy</a><a href="https://github.com/bigintbd/ombri" data-i18n="foot.github">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-i18n-attr="aria-label:cz.tabLabel"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t" data-i18n="cz.tab">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+// Deals page: stage colours and totals on the pipeline board, the deal cards, and the won and lost list.
+@use "../abstracts" as *;
+
+.dl-board {
+  grid-auto-columns: minmax(240px, 1fr);
+}
+
+.dl-board .board-h {
+  flex-wrap: wrap;
+}
+
+.dl-sum {
+  display: flex;
+  flex-basis: 100%;
+  align-items: baseline;
+  gap: 6px;
+  padding-inline-start: 16px;
+  font-size: calc(13px * var(--ts));
+}
+
+.dl-sum small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.dl-dot-lead {
+  background: var(--muted);
+}
+
+.dl-dot-qualified {
+  background: var(--info);
+}
+
+.dl-dot-proposal {
+  background: var(--pri);
+}
+
+.dl-dot-negotiation {
+  background: var(--warn);
+}
+
+.dl-dot-won {
+  background: var(--ok);
+}
+
+.dl-dot-lost {
+  background: var(--bad);
+}
+
+.dl-co {
+  min-width: 0;
+  gap: 6px;
+}
+
+.dl-co > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dl-t {
+  font-size: calc(14px * var(--ts));
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.dl-val {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.dl-val b {
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+}
+
+.dl-val small,
+.dl-next {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.dl-late {
+  color: var(--err);
+  font-weight: 600;
+}
+
+// ---------- Won and lost ----------
+.dl-closed li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1.4fr) minmax(0, 1fr) auto 72px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dl-closed li:last-child {
+  border-bottom: 0;
+}
+
+.dl-closed .num {
+  text-align: end;
+}
+
+.dl-why {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.dl-why-i svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dl-why-i.is-won {
+  color: var(--ok);
+}
+
+.dl-why-i.is-lost {
+  color: var(--bad);
+}
+
+@media (width < 768px) {
+  .dl-closed li {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+
+  .dl-why,
+  .dl-closed .badge {
+    display: none;
+  }
+}

@@ -1,0 +1,309 @@
+// Data rows laid out with a per-table column template (--cols).
+@use "../abstracts" as *;
+
+.tbl {
+  margin-top: 12px;
+  display: grid;
+}
+
+.tr {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: var(--r-ctl);
+  font-size: calc(14px * var(--ts));
+  transition: background 0.2s;
+}
+
+a.tr:hover {
+  background: var(--s1);
+}
+
+.tr.th {
+  min-height: 0;
+  padding-block: 0 8px;
+  margin-bottom: 4px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 550;
+}
+
+.tr .e {
+  text-align: end;
+  justify-self: end;
+}
+
+.tr .num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.tr .ell {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tr small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.who .av {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: calc(12px * var(--ts));
+}
+
+.who > span {
+  min-width: 0;
+}
+
+.who b {
+  display: block;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[dir="rtl"] .tr .num {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[data-figures="sans"] .tr .num {
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
+
+@include phone {
+  .tr > .hide-sm {
+    display: none;
+  }
+
+  .tr {
+    --cols: var(--cols-sm);
+  }
+}
+
+// ---------- Additions to Bootstrap's .table ----------
+// a stock or progress bar with its figure in a cell
+.t-stock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 120px;
+}
+
+.t-stock .progress {
+  flex: 1 1 auto;
+  height: 6px;
+}
+
+.t-stock.is-low .progress-bar {
+  background: var(--warn);
+}
+
+.t-stock.is-low .tn {
+  color: color-mix(in oklch, var(--warn) 70%, var(--ink));
+  font-weight: 700;
+}
+
+// a quiet "You" tag in place of a row's menu
+.t-you {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--s1);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+// groups of rows, each with a heading row
+.table > .t-group + .t-group {
+  border-top: 0;
+}
+
+.table .t-group-h > th {
+  padding-top: 16px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.t-group-h .ico-sm {
+  margin-inline-end: 8px;
+  color: var(--pri);
+  vertical-align: -3px;
+}
+
+.t-group-n {
+  margin-inline-start: 6px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 500;
+}
+
+// the first column stays put while the rest scrolls sideways
+.t-sticky {
+  white-space: nowrap;
+}
+
+.t-sticky > * > tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: inset -1px 0 0 var(--line);
+}
+
+[dir="rtl"] .t-sticky > * > tr > :first-child {
+  box-shadow: inset 1px 0 0 var(--line);
+}
+
+// ---------- Header styles: .t-head-ink, .t-head-pri, .t-head-plain on the table ----------
+.t-head-ink > thead > tr > * {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.t-head-pri > thead > tr > * {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.table.t-head-plain > thead > tr > * {
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+// ---------- Roomy rows ----------
+.t-lg > :not(caption) > * > * {
+  padding-block: 16px;
+}
+
+// ---------- Rows with a tick box: the ticked row is tinted ----------
+.table .t-check {
+  width: 44px;
+  padding-inline-end: 0;
+}
+
+.table .t-check .form-check-input {
+  margin: 0;
+}
+
+.t-pick > tbody > tr:has(.t-check input:checked) > * {
+  --bs-table-bg-state: var(--bs-table-active-bg);
+}
+
+// ---------- Long text wraps (the showcase tables stay on one line otherwise) ----------
+.cp-table .table.t-wrap {
+  white-space: normal;
+}
+
+.t-wrap td:last-child {
+  min-width: 220px;
+}
+
+// ---------- A table inside a row ----------
+.t-nested {
+  caption-side: top;
+}
+
+.t-nested > caption {
+  padding-top: 0;
+  color: var(--ink-2);
+  font-weight: 650;
+}
+
+// ---------- A scrolling box with a header that stays put ----------
+.t-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.t-sticky-head > thead > tr > * {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+// ---------- Rows become cards on phones: each cell takes its label from data-label ----------
+@include phone {
+  .t-stack,
+  .t-stack > tbody,
+  .t-stack > tbody > tr,
+  .t-stack > tbody > tr > * {
+    display: block;
+    width: 100%;
+  }
+
+  .t-stack > thead {
+    @include visually-hidden;
+  }
+
+  .t-stack > tbody > tr {
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    border-radius: var(--r-ctl);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .t-stack > tbody > tr > * {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: end;
+  }
+
+  .t-stack > tbody > tr > :last-child {
+    border-bottom: 0;
+  }
+
+  .t-stack > tbody > tr > *::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-family: var(--f);
+    letter-spacing: normal;
+    font-weight: 600;
+    text-align: start;
+  }
+}
+
+// code inside a coloured row takes the row's ink, so it reads on the tint
+.table :is(tr, td, th)[class*="table-"] code {
+  color: inherit;
+}
+
+// ---------- A table wider than its box ----------
+// fades at the edges with more columns behind them: base/_scrollhint.scss and core/scrollhint.js

@@ -1,0 +1,115 @@
+<!--page {"file": "auth-register-steps.html", "layout": "blank", "title": "Create an account in steps · Ombri", "description": "Ombri admin template: sign-up in three steps (account, workspace and plan) with checks on each step, a review and a finished screen that leads to the welcome steps."} -->
+<div class="auth">
+  <!-- @include auth-stage {"show": "register", "tone": "is-seed", "title": "Three short steps, then you’re in.", "text": "Your account, your workspace and a plan. You can change any of it later in Settings."} -->
+  <main class="auth-main" id="main" tabindex="-1">
+    <!-- @include auth-top -->
+    <div class="auth-box su-box rv">
+      <span class="auth-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-user-plus"/></svg></span>
+      <h1>Create your workspace</h1>
+      <p class="auth-sub">Free for up to 3 people. No card needed.</p>
+      <form class="wz-t wz-n3 su-wz" action="#" novalidate data-wizard data-wz-fill="count" data-done-toast="Workspace created on this sample page only">
+        <div class="wz-head">
+          <span class="wz-bar" aria-hidden="true"></span>
+          <ol class="wz-steps" aria-label="Sign-up steps">
+            <li><button type="button" class="wz-step"><span class="wz-dot"><span>1</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Account</b><small>Who you are</small></span></button></li>
+            <li><button type="button" class="wz-step"><span class="wz-dot"><span>2</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Workspace</b><small>Your store</small></span></button></li>
+            <li><button type="button" class="wz-step"><span class="wz-dot"><span>3</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Plan</b><small>And review</small></span></button></li>
+          </ol>
+        </div>
+
+        <section class="wz-panel" aria-labelledby="su1">
+          <h2 class="wz-ph" id="su1" tabindex="-1">Your account</h2>
+          <div class="auth-pair">
+            <div>
+              <label class="form-label" for="suFirst">First name</label>
+              <input class="form-control" type="text" id="suFirst" name="first" autocomplete="given-name" required aria-describedby="suFirstErr">
+              <div class="invalid-feedback" id="suFirstErr">Enter your first name.</div>
+            </div>
+            <div>
+              <label class="form-label" for="suLast">Last name</label>
+              <input class="form-control" type="text" id="suLast" name="last" autocomplete="family-name" required aria-describedby="suLastErr">
+              <div class="invalid-feedback" id="suLastErr">Enter your last name.</div>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="suEmail">Work email</label>
+            <input class="form-control" type="email" id="suEmail" name="email" autocomplete="email" required aria-describedby="suEmailErr">
+            <div class="invalid-feedback" id="suEmailErr">Enter an email address like name@company.com.</div>
+          </div>
+          <div>
+            <label class="form-label" for="suPass">Password</label>
+            <div class="pw">
+              <input class="form-control" type="password" id="suPass" name="password" autocomplete="new-password" required minlength="8" aria-describedby="suPassHelp suPassErr">
+              <button type="button" class="pw-eye" data-pw-toggle="suPass" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              <div class="invalid-feedback" id="suPassErr">Use 8 characters or more.</div>
+            </div>
+            <div class="pw-meter" data-pw-meter="suPass" data-level="0">
+              <span class="pw-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pw-say" id="suPassHelp" aria-live="polite">Use 8 or more characters with letters, numbers and a symbol.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="wz-panel" aria-labelledby="su2" hidden>
+          <h2 class="wz-ph" id="su2" tabindex="-1">Your workspace</h2>
+          <div>
+            <label class="form-label" for="suStore">Store name</label>
+            <input class="form-control" type="text" id="suStore" name="store" autocomplete="organization" required aria-describedby="suStoreErr">
+            <div class="invalid-feedback" id="suStoreErr">Name your store. You can change it later.</div>
+          </div>
+          <div>
+            <label class="form-label" for="suSlug">Web address</label>
+            <div class="input-group has-validation">
+              <input class="form-control" type="text" id="suSlug" name="slug" required pattern="[a-z0-9-]{3,30}" spellcheck="false" autocapitalize="off" aria-describedby="suSlugHelp suSlugErr">
+              <span class="input-group-text">.ombri.app</span>
+              <div class="invalid-feedback" id="suSlugErr">Use 3 to 30 small letters, numbers or dashes.</div>
+            </div>
+            <p class="form-text" id="suSlugHelp">Filled in from the store name. Customers see it on receipts.</p>
+          </div>
+          <fieldset class="tiles su-size">
+            <legend class="form-label">Team size</legend>
+            <div class="tile"><input class="form-check-input" type="radio" name="size" id="suS1" value="Just me" checked><label for="suS1"><span class="tile-t"><b>Just me</b><small>1 person</small></span></label></div>
+            <div class="tile"><input class="form-check-input" type="radio" name="size" id="suS2" value="Small team"><label for="suS2"><span class="tile-t"><b>Small team</b><small>2 to 10</small></span></label></div>
+            <div class="tile"><input class="form-check-input" type="radio" name="size" id="suS3" value="Company"><label for="suS3"><span class="tile-t"><b>Company</b><small>11 or more</small></span></label></div>
+          </fieldset>
+        </section>
+
+        <section class="wz-panel" aria-labelledby="su3" hidden>
+          <h2 class="wz-ph" id="su3" tabindex="-1">Plan and review</h2>
+          <fieldset class="tiles su-plan">
+            <legend class="visually-hidden">Plan</legend>
+            <div class="tile"><input class="form-check-input" type="radio" name="plan" id="suP1" value="Free" checked><label for="suP1"><span class="tile-t"><b>Free</b><small>Up to 3 people · $0</small></span></label></div>
+            <div class="tile"><input class="form-check-input" type="radio" name="plan" id="suP2" value="Team"><label for="suP2"><span class="tile-t"><b>Team</b><small>14 days free, then $49 a month</small></span></label></div>
+          </fieldset>
+          <dl class="su-review">
+            <div><dt>Name</dt><dd><span data-review="first"></span> <span data-review="last"></span></dd></div>
+            <div><dt>Email</dt><dd data-review="email"></dd></div>
+            <div><dt>Store</dt><dd data-review="store"></dd></div>
+            <div><dt>Address</dt><dd><span data-review="slug"></span>.ombri.app</dd></div>
+            <div><dt>Team</dt><dd data-review="size"></dd></div>
+          </dl>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="suTerms" name="terms" required aria-describedby="suTermsErr">
+            <label class="form-check-label" for="suTerms">I agree to the <a href="legal.html" target="_blank">Terms</a> and <a href="legal.html#privacy" target="_blank">Privacy policy</a></label>
+            <div class="invalid-feedback" id="suTermsErr">Tick this box to create the workspace.</div>
+          </div>
+        </section>
+
+        <div class="wz-acts">
+          <span class="wz-count" aria-live="polite"></span>
+          <button type="button" class="btn btn-outline-neutral" data-wz="back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+          <button type="button" class="btn btn-accent" data-wz="next">Next<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-rocket"/></svg>Create workspace</button>
+        </div>
+      </form>
+      <div class="wz-done" hidden>
+        <span class="auth-mark auth-mark-ok" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-party-popper"/></svg></span>
+        <h2 tabindex="-1">Your workspace is ready</h2>
+        <p>Five short steps help you set it up. You can skip any of them.</p>
+        <a class="btn btn-accent" href="onboarding.html">Set up my workspace<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <p class="auth-alt">Already have an account? <a href="auth-sign-in.html">Sign in</a></p>
+    </div>
+    <!-- @include auth-foot -->
+  </main>
+</div>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://documentation.bigintbd.com/ombri/
+    about: How every page, component and chart works, with examples to copy
+  - name: A security problem
+    url: https://github.com/bigintbd/ombri/blob/main/SECURITY.md
+    about: Please report it by email, as SECURITY.md says, not in a public issue

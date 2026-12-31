@@ -1,0 +1,65 @@
+// Page toast.
+@use "../abstracts" as *;
+
+.toast-o {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: 20px;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 12px 16px;
+  border-radius: var(--r-ctl);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: calc(14px * var(--ts));
+  font-weight: 550;
+  box-shadow: 0 16px 40px -12px shadow(0.45);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--spring);
+}
+
+.toast-o.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast-o:has(button) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 8px;
+  padding-inline: 16px 8px;
+}
+
+.toast-o span {
+  flex: 1;
+}
+
+.toast-o button {
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: max(2px, calc(var(--r-ctl) - 4px));
+  background: color-mix(in oklch, var(--bg) 16%, transparent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.toast-o button:hover {
+  background: color-mix(in oklch, var(--bg) 26%, transparent);
+}
+
+.toast-o button:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
+}
+
+// The toast never blocks the page; only its Undo button takes clicks.
+.toast-o.on button {
+  pointer-events: auto;
+}

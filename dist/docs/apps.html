@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Apps · Ombri docs</title>
+<meta name="description" content="Ombri's apps: the store (products, orders, customers, invoices, subscriptions), email, chat, calendar, kanban, files, gallery and activity, the team (users and roles), projects and tasks, the CRM and the support desk; the sample data modules they share, the shared parts and how to connect them to your own server.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Get started</p>
+        <h1>Apps</h1>
+        <p class="doc-lead">The apps an admin panel is usually bought for: a store's back office, the team's everyday tools, people and permissions, projects and tasks, a CRM and a support desk. Each page works with sample data in the browser, so you can see every state before you connect a server. <a href="every-page.html">Every page</a> lists them all with the pages they open.</p>
+
+        <h2 id="store">The store</h2>
+        <p>A Northwind store's back office. Lists, detail pages and edit pages share <code>apps/shop.js</code>, so an order's customer and lines are the same records the customer and product pages show.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The store pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../products.html">Products</a>, <a href="../product.html">one product</a>, <a href="../product-edit.html">edit</a></td><td>The catalogue as a table, a grid or rows, sharing one set of filters (category chips, search, status, sort and a filter panel for price, stock, rating, vendor, tags and sale), with filters in use as chips that remove themselves; a product's page with pictures, variants and stock by location; an editor with live margin</td></tr>
+            <tr><td><a href="../orders.html">Orders</a>, <a href="../order.html">one order</a>, <a href="../order-edit.html">new order</a></td><td>One set of filters drives a table and a fulfilment board whose cards move on with one button (packed, shipped, delivered) and Undo; an order's progress, items, payment and timeline; an order made by hand with a product search</td></tr>
+            <tr><td><a href="../customers.html">Customers</a>, <a href="../customer.html">one customer</a>, <a href="../customer-edit.html">edit</a></td><td>Segment chips, search, country and sort over a table and cards, bulk email, tag and delete (the email dialog says who it reaches), segments, a world map and top spenders</td></tr>
+            <tr><td><a href="../invoices.html">Invoices</a>, <a href="../invoice.html">one invoice</a>, <a href="../invoice-edit.html">edit</a></td><td>Trade invoices with balances and due dates; reminders, payments in full or in part, duplicating and deleting drafts, each with Undo; an invoice as a printable page; an editor with line items and totals (<code>apps/billing.js</code>)</td></tr>
+            <tr><td><a href="../subscriptions.html">Subscriptions</a></td><td>Trade plans and their subscribers, change plan with the price difference shown, pause, resume or cancel with Undo, recurring revenue and renewals (<code>apps/finance.js</code>)</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="everyday">Everyday apps</h2>
+        <p>The team's own tools, sharing the people in <code>apps/team.js</code>. Email and chat share attachments and their preview from <code>apps/files.js</code>.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The everyday apps</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../email.html">Email</a></td><td>A shared inbox: folders and labels with unread counts, search, filter chips, sorting, paging and bulk actions with Undo, a reading pane with the whole conversation and its files, quick replies, a compose window (minimise, full size, Cc, templates, files, send later) and keyboard shortcuts (<kbd>J</kbd> and <kbd>K</kbd>, <kbd>C</kbd>, <kbd>R</kbd>, <kbd>F</kbd>, <kbd>S</kbd>, <kbd>E</kbd>, <kbd>#</kbd>, <kbd>U</kbd>, <kbd>/</kbd>, the page lists them). Three panes on wide screens, two on tablets, one on phones</td></tr>
+            <tr><td><a href="../chat.html">Chat</a></td><td>Direct messages and channels with unread counts and presence, messages grouped by day and sender, replies, reactions, pinning, editing and deleting with Undo, files and pictures, an emoji picker, search in a conversation and a details panel</td></tr>
+            <tr><td><a href="../calendar.html">Calendar</a></td><td>Month, week, day and list views, a mini calendar, calendars to show or hide, search, and a form to add, change, copy and delete events with Undo. Events drag to another day or time; the form does the same from the keyboard</td></tr>
+            <tr><td><a href="../kanban.html">Kanban</a></td><td>Three boards of cards with labels, people, priority, due date, checklists and comments. Cards drag between and within columns, or move with <kbd>Alt</kbd> and an arrow; columns can be renamed, given a limit, sorted, collapsed and added; filters, a list view, a card editor and Undo</td></tr>
+            <tr><td><a href="../file-manager.html">File manager</a></td><td>Folders to any depth as a tree and a path, a grid or a list, search across the drive, desktop-style selection (click, <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, the keyboard), drag onto a folder to move, drop files in to upload, a trash, and Undo for every move, rename and delete</td></tr>
+            <tr><td><a href="../gallery.html">Gallery</a> and <a href="../activity.html">Activity feed</a></td><td>A picture library with albums, sorting, favourites and the shared viewer (<code>data-lightbox</code>); a team feed with a composer (audience, photos, a poll), likes, comments, sharing and saved posts</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="team">People and permissions</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The team pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../users.html">Users</a></td><td>The team as a table (change a role in place) or cards; invite several people at once with a role, suspend, restore and remove, each with Undo and a line in the audit log</td></tr>
+            <tr><td><a href="../roles.html">Roles</a></td><td>Role cards and a grid of every area against every role, each cell a level from No access to Full; changes counted in a save bar; a new role starts from a copy; a switch shows only the areas where roles differ. The Tree view shows one role at a time as modules, the pages in each and the actions on each page, with ticks that turn everything under them on or off and show half-ticked when only some of it is on; the grid's level follows the ticks, and a cell set page by page carries a dot that opens it in the tree</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="business">Projects, CRM and support</h2>
+
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The project, CRM and support pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../dashboard-projects.html">Projects dashboard</a></td><td>Tasks finished on time, project health, work done against the plan, tasks by status, deadlines, planned hours and recent activity</td></tr>
+            <tr><td><a href="../projects.html">Projects</a></td><td>Every project as cards or a table, with health chips, search, kind, sort, only mine, a new project form, milestones coming up and open tasks per person</td></tr>
+            <tr><td><a href="../project.html">Project</a></td><td>One project: progress, burn-up chart, milestones to tick, a task board that drags between columns or a task list, activity, team, budget and files</td></tr>
+            <tr><td><a href="../tasks.html">Tasks</a></td><td>Every task grouped by due date (late, today, this week and on), tick to finish with Undo, quick add, filters and a side sheet to change a task</td></tr>
+            <tr><td><a href="../contacts.html">Contacts</a></td><td>CRM contacts by stage, with a score each, bulk email and owner change, a new contact form, the people going cold and contacts by company</td></tr>
+            <tr><td><a href="../contact.html">Contact</a></td><td>One contact: profile, stage and tags, company and colleagues, a form to log a note, call, email or meeting, their history and their deals</td></tr>
+            <tr><td><a href="../companies.html">Companies</a></td><td>Companies as cards or a table by tier, industry and health, a side sheet with each one's people and deals, won value by tier and deals by country</td></tr>
+            <tr><td><a href="../deals.html">Deals</a></td><td>The sales pipeline as a board that drags between stages, with each stage's value and weighted value, a table view, a new deal form, the forecast, the stage funnel and why deals were won or lost</td></tr>
+            <tr><td><a href="../leads.html">Leads</a></td><td>Leads with a score, status chips, source and owner filters, bulk assign and status, a form that turns a lead into a contact with a deal, and leads by source</td></tr>
+            <tr><td><a href="../tickets.html">Tickets</a></td><td>The support inbox: saved views with counts, groups, priority, status, the first-reply clock and the agent, bulk assign, priority and solve, a new ticket form, channels, busy hours and ratings</td></tr>
+            <tr><td><a href="../ticket.html">Ticket</a></td><td>One ticket: the conversation, a reply or internal note with saved replies, a file and send-and-set status, properties and tags, the customer and their order, suggested answers and the rating</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="data">The sample data</h2>
+        <p>The pages share modules in <code>src/js/apps/</code>, so the same people and records show up everywhere: the project lead on a card is the person in Users, and the customer on a ticket is the one in Customers, with the same orders. Each is seeded, so every page shows the same store on every visit.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The app data modules</caption>
+          <thead><tr><th scope="col">Module</th><th scope="col">Holds</th></tr></thead>
+          <tbody>
+            <tr><td><code>shop.js</code></td><td><code>PRODUCTS</code>, <code>CUSTOMERS</code> and <code>ORDERS</code> (newest first), lookups <code>product(id)</code>, <code>customer(id)</code>, <code>order(id)</code>, <code>ordersOf(customer)</code> and <code>ordersWith(product)</code>, formatting such as <code>money(v)</code> and <code>ago(date)</code>, and badges <code>payTag</code>, <code>shipTag</code>, <code>stockTag</code></td></tr>
+            <tr><td><code>team.js</code></td><td>The <code>TEAM</code> (role, team, place, status, last seen), <code>ROLES</code> with their permission for each of the <code>AREAS</code>, and <code>person(id)</code> and <code>face(person)</code> for a picture</td></tr>
+            <tr><td><code>billing.js</code></td><td>Trade <code>INVOICES</code> with lines, payments and notes, <code>totals(invoice)</code> and <code>invoice(id)</code></td></tr>
+            <tr><td><code>work.js</code></td><td><code>PROJECTS</code> with milestones, <code>TASKS</code> with checklists and comments, the statuses and priorities, and helpers such as <code>progress(project)</code>, <code>isLate(task)</code> and <code>workload()</code></td></tr>
+            <tr><td><code>crm.js</code></td><td><code>COMPANIES</code>, <code>CONTACTS</code>, <code>DEALS</code> and <code>LEADS</code>, the pipeline <code>STAGES</code> with their chance of winning, and lookups such as <code>contactsOf(company)</code> and <code>dealsOf(record)</code></td></tr>
+            <tr><td><code>desk.js</code></td><td><code>TICKETS</code> with their conversation, <code>AGENTS</code>, <code>GROUPS</code>, saved <code>REPLIES</code>, help <code>ANSWERS</code> and the reply clock: <code>slaLeft(ticket)</code> in minutes</td></tr>
+            <tr><td><code>finance.js</code></td><td>The trade <code>PLANS</code>, the <code>SUBS</code> (subscriptions of the CRM companies) and <code>MRR_MONTHS</code>, with <code>plan(id)</code>, <code>mrrOf(sub)</code>, <code>subStatusTag(status)</code> and <code>money0(value)</code>; read by the Finance dashboard, the Subscriptions page and the landing and checkout pages</td></tr>
+            <tr><td><code>taskpanel.js</code></td><td>The side sheet that changes a task, used by the project and tasks pages: <code>taskPanel({ onChange, onDelete }).open(task, opener)</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>Each module also exports small badges, such as <code>dealTag(stage)</code> or <code>statusTag(status)</code>, so a status looks the same on every page.</p>
+
+        <h2 id="parts">Shared parts</h2>
+        <p>The apps are built from parts in <code>components/_apps.scss</code> that you can use on any page.</p>
+        <figure class="dx" aria-labelledby="dx-apps-2-cap"><div class="dx-live">
+        <div class="board">
+          <section class="board-col" aria-labelledby="exColA">
+            <div class="board-h"><span class="board-dot" aria-hidden="true"></span><h3 id="exColA">To do</h3><small>2</small></div>
+            <ol class="board-list" data-sortable="ex-board" data-sort-label="To do" aria-labelledby="exColA">
+              <li class="board-card" data-sort-name="Write the brief"><div class="board-meta"><span class="pri pri-high"><svg class="ico-sm" aria-hidden="true"><use href="#i-flag"/></svg>High</span><button type="button" class="board-grip" data-sort-grip aria-label="Move Write the brief"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b>Write the brief</b></li>
+              <li class="board-card" data-sort-name="Book the photographer"><div class="board-meta"><span class="pri pri-low"><svg class="ico-sm" aria-hidden="true"><use href="#i-flag"/></svg>Low</span><button type="button" class="board-grip" data-sort-grip aria-label="Move Book the photographer"><svg class="ico-sm" aria-hidden="true"><use href="#i-grip-vertical"/></svg></button></div><b>Book the photographer</b></li>
+            </ol>
+            <p class="board-empty">Nothing here. Drag a card in.</p>
+          </section>
+          <section class="board-col" aria-labelledby="exColB">
+            <div class="board-h"><span class="board-dot" aria-hidden="true"></span><h3 id="exColB">Done</h3><small>0</small></div>
+            <ol class="board-list" data-sortable="ex-board" data-sort-label="Done" aria-labelledby="exColB"></ol>
+            <p class="board-empty">Nothing here. Drag a card in.</p>
+          </section>
+        </div>
+</div><p class="dx-cap" id="dx-apps-2-cap">A board whose cards drag between columns</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-apps-2" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-apps-2" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board&quot;</span>&gt;
+  &lt;<span class="tk-t">section</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-col&quot;</span> <span class="tk-a">aria-labelledby</span>=<span class="tk-s">&quot;exColA&quot;</span>&gt;
+    &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-h&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-dot&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;/<span class="tk-t">span</span>&gt;&lt;<span class="tk-t">h3</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;exColA&quot;</span>&gt;To do&lt;/<span class="tk-t">h3</span>&gt;&lt;<span class="tk-t">small</span>&gt;2&lt;/<span class="tk-t">small</span>&gt;&lt;/<span class="tk-t">div</span>&gt;
+    &lt;<span class="tk-t">ol</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-list&quot;</span> <span class="tk-a">data-sortable</span>=<span class="tk-s">&quot;ex-board&quot;</span> <span class="tk-a">data-sort-label</span>=<span class="tk-s">&quot;To do&quot;</span> <span class="tk-a">aria-labelledby</span>=<span class="tk-s">&quot;exColA&quot;</span>&gt;
+      &lt;<span class="tk-t">li</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-card&quot;</span> <span class="tk-a">data-sort-name</span>=<span class="tk-s">&quot;Write the brief&quot;</span>&gt;&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-meta&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;pri pri-high&quot;</span>&gt;&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;ico-sm&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;<span class="tk-t">use</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;#i-flag&quot;</span>/&gt;&lt;/<span class="tk-t">svg</span>&gt;High&lt;/<span class="tk-t">span</span>&gt;&lt;<span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-grip&quot;</span> <span class="tk-a">data-sort-grip</span> <span class="tk-a">aria-label</span>=<span class="tk-s">&quot;Move Write the brief&quot;</span>&gt;&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;ico-sm&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;<span class="tk-t">use</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;#i-grip-vertical&quot;</span>/&gt;&lt;/<span class="tk-t">svg</span>&gt;&lt;/<span class="tk-t">button</span>&gt;&lt;/<span class="tk-t">div</span>&gt;&lt;<span class="tk-t">b</span>&gt;Write the brief&lt;/<span class="tk-t">b</span>&gt;&lt;/<span class="tk-t">li</span>&gt;
+      &lt;<span class="tk-t">li</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-card&quot;</span> <span class="tk-a">data-sort-name</span>=<span class="tk-s">&quot;Book the photographer&quot;</span>&gt;&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-meta&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;pri pri-low&quot;</span>&gt;&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;ico-sm&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;<span class="tk-t">use</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;#i-flag&quot;</span>/&gt;&lt;/<span class="tk-t">svg</span>&gt;Low&lt;/<span class="tk-t">span</span>&gt;&lt;<span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-grip&quot;</span> <span class="tk-a">data-sort-grip</span> <span class="tk-a">aria-label</span>=<span class="tk-s">&quot;Move Book the photographer&quot;</span>&gt;&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;ico-sm&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;<span class="tk-t">use</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;#i-grip-vertical&quot;</span>/&gt;&lt;/<span class="tk-t">svg</span>&gt;&lt;/<span class="tk-t">button</span>&gt;&lt;/<span class="tk-t">div</span>&gt;&lt;<span class="tk-t">b</span>&gt;Book the photographer&lt;/<span class="tk-t">b</span>&gt;&lt;/<span class="tk-t">li</span>&gt;
+    &lt;/<span class="tk-t">ol</span>&gt;
+    &lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-empty&quot;</span>&gt;Nothing here. Drag a card in.&lt;/<span class="tk-t">p</span>&gt;
+  &lt;/<span class="tk-t">section</span>&gt;
+  &lt;<span class="tk-t">section</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-col&quot;</span> <span class="tk-a">aria-labelledby</span>=<span class="tk-s">&quot;exColB&quot;</span>&gt;
+    &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-h&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-dot&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;/<span class="tk-t">span</span>&gt;&lt;<span class="tk-t">h3</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;exColB&quot;</span>&gt;Done&lt;/<span class="tk-t">h3</span>&gt;&lt;<span class="tk-t">small</span>&gt;0&lt;/<span class="tk-t">small</span>&gt;&lt;/<span class="tk-t">div</span>&gt;
+    &lt;<span class="tk-t">ol</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-list&quot;</span> <span class="tk-a">data-sortable</span>=<span class="tk-s">&quot;ex-board&quot;</span> <span class="tk-a">data-sort-label</span>=<span class="tk-s">&quot;Done&quot;</span> <span class="tk-a">aria-labelledby</span>=<span class="tk-s">&quot;exColB&quot;</span>&gt;&lt;/<span class="tk-t">ol</span>&gt;
+    &lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;board-empty&quot;</span>&gt;Nothing here. Drag a card in.&lt;/<span class="tk-t">p</span>&gt;
+  &lt;/<span class="tk-t">section</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;</code></pre></div></figure>
+        <p>Lists that share a <code>data-sortable</code> name pass cards between them, by mouse, touch, or a card's grip with Alt and the left or right arrow. Each move fires <code>ombri:sort</code> with <code>{ item, from, to }</code>; the deals page turns it into a stage change and the project page into a status change. The <code>.board-empty</code> line after a list shows only while the list is empty.</p>
+
+        <figure class="dx" aria-labelledby="dx-apps-3-cap"><div class="dx-live">
+        <span class="score is-hot" title="Score 86 of 100"><span class="score-b"><i data-var-w="86%"></i></span><b class="num">86</b></span>
+        <span class="score is-warm" title="Score 58 of 100"><span class="score-b"><i data-var-w="58%"></i></span><b class="num">58</b></span>
+        <span class="pri pri-urgent"><svg class="ico-sm" aria-hidden="true"><use href="#i-flag"/></svg>Urgent</span>
+        <span class="pri pri-medium"><svg class="ico-sm" aria-hidden="true"><use href="#i-flag"/></svg>Medium</span>
+        <span class="sla is-soon"><svg class="ico-sm" aria-hidden="true"><use href="#i-timer"/></svg>40 min left</span>
+        <span class="sla is-over"><svg class="ico-sm" aria-hidden="true"><use href="#i-timer"/></svg>2 h over</span>
+</div><p class="dx-cap" id="dx-apps-3-cap">Score, priority and the reply clock</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-apps-3" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-apps-3" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;score is-hot&quot;</span> <span class="tk-a">title</span>=<span class="tk-s">&quot;Score 86 of 100&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;score-b&quot;</span>&gt;&lt;<span class="tk-t">i</span> <span class="tk-a">data-var-w</span>=<span class="tk-s">&quot;86%&quot;</span>&gt;&lt;/<span class="tk-t">i</span>&gt;&lt;/<span class="tk-t">span</span>&gt;&lt;<span class="tk-t">b</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;num&quot;</span>&gt;86&lt;/<span class="tk-t">b</span>&gt;&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;score is-warm&quot;</span> <span class="tk-a">title</span>=<span class="tk-s">&quot;Score 58 of 100&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;score-b&quot;</span>&gt;&lt;<span class="tk-t">i</span> <span class="tk-a">data-var-w</span>=<span class="tk-s">&quot;58%&quot;</span>&gt;&lt;/<span class="tk-t">i</span>&gt;&lt;/<span class="tk-t">span</span>&gt;&lt;<span class="tk-t">b</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;num&quot;</span>&gt;58&lt;/<span class="tk-t">b</span>&gt;&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;pri pri-urgent&quot;</span>&gt;&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;ico-sm&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;<span class="tk-t">use</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;#i-flag&quot;</span>/&gt;&lt;/<span class="tk-t">svg</span>&gt;Urgent&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;pri pri-medium&quot;</span>&gt;&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;ico-sm&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;<span class="tk-t">use</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;#i-flag&quot;</span>/&gt;&lt;/<span class="tk-t">svg</span>&gt;Medium&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;sla is-soon&quot;</span>&gt;&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;ico-sm&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;<span class="tk-t">use</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;#i-timer&quot;</span>/&gt;&lt;/<span class="tk-t">svg</span>&gt;40 min left&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;sla is-over&quot;</span>&gt;&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;ico-sm&quot;</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">&quot;true&quot;</span>&gt;&lt;<span class="tk-t">use</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;#i-timer&quot;</span>/&gt;&lt;/<span class="tk-t">svg</span>&gt;2 h over&lt;/<span class="tk-t">span</span>&gt;</code></pre></div></figure>
+        <p>Record cards (<code>.rcards</code> and <code>.rcard</code>, with <code>.rcard-top</code>, <code>.rcard-figs</code> and <code>.rcard-foot</code>) lay out the project and company cards; <code>.rec</code> puts a picture beside a name and a smaller line under it, in tables and lists alike.</p>
+
+        <h2 id="server">Connecting your server</h2>
+        <p>The pages read plain arrays, so the change is in one place: fetch your records, shape them like the sample ones, and hand them to the page instead of the array it imports. A deal, for example, needs these fields:</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-apps-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-apps-1" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-c">// what deals.js reads from each deal</span>
+{
+  <span class="tk-p">id</span>: <span class="tk-s">'d1'</span>, <span class="tk-p">name</span>: <span class="tk-s">'Spring range for 4 stores'</span>,
+  <span class="tk-p">company</span>: <span class="tk-s">'co1'</span>, <span class="tk-p">contact</span>: <span class="tk-s">'ct1'</span>, <span class="tk-p">owner</span>: <span class="tk-s">'u3'</span>,
+  <span class="tk-p">stage</span>: <span class="tk-s">'negotiation'</span>,          <span class="tk-c">// one of STAGES: lead, qualified, proposal, negotiation, won, lost</span>
+  <span class="tk-p">value</span>: <span class="tk-n">18400</span>, <span class="tk-p">prob</span>: <span class="tk-n">75</span>,        <span class="tk-c">// prob is the chance of winning, in per cent</span>
+  <span class="tk-p">close</span>: <span class="tk-k">new</span> Date(<span class="tk-s">'2027-01-09'</span>), <span class="tk-p">next</span>: <span class="tk-s">'Send revised prices'</span>,
+}</code></pre></div></div>
+        <p>Every change the pages make (a card dragged to another stage, a ticket solved, a lead converted) happens in one function next to its Undo. Send the change to your server there, and put the record back if the server says no. The <a href="tables.html#server">data table's server paging</a> takes over when a list is too long to load at once.</p>
+        <p>Page content in the samples is in English. The shell around it, the sidebar, top bar and footer, comes in all six languages and turns right to left in Arabic; see <a href="languages.html">Languages and right to left</a>.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="every-page.html"><small>Previous</small>Every page</a><a class="is-next" href="dashboards.html"><small>Next</small>Dashboards and widgets</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#store">The store</a></li><li><a href="#everyday">Everyday apps</a></li><li><a href="#team">People and permissions</a></li><li><a href="#business">Projects, CRM and support</a></li><li><a href="#data">The sample data</a></li><li><a href="#parts">Shared parts</a></li><li><a href="#server">Connecting your server</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+
+</body>
+</html>

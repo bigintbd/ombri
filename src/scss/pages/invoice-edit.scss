@@ -1,0 +1,110 @@
+// Invoice editor: line rows, the due date, the sticky preview and the three layouts.
+@use "../abstracts" as *;
+
+.ive-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.ive-form > * {
+  flex: none;
+}
+
+.ie-due {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  font-weight: 700;
+}
+
+.ie-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ie-lines li {
+  display: grid;
+  grid-template-columns: 24px 88px 150px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ie-lines li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.ie-n {
+  grid-row: span 2;
+  align-self: start;
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  text-align: center;
+}
+
+.ie-desc {
+  grid-column: 2 / -1;
+}
+
+.ie-rate .input-group {
+  flex-wrap: nowrap;
+}
+
+.ie-amt {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: end;
+}
+
+.ie-move {
+  display: flex;
+  gap: 2px;
+}
+
+@media (width < 576px) {
+  .ie-lines li {
+    grid-template-columns: 20px 72px minmax(0, 1fr) auto;
+  }
+
+  .ie-amt {
+    grid-column: 2 / 4;
+    text-align: start;
+  }
+
+  .ie-move {
+    grid-column: 4;
+    grid-row: 3;
+  }
+}
+
+.ie-sticky {
+  position: sticky;
+  top: 88px;
+}
+
+.ie-wrap[data-lay="form"] .ie-prev,
+.ie-wrap[data-lay="paper"] .ive-form {
+  display: none;
+}
+
+.ie-wrap[data-lay="form"] .ive-form,
+.ie-wrap[data-lay="paper"] .ie-prev {
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+@media (width < 1200px) {
+  .ie-sticky {
+    position: static;
+  }
+}

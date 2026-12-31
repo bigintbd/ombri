@@ -1,0 +1,106 @@
+// Bootstrap's coloured helpers (text-bg-*, link-*), written from Ombri's tokens, and the role-named
+// background and text colours (bg-positive, text-critical, text-positive-emphasis and the rest).
+// vendor/bootstrap.scss leaves Bootstrap's versions out because they read RGB triplets.
+@use "sass:map";
+@use "../abstracts" as *;
+
+$ombri-tones: (
+  "primary": (
+    var(--pri),
+    var(--on-pri),
+  ),
+  "secondary": (
+    var(--muted),
+    var(--on-muted),
+  ),
+  "success": (
+    var(--ok),
+    var(--on-ok),
+  ),
+  "info": (
+    var(--info),
+    var(--on-info),
+  ),
+  "warning": (
+    var(--warn),
+    var(--on-warn),
+  ),
+  "danger": (
+    var(--err),
+    var(--on-err),
+  ),
+  "light": (
+    var(--s1),
+    var(--ink),
+  ),
+  "dark": (
+    var(--ink),
+    var(--surface),
+  ),
+);
+
+@each $name, $pair in $ombri-tones {
+  // doubled on .badge so the badge's own accent fill doesn't win
+  #{variant(".text-bg-", $name)},
+  #{variant(".badge.text-bg-", $name)} {
+    background-color: nth($pair, 1);
+    color: nth($pair, 2);
+  }
+
+  #{variant(".link-", $name)} {
+    color: nth($pair, 1);
+    text-decoration-color: color-mix(in srgb, nth($pair, 1) 45%, transparent);
+  }
+
+  #{variant(".link-", $name, ":hover")},
+  #{variant(".link-", $name, ":focus-visible")} {
+    color: color-mix(in oklch, nth($pair, 1) 78%, var(--ink));
+    text-decoration-color: currentcolor;
+  }
+}
+
+// Ombri's names for Bootstrap's bg-*, text-* and text-*-emphasis. Bootstrap's own helpers stay as they are;
+// these set the same colours from the tokens (a progress bar takes its fill through its own variable)
+$emphasis: (
+  "primary": var(--on-pri-c),
+  "secondary": var(--ink-2),
+  "success": var(--on-ok-c),
+  "info": var(--on-info-c),
+  "warning": var(--on-warn-c),
+  "danger": var(--on-err-c),
+  "dark": var(--ink),
+);
+
+@each $name, $pair in $ombri-tones {
+  $role: map.get($roles, $name);
+
+  @if $role {
+    .bg-#{$role} {
+      --bs-progress-bar-bg: #{nth($pair, 1)};
+      --bs-progress-bar-color: #{nth($pair, 2)};
+
+      background-color: nth($pair, 1);
+    }
+
+    .text-#{$role} {
+      color: nth($pair, 1);
+    }
+
+    .text-#{$role}-emphasis {
+      color: map.get($emphasis, $name);
+    }
+  }
+}
+
+.link-body-emphasis {
+  color: var(--ink);
+}
+
+.icon-link {
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+}
+
+.focus-ring:focus {
+  outline: 0;
+  box-shadow: 0 0 0 var(--bs-focus-ring-width) var(--bs-focus-ring-color);
+}

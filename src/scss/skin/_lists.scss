@@ -1,0 +1,175 @@
+// List groups, breadcrumbs and pagination in Ombri's shape.
+@use "../abstracts" as *;
+
+// ---------- List group: hairline rows inside one rounded frame ----------
+.list-group {
+  --bs-list-group-color: var(--ink);
+  --bs-list-group-bg: var(--surface);
+  --bs-list-group-border-color: var(--line);
+  --bs-list-group-border-radius: var(--r-ctl);
+  --bs-list-group-item-padding-x: 16px;
+  --bs-list-group-item-padding-y: 12px;
+  --bs-list-group-action-color: var(--ink-2);
+  --bs-list-group-action-hover-color: var(--ink);
+  --bs-list-group-action-hover-bg: var(--s1);
+  --bs-list-group-action-active-color: var(--ink);
+  --bs-list-group-action-active-bg: var(--s2);
+  --bs-list-group-disabled-color: var(--muted);
+  --bs-list-group-disabled-bg: var(--surface);
+  --bs-list-group-active-color: var(--on-pri-c);
+  --bs-list-group-active-bg: var(--pri-c);
+  --bs-list-group-active-border-color: var(--line);
+}
+
+.list-group-item {
+  font-size: calc(14px * var(--ts));
+}
+
+.list-group-item.active {
+  font-weight: 650;
+}
+
+.list-group-flush {
+  --bs-list-group-bg: transparent;
+}
+
+$ombri-list-tones: (
+  "primary": (
+    var(--pri-c),
+    var(--on-pri-c),
+  ),
+  "secondary": (
+    var(--s1),
+    var(--ink-2),
+  ),
+  "success": (
+    var(--ok-c),
+    var(--on-ok-c),
+  ),
+  "info": (
+    var(--info-c),
+    var(--on-info-c),
+  ),
+  "warning": (
+    var(--warn-c),
+    var(--on-warn-c),
+  ),
+  "danger": (
+    var(--err-c),
+    var(--on-err-c),
+  ),
+  "light": (
+    var(--s1),
+    var(--ink),
+  ),
+  "dark": (
+    var(--ink),
+    var(--surface),
+  ),
+);
+
+@each $name, $pair in $ombri-list-tones {
+  #{variant(".list-group-item-", $name)} {
+    --bs-list-group-color: #{nth($pair, 2)};
+    --bs-list-group-bg: #{nth($pair, 1)};
+    --bs-list-group-border-color: color-mix(in srgb, #{nth($pair, 2)} 16%, transparent);
+    --bs-list-group-action-hover-color: #{nth($pair, 2)};
+    --bs-list-group-action-hover-bg: color-mix(in srgb, #{nth($pair, 2)} 9%, #{nth($pair, 1)});
+  }
+}
+
+// ---------- Breadcrumb: muted trail, chevron between, current page in ink ----------
+.breadcrumb {
+  --bs-breadcrumb-font-size: calc(13px * var(--ts));
+  --bs-breadcrumb-item-padding-x: 8px;
+  --bs-breadcrumb-divider-color: var(--muted);
+  --bs-breadcrumb-item-active-color: var(--ink);
+  --bs-breadcrumb-margin-bottom: 0;
+
+  color: var(--muted);
+}
+
+.breadcrumb-item a {
+  color: var(--muted);
+}
+
+.breadcrumb-item a:hover {
+  color: var(--ink);
+}
+
+.breadcrumb-item.active {
+  font-weight: 600;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: "";
+  width: 14px;
+  height: 1.5em;
+  margin-inline-end: var(--bs-breadcrumb-item-padding-x);
+  padding: 0;
+  background: currentcolor;
+  mask: var(--mask-right) center / 14px no-repeat;
+}
+
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
+  mask-image: var(--mask-left);
+}
+
+// ---------- Pagination: separate rounded squares, the current page filled ----------
+.pagination {
+  --bs-pagination-padding-x: 10px;
+  --bs-pagination-padding-y: 0;
+  --bs-pagination-font-size: calc(13px * var(--ts));
+  --bs-pagination-color: var(--ink-2);
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-width: 0;
+  --bs-pagination-border-radius: var(--r-row);
+  --bs-pagination-hover-color: var(--ink);
+  --bs-pagination-hover-bg: var(--s1);
+  --bs-pagination-focus-color: var(--ink);
+  --bs-pagination-focus-bg: var(--s1);
+  --bs-pagination-focus-box-shadow: 0 0 0 2px var(--pri);
+  --bs-pagination-active-color: var(--on-pri);
+  --bs-pagination-active-bg: var(--pri);
+  --bs-pagination-disabled-color: var(--muted);
+  --bs-pagination-disabled-bg: transparent;
+
+  gap: 4px;
+  margin: 0;
+}
+
+.page-link {
+  min-width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--r-row);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.page-item .page-link,
+.page-item:first-child .page-link,
+.page-item:last-child .page-link {
+  border-radius: var(--r-row);
+}
+
+.page-item:not(:first-child) .page-link {
+  margin-inline-start: 0;
+}
+
+.page-item.disabled .page-link,
+.page-link.disabled {
+  opacity: 0.45;
+}
+
+.pagination-sm .page-link {
+  min-width: 28px;
+  height: 28px;
+}
+
+.pagination-lg .page-link {
+  min-width: 40px;
+  height: 40px;
+  font-size: calc(15px * var(--ts));
+}

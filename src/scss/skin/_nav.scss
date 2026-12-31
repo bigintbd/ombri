@@ -1,0 +1,114 @@
+// Navs and tabs: Bootstrap's .nav, .nav-tabs, .nav-pills and .nav-underline in Ombri's shape.
+// Tabs are an underline that slides under the current tab; pills are a segmented track.
+
+.nav {
+  --bs-nav-link-padding-x: 14px;
+  --bs-nav-link-padding-y: 8px;
+  --bs-nav-link-font-size: calc(13px * var(--ts));
+  --bs-nav-link-font-weight: 600;
+  --bs-nav-link-color: var(--muted);
+  --bs-nav-link-hover-color: var(--ink);
+  --bs-nav-link-disabled-color: color-mix(in srgb, var(--muted) 55%, transparent);
+
+  gap: 4px;
+}
+
+.nav-link {
+  border-radius: var(--r-row);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+// Tabs: a hairline with a 2px bar under the current tab
+.nav-tabs,
+.nav-underline {
+  --bs-nav-tabs-border-width: 0;
+  --bs-nav-underline-border-width: 2px;
+  --bs-nav-underline-link-active-color: var(--ink);
+
+  gap: 4px;
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+.nav-tabs .nav-link,
+.nav-underline .nav-link {
+  margin: 0;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: var(--r-row) var(--r-row) 0 0;
+  background: none;
+  position: relative;
+}
+
+.nav-tabs .nav-link::after,
+.nav-underline .nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--pri);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--spring);
+}
+
+.nav-tabs .nav-link:hover,
+.nav-underline .nav-link:hover {
+  background: var(--s1);
+}
+
+.nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link,
+.nav-underline .nav-link.active {
+  background: none;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.nav-tabs .nav-link.active::after,
+.nav-underline .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+// Pills: a segmented track, the current pill in the tonal colour
+.nav-pills {
+  --bs-nav-pills-border-radius: 99px;
+  --bs-nav-pills-link-active-color: var(--on-sec-c);
+  --bs-nav-pills-link-active-bg: var(--sec-c);
+
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--s1);
+}
+
+.nav-pills .nav-link {
+  min-height: 32px;
+  padding-block: 6px;
+}
+
+.nav-pills .nav-link.active {
+  font-weight: 700;
+}
+
+.nav-pills.flex-column {
+  border-radius: var(--r-ctl);
+}
+
+.nav-pills.flex-column .nav-link {
+  border-radius: var(--r-row);
+}
+
+// Panels fade in a little
+.tab-content > .tab-pane {
+  padding-top: 16px;
+}
+
+.fade {
+  transition: opacity 0.2s linear;
+}

@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Changelog · Ombri docs</title>
+<meta name="description" content="What changed in each version of Ombri.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Reference</p>
+        <h1>Changelog</h1>
+        <p class="doc-lead">What changed in each version. The newest is first.</p>
+        <h2 id="v-1-0-0">1.0.0 (2026-12-31): the first stable release: twelve more pages, a video player and sliders, a faster sidebar, Arabic that reads right, linked charts, chart downloads, arranging dashboards, filled hearts, ready for contributors, fuller docs, Ombri's own pickers and menus everywhere, narrow phones and real-browser fixes</h2>
+<ul>
+<li><b>Twelve more pages, from a look at eight leading templates.</b> Sign-in pages now come in a second design, a centred card without the showcase, for all seven (<code>auth-*-card.html</code>); each form is one shared block (<code>partials/auth-box-*.html</code>), so both designs stay the same. New pages: <b>Verify your email</b> (sign-up now leads there, then on to the welcome steps) and <b>Signed out</b> (where Sign out in the account menu now goes), each in both designs with its own showcase; <b>Typography</b> (Ombri's heading scale, display headings, inline text, quotes, long-form <code>.prose</code>, figures and a tester for Roboto Flex's weight and width); <b>Colours</b> (every token live in the scheme and seed in use, its value and its text contrast, with the scheme and seed switchable on the page); <b>Images and video</b> (responsive pictures, Ombri's shapes, figures, fit, ratios, an overlay card, hover zoom and loading); <b>Carousel</b> (a hero with captions, a crossfade and a pause button, a gallery with thumbnails, a product slider and testimonials); <b>Shopping cart</b> (quantities that update every total, remove with undo, save for later, a free-delivery meter, a discount code and delivery choices); <b>Categories</b> (a tree of categories and subcategories with counts and a visibility switch, and a side panel to add or edit one with its web address and search listing); and <b>User details</b> (one person's profile, month and work, their role with permissions changed for them alone, two-step sign-in, devices, sign-ins and activity; the names on the Users page open it). 108 pages in all.</li>
+<li><b>New shared parts.</b> A video player with Ombri's controls and keys (<code>data-player</code>, <code>components/player.js</code>); a slider that shows several cards at once, with arrows, dots and an optional pace with a pause button (<code>data-slider</code>, <code>components/slider.js</code>); a shimmer until a picture arrives (<code>.img-load</code>, <code>components/imgload.js</code>); long-form text (<code>.prose</code>); and Ombri's look for <code>.h1</code> to <code>.h6</code>, display headings, <code>.lead</code>, <code>kbd</code>, <code>mark</code>, <code>.blockquote</code> and <code>hr</code> (<code>skin/_type.scss</code>). Their words come in all six languages. The sample pictures and the sample video are drawn by Ombri (<code>tools/sample-media.py</code>), about 110 KB together, so the template ships nothing it doesn't own and the strict security policy still loads nothing from elsewhere.</li>
+<li><b>Every sign-in page in the sidebar, in both designs.</b> Only Sign in showed its centred card in the sidebar; the other six could be reached only from links on other pages. Each sign-in page now appears once under Auth, with Cover and Centred under it (six languages). The sidebar takes a third level for this: the build opens every parent above the current page, the collapsed rail's flyout opens it in place, the top menu shows each page as one row with two small links, and the command palette lists them as &quot;Sign in · Centred&quot;. <code>menu.json</code> items can name their translation key with <code>&quot;i18n&quot;</code>.</li>
+<li><b>A permissions tree on the Roles page.</b> A Grid and Tree switch above the permissions: the tree shows one role at a time as modules, the pages in each and the actions on each page (view, create, edit, delete, export, approve). A module's or page's tick turns everything under it on or off, and shows half-ticked when only some of it is on; ticking an action ticks View, and clearing View clears the rest of that page. It has find, expand and collapse all, and arrow keys on the module buttons. The grid and the tree share one set of permissions: the grid's level follows the ticks, choosing a level sets the ticks, and a cell set page by page carries a dot that opens it in the tree. Discard and Save cover both.</li>
+<li><b>A quieter sign-in panel in dark mode.</b> The brand panel beside the sign-in forms kept its full colour in dark mode and outshone the form. In dark mode it is now a deep shade of the same colour with a hairline edge, in every scheme, Crimson's wine included. The panel's list now says five colour schemes, and the sign-up showcase shows Crimson among the looks and five dashboards.</li>
+<li><b>Fixes from a test in real Chrome, Edge, Firefox and Safari's engine.</b> The colour key on the Charts page's world map (and every heatmap key) was squeezed in Firefox and Safari until its figures stood one character a line, because every element in Ombri may shrink in a flex row (<code>min-width: 0</code>): the key and its figures now keep their width, and a card header moves its tools under the title when the row has no room. In Arabic, the English descriptions on the Projects and Kanban cards lost their &quot;…&quot; past the card's edge; each now takes its own direction (<code>dir=&quot;auto&quot;</code>), so it reads left to right and shows where it is cut. Keyboard keys (<code>kbd</code>) never go under 11px. Every page has a favicon in the Ombri mark (<code>img/favicon.svg</code>, a 32px PNG and a home screen icon), so the browser no longer asks for a missing <code>favicon.ico</code>. The README and the install docs say to serve <code>dist/</code> (for example <code>npx serve dist</code>) to see it as built in Safari, which won't load the font file for a page opened from the disk.</li>
+<li><b>Narrow phones, from a test on a Galaxy S23 Ultra.</b> A phone with a large text setting gives the page less than 360px, and nine things showed there. Button labels never break onto two lines (<code>.btn</code> keeps its label on one line, the row wraps whole buttons); a table's bar keeps row height, Columns and Export together at its end (<code>.dt-acts</code>), and in a narrow bar Columns and Export show as icons. Any box that scrolls sideways (a table, a row of chips or tabs) fades out at the edge with more behind it, in place of the shade, which cells with a background of their own covered (<code>core/scrollhint.js</code>, <code>base/_scrollhint.scss</code>); a picked chip scrolls clear of the fade, and a table whose first columns stay put snaps the next column to their edge on a phone. A tap no longer opens a tooltip that then stays (a mouse and the keyboard still show them). Long search hints are now short (&quot;Search orders&quot;), the card number fields show the whole example number, the FAQ search keeps its width for the words, and the product's web address drops the shop's domain on a phone. Selects, the table's status filter among them, open Ombri's list on phones and tablets too, with rows tall enough for a finger. The old price sits under the new one in a table. The orders and deals boards show one column per screen and stop at each column, and the team cards sit two to a row. A new check (<code>tools/checks/narrow.cjs</code>) looks at every page at 340 and 320px wide.</li>
+<li><b>A page-by-page review, as a first-time buyer would see it, and eight fixes.</b> In dark mode every surface in a hero colour (the dashboard hero cards, the lock screen, the sign-in panel and the landing page's closing band) now takes the same deep shade as the sign-in panel, one rule in <code>components/_hero.scss</code> (<code>--hero-fill</code>). The sign-in pages share one panel colour per scheme; <code>is-alt</code> and <code>is-ink</code> stay as options. On phones the stat strips keep two columns with a smaller figure, so a list page's list starts on the first screen; data table cells keep to one line (a name no longer breaks into three) and any table that scrolls sideways shows a soft shade at the edge with more columns. In right-to-left pages, typed text lays out in its own direction, so an English sentence keeps its full stop at its end. The footer stays at the bottom of a short page. Zoomed in, the pin map draws land on a one-degree grid from Natural Earth's public-domain coasts (<code>tools/land-grid.mjs</code>) and can name its pins (<code>labels: true</code>); the Maps page opens on Europe. The eight layout pages each open with what to try and show content that proves the layout: a wide table, a task board, a long activity list or Arabic text. A new check (<code>tools/checks/review.cjs</code>) covers all eight.</li>
+<li><b>Question marks in the right place in Arabic.</b> In a right-to-left page, an English sentence with a button or a badge in it sent its punctuation to the wrong side (&quot;No email after a minute ?Send it again&quot;). <code>core/bidi.js</code> now lays such a sentence out left to right (<code>.bidi-run</code>), which fixes 32 sentences across 21 pages, from the sign-in pages' resend links to badges in headings and keys in hints.</li>
+<li><b>A README with pictures, and a home for the docs.</b> The README now opens with what Ombri is and why, 22 screenshots of the built template (five dashboards in five schemes, the apps, sign-in, charts, tables, colours, widgets, the customizer, Arabic, the docs and three phones), what's inside by group, the schemes, languages and standards, quick start, download and contact. <code>npm run screenshots</code> (<code>tools/screenshots.mjs</code>) retakes the pictures into <code>.github/screenshots/</code>, and the release ZIP carries them. Documentation links (the README, the footer's Docs link, the Maps page's buttons, the issue form and <code>llms.txt</code>) go to <code>https://documentation.bigintbd.com/ombri/</code>, named under <code>documentation</code> in <code>package.json</code>; <code>npm run release</code> also writes <code>ombri-&lt;version&gt;-docs.zip</code>, the docs pages at the top of a folder for that site, with links to the template's pages going to the live demo.</li>
+<li><b>Small layout fixes found by the full-size sweep.</b> Lists of terms and descriptions (<code>dl</code>) in Arabic sat 40px off the edge, because Bootstrap clears only the left margin of <code>dd</code>; <code>base/_base.scss</code> now clears the margin at the start of the line. Subscripts and superscripts never go under 11px. The video player sizes its bar to its own width, not the screen's: in a narrow player the volume slider and speed button make way first, then mute and picture in picture.</li>
+<li><b>Checked against the standards, page by page.</b> All 92 pages and 27 docs pages pass the W3C HTML checker with no errors or warnings, every page and docs page runs under a strict Content Security Policy with nothing blocked (new check <code>tools/checks/csp.cjs</code>; the policy and how to send it are in <code>SECURITY.md</code>), and every page passes WCAG 2.2 AA in all five schemes on a desktop and a phone. Every exported function now has its own comment.</li>
+<li><b>No more page jumps.</b> The search, widgets and landing pages keep room for what their scripts draw, and the font is preloaded so text doesn't reflow when it arrives: the worst layout shift is now 0.04, down from 0.26.</li>
+<li><b>A lighter font.</b> Roboto Flex is cut to the optical sizes, widths and weights Ombri uses: 175 KB to 97 KB, with no visible change. Text lighter than 400 (for example Bootstrap's <code>fw-light</code>) now shows at 400; <code>tools/fonts.md</code> has the steps to bring thin weights back.</li>
+<li><b>Bigger tap targets.</b> Contact links on the ticket page are at least 24px tall.</li>
+<li><b>The top bar has its own band.</b> In every scheme, light and dark, and every layout, the top bar sits on a full-width band in the card colour with a hairline under it, so it reads apart from the page; the search field is a soft well inside it. A sticky bar keeps the band, slightly see-through, and adds a soft shadow once the page scrolls. The detached layout keeps its floating panel and glass keeps its glass.</li>
+<li><b>Every top-bar menu matches the notifications panel.</b> Language and account now use the same panel as messages and notifications, each as wide as its rows need (language 280px, account 312px, messages and notifications 380px): a header with its chip, rows with a shaped tile, a title and a line under it, and a footer. Each language shows its code on the tile, its own name and its name in the language in use; the account rows say what each one is for, with Sign out in the footer. All four stay 12px clear of a phone's edges and open above the page, its cards and charts, and the Customize tab in every layout (new check <code>tools/checks/overlays.cjs</code> opens every menu, popover, tooltip, picker, dialog and drawer on every page and confirms it is on top).</li>
+<li><b>Panels open under their field, from their field.</b> The date, time and colour pickers and the suggestion lists flew in from a corner of the window: their entrance animation moved <code>transform</code>, which is where Popper places a panel. The entrance now fades in and moves only <code>translate</code>, so every menu and picker eases 4px into place under its control (up into place when it opens above). All field panels share one placement rule (<code>core/popup.js</code>): under the field, lined up with its start edge, over it only when there is no room below, never to a side. The searchable select opens over its field when there is no room under it too.</li>
+<li><b>The chosen item sits in the middle of the list.</b> Selects in Firefox and Safari now open Ombri's list (<code>components/selectlist.js</code>) in place of the system's, which scrolled the chosen option to the top: under the field, the chosen option in the middle and ticked, groups named, with the system's keys. Chrome and Edge already did this with their own styled list. The searchable select showed only the picked choice when opened again; it now shows every choice with the picked one in the middle. Time lists centre the chosen time without moving the page.</li>
+<li><b>The sidebar keeps its place.</b> Opening a page from low in the sidebar left the new page's sidebar scrolled back to the top. The sidebar's scroll position is now kept for the tab and put back before the page is drawn, so there is no jump; a page opened from its address brings its own item into sight.</li>
+<li><b>Loading more rows shows a spinner.</b> A table with <code>infinite</code> shows Ombri's spinner and &quot;Loading 25 more…&quot; (six languages) where its Load more button was while a batch loads; a server table's first load and the autosave line use the same spinner (<code>Ombri.dom.spinner()</code>). The old loader icon never turned.</li>
+<li><b>Menus are as wide as their rows.</b> The shared panel behind the top-bar menus also made a table's Columns and Export menus and a chart's Export menu 380px wide for three short rows. It now takes the width its rows need, from 220px to 380px; <code>.pop-wide</code> keeps 380px for lists of messages and notifications.</li>
+<li><b>Advance Table.</b> The data table page is now called Advance Table in the sidebar, its title and heading, the components page and the docs, in all six languages.</li>
+<li><b>Ombri's own date and time pickers.</b> Every date, time, date-and-time, month and week field opens Ombri's calendar or time list in place of the browser's, by mouse, keys and touch, in six languages and right to left; the fields keep their standard values (<code>Ombri.picker</code>).</li>
+<li><b>Ombri's own colour picker and suggestion lists.</b> Colour fields open a shade square, hue strip, hex field and Ombri's colours (<code>Ombri.colorPicker</code>); fields with a datalist show Ombri's suggestion list.</li>
+<li><b>No more browser-default looks.</b> Select lists open as Ombri menus in Chrome and Edge, validation messages replace the grey bubbles, titles show as Ombri tooltips, and number arrows and the search cross follow Ombri's look.</li>
+<li><b>The sidebar opens and closes without stalling.</b> In 0.17 every chart and table redrew on every frame of the move, the whole page was laid out again each frame, and every setting change restyled every element on the page more than once, so a dashboard could freeze for most of a second. Now the page is laid out once at its new width and slides into place with a transform while the sidebar grows or shrinks over it, their edges meeting on every frame; charts and tables keep the size they were drawn at until the move settles and then redraw, a few each frame (<code>Ombri.dom.onResize</code>, <code>html.is-moving</code>); and the move takes 0.24s. Words still fade before the rail appears, icons hold still, and nothing overshoots. Measured with the processor slowed four times: two to four times as many frames during the move on the dashboards and the data table page.</li>
+<li><b>Every setting change is lighter.</b> Settings write only the attributes that changed (writing <code>dir</code> or <code>lang</code> again restyled the whole page), the rail's rules no longer wrap their selectors in <code>:is()</code>, and the 0.6s colour transition on every element of the app is gone (scheme switches were already instant).</li>
+<li><b>Arrows point the right way in Arabic.</b> One rule in <code>base/_base.scss</code> now turns every pointing icon round by name (arrows, chevrons, reply, forward, send, undo, redo, the panel toggle), in place of twelve rules in separate components that missed the pager, breadcrumbs, tree, expand buttons, the top bar's sidebar toggle and the calendar. It uses <code>scale</code>, so an icon's own rotation adds to it. <code>.flip-rtl</code> turns any other element round; trend arrows and a chart's earlier and later buttons keep their way.</li>
+<li><b>English sample text reads right in Arabic.</b> The demo pages' text is English, and in a right-to-left page its full stops and question marks showed at the start of the line, phone numbers read backwards and dates read in the wrong order. <code>data-content-lang=&quot;en&quot;</code> on the layouts' <code>&lt;main&gt;</code> (and <code>&lt;body&gt;</code> on blank pages) now marks that content, and <code>core/bidi.js</code> gives each English element <code>.bidi-ltr</code> (its words read left to right, still lined up the page's way) and each phone number <code>.bidi-num</code>, also for rows and messages added later. It runs only in a right-to-left page; take the attribute off once your own content is in Arabic or Hebrew. See Languages, English text in a right-to-left page.</li>
+<li><b>Linked charts.</b> Charts given the same <code>sync</code> name follow one another: pointing at a month in one shows the hover line, band and dots at that month in the others, matched by label, so a zoomed-in chart or one over fewer months still lines up. Works on <code>xy</code>, <code>explore</code>, <code>live</code>, <code>candle</code>, <code>boxplot</code> and <code>range</code>. The Charts page has a Linked charts card tied to Zoom in and export, and <code>tools/checks/linked-charts.cjs</code> checks it in both directions.</li>
+<li><b>Save any chart.</b> Every chart saves as a PNG picture, an SVG drawing or CSV data: <code>Ombri.viz.download(el, format)</code> and <code>Ombri.viz.table(el)</code>, or a button with <code>data-chart-save</code> (the <code>chart-save</code> partial draws the menu). Each card on the Charts page has the menu, and so do six dashboard charts (sessions and conversion, average order value, sessions by channel, deal velocity, cash position, recurring revenue). The zoomable chart's Export uses the same code. <code>tools/checks/chart-save.cjs</code> saves every card's CSV and checks the pictures.</li>
+<li><b>Arrange any dashboard.</b> The Analytics page's Arrange is now a shared component (<code>components/arrange.js</code>, <code>data-arrange</code>) on all five dashboards: a grip on each card to drag or move with the arrow keys, Done or Escape to finish, the order kept in the browser and Reset layout to go back. Its words come in all six languages. The Analytics page's own code and styles for it are gone, and its saved order starts afresh under the new key. <code>tools/checks/arrange.cjs</code> checks every dashboard in both directions.</li>
+<li><b>Liked hearts fill in.</b> Icons could only be outlines, so a liked heart changed colour alone. The sprite's shapes now take <code>--ico-fill</code>: <code>.ico-fill</code> fills any icon, and a pressed heart, star or bookmark button fills its icon by itself (gallery favourites, activity likes and saves, starred mail). The gallery's fill rule that did nothing is gone.</li>
+<li><b>Ready for contributors.</b> <code>CONTRIBUTING.md</code> (setting up, the code's rules, the checks to run, translations), <code>SECURITY.md</code> (how to report a problem privately and what is covered), <code>CODE_OF_CONDUCT.md</code>, issue forms for bugs and ideas, and a pull request template with the checks to tick.</li>
+<li><b>Fuller docs.</b> New pages: Every page (all 92 pages in the sidebar's groups with a line on each, written by the build from <code>menu.json</code> and each page's front matter, so it never falls behind; a page's optional <code>&quot;about&quot;</code> sets its line), Dashboards and widgets (the page header, bento grid, card headers, KPI tiles, stat cards, hero card, charts and arranging), Sign-in and public pages (the sign-in blocks and form helpers, error and status pages, welcome steps, landing, checkout and help centre) and Upgrading (what to change in your own pages, version by version). Business apps is now Apps, covering the store, email, chat, calendar, kanban, files, gallery, activity, users and roles as well, with every shared data module. Languages explains the pointing icons and English text in right to left.</li>
+</ul>
+<h2 id="v-0-17-0">0.17.0 (2026-12-28): business apps, finance and maps, front pages, smoother sidebar, Crimson</h2>
+<p>Phases 3 and 5 of the feature gap study, the sidebar motion rebuilt and a fifth colour scheme.</p>
+<h3>Sidebar motion and the Crimson scheme</h3>
+<ul>
+<li><b>Sidebar open and close, rebuilt.</b> The icon rail used to switch on at the first frame, so the icons showed while the sidebar was still wide, and the motion curve overshot (the rail dipped below its width and the full sidebar past its own). Now the rail is the full sidebar with its words faded and its rows narrowed to squares: words fade out fast and back in once there is room, rows and group headings change size with the column, open submenus fold and unfold in step, and the icons stay where they are throughout. One 0.32s curve with no overshoot drives all of it, in every layout (sidebar, detached, glass), in right-to-left languages and for the hover rail, which now waits 80ms before it opens. Reduced motion still turns it all off, and the open and closed sidebars look exactly as before at rest.</li>
+<li><b>Crimson</b>, a fifth colour scheme built on <code>#840021</code> (with <code>#850023</code> and <code>#84001a</code>): a crimson sidebar, accent and hero on a rose-white page with wine-brown ink, gold as the second accent, and a chart palette built round them. Its accent stays crimson whatever the seed. With Crimson as the light scheme, dark mode keeps its accents on wine-black surfaces (<code>&lt;html data-light=&quot;crimson&quot;&gt;</code>). In the customizer, the Settings page and the welcome steps, in all six languages, with contrast checked.</li>
+</ul>
+<h3>Premium polish (front pages, finance, maps, subscriptions, activity feed)</h3>
+<p>Phase 5 of the gap study.</p>
+<ul>
+<li><b>Finance dashboard</b> (<code>dashboard-finance.html</code>): cash and runway, four figures, revenue with a forecast range, spending as a polar area, weekly cash as candlesticks with volume, days to get paid as box plots, profit and loss with operating profit, a finance calendar, recurring revenue moves and payments due.</li>
+<li><b>Five new charts</b> in <code>Ombri.viz</code>: <code>candle</code> (open, high, low, close, with volume), <code>boxplot</code> (quartiles, whiskers and outliers), <code>range</code> (a band from low to high with a line through it), <code>polarArea</code> (equal slices sized by value) and <code>gantt</code> (dated bars with the share done and a today line). Each follows the scheme, redraws on resize, has a tooltip and a text version, and has typings.</li>
+<li><b>Map with markers</b>: <code>Ombri.viz.pinmap</code> places pins by latitude and longitude with routes between them, zooms and pans with buttons, Ctrl and the wheel, dragging and the keyboard, and makes each pin a button. Land dots get finer as you zoom.</li>
+<li><b>Maps page</b> (<code>maps.html</code>): stores, warehouses and partners with kind chips and a list that zooms to a place, trade customers sized by spend, orders by country, and a street-map recipe with Leaflet.</li>
+<li><b>Subscriptions</b> (<code>subscriptions.html</code>): recurring revenue figures, the three trade plans with subscribers and share, a subscriptions table with status chips, plan and billing filters, bulk reminders and cancel, a plan change form that shows the price difference, pause, resume and cancel with Undo, recurring revenue over the year and renewals in the next 30 days. Shared data in <code>js/apps/finance.js</code>.</li>
+<li><b>Activity feed</b> (<code>activity.html</code>): a team social feed with a composer (who sees it, photos, a poll, characters left), likes, comments, shares and saves, a poll to vote in, topics that filter the feed, people to follow and dates coming up.</li>
+<li><b>Front pages</b> on the blank layout with a shared top bar and footer (<code>partials/front-nav.html</code>, <code>partials/front-foot.html</code>, <code>components/_front.scss</code>): a SaaS landing page (<code>landing.html</code>) with a product preview, logos, features, steps, figures that count up, customer stories, pricing with a monthly or yearly switch and questions; a checkout (<code>checkout.html</code>) with account, business and card or invoice details, card grouping, brand and Luhn check, expiry check, a plan summary with billing switch, promo code, VAT and the total after the trial, and a confirmation; and a public help centre (<code>help.html</code>) with live search that marks matches, the slash key to search, topics, popular articles and a reader with a was-this-helpful vote.</li>
+<li><b>Charts page</b>: a Finance and planning section and a map with markers, each with data, code and new sample data. Docs: the Charts page covers the new charts and maps.</li>
+<li>Sidebar: Finance under Dashboards, Subscriptions under Apps, Activity feed and a Front pages group under Pages, Maps under UI, in all six languages.</li>
+</ul>
+<h3>Business apps (projects and tasks, CRM records, support tickets)</h3>
+<p>Phase 3 of the gap study: the three apps paid templates lead with.</p>
+<ul>
+<li><b>Projects dashboard</b> (<code>dashboard-projects.html</code>): tasks finished on time, live projects by health, work done against the plan, tasks by status, a project health table, deadlines in the next two weeks, planned hours per person and recent activity.</li>
+<li><b>Projects</b> (<code>projects.html</code>, <code>project.html</code>, <code>tasks.html</code>): projects as cards or a table with health, kind, sort and only mine; a project page with a progress gauge, burn-up chart, milestones to tick, a task board that drags between columns (or Alt with an arrow key) or a task list, activity, team, budget and files; and every task grouped by due date with tick to finish, quick add, folding groups and a shared side sheet that changes a task's status, person, priority, date and checklist and holds its comments.</li>
+<li><b>CRM</b> (<code>contacts.html</code>, <code>contact.html</code>, <code>companies.html</code>, <code>deals.html</code>, <code>leads.html</code>): contacts with stage chips, scores, bulk email, owner change and delete with Undo; a contact page with a log form for notes, calls, emails and meetings, history by kind, tags and their deals; companies as cards or a table with a side sheet of people and deals; a deals pipeline that drags between stages, with each stage's value and weighted value, a table view, a new deal form, the forecast by month, the stage funnel and the deals won and lost; and leads with scores, statuses, bulk assign and a convert form that makes a contact, a company and a deal.</li>
+<li><b>Support</b> (<code>tickets.html</code>, <code>ticket.html</code>): a ticket inbox with saved views and groups with live counts, priority, status, the first-reply clock and agent, bulk assign, priority and solve, a new ticket form, channels, busy hours and the latest ratings; and a ticket page with the conversation, a composer for replies or internal notes with saved replies, a file and send-and-set status, properties and tags, the customer with their order and other tickets, suggested help answers and the customer's rating.</li>
+<li>Shared parts in <code>components/_apps.scss</code>: boards (<code>.board</code>), record cards (<code>.rcards</code>), the score bar (<code>.score</code>), priority flags (<code>.pri</code>), the reply clock (<code>.sla</code>) and the task side sheet (<code>.tp</code>); sample data in <code>js/apps/work.js</code>, <code>crm.js</code> and <code>desk.js</code>.</li>
+<li>Sidebar: a Projects dashboard, and Projects, CRM and Support groups under Apps, in all six languages.</li>
+<li>Docs: a new Business apps page.</li>
+<li><code>.flip-rtl</code> turns an icon that points along the reading direction (back, next) round in right-to-left languages.</li>
+<li>Company marks in the CRM keep their initials instead of turning into drawn faces.</li>
+</ul>
+<h2 id="v-0-16-0">0.16.0 (2026-12-27): installable, six languages, standard pages, widgets, export and emails</h2>
+<p>The first two phases of the feature gap study: Ombri can be installed like a library, and it has what the best free templates have.</p>
+<h3>Installable</h3>
+<ul>
+<li><b>npm and CDN ready</b>: <code>package.json</code> names the entry files (<code>main</code>, <code>style</code>, <code>sass</code>, <code>types</code>, <code>exports</code>, <code>jsdelivr</code>, <code>unpkg</code>) and the files a package carries. It stays <code>private</code> until a name and registry are chosen.</li>
+<li><b><code>npm run release</code></b> builds, checks the package (name, version, licence, entry files, that every page's files exist) and writes <code>releases/ombri-&lt;version&gt;.zip</code> with the built template, the licence and the changelog. A small ZIP writer in <code>tools/lib/zip.mjs</code>, with no dependency.</li>
+<li><b>Owner and links</b>: the MIT licence is held by Big Integer; <code>package.json</code> names the author, the demo (<code>https://preview.bigintbd.com/ombri/</code>), the GitHub repository and where to report problems; the footer links to GitHub; <code>llms.txt</code> links the docs in full.</li>
+<li><b>Two zips per release</b>: <code>ombri-&lt;version&gt;.zip</code> (the built template, readme, changelog and licence) and <code>ombri-&lt;version&gt;-site.zip</code>, the built site alone, ready to unzip into a folder on any web server. Every link and file is relative, so the demo and docs work from a sub-folder such as <code>/ombri/</code>.</li>
+<li><b>Types</b> for <code>window.Ombri</code> in <code>dist/types/ombri.d.ts</code>, so editors complete the API.</li>
+<li><b>Help for AI coding tools</b>: <code>AGENTS.md</code>, <code>skills/ombri/SKILL.md</code> (how to build pages the Ombri way) and <code>dist/llms.txt</code>, written by the build from the docs.</li>
+<li><b>Libraries you already use</b>: <code>css/ombri-vendors.min.css</code> gives DataTables, Tom Select, FullCalendar, Leaflet and Quill Ombri's look in all four schemes. Docs pages for it and for moving from AdminLTE.</li>
+</ul>
+<h3>Six languages and right to left</h3>
+<ul>
+<li>English, Spanish, French, German, Arabic and Bangla for the whole shell: sidebar, top bar, footer, customizer, command palette, toasts and every data table. A Language menu in the top bar; the choice is saved and the words load before the menus draw. Arabic turns the layout right to left.</li>
+<li><code>data-i18n</code> and <code>data-i18n-attr</code> in markup, <code>Ombri.i18n.t()</code> and <code>num()</code> in scripts, an <code>ombri:lang</code> event, and <code>.one</code> forms for counts of one. Each language is one JSON file in <code>src/i18n/</code>; the build stops on a key English lacks and lists the words still in English.</li>
+<li>The data add-on uses the shell's words instead of its own copy, so a table follows the language at once.</li>
+<li>Long labels fit: the customizer's tab row scrolls sideways when a language's labels outrun a narrow panel, and its hint takes two lines instead of being cut.</li>
+<li><code>npm run test:responsive</code> sweeps right to left in Arabic and adds a German round (the longest words); <code>--variants=rtl,german</code> runs those alone.</li>
+</ul>
+<h3>Standard pages</h3>
+<ul>
+<li><b>Search results</b> (Pages &gt; Search): pages, orders, customers, products and help in one search, with kinds and counts, sort, time filter, highlighted matches, paging and the query in the address. The command palette's last row opens it.</li>
+<li><b>Notifications</b> (Pages &gt; Notifications): grouped by day, filters, read and unread, dismiss with Undo, mark all read, and delivery settings with quiet hours. The bell's View all opens it.</li>
+<li><b>Activity timeline</b>, <b>Gallery</b> (albums, grid and mosaic, favourites, picture viewer), <b>Sign-up in steps</b> and <b>Welcome steps</b> (a checklist that sets the look and adds a first product).</li>
+<li><b>Error 400</b> and <b>Error 401</b> beside the other error pages.</li>
+<li>The bell's spoken name keeps its unread count in every language, and the welcome steps' look buttons say which one is on.</li>
+</ul>
+<h3>Widgets (UI &gt; Widgets)</h3>
+<ul>
+<li>62 ready cards in seven groups: numbers, goals, charts (gauge, radial bars, donut, funnel, heat map, radar, scatter, world map), lists, people, money and actions (to-do, currency converter, survey score, star rating).</li>
+</ul>
+<h3>Export from data tables</h3>
+<ul>
+<li><code>export</code> puts an Export menu on a table: CSV, an Excel workbook (bold frozen header with a filter, numbers kept as numbers), a PDF (A4, sideways for wide tables, page numbers) and a print view. Written in the browser with no library. Fires <code>ombri:export</code>. On Tables &gt; Data tables: Orders.</li>
+</ul>
+<h3>Email templates</h3>
+<ul>
+<li>Eight HTML emails: welcome, sign-in code, password reset, team invite, order confirmation, shipping update, invoice and weekly report, in <code>dist/emails/</code>. The build copies each style rule onto its tags for mail apps, keeps the phone and dark-mode rules in the head, and stops on a selector mail apps can't use.</li>
+</ul>
+<h3>Docs</h3>
+<ul>
+<li>New pages: Languages and right to left, Email templates. Install and build covers the release file, npm and the CDN; Tables covers export; JavaScript and Customize cover <code>Ombri.i18n</code> and the <code>lang</code> setting.</li>
+</ul>
+<h2 id="v-0-15-0">0.15.0 (2026-12-27): the missing examples, a docs site, more layouts, Firefox and Safari fixes</h2>
+<p>Every page was held against the feature lists of the best-selling paid admin templates and the well-known grid and UI libraries. The missing examples are now there, built on Ombri's own components.</p>
+<h3>The last missing pieces</h3>
+<ul>
+<li><b>Skip to content</b> on every page: the first Tab stop, shown only while focused, jumps past the sidebar and the top bar (<code>#content</code> on dashboard pages, <code>#docBody</code> in the docs, <code>#main</code> on sign-in and error pages). The style moved to <code>layout/_skip.scss</code>, shared by every layout.</li>
+<li><b>Cell keys and copying</b> in data tables (<code>cells: true</code>): the table becomes a grid with one Tab stop; arrows, Home, End, Page Up and Page Down move between cells, Shift or a drag picks a block, Control or Command with C copies it as tab-separated text for a spreadsheet, Enter or F2 uses a cell, typing on an editable cell starts editing. Works in the 50,000-row virtual table (Tables &gt; Data tables: Inline editing, Virtual scrolling, Pinned columns).</li>
+<li><b>Server paging</b> in data tables (<code>server(query)</code>): each page, sort, search and filter is asked of a function, with the last page dimmed while the next loads, aborted stale requests, picks kept across pages, and a failed request's message with Try again. A sample server of 2,480 accounts on Tables &gt; Data tables, with a button that fails the next request.</li>
+<li><b>Saved views</b> in data tables (<code>views</code>): a View menu that keeps the search, filters, sorts, columns, widths, row height and rows per page under a name, with presets, rename, delete, an Edited mark and the last view opened again (Tables &gt; Data tables: Orders).</li>
+<li><b>Autosave</b> for forms (<code>data-autosave</code>): a draft kept as you type, restored with a note and Discard draft, cleared on send (Forms &gt; Advanced inputs: Autosave a draft). <code>data-validate</code> forms now fire <code>ombri:sent</code> on every pass.</li>
+<li><b>Live charts</b> (<code>viz.live</code>): a reading each beat, the oldest let go, with Pause and Resume, a Live dot, the latest figures, and no ticking while the page or chart is out of sight (Charts: Live data).</li>
+<li>The docs cover each one, with live examples, and the Accessibility page no longer lists the skip link as missing.</li>
+</ul>
+<h3>File manager (Apps &gt; File manager)</h3>
+<ul>
+<li>Folders to any depth, in a tree and a path; a grid of pictures or a list with owner, date and size; search across the whole drive, filters by kind and sorting either way.</li>
+<li>Pick one or many as a desktop file manager does (click, Control or Command, Shift), with the round check on touch screens and the same moves from the keyboard (arrows, Space, Shift, Control and A, Enter, F2, Delete, Backspace).</li>
+<li>Drag files onto a folder, a tree folder or the path to move them; drag files in from the computer to upload, with a progress list. Pictures show as themselves.</li>
+<li>New folder and rename (names checked), star, copy, share link, move dialog, download, a right-click menu, a preview with next and previous, a details panel with who can open it and its history, a trash with restore and delete for good, storage by kind, and Undo on every move, rename and delete.</li>
+</ul>
+<h3>More missing pieces</h3>
+<ul>
+<li><b>Virtual scrolling</b> in data tables (<code>virtual: true</code>): only the rows in sight are drawn, so 50,000 rows search, sort and scroll quickly (Tables &gt; Data tables).</li>
+<li><b>Rows in a tree</b> in data tables (<code>tree: true</code>): branches that open and close, sorted per level, with searches that keep the path to each match (Tables &gt; Data tables).</li>
+<li><b>Picture viewer</b> (<code>data-lightbox</code>): sets, arrows and arrow keys, swipe, thumbnails, zoom and drag (UI &gt; Modals and menus).</li>
+<li><b>Tabs that close and open</b> (<code>data-tabs-closable</code>): close buttons, Delete, Undo and new tabs from a template (UI &gt; Tabs and navigation).</li>
+<li><b>Guided tour</b> (<code>data-tour</code>, <code>Ombri.tour</code>): the Analytics dashboard has a six-step tour.</li>
+<li><b>Arrange the dashboard:</b> Analytics' cards drag into an order of your own, by grip or keyboard, kept in the browser, with Reset layout.</li>
+<li><b>Image cropper</b> (<code>data-cropper</code>): shapes, drag and keyboard, a live result and saving as PNG (Forms &gt; Advanced inputs).</li>
+<li><b>Chart zoom and export</b> (<code>viz.explore</code>): zoom, move, show all, drag to zoom, and export as PNG, SVG or CSV (Charts).</li>
+<li>The docs cover each one, with live examples.</li>
+</ul>
+<h3>Layouts (Pages &gt; Layouts)</h3>
+<ul>
+<li>A <b>Layout</b> setting with three choices in the customizer: Sidebar, <b>Top menu</b> and <b>Detached</b>.</li>
+<li><b>Top menu:</b> the sidebar's groups become a menu bar under the top bar. Each group opens a panel of its pages (two columns for long groups), the group holding the current page is marked, and it works by keyboard (arrows along the bar, Down into a panel, Escape back). The bar is built from the sidebar's markup, so <code>menu.json</code> stays the one place the menu is defined.</li>
+<li><b>Detached:</b> the sidebar and the top bar float as rounded panels with a gap round them; works with the icon rail and the sticky top bar.</li>
+<li>Eight pages, one per look: sidebar, top menu, detached, icon rail, opens on hover, boxed, sticky top bar and right to left. Each says what the layout does and how to turn it on.</li>
+<li><b>Settings a page keeps:</b> <code>&quot;fixed&quot;</code> in a page's front matter holds settings on that page whatever the user saved, without saving them. <code>Ombri.settings.fixed</code> holds them and the customizer says so under the control.</li>
+<li>Every layout uses the same drawer below 992px.</li>
+</ul>
+<h3>Docs site (dist/docs/)</h3>
+<ul>
+<li>18 pages: introduction, install and build, layout and pages, customizing (with buttons that change the settings live), colours and helpers, buttons and badges, avatars, icons and drawings, alerts and progress, cards and lists, tabs and navigation, modals and menus, form controls, advanced inputs, tables, charts, the JavaScript API, accessibility and this changelog.</li>
+<li>Over a hundred live examples, each with its markup shown as highlighted code and a Copy button. Script examples print a named region of the docs' own scripts, so the code shown is the code that runs.</li>
+<li>The docs use the template's own shell, settings and customizer, with a sidebar of their own, an &quot;On this page&quot; list that follows the reading position, previous and next links, and the command palette as search.</li>
+<li>Built from <code>src/html/docs/</code> with <code>layout-docs.html</code>, <code>docs-menu.json</code>, <code>scss/docs.scss</code> and <code>js/docs.js</code>; the markers are handled in <code>tools/docs.mjs</code>. The docs pages go through html-validate with the rest (<code>npm run lint:html</code>).</li>
+<li>The template's footer links to the docs.</li>
+</ul>
+<h3>Data tables (Tables &gt; Data tables)</h3>
+<ul>
+<li><b>Resize columns:</b> drag a column's edge, or focus it and use the arrow keys (Shift for bigger steps); double-click fits the column. The handle reads out its width.</li>
+<li><b>Move columns:</b> drag a heading to a new place, or Alt with an arrow key on the heading.</li>
+<li><b>Sort by more than one column:</b> Shift-click a second heading; each heading shows its place in the order.</li>
+<li><b>Drag rows into order:</b> a grip on each row, by pointer or the up and down arrows, with <code>onRowMove</code> getting the new order. The grips switch off while a search, filter, sort or group is on, since the order shown then is not the saved one.</li>
+<li><b>Infinite scrolling:</b> a thousand-row ledger loads 25 rows at a time as it scrolls, with a Load more button for the keyboard and a line that says how many are showing.</li>
+<li><b>Pinned columns and totals:</b> the first column and the actions stay in view while the rest scroll sideways, and a totals row (sum, average, count or your own) stays at the bottom.</li>
+<li><b>Inline editing</b> has its own section, with Add product (the new row opens for editing) and Delete with Undo; names are checked for duplicates.</li>
+</ul>
+<h3>Lists (UI &gt; Lists and accordions)</h3>
+<ul>
+<li>Drag into order, drag between two lists (To pack and Packed, with counts), a tree view with folders and a tree with tick boxes.</li>
+</ul>
+<h3>Cards (UI &gt; Cards)</h3>
+<ul>
+<li>Card actions (fold, refresh, full screen, remove with Undo) and a grid of dashboard tiles that drag into place, with Reset layout.</li>
+</ul>
+<h3>Forms (Forms &gt; Advanced inputs)</h3>
+<ul>
+<li>Repeating fields: up to six contacts, each numbered, movable and removable, with the ids, labels and names numbered again after every change.</li>
+<li>A signature pad, with Undo, Clear and Type instead.</li>
+</ul>
+<h3>Dialogs and overlays (UI &gt; Overlays)</h3>
+<ul>
+<li>A right-click menu on a grid of files, with Shift+F10 and the menu key, arrow keys, Escape and Undo after Move to trash.</li>
+</ul>
+<h3>New components</h3>
+<ul>
+<li><code>components/sortable.js</code>, <code>tree.js</code>, <code>cards.js</code>, <code>context.js</code>, <code>repeater.js</code> and <code>signature.js</code>, each switched on by data attributes on any page (see the README), with their styles in <code>components/_sortable.scss</code>, <code>_tree.scss</code>, <code>_context-menu.scss</code>, <code>_repeater.scss</code>, <code>_signature.scss</code> and <code>_card.scss</code>.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li><code>data-copy</code> takes <code>data-copy-say</code>, the toast's words after copying, for long text (it read &quot;Copied&quot; and then the whole text).</li>
+<li>The top bar's script no longer needs the notifications button, so a layout without one (the docs) works.</li>
+<li><code>tools/classes.mjs</code> no longer reads the commas inside <code>:not(…)</code> and <code>:is(…)</code> as the ends of selectors.</li>
+<li><code>tools/responsive.mjs</code> knows the docs' top bar, which has no messages, notifications or account menu.</li>
+</ul>
+<h3>Firefox and Safari</h3>
+<ul>
+<li>The build adds the vendor prefixes for the browsers in <code>browserslist</code> (new in <code>package.json</code>): Safari now gets <code>-webkit-backdrop-filter</code>, so the glass navigation, the frosted top bar and dialog backdrops blur there too, and <code>-webkit-user-select</code> on areas that shouldn't select while dragging.</li>
+<li>Full-height parts (the sidebar, its flyouts, the glass and detached layouts, the docs menu, the page shell) use <code>dvh</code>, so on an iPhone their bottom edge stays above Safari's toolbar instead of sliding under it.</li>
+<li>On touch screens text fields, selects, text areas and the editor are never under 16px, so iPhone and iPad no longer zoom the page in when one is tapped (<code>src/scss/base/_touch.scss</code>).</li>
+<li>New <code>npm run test:browsers</code> (<code>tools/browsers.mjs</code>): the same checks in Chromium, Firefox and WebKit. <code>tools/visual.mjs</code> takes <code>--browser=</code> with a saved set per engine. The server and browser start-up the three tools share moved to <code>tools/lib/harness.mjs</code>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>File manager on a phone: picking a place while the places drawer was still sliding in left the drawer open. It now closes either way.</li>
+<li>E-commerce dashboard: the Activity card had shrunk to a 32px column since the card action buttons arrived, because it still carried an old <code>c-act</code> class that the new buttons use. The stray class is gone.</li>
+<li>The responsive check rested the pointer at the window's corner, so a sidebar that opens on hover was always open in its page checks; the check now moves the pointer away first, and opens each top-menu panel in the top-menu layout.</li>
+<li>With the sidebar folded to the icon rail, its links and buttons had no names for screen readers. The names are now hidden from sight only.</li>
+<li>Code blocks on a right-to-left page read right to left; code now always reads left to right.</li>
+<li>The E-commerce hero's figure pills had a comment inside a rule that the style linter rejects.</li>
+<li>Lists page: the &quot;Across&quot; figures broke over two lines on a phone held sideways. The row now starts at large screens (<code>.list-group-horizontal-lg</code>) and the figures keep to one line.</li>
+<li>On touch screens a table column's edge is 24px wide, so a finger can catch it.</li>
+<li>A data table wider than its box could widen the whole page on a phone: the hidden labels of its edit buttons and its column handles were placed against the page, not the table's scrolling box. The box now holds them.</li>
+<li>A heading inside a hero card took the page's ink colour instead of the hero's text colour.</li>
+</ul>
+<h2 id="v-0-14-0">0.14.0 (2026-12-24): the second red-team pass</h2>
+<h3>First screen</h3>
+<ul>
+<li><b>E-commerce:</b> the bloom is the middle of the hero card, with the month's four figures set round it at the corners instead of in tiles. The card takes each scheme's own hero colour: the seed in Slate, ink in White, terracotta in Warm and a deep seed in Dark.</li>
+<li><b>Bloom:</b> the sample store's day stands at 3 PM, so the chart reads the same whenever the page is opened (it followed the visitor's clock). The chart takes focus and the arrow keys (Home, End and Escape too) read each hour out; a table of its numbers is there for screen readers. New options <code>slot</code> and <code>measure</code> name the table's columns.</li>
+</ul>
+<h3>Pictures</h3>
+<ul>
+<li>People are redrawn in the product drawings' style: flat shapes, a shade under each colour, solid ink eyes and smile.</li>
+<li><b>Scenes:</b> seven new drawings (a map, a lock, a pulled plug, a toolbox, a sprout, an empty box, a magnifier) on the 404, 403, 500, maintenance and coming-soon pages, the starter page and 15 empty states. <code>Ombri.scenes</code>, <code>data-scene=&quot;name&quot;</code>, and <code>states.empty</code> draws one by default.</li>
+<li>The drawing roles moved from <code>components/_apps.scss</code> to their own <code>components/_pic.scss</code>, since every page draws people.</li>
+</ul>
+<h3>Colour names</h3>
+<ul>
+<li>Every page and script uses the role names (<code>accent</code>, <code>neutral</code>, <code>positive</code>, <code>note</code>, <code>caution</code>, <code>critical</code>, <code>ink</code>): about 470 classes in 75 files, the app pages and the progress page included. Status tags drawn by scripts are <code>.badge-soft-*</code>.</li>
+<li>New role names for Bootstrap's colour helpers: <code>.bg-*</code> (progress bars too), <code>.text-*</code> and <code>.text-*-emphasis</code>.</li>
+</ul>
+<h3>Lighter</h3>
+<ul>
+<li><code>css/bootstrap-slim.min.css</code>: only the Bootstrap rules the pages use, 18 KB compressed against 32 KB. The pages link it; the full <code>css/bootstrap.min.css</code> is still built.</li>
+<li>Bootstrap's modals, offcanvas, tabs, toasts, dismissible alerts, toggle buttons, carousels and scrollspy moved to <code>js/ombri-bs.min.js</code>, loaded only by the 30 pages that use them. It reuses Bootstrap's shared parts from <code>js/ombri.min.js</code>, so they load once.</li>
+</ul>
+<h3>Motion</h3>
+<ul>
+<li>Page-to-page crossfade with the sidebar and top bar held still, tab panels that rise in, list items that come in one after another when a list is redrawn (<code>.v-list</code>), and the bloom growing round the clock. All off with the Motion setting or the system's reduced motion.</li>
+</ul>
+<h3>Checks</h3>
+<ul>
+<li>The first saved screenshot set is in <code>tests/visual/baseline/</code>, and <code>npm run check</code> runs the screenshot check with the build, linters, class check and HTML check.</li>
+</ul>
+<h2 id="v-0-13-0">0.13.0 (2026-12-23): the red-team fixes</h2>
+<h3>Look</h3>
+<ul>
+<li><b>E-commerce first screen:</b> one ink card holds the year's revenue, today's orders as a bloom (one petal per hour, the hours still to come as an outline, the current hour in the spark colour) and the month's four figures. The bloom is a new chart, <code>viz.bloom</code>.</li>
+<li><b>Pictures:</b> 24 product drawings in Ombri's own style replace the icon tiles on product cards, the product page, orders, chat and card media; avatars with initials show illustrated people; the profile cover has a shelf of products.</li>
+<li><b>Colour roles:</b> a second accent (<code>--spark</code>), three hero colours (the seed, ink and a deep spark: Analytics is ink, CRM is the deep spark), White is now ink and paper, and Warm has a terracotta hero and clay accents. Chart colours 2 and 4 swapped so neighbouring series differ more.</li>
+<li><b>Sign-in pages:</b> each has its own showcase and hero colour (sign-in: the dashboard; create account: a new workspace; forgot password: the reset email; reset: a strong password and the other devices signing out; two-step: the phone with the code). Phones and tablets show a short brand band above the form.</li>
+<li><b>Light schemes:</b> tinted page backgrounds under white cards, a soft drop under each card, darker labels and heavier key figures.</li>
+<li><b>Phones:</b> no Customize tab on the screen edge. It is in the account menu, and a button beside the theme button on sign-in and error pages.</li>
+<li><b>Colour names:</b> variant classes answer to role names (<code>accent</code>, <code>neutral</code>, <code>positive</code>, <code>note</code>, <code>caution</code>, <code>critical</code>, <code>ink</code>) as well as Bootstrap's. The UI pages use the role names. New <code>.badge-soft-*</code>.</li>
+</ul>
+<h3>Fixed</h3>
+<ul>
+<li>Dashboard figures could break over two lines (&quot;1 , 284&quot;) because the UI kit's <code>.kv</code> list also matched the figure class. The list is now <code>dl.dlist</code>.</li>
+<li><code>.ie-form</code> (invoice editor) and <code>.rate</code> (E-commerce) clashed with classes of the same name elsewhere; they are now <code>.ive-form</code> and <code>.ec-rate</code>.</li>
+</ul>
+<h3>Lighter</h3>
+<ul>
+<li>Charts, stat cards and data tables moved to <code>js/ombri-data.min.js</code>, loaded only by the 13 pages that use them: 16 KB less (compressed) on the other 43.</li>
+<li>Roboto Flex cut to the widths and weights Ombri uses: 195 KB to 175 KB.</li>
+<li>Bootstrap's CSS and scripts stay whole, so any Bootstrap markup keeps working.</li>
+</ul>
+<h3>Code</h3>
+<ul>
+<li><code>fold</code>, <code>words</code> and <code>crumb</code> in <code>src/js/apps/ui.js</code> replace ten copies of a search helper and five of a breadcrumb helper.</li>
+<li>Dead classes removed; the Products row view's styles moved to <code>products.scss</code>. <code>.alert-accent</code> is now <code>.alert-bar</code>.</li>
+<li>New checks: <code>tools/visual.mjs</code> (screenshot comparison), <code>tools/classes.mjs</code> (a class defined in two Sass files) and a split-figure check in the responsive check.</li>
+</ul>
+<h2 id="v-0-12-0">0.12.0 (2026-12-23): charts, icons and every app action working</h2>
+<h3>New pages</h3>
+<ul>
+<li><b>Charts:</b> 22 charts in six groups (lines and areas, bars, round charts, relations and density, flows and places, small charts). Each card has style variants (for example grouped or stacked, donut, thin or pie, sorted by value or name), new sample data, its numbers as a table with CSV export, and the code that draws it. A playground sets the chart type, series, points, number format, height, stacking, a target line, a right axis, the legend and the colours, and writes the code. A &quot;How charts work&quot; guide.</li>
+<li><b>Icons:</b> the icons in Ombri's sprite and all 2,151 Lucide icons on demand. Search by name or meaning, 15 categories, five sizes, line weight, six colours, four tile styles, grid or list with search words, arrow keys between tiles. A panel with the icon at five sizes, its search words, HTML, script or SVG code to copy, an SVG to download, icons that look alike, and a star; starred and recently copied icons are kept in the browser. Icons in buttons, a field, badges and a list follow the settings. A &quot;How icons work&quot; guide.</li>
+<li><b>Terms and privacy:</b> sample terms, privacy policy and cookies, a summary, a data table, cookie choices kept in the browser, a contents list that marks the section being read, and print.</li>
+<li><b>Starter page:</b> an empty page in the shell to copy for a new screen.</li>
+<li>UI &gt; Charts and UI &gt; Icons now open their pages, and Pages has Terms and privacy and Starter page. No sidebar item is a placeholder any more.</li>
+</ul>
+<h3>App pages: every button does its job</h3>
+<ul>
+<li><b>Chat:</b> voice and video calls with ringing, a timer, mute, camera, screen sharing, a raised hand and hang up; no answer from people who are offline; the call is logged in the conversation. Files open in a preview.</li>
+<li><b>Email:</b> mail settings (signature added to new mail, an away reply with dates and a notice in the list, time to undo a send, the address to send from, reply to all by default), kept in the browser. Files open in a preview. <code>email.html?to=address</code> opens a new message.</li>
+<li><b>Kanban:</b> new boards from four templates, rename, copy and delete a board (with Undo); <code>kanban.html?board=ops</code> opens a board.</li>
+<li><b>Users:</b> a panel for each person with role, team and place to change (with Undo), two-step sign-in, password reset, the devices they are signed in on (sign out with Undo), their recent activity, Email and Message, suspend and remove.</li>
+<li><b>Customer:</b> merge two accounts (orders, spending and tags move across), download the customer's data as JSON, and delete with Undo from the customer list.</li>
+<li><b>Product:</b> put it on sale (percent or amount, dates, the old price crossed out, with Undo), a preview of how shoppers see it, and Duplicate, which opens the editor with a copy.</li>
+<li><b>Products:</b> new collections from a rule (category, price, tag or on sale), open and delete a collection, the import template and the price list as CSV.</li>
+<li><b>Orders and invoices:</b> packing slips and invoices print, one per page, from the list (selected rows) or the order.</li>
+<li><b>Settings:</b> new backup codes (copy or download), cancel and keep the plan, add or update a card, make default, remove with Undo, print plan receipts, invites that add a row, new API keys shown once, and an export.</li>
+</ul>
+<h3>Dashboards and links</h3>
+<ul>
+<li>E-commerce: export of recent orders, product export, the products table's actions, and the links to orders.</li>
+<li>Analytics: export of the audience figures, all 12 top pages, and the sources table's actions.</li>
+<li>CRM: a new-deal dialog, Closing soon opens the deal in All deals, All deals rows move a stage, win, lose or delete (with Undo), and older activity.</li>
+<li>The top bar's notifications and messages open the right page; the account menu opens Profile, Settings, Help and Sign in; the footer links to Help, Terms and Privacy. Sign-in and blank pages link to the new legal page and the help centre.</li>
+<li>Profile opens a tab from the address (<code>profile.html#activity</code>), and its Message buttons open Chat.</li>
+</ul>
+<h3>Shared</h3>
+<ul>
+<li><code>src/js/apps/print.js</code> (<code>printSheets</code>), <code>slip.js</code> (packing slips) and <code>files.js</code> (attachment previews and sample downloads).</li>
+<li><code>.code</code> blocks with a copy row, and <code>.seg-sm</code> for small segmented controls.</li>
+<li><code>--ico-sw</code> sets the line weight of sprite icons.</li>
+<li><code>data-tip=&quot;…&quot;</code> on any element now shows a tooltip.</li>
+<li>Horizontal bars size their value column to the longest figure, and <code>total: false</code> hides it.</li>
+</ul>
+<h2 id="v-0-11-0">0.11.0 (2026-12-23): the app pages</h2>
+<h3>New pages</h3>
+<ul>
+<li><b>Products:</b> stats, category chips, search, filters in a side panel (price range, stock, rating, vendors, tags, on sale) with chips for what is in use; a table with price and status edited in place, a grid and rows; bulk actions, export, running-low stock with reorder, sales by category, collections and an import dialog.</li>
+<li><b>Product:</b> a gallery that follows the colour, colour and size pickers that switch the variant, stock in three places, tabs for details, variants, inventory, reviews (filter and reply), analytics and orders; related products; adjust stock and archive dialogs.</li>
+<li><b>Add or change a product:</b> a checked form with an error summary, a text editor, pictures, a pricing calculator, inventory, shipping, a variant builder and a search preview, beside status, channels, organising and a live card; a save bar and a discard dialog.</li>
+<li><b>Orders:</b> a date range, stats, status chips and filters; a table with detail rows and bulk actions, and a board by fulfilment with moves and Undo; orders by day, by country and the ones that need attention.</li>
+<li><b>Order:</b> a step tracker, items, payment, a timeline with notes, the customer, addresses, delivery and a fraud check; fulfil, refund (per line) and cancel dialogs; print.</li>
+<li><b>Create an order:</b> product search, variants and quantities, custom items, postage, discount codes, payment and a customer, with a running summary.</li>
+<li><b>Customers, customer and add or change a customer:</b> segments, a table and cards, a map and top spenders; a profile with spending, orders, activity and notes; a form that follows the country.</li>
+<li><b>Invoices:</b> stats, status chips, terms filter, a table with balances and due dates, reminders, payments (whole or part), duplicate and delete with Undo, money in by month, how late and who owes most.</li>
+<li><b>Invoice:</b> a printable invoice with bank details, the balance with send, remind and record payment, payment history, the client and a history.</li>
+<li><b>Invoice editor:</b> client and dates (the due date follows the terms), lines with product suggestions and trade prices, quick lines, discount, VAT and notes beside a live preview; three layouts.</li>
+<li><b>Email:</b> nine folders and five labels with counts, search, filter chips, sorting, paging, bulk archive, delete, read, label and spam with Undo; conversations with earlier messages and files; quick replies; a compose window you can shrink or enlarge, with Cc, files, templates and send later; keyboard shortcuts.</li>
+<li><b>Chat:</b> channels and people with presence and unread counts, messages grouped by day and person, a &quot;new messages&quot; line, replies, reactions, pinning, editing (Up arrow) and deleting with Undo, files and pictures, an emoji picker, search inside a conversation, a details panel, typing and answers from whoever is online, your own status, new chats and channels.</li>
+<li><b>Calendar:</b> month, week, day and list views, a mini calendar, five calendars to show or hide, search, coming up, drag and drop, and a form to add, change, copy and delete events; keys for views and moving; export as <code>.ics</code>.</li>
+<li><b>Kanban:</b> three boards, a summary, filters by text, person, label and due date, columns you can rename, limit, sort, collapse, clear, delete and add; cards with labels, people, priority, due dates, checklists, comments and files; drag and drop or Alt with an arrow key; a list view and a card editor.</li>
+<li><b>Users and roles:</b> the team with status chips, a table and cards, role changes, invites, seats, two-step sign-in and an audit log; role cards and a permission grid with a save bar.</li>
+<li>Every Apps item in the sidebar now opens its page, and the messages menu in the top bar opens Chat.</li>
+</ul>
+<h3>Shared</h3>
+<ul>
+<li><code>Ombri.enhance(scope)</code> switches on the field helpers in markup a page adds later.</li>
+<li><code>src/js/apps/</code> holds the sample store, team and invoices the app pages share.</li>
+<li>Shared styles for app pages: split panes, file lists, label colours, people lists, invoices as paper, art tiles, toolbars and save bars.</li>
+<li>A print stylesheet keeps the sidebar, top bar, footer and customizer tab off paper.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>Customer names no longer repeat the team's names.</li>
+<li>Dialogs now carry their role from the start, so validators accept them before Bootstrap opens them.</li>
+</ul>
+<h2 id="v-0-10-0">0.10.0 (2026-12-23): profile, settings, pricing and help centre</h2>
+<h3>New pages</h3>
+<ul>
+<li><b>Profile:</b> a cover in the seed's colours, avatar with presence, details, Follow, Message and a menu; five figures; tabs for overview (about, completion meter with next steps, skills, badges, recent activity, projects), activity (filter by orders, products or team), projects, team and connections (follow and unfollow).</li>
+<li><b>Settings:</b> a side menu that marks the section in view (a scrolling row of chips below desktop). Account (photo, names, username, email, phone, bio with a counter, language, time zone, date format), security (password with strength meter, two-step sign-in and its method, devices with sign out, recent sign-ins), notifications (a grid of email, push and text with tick-all per column, summary email, quiet hours), appearance (scheme tiles, reduced motion and right to left, all wired to the real settings), billing (plan and usage, cards, invoices), team (invite, roles, remove with Undo, pending invite), connected apps, API keys and webhooks, and a danger zone whose delete asks for the store's name.</li>
+<li><b>Pricing:</b> monthly or yearly billing in dollars, pounds or euros; three plan cards with the popular one raised, an enterprise strip, plans as a radio list, a calculator that picks the cheapest plan that fits, a comparison table in groups, add-ons with a running total, reviews and questions.</li>
+<li><b>Help centre:</b> a search that filters as you type and opens the matching answers, popular words, seven topic tiles, quick answers, six sections of answers with &quot;Was this helpful?&quot;, ways to get help, popular guides and service status.</li>
+<li>The sidebar's Profile, Settings, Pricing and FAQ items now open these pages.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>With Reduce motion on in the customizer, in-page links still scrolled smoothly (Bootstrap only checks the system setting). They now jump.</li>
+</ul>
+<h2 id="v-0-9-0">0.9.0 (2026-12-23): richer forms, tables and UI pages</h2>
+<h3>Components, split into eight pages</h3>
+<ul>
+<li><b>Overview</b> (<code>components.html</code>): a card for each page with a small live preview, and links to the form and table pages.</li>
+<li><b>Buttons:</b> solid, outline and soft in every colour; three sizes; icons before, after and alone; pills and full width; disabled, busy, pressed and link states; groups, stacked groups and toolbars; radio and checkbox toggles; menu, split and side-opening buttons.</li>
+<li><b>Badges and avatars:</b> solid, soft, outline and icon badges, badges in headings and buttons; status dots (one pulses), also inside badges and sentences; counts on corners; avatars in six sizes with initials or icons, shapes, presence and stacks; filter chips and removable chips.</li>
+<li><b>Alerts and toasts:</b> soft, icon-and-title, solid, accent-edge and outline alerts; alerts with actions; callouts; toasts in three styles, the page toast with Undo, and toasts in any of six corners.</li>
+<li><b>Cards:</b> headers and footers, lists, centred cards; picture cards (top, behind the text, beside it); stat cards; profile, pricing and review cards; tinted, solid and coloured-edge cards; tabs and menus in card headers; a carousel.</li>
+<li><b>Tabs and navigation:</b> underline tabs with icons, counts and a locked tab; pills; segmented tabs; side tabs; five breadcrumb styles; pagination in three sizes; a step tracker.</li>
+<li><b>Modals and menus:</b> dialogs in five sizes, confirm, form, scrolling and locked dialogs; side sheets from each edge; menus with headers, icons, shortcuts and directions; menus with checks, a small form and a profile header; popovers and tooltips on each side; still previews of an open dialog, side sheet, menu and popover.</li>
+<li><b>Lists and accordions:</b> link, rich, tick, numbered, coloured and horizontal lists, rows with actions; accordions one-open, flush and several-open with icons; show more; a timeline; key and value details.</li>
+<li><b>Progress and loading:</b> bars in every colour, size and label style, striped, animated and stacked; ring meters; spinners and a dot loader, in buttons and on a refreshing panel; skeleton rows that swap for content; empty states; an upload list.</li>
+</ul>
+<h3>Forms</h3>
+<ul>
+<li><b>Form elements:</b> 14 sections; adds coloured, sized and tick-all checkboxes, switch styles, a locked select option, auto-growing text areas, picture and logo previews, and file fields in every size.</li>
+<li><b>Advanced inputs:</b> adds formatted fields (card with brand, expiry, security code, phone, date, time, money), click to edit, a transfer list, linked selects and a small text editor.</li>
+<li><b>Form layouts:</b> adds floating labels, fields with icons, three columns, a checkout with an order summary, a collapsible form, sections with notes and a form in a dialog.</li>
+<li><b>Validation</b> (new page): every field type, states side by side, tooltip messages, common rules, a live availability check and errors returned by a server.</li>
+<li><b>Wizard:</b> adds a side-stepper wizard with icons and a tabs wizard, beside the numbered one.</li>
+</ul>
+<h3>Tables</h3>
+<ul>
+<li><b>Basic tables:</b> 14 sections; adds striped rows and columns, header styles, row and cell colours, row heights, rich cells with tick-all, alignment, a nested table, a fixed header that scrolls and rows that become cards on phones.</li>
+<li><b>Data tables:</b> an inventory table with row heights, a filter under each heading and editing in place (price, stock, status, each checked); support tickets in folding groups; payouts with loading and empty states.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>The navbar search box had a heavy, uneven edge; it now has a soft hairline ring that firms up on hover and focus, with neat key hints, in all four schemes.</li>
+<li>Dialogs, side sheets, toasts, popovers and Bootstrap's shadow helpers had lost their shadows: the shadow colour was written into CSS variables as an unprocessed Sass call, which the browser threw away. They cast their shadows again.</li>
+<li>Solid badges (<code>.text-bg-*</code>) all showed the accent colour; each now shows its own.</li>
+<li>Text on solid and tinted cards took the normal text colour from Bootstrap's card body; it now takes the card's own on-colour. Code chips on coloured cards and table rows take their colour too.</li>
+<li>Stacked button groups no longer bulge at the ends when buttons are pills, and groups placed straight in a card keep their own width.</li>
+<li>Pagination numbers use the text font with even-width digits, so words like Previous match.</li>
+</ul>
+<h2 id="v-0-8-0">0.8.0 (2026-12-22): form and table pages</h2>
+<h3>New pages</h3>
+<ul>
+<li><b>Form elements:</b> text fields with icons, hints and counters, choice tiles, checkboxes, radios and switches, sliders with live values and ticks, colour swatches, a star rating, segmented controls, selects and a file drop area.</li>
+<li><b>Advanced inputs:</b> tag input with suggestions, searchable selects, a password strength meter, number steppers, a two-thumb price range and the date-range picker.</li>
+<li><b>Form layouts:</b> a settings page in sections with a sticky save bar, a form that checks fields as you go and lists what to fix at the top, a horizontal form and an inline filter row.</li>
+<li><b>Wizard:</b> a four-step store setup (account, store, plan, review) that checks each step, shows progress and ends on a done panel.</li>
+<li><b>Basic tables:</b> invoices with totals, products with stock levels, a team list with switches and row menus, a compact bordered table, grouped rows and a wide table with a sticky first column.</li>
+<li><b>Data tables:</b> 64 orders with search, status filter, sorting, column chooser, rows per page, row selection with bulk Ship and Delete (with Undo), Export to CSV and a detail row per order; plus a simpler customer table.</li>
+<li>The sidebar's Forms and Tables items now open these pages, in all four schemes, in dark mode and right to left.</li>
+</ul>
+<h3>Building blocks</h3>
+<ul>
+<li>New shared scripts, all switched on by data attributes: <code>components/fields.js</code> (counters, slider outputs, two-thumb ranges, steppers, drop areas), <code>components/tags.js</code>, <code>components/combo.js</code>, <code>components/wizard.js</code>; <code>forms.js</code> adds <code>data-live</code> and <code>data-summary</code>.</li>
+<li><code>Ombri.table</code> adds rows per page, a column chooser, CSV export, bulk actions and expandable rows.</li>
+<li>New styles: <code>_fields.scss</code>, <code>_tags.scss</code>, <code>_combo.scss</code>, <code>_wizard.scss</code>, <code>_form-layout.scss</code>, <code>_showcase.scss</code> (the section index and demo rows shared by the Components and form pages), and table extras in <code>_table.scss</code> (stock levels, grouped rows, sticky first column).</li>
+<li>The Components page's slider uses the shared <code>data-range-out</code> helper; its own script and style for it are gone.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>The page toast's Undo button could not be clicked with a mouse (the toast ignored all pointer events) and had no style of its own. The toast still never blocks the page, but its Undo button now takes clicks and matches the customizer's.</li>
+<li>On Form layouts, fields that took keyboard focus could sit behind the sticky save bar on phones and short screens. The page now keeps focus at least the bar's height above the bottom edge (WCAG 2.4.11).</li>
+</ul>
+<h3>Checks</h3>
+<ul>
+<li>The responsive sweep covers all 21 pages; it treats the sticky save bar as its own layer, like the top bar.</li>
+</ul>
+<h2 id="v-0-7-0">0.7.0 (2026-12-22): sign-in and error pages</h2>
+<h3>New pages</h3>
+<ul>
+<li><b>Sign-in pages:</b> sign in, create an account, forgot password (with a &quot;check your email&quot; panel), reset password (with a done panel), two-step code and lock screen. On desktop a showcase panel in the hero colour sits beside the form: sample cards that float gently, a headline for each page and the template's key facts; below the desktop layout the form stands alone.</li>
+<li><b>Error and status pages:</b> 404, 403 and 500 show their code with a turning bloom for the middle digit, a plain message and the next step (search, request access, try again); 404 lists popular pages, 403 shows who is signed in, 500 shows service status and a reference to copy. Maintenance shows upgrade progress; coming soon counts down and takes an email.</li>
+<li>The sidebar's Auth and Errors items now open these pages, and every page works in all four schemes, in dark mode and right to left.</li>
+</ul>
+<h3>Building blocks</h3>
+<ul>
+<li><code>layout-blank.html</code>: a layout without the sidebar, top bar and command palette, with a skip link, the shared stylesheet, the settings and the customizer tab. A page picks it with <code>&quot;layout&quot;: &quot;blank&quot;</code> in its front matter.</li>
+<li><code>&lt;!-- @include name {...} --&gt;</code> pulls a shared block from <code>src/html/partials/</code> into a page or layout, with values filled in.</li>
+<li><code>components/forms.js</code>: form checks with Bootstrap's messages, show or hide password, a strength meter, matching fields, a one-time code over six boxes (type, Backspace, paste), &quot;send again&quot; with a wait, and busy buttons. <code>components/actions.js</code>: go back, reload and copy. Both switch on by data attributes.</li>
+<li>New styles: <code>layout/_blank.scss</code>, <code>layout/_auth.scss</code>, <code>components/_password.scss</code>, <code>components/_otp.scss</code>; page-only styles for the lock screen, 500, maintenance and coming soon.</li>
+<li>Every <code>[data-theme-toggle]</code> button now relabels itself (Switch to dark or light mode), so the theme button works off the top bar too. The customizer tab's pulse takes its colour from <code>--cz-ring</code>, so it shows on the hero-coloured lock screen.</li>
+</ul>
+<h3>Checks</h3>
+<ul>
+<li>The responsive sweep covers all 15 pages and takes <code>--pages=</code> to run some of them; on blank-layout pages it opens only the customizer.</li>
+</ul>
+<h2 id="v-0-6-1">0.6.1 (2026-12-22): instant switches and a clearer customizer tab</h2>
+<ul>
+<li><b>Instant setting switches:</b> changing the scheme, shade, seed colour, density, radius or any other customizer setting used to start a 0.6s colour fade on every element in the shell, and charts redrew half a second later, so a scheme swap took 1.9 to 2.8 seconds to settle. Now <code>ombri-settings.js</code> sets <code>data-switching</code> on <code>&lt;html&gt;</code> for two frames while it applies a change, and <code>base/_motion.scss</code> turns every transition off during that time. Charts redraw on the next frame. Only the sidebar and navigation-layout changes keep their animation.</li>
+<li>Measured in headless Chromium on the E-commerce page (time until the page stops changing): scheme 1.9 to 2.8s → 0.13 to 0.18s; seed 1.2 to 1.6s → 0.18 to 0.2s; shade 1.0s → 0.14s; density 1.7s → 0.22 to 0.35s; radius 0.6s → 0.15 to 0.18s. The slowest frame in a scheme swap fell from about 500ms to under 100ms.</li>
+<li><b>Customizer tab:</b> back to a clearly visible 32px tab (26px below the desktop layout) with an upright &quot;Customize&quot; label and the gear, always shown. Its pulse is quicker and clearer: a ring every 1.6s, off while the panel is open, on hover and with reduced motion.</li>
+<li>The main area reserves an end gutter as wide as the tab, so the tab never covers a card; the top bar reaches across that gutter, so the account menu stays at the end of the navbar (the start in RTL).</li>
+<li>Tests: the tab checks expect 22 to 36px; the responsive sweep uses the same range.</li>
+</ul>
+<h2 id="v-0-6-0">0.6.0 (2026-12-22): fine-tune pass</h2>
+<p>The look and its direction stay the same; these tidy up details across every page and all four schemes.</p>
+<ul>
+<li><b>KPI tiles:</b> the four tiles share one calm tint of the seed colour with a hairline edge; each tile's own colour now sits in its icon shape, taken from the chart palette.</li>
+<li><b>Customizer tab:</b> a slim 16px handle (20px below the desktop layout) that fits inside the page's end gutter, so it never covers content; it still pulses, and widens to show its label on hover or keyboard focus. Below the desktop layout the page keeps a 20px end gutter for it.</li>
+<li><b>Chart colours:</b> <code>--ch-1</code> to <code>--ch-6</code> are the seed hue and five more at 60-degree steps, at one lightness and chroma. Every chart now draws only from them (the near-black slice in the Channels and Traffic sources donuts is gone); gauges and ratings use <code>--warn</code> for the middle band.</li>
+<li><b>Headline amounts:</b> the big revenue, pipeline and visitors figures use the text face with even-width digits, and the cents share its face and weight, so the figure reads as one number in either figures setting.</li>
+<li><b>Page header and rhythm:</b> the date picker and Export button are centred against the title block, and the space under the header now matches the 12px gap between card rows (8px compact, 16px comfortable).</li>
+<li>Tests: the customizer-tab suite checks that the tab covers no card, tile or header control.</li>
+</ul>
+<h2 id="v-0-5-1">0.5.1 (2026-12-22): sidebar without the New order button</h2>
+<ul>
+<li>The New order button is gone from the top of the shared sidebar on every page; the Dashboards group now sits right under the logo, in the full sidebar, the icon rail and the phone drawer.</li>
+<li>Its styles are removed; the sidebar shade token that coloured it and the logo is renamed <code>--nav-logo</code> (and <code>--nav-logo-ink</code>), and the customizer's shade previews show the logo mark instead of the button.</li>
+</ul>
+<h2 id="v-0-5-0">0.5.0 (2026-12-21): pressable buttons and a warm scheme</h2>
+<h3>Buttons</h3>
+<ul>
+<li>Every <code>.btn</code> variant has a pressable depth: a light edge along the top, a darker edge along the bottom and a two-layer drop shadow tinted with the button's own colour. Hover deepens the shadow; pressing removes it, adds a small inner shadow and moves the button down 1px. Toggled-on buttons and open dropdown toggles stay pressed in.</li>
+<li>The depth is built from custom properties (<code>--btn-tone</code>, <code>--btn-edge</code>, <code>--btn-drop</code>, <code>--btn-sunk</code>), so variants, groups and focus reuse it. Button groups cast one shadow for the whole group. Dark mode uses a fainter top edge and darker shadows. Link and disabled buttons stay flat.</li>
+</ul>
+<h3>Warm scheme</h3>
+<ul>
+<li>A fourth colour scheme, Warm: cream page and cards, warm borders, brown ink and a light sidebar. It is in the customizer beside Slate, White and Dark, and can be the light scheme used by Auto and the moon button. Slate stays the default.</li>
+<li>New <code>--shadow-c</code> token: every shadow is mixed from it (black in Slate, White and Dark; brown in Warm) through the new Sass function <code>shadow()</code>.</li>
+</ul>
+<h3>Checks</h3>
+<ul>
+<li>Contrast, axe, the customizer suite and the responsive sweep now cover all four schemes.</li>
+</ul>
+<h2 id="v-0-4-0">0.4.0 (2026-12-21): Bootstrap components in Ombri's look</h2>
+<p>Ombri now ships all of Bootstrap 5.3, so normal Bootstrap markup and scripts work, with every component redrawn from Ombri's tokens.</p>
+<h3>Bootstrap</h3>
+<ul>
+<li><code>vendor/bootstrap.scss</code> builds every Bootstrap component, helper and utility from Bootstrap's own Sass.</li>
+<li>Colour utilities read Bootstrap's colour variables directly (<code>color-mix()</code> over <code>var(--bs-*)</code>), so <code>.text-*</code>, <code>.bg-*</code>, <code>.border-*</code> and their opacity steps follow the seed and the scheme.</li>
+<li>Bootstrap's scripts are bundled in <code>js/ombri.min.js</code> and exposed as <code>window.bootstrap</code>; <code>Ombri.initTips()</code> starts tooltips and popovers.</li>
+</ul>
+<h3>Ombri's look (<code>src/scss/skin/</code>)</h3>
+<ul>
+<li>Twelve skin files restyle buttons, forms, tables, navs and tabs, accordion, list groups, breadcrumbs, pagination, badges, alerts, progress, spinners, placeholders, close buttons, modals, offcanvas, toasts, tooltips, popovers, card parts, dropdowns, navbar and carousel.</li>
+<li>New button variants <code>.btn-soft-primary</code>, <code>-success</code>, <code>-info</code>, <code>-warning</code> and <code>-danger</code>, a busy state with <code>aria-busy</code>, and the <code>--r-btn</code> radius token (pill, or 6px with the sharp radius setting).</li>
+<li>Bootstrap's global variables (<code>--bs-body-*</code>, <code>--bs-primary</code>, <code>--bs-*-bg-subtle</code>, <code>--bs-border-*</code>, focus ring, form validation colours) come from Ombri's tokens in <code>skin/_theme.scss</code>.</li>
+</ul>
+<h3>Pages</h3>
+<ul>
+<li>New UI &gt; Components page showing every component: buttons, badges, alerts, form controls, checks and switches, input groups, validation, tables, tabs and pills, accordion, modal, offcanvas, toast, tooltips, popovers, dropdowns, list group, breadcrumb, pagination, progress, spinners, placeholders, cards and carousel.</li>
+</ul>
+<h3>Changed</h3>
+<ul>
+<li>Ombri's own <code>.btn1</code> and <code>.btn2</code> buttons are replaced by Bootstrap's <code>.btn btn-primary</code> and <code>.btn btn-secondary btn-sm</code>.</li>
+<li>The data table uses Bootstrap's <code>.table</code>, <code>.form-check-input</code> and <code>.pagination</code> markup.</li>
+<li>The responsive sweep tests every built page instead of a fixed list, and skips inputs that take no pointer events (Bootstrap's <code>.btn-check</code>), which are pressed through their labels.</li>
+<li>html-validate allows <code>role=&quot;progressbar&quot;</code> (Bootstrap's progress markup) and <code>role=&quot;region&quot;</code> on scrolling table wrappers.</li>
+</ul>
+<h2 id="v-0-3-0">0.3.0 (2026-12-20): feature-rich dashboards</h2>
+<p>Each dashboard keeps its first rows and gains about twenty more cards, built from one shared chart set and shared components.</p>
+<h3>Chart set (<code>Ombri.viz</code>)</h3>
+<ul>
+<li>One SVG chart library, no third-party chart code: line, area, stacked area, grouped and stacked bars, mixed bar and line with a second axis, horizontal bars, donut, pie, progress rings, gauge, radar, scatter, bubble, heatmap, calendar heatmap, treemap, funnel, dotted world map, sparklines and table sparklines.</li>
+<li>Colours are tokens (<code>--ch-1</code> to <code>--ch-6</code>, turned from the seed colour), so charts follow the scheme, the seed and dark mode with no redraw.</li>
+<li>Hover tooltips, legend toggles, slice and legend highlight, and redraw on resize. Charts are labelled images for screen readers, with a title on every mark. Labels stay left to right in RTL.</li>
+</ul>
+<h3>Components</h3>
+<ul>
+<li>Data table (<code>Ombri.table</code>): search, filter, sortable columns, row selection with select-all, a menu of row actions, paging, a sticky header and an empty state.</li>
+<li>Date-range picker (<code>Ombri.dateRange</code>): eight quick ranges and a two-month calendar (one month on phones). It drives the stats and the main chart on each dashboard.</li>
+<li>Stat cards with change and sparkline (<code>Ombri.stats</code>), goal bars, ranked lists, timeline, loading shimmer and empty state (<code>Ombri.states</code>).</li>
+</ul>
+<h3>Dashboards</h3>
+<ul>
+<li>E-commerce: store health stats, sessions and conversion, checkout funnel, customer satisfaction, orders by hour, top products table, monthly goals, sales by category and country, revenue by channel, returns, low stock, order tracking, average order value and an empty-state demo.</li>
+<li>Analytics: engagement stats, sessions by channel (area or bars), new and returning, engagement radar, a year of daily visitors, content performance, Core Web Vitals, top referrers table, goals, top events, engagement time and site search.</li>
+<li>CRM: pipeline health stats, pipeline by owner, win rate, lead sources, quota attainment, lost reasons, an all-deals table, deal velocity, revenue by industry, team activity and upcoming meetings.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>Customizer tabs no longer render an empty <code>aria-selected</code> before the first click; the tab panels are plain <code>div</code>s.</li>
+<li>The Top pages sparkline on Analytics uses the shared table sparkline.</li>
+</ul>
+<h2 id="v-0-2-0">0.2.0 (2026-12-20): code cleanup</h2>
+<p>The dashboards look the same as in 0.1; this release rebuilds the code underneath.</p>
+<h3>Structure</h3>
+<ul>
+<li>Sass source split into tokens, base, layout, components and per-page partials. The shared stylesheet is <code>css/ombri.min.css</code>; each page's own styles are in <code>css/pages/&lt;page&gt;.min.css</code>.</li>
+<li>JavaScript split into ES modules (core helpers, components, layout, one script per page), bundled with esbuild into <code>js/ombri.min.js</code> and <code>js/pages/&lt;page&gt;.min.js</code>. Pages still open straight from the file system.</li>
+<li>Bootstrap compiled from its own Sass with only the parts Ombri uses (grid, reboot, dropdown, card, helpers, utilities). The dashboards now use Bootstrap's grid. The <code>xl</code> breakpoint is 1280px to match Ombri's layout.</li>
+<li>One build script (<code>tools/build.mjs</code>) for pages, Sass, scripts, icons and fonts. <code>package.json</code> scripts for build, lint, format and test.</li>
+<li>Old prototype code (the earlier Arcline shell and the flat 0.1 files) archived.</li>
+</ul>
+<h3>Standards</h3>
+<ul>
+<li>No inline styles, <code>&lt;style&gt;</code> blocks or inline scripts. Computed values reach the stylesheet as CSS custom properties.</li>
+<li>Every button has an explicit <code>type</code>. html-validate reports 0 problems (150 in 0.1).</li>
+<li>The W3C Nu validator reports no errors and no warnings. Elements that are not real sections or articles (the grid wrapper, the hero, the KPI tiles) are now plain <code>div</code>s; the message and notification panels are titled with real headings.</li>
+<li>Markup is built with escaping template helpers; <code>innerHTML</code> is used in one helper only (42 uses in 0.1).</li>
+<li><code>!important</code> only in the reduced-motion rule (6 uses in 0.1). Colours come from tokens.</li>
+<li>ESLint, Stylelint (standard SCSS config) and Prettier configured and clean.</li>
+</ul>
+<h3>Accessibility</h3>
+<ul>
+<li>The content column is a <code>&lt;main&gt;</code> landmark.</li>
+<li>The retention cohort is a real <code>&lt;table&gt;</code> (it was an ARIA table with missing row roles).</li>
+<li>Icon-only buttons on narrow screens keep their text for screen readers.</li>
+<li>The search and account buttons are named by their visible text.</li>
+<li>Completed CRM tasks are no longer faded below the contrast minimum.</li>
+<li>axe-core reports 0 violations across all pages, schemes and both widths (7 rules failed in 0.1).</li>
+</ul>
+<h3>Assets</h3>
+<ul>
+<li>Fonts bundled (Roboto Flex and Geist Mono, latin subsets); no Google Fonts request.</li>
+<li>The icon sprite holds only the 82 icons in use and loads from <code>js/icons.min.js</code> instead of being pasted into every page.</li>
+</ul>
+<h3>Responsive</h3>
+<ul>
+<li>New <code>tools/responsive.mjs</code> (<code>npm run test:responsive</code>): every page at 30 device sizes plus 200% zoom, all schemes, RTL and large text, with every menu and panel opened.</li>
+<li>The message and notification panels now fit short screens, such as phones on their side; their list scrolls inside.</li>
+<li>The account menu scrolls inside on very short screens (a small phone on its side).</li>
+<li>Retention numbers on phones are 11px instead of 10px.</li>
+<li>Chart labels anchor left to right in RTL, so axis values no longer spill out of the plot.</li>
+</ul>
+<h3>Removed</h3>
+<ul>
+<li>The &quot;One colour themes everything&quot; seed swatches in the E-commerce page header. The seed colour stays in the customizer.</li>
+<li>The palette comparison extras (the Palette dock and the customizer's &quot;Compare palettes&quot; section), with the review build that added them and the customizer hook they used.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>The logo class is now <code>.logo-mark</code>, so it no longer collides with Bootstrap's <code>.mark</code> highlight style.</li>
+<li>The card style setting (outlined or raised) now changes the card's edge as intended; before, a scheme rule always won.</li>
+<li>The reduced-motion setting also stops the customizer backdrop's fade.</li>
+</ul>
+<h2 id="v-0-1-0">0.1.0 (2026-12-20)</h2>
+<p>First preview: E-commerce, Analytics and CRM dashboards, shared sidebar, top bar, command palette, notifications, customizer with saved settings, Slate, White and Dark schemes with six sidebar shades.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="upgrading.html"><small>Previous</small>Upgrading</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#v-1-0-0">1.0.0 (2026-12-31): the first stable release: twelve more pages, a video player and sliders, a faster sidebar, Arabic that reads right, linked charts, chart downloads, arranging dashboards, filled hearts, ready for contributors, fuller docs, Ombri's own pickers and menus everywhere, narrow phones and real-browser fixes</a></li><li><a href="#v-0-17-0">0.17.0 (2026-12-28): business apps, finance and maps, front pages, smoother sidebar, Crimson</a></li><li><a href="#v-0-16-0">0.16.0 (2026-12-27): installable, six languages, standard pages, widgets, export and emails</a></li><li><a href="#v-0-15-0">0.15.0 (2026-12-27): the missing examples, a docs site, more layouts, Firefox and Safari fixes</a></li><li><a href="#v-0-14-0">0.14.0 (2026-12-24): the second red-team pass</a></li><li><a href="#v-0-13-0">0.13.0 (2026-12-23): the red-team fixes</a></li><li><a href="#v-0-12-0">0.12.0 (2026-12-23): charts, icons and every app action working</a></li><li><a href="#v-0-11-0">0.11.0 (2026-12-23): the app pages</a></li><li><a href="#v-0-10-0">0.10.0 (2026-12-23): profile, settings, pricing and help centre</a></li><li><a href="#v-0-9-0">0.9.0 (2026-12-23): richer forms, tables and UI pages</a></li><li><a href="#v-0-8-0">0.8.0 (2026-12-22): form and table pages</a></li><li><a href="#v-0-7-0">0.7.0 (2026-12-22): sign-in and error pages</a></li><li><a href="#v-0-6-1">0.6.1 (2026-12-22): instant switches and a clearer customizer tab</a></li><li><a href="#v-0-6-0">0.6.0 (2026-12-22): fine-tune pass</a></li><li><a href="#v-0-5-1">0.5.1 (2026-12-22): sidebar without the New order button</a></li><li><a href="#v-0-5-0">0.5.0 (2026-12-21): pressable buttons and a warm scheme</a></li><li><a href="#v-0-4-0">0.4.0 (2026-12-21): Bootstrap components in Ombri's look</a></li><li><a href="#v-0-3-0">0.3.0 (2026-12-20): feature-rich dashboards</a></li><li><a href="#v-0-2-0">0.2.0 (2026-12-20): code cleanup</a></li><li><a href="#v-0-1-0">0.1.0 (2026-12-20)</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+
+</body>
+</html>

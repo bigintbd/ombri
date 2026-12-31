@@ -1,0 +1,443 @@
+// Colours: the live swatches (each takes its colour from its own token, so they need no script to show the
+// colours; js/pages/ui-colours.js adds the value and the contrast), the seed and scheme panel, and the role table.
+@use "../abstracts" as *;
+
+// ---------- Swatches ----------
+.cl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@include up(xl) {
+  .cl-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cl-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.cl-sw {
+  --sw: var(--s1);
+  --sw-on: transparent;
+
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: start;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition:
+    box-shadow 0.2s,
+    translate 0.2s var(--spring);
+}
+
+.cl-sw:hover {
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    0 10px 24px -14px #{shadow(0.35)};
+  translate: 0 -2px;
+}
+
+.cl-chip {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: 64px;
+  padding: 8px;
+  background: var(--sw);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+// the contrast of the token's text colour on it, drawn in that text colour
+.cl-aa {
+  color: var(--sw-on);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-aa:empty {
+  display: none;
+}
+
+.cl-t {
+  display: grid;
+  gap: 1px;
+  padding: 10px 12px 12px;
+  line-height: 1.35;
+}
+
+.cl-t b {
+  font-size: calc(14px * var(--ts));
+}
+
+.cl-t code {
+  color: var(--ter);
+  font-size: calc(12px * var(--ts));
+}
+
+.cl-t small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.cl-hex {
+  margin-top: 4px;
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+}
+
+.cl-hex:empty {
+  display: none;
+}
+
+.cl-sw[data-token="--pri"] {
+  --sw: var(--pri);
+}
+
+.cl-sw[data-token="--pri-c"] {
+  --sw: var(--pri-c);
+}
+
+.cl-sw[data-token="--sec-c"] {
+  --sw: var(--sec-c);
+}
+
+.cl-sw[data-token="--ter"] {
+  --sw: var(--ter);
+}
+
+.cl-sw[data-token="--ter-c"] {
+  --sw: var(--ter-c);
+}
+
+.cl-sw[data-token="--spark"] {
+  --sw: var(--spark);
+}
+
+.cl-sw[data-token="--spark-c"] {
+  --sw: var(--spark-c);
+}
+
+.cl-sw[data-token="--hero"] {
+  --sw: var(--hero);
+}
+
+.cl-sw[data-token="--bg"] {
+  --sw: var(--bg);
+}
+
+.cl-sw[data-token="--surface"] {
+  --sw: var(--surface);
+}
+
+.cl-sw[data-token="--s1"] {
+  --sw: var(--s1);
+}
+
+.cl-sw[data-token="--s2"] {
+  --sw: var(--s2);
+}
+
+.cl-sw[data-token="--line"] {
+  --sw: var(--line);
+}
+
+.cl-sw[data-token="--ink"] {
+  --sw: var(--ink);
+}
+
+.cl-sw[data-token="--ink-2"] {
+  --sw: var(--ink-2);
+}
+
+.cl-sw[data-token="--muted"] {
+  --sw: var(--muted);
+}
+
+.cl-sw[data-token="--ok"] {
+  --sw: var(--ok);
+}
+
+.cl-sw[data-token="--ok-c"] {
+  --sw: var(--ok-c);
+}
+
+.cl-sw[data-token="--info"] {
+  --sw: var(--info);
+}
+
+.cl-sw[data-token="--info-c"] {
+  --sw: var(--info-c);
+}
+
+.cl-sw[data-token="--warn"] {
+  --sw: var(--warn);
+}
+
+.cl-sw[data-token="--warn-c"] {
+  --sw: var(--warn-c);
+}
+
+.cl-sw[data-token="--err"] {
+  --sw: var(--err);
+}
+
+.cl-sw[data-token="--err-c"] {
+  --sw: var(--err-c);
+}
+
+.cl-sw[data-token="--ch-1"] {
+  --sw: var(--ch-1);
+}
+
+.cl-sw[data-token="--ch-2"] {
+  --sw: var(--ch-2);
+}
+
+.cl-sw[data-token="--ch-3"] {
+  --sw: var(--ch-3);
+}
+
+.cl-sw[data-token="--ch-4"] {
+  --sw: var(--ch-4);
+}
+
+.cl-sw[data-token="--ch-5"] {
+  --sw: var(--ch-5);
+}
+
+.cl-sw[data-token="--ch-6"] {
+  --sw: var(--ch-6);
+}
+
+.cl-sw[data-on="--ink"] {
+  --sw-on: var(--ink);
+}
+
+.cl-sw[data-on="--ink-2"] {
+  --sw-on: var(--ink-2);
+}
+
+.cl-sw[data-on="--on-err"] {
+  --sw-on: var(--on-err);
+}
+
+.cl-sw[data-on="--on-err-c"] {
+  --sw-on: var(--on-err-c);
+}
+
+.cl-sw[data-on="--on-hero"] {
+  --sw-on: var(--on-hero);
+}
+
+.cl-sw[data-on="--on-info"] {
+  --sw-on: var(--on-info);
+}
+
+.cl-sw[data-on="--on-info-c"] {
+  --sw-on: var(--on-info-c);
+}
+
+.cl-sw[data-on="--on-ok"] {
+  --sw-on: var(--on-ok);
+}
+
+.cl-sw[data-on="--on-ok-c"] {
+  --sw-on: var(--on-ok-c);
+}
+
+.cl-sw[data-on="--on-pri"] {
+  --sw-on: var(--on-pri);
+}
+
+.cl-sw[data-on="--on-pri-c"] {
+  --sw-on: var(--on-pri-c);
+}
+
+.cl-sw[data-on="--on-sec-c"] {
+  --sw-on: var(--on-sec-c);
+}
+
+.cl-sw[data-on="--on-spark-c"] {
+  --sw-on: var(--on-spark-c);
+}
+
+.cl-sw[data-on="--on-ter-c"] {
+  --sw-on: var(--on-ter-c);
+}
+
+.cl-sw[data-on="--on-warn"] {
+  --sw-on: var(--on-warn);
+}
+
+.cl-sw[data-on="--on-warn-c"] {
+  --sw-on: var(--on-warn-c);
+}
+
+.cl-sw[data-on="--surface"] {
+  --sw-on: var(--surface);
+}
+
+// ---------- Seed and scheme: the controls, and a ring of the six chart colours around the seed ----------
+.cl-seed {
+  display: grid;
+  gap: 20px;
+}
+
+@include up(lg) {
+  .cl-seed {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    align-items: center;
+  }
+}
+
+.cl-seed-t {
+  display: grid;
+  gap: 16px;
+}
+
+.cl-ctl {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+@include down(sm) {
+  .cl-ctl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+}
+
+.cl-schemes {
+  flex-wrap: wrap;
+  justify-self: start;
+}
+
+// the hue track shows the whole colour wheel, at the accent's lightness and chroma
+.cl-hue .form-range::-webkit-slider-runnable-track {
+  background: linear-gradient(to right in oklch longer hue, oklch(0.6 0.15 0), oklch(0.6 0.15 359.9));
+}
+
+.cl-hue .form-range::-moz-range-track {
+  background: linear-gradient(to right in oklch longer hue, oklch(0.6 0.15 0), oklch(0.6 0.15 359.9));
+}
+
+.cl-note {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.cl-note .ico-sm {
+  flex: none;
+  margin-top: 2px;
+}
+
+.cl-seed-art {
+  position: relative;
+  justify-self: center;
+  width: 220px;
+  aspect-ratio: 1;
+}
+
+.cl-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: conic-gradient(var(--ch-1), var(--ch-2), var(--ch-3), var(--ch-4), var(--ch-5), var(--ch-6), var(--ch-1));
+  mask: radial-gradient(closest-side, transparent 72%, #000 73%);
+  opacity: 0.35;
+}
+
+.cl-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--surface);
+  transform: rotate(var(--a)) translateY(-96px) rotate(calc(var(--a) * -1));
+  transition: background 0.4s;
+}
+
+@for $i from 1 through 6 {
+  .cl-d#{$i} {
+    --a: #{($i - 1) * 60}deg;
+
+    background: var(--ch-#{$i});
+  }
+}
+
+.cl-core {
+  position: absolute;
+  inset: 52px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--pri);
+  color: var(--on-pri);
+  text-align: center;
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--pri) 70%, transparent);
+  transition: background 0.4s;
+}
+
+.cl-core b {
+  font-size: calc(30px * var(--ts));
+  line-height: 1;
+}
+
+.cl-core small {
+  margin-top: 4px;
+  font-size: calc(12px * var(--ts));
+  font-weight: 650;
+}
+
+// ---------- Chart bars under the palette ----------
+.cl-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 72px;
+  margin-top: 16px;
+}
+
+.cl-bars span {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+}
+
+$bars: 82%, 64%, 92%, 48%, 72%, 56%;
+
+@for $i from 1 through 6 {
+  .cl-b#{$i} {
+    height: nth($bars, $i);
+    background: var(--ch-#{$i});
+  }
+}
+
+// ---------- Class names ----------
+.cl-roles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

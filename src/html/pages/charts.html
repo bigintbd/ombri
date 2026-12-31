@@ -1,0 +1,282 @@
+<!--page {"file": "charts.html", "title": "Charts · Ombri", "description": "Ombri admin template: every chart in Ombri's chart set with live variants, a playground that writes the code, data tables, CSV export and copy-ready code: lines, areas, stacks, mixed axes, columns, bars, donut, pie, rings, gauges, scatter, bubbles, radar, treemap, heatmaps, funnel, world map and small charts.", "current": "ui-charts", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Charts", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Charts</h1><p>Ombri's own chart set: SVG drawn from the theme, with no chart library to load</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-neutral btn-sm" id="cgShuffleAll"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg><span class="lbl-md">New sample data</span></button>
+        <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="modal" data-bs-target="#cgHow"><svg class="ico-sm" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl-md">How charts work</span></button>
+      </div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#playground">Playground</a><a href="#sec-lines">Lines and areas</a><a href="#sec-bars">Bars</a><a href="#sec-round">Round charts</a><a href="#sec-relations">Relations and density</a><a href="#sec-flows">Flows and places</a><a href="#sec-finance">Finance and planning</a><a href="#sec-small">Small charts</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card cg-play" id="playground" aria-labelledby="h-play">
+        <div class="c-h"><div><h2 id="h-play">Playground</h2><p>Change the chart and copy the code it needs</p></div>
+          <div class="end"><button type="button" class="btn btn-light btn-sm" id="pgReset"><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Reset</button></div></div>
+        <div class="pg-wrap">
+          <div class="pg-ctl" id="pgForm" role="group" aria-label="Chart settings">
+            <fieldset><legend>Chart</legend>
+              <div class="seg seg-sm pg-seg" role="radiogroup" aria-label="Chart type">
+                <input type="radio" name="type" id="pgLine" value="line" checked><label for="pgLine">Line</label>
+                <input type="radio" name="type" id="pgArea" value="area"><label for="pgArea">Area</label>
+                <input type="radio" name="type" id="pgBar" value="bar"><label for="pgBar">Bars</label>
+                <input type="radio" name="type" id="pgMix" value="mix"><label for="pgMix">Mixed</label>
+              </div>
+            </fieldset>
+            <div class="pg-row">
+              <label class="form-label" for="pgSeries">Series</label>
+              <div class="stepper" data-stepper><button type="button" aria-label="Fewer series"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button><input type="number" id="pgSeries" name="series" min="1" max="5" value="2" inputmode="numeric"><button type="button" aria-label="More series"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+            </div>
+            <div class="pg-row">
+              <label class="form-label" for="pgPoints">Points</label>
+              <select class="form-select form-select-sm" id="pgPoints" name="points"><option value="7">7 days</option><option value="12" selected>12 months</option><option value="30">30 days</option><option value="52">52 weeks</option></select>
+            </div>
+            <div class="pg-row">
+              <label class="form-label" for="pgFormat">Numbers</label>
+              <select class="form-select form-select-sm" id="pgFormat" name="format"><option value="plain">Plain</option><option value="money" selected>Money</option><option value="pct">Percent</option><option value="unit">With a unit</option></select>
+            </div>
+            <div class="pg-row">
+              <label class="form-label" for="pgHeight">Height</label>
+              <div class="range-out"><input type="range" class="form-range" id="pgHeight" name="height" min="180" max="440" step="20" value="300" data-range-out="pgHeightOut" data-unit="px"><output id="pgHeightOut" for="pgHeight">300px</output></div>
+            </div>
+            <div class="pg-sw">
+              <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pgStack" name="stacked"><label class="form-check-label" for="pgStack">Stack the series</label></div>
+              <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pgTarget" name="target" checked><label class="form-check-label" for="pgTarget">Dashed target line</label></div>
+              <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pgRight" name="right"><label class="form-check-label" for="pgRight">Last series on a right axis</label></div>
+              <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="pgLegend" name="legend" checked><label class="form-check-label" for="pgLegend">Legend that hides series</label></div>
+            </div>
+            <fieldset><legend>Colours</legend>
+              <div class="pg-pal" role="radiogroup" aria-label="Colours">
+                <input type="radio" name="pal" id="pgPal1" value="chart" checked><label for="pgPal1"><span class="pg-dots p-chart" aria-hidden="true"><i></i><i></i><i></i></span>Chart set</label>
+                <input type="radio" name="pal" id="pgPal2" value="status"><label for="pgPal2"><span class="pg-dots p-status" aria-hidden="true"><i></i><i></i><i></i></span>Status</label>
+                <input type="radio" name="pal" id="pgPal3" value="accent"><label for="pgPal3"><span class="pg-dots p-accent" aria-hidden="true"><i></i><i></i><i></i></span>Accent first</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="pg-out">
+            <div class="vlegend" id="pgL"></div>
+            <div class="pg-box" id="pgBox"></div>
+            <div class="pg-code">
+              <div class="pg-code-h"><span>Code</span><button type="button" class="btn btn-light btn-sm" id="pgCopy"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div>
+              <pre class="code" role="region" id="pgCode" tabindex="0" aria-label="Code for this chart"><code></code></pre>
+            </div>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><header class="cg-sec" id="sec-lines"><h2>Lines and areas</h2><p>Trends over time: lines, filled areas, stacks and a second axis</p></header></div>
+      <div class="col-12 col-xl-8 rv"><article class="card cg" id="line" aria-labelledby="h-line">
+        <div class="c-h"><div><h3 id="h-line">Lines</h3><p>Revenue by month against last year and the target</p></div><div class="end cg-tools" data-tools="line"></div></div>
+        <div class="vlegend" id="line-l"></div>
+        <div class="vbox vbox-lg" id="line-c"></div>
+        <div class="cg-more" id="line-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card cg" id="area" aria-labelledby="h-area">
+        <div class="c-h"><div><h3 id="h-area">Area</h3><p>Daily sessions, last 30 days</p></div><div class="end cg-tools" data-tools="area"></div></div>
+        <div class="vlegend" id="area-l"></div>
+        <div class="vbox" id="area-c"></div>
+        <div class="cg-more" id="area-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-6 rv"><article class="card cg" id="stack" aria-labelledby="h-stack">
+        <div class="c-h"><div><h3 id="h-stack">Stacked areas</h3><p>Sessions by channel, weekly</p></div><div class="end cg-tools" data-tools="stack"></div></div>
+        <div class="vlegend" id="stack-l"></div>
+        <div class="vbox" id="stack-c"></div>
+        <div class="cg-more" id="stack-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card cg" id="mixed" aria-labelledby="h-mixed">
+        <div class="c-h"><div><h3 id="h-mixed">Bars and a line</h3><p>Orders on the left axis, average order on the right</p></div><div class="end cg-tools" data-tools="mixed"></div></div>
+        <div class="vlegend" id="mixed-l"></div>
+        <div class="vbox" id="mixed-c"></div>
+        <div class="cg-more" id="mixed-m" hidden></div>
+      </article></div>
+
+            <div class="col-12 rv"><article class="card" id="explore" aria-labelledby="h-explore">
+        <div class="c-h"><div><h3 id="h-explore">Zoom in and export</h3><p>Two years of revenue and orders: drag across the chart to zoom to a stretch, move through it with the arrows, and save it as a picture, a drawing or data</p></div></div>
+        <div class="vlegend" id="explore-l"></div>
+        <div class="vbox vbox-lg" id="explore-c"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="live" aria-labelledby="h-live">
+        <div class="c-h"><div><h3 id="h-live">Live data</h3><p>The store's checkout, a reading every second for the last minute: pause it to read it, and it waits by itself while the page is out of sight</p></div></div>
+        <div class="vlegend" id="live-l"></div>
+        <div class="vbox" id="live-c"></div>
+      </article></div>
+      <div class="col-12 rv"><article class="card" id="linked" aria-labelledby="h-linked">
+        <div class="c-h"><div><h3 id="h-linked">Linked charts</h3><p>Point at a month in any of these, or in Zoom in and export above, and the others show the same month: charts given the same <code>sync</code> name follow one another by label</p></div></div>
+        <div class="row g-3 cg-linked">
+          <div class="col-12 col-md-4"><p class="cg-lt" id="lkCustL">Customers</p><div class="vbox vbox-sm" id="lkCust" aria-describedby="lkCustL"></div></div>
+          <div class="col-12 col-md-4"><p class="cg-lt" id="lkAovL">Average order</p><div class="vbox vbox-sm" id="lkAov" aria-describedby="lkAovL"></div></div>
+          <div class="col-12 col-md-4"><p class="cg-lt" id="lkFcL">Revenue forecast range</p><div class="vbox vbox-sm" id="lkFc" aria-describedby="lkFcL"></div></div>
+        </div>
+      </article></div>
+<div class="col-12 rv"><header class="cg-sec" id="sec-bars"><h2>Bars</h2><p>Comparing amounts: grouped, stacked and horizontal</p></header></div>
+      <div class="col-12 col-xl-7 rv"><article class="card cg" id="cols" aria-labelledby="h-cols">
+        <div class="c-h"><div><h3 id="h-cols">Columns</h3><p>Sales by channel and quarter</p></div><div class="end cg-tools" data-tools="cols"></div></div>
+        <div class="vlegend" id="cols-l"></div>
+        <div class="vbox vbox-lg" id="cols-c"></div>
+        <div class="cg-more" id="cols-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-5 rv"><article class="card cg" id="hbar" aria-labelledby="h-hbar">
+        <div class="c-h"><div><h3 id="h-hbar">Ranked bars</h3><p>Revenue by category this year</p></div><div class="end cg-tools" data-tools="hbar"></div></div>
+        <div class="vlegend" id="hbar-l"></div>
+        <div class="vbox vbox-lg" id="hbar-c"></div>
+        <div class="cg-more" id="hbar-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-6 rv"><article class="card cg" id="hgroup" aria-labelledby="h-hgroup">
+        <div class="c-h"><div><h3 id="h-hgroup">Bars side by side</h3><p>Orders by region, this year and last</p></div><div class="end cg-tools" data-tools="hgroup"></div></div>
+        <div class="vlegend" id="hgroup-l"></div>
+        <div class="vbox" id="hgroup-c"></div>
+        <div class="cg-more" id="hgroup-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card cg" id="hstack" aria-labelledby="h-hstack">
+        <div class="c-h"><div><h3 id="h-hstack">Stacked bars</h3><p>How customers answered the December survey</p></div><div class="end cg-tools" data-tools="hstack"></div></div>
+        <div class="vlegend" id="hstack-l"></div>
+        <div class="vbox" id="hstack-c"></div>
+        <div class="cg-more" id="hstack-m" hidden></div>
+      </article></div>
+
+      <div class="col-12 rv"><header class="cg-sec" id="sec-round"><h2>Round charts</h2><p>Parts of a whole and progress toward a goal</p></header></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card cg" id="donut" aria-labelledby="h-donut">
+        <div class="c-h"><div><h3 id="h-donut">Donut and pie</h3><p>Sessions by device</p></div><div class="end cg-tools" data-tools="donut"></div></div>
+        <div class="vbox" id="donut-c"></div>
+        <ul class="vlist" id="donut-l"></ul>
+        <div class="cg-more" id="donut-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card cg" id="radial" aria-labelledby="h-radial">
+        <div class="c-h"><div><h3 id="h-radial">Progress rings</h3><p>Goals against target this quarter</p></div><div class="end cg-tools" data-tools="radial"></div></div>
+        <div class="vbox" id="radial-c"></div>
+        <ul class="vlist" id="radial-l"></ul>
+        <div class="cg-more" id="radial-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card cg" id="gauges" aria-labelledby="h-gauges">
+        <div class="c-h"><div><h3 id="h-gauges">Gauges</h3><p>Live service health</p></div><div class="end cg-tools" data-tools="gauges"></div></div>
+        <div class="cg-gauges" id="gauges-c"><div class="cg-gauge" id="gauges-a"></div><div class="cg-gauge" id="gauges-b"></div><div class="cg-gauge" id="gauges-d"></div></div>
+        <div class="cg-more" id="gauges-m" hidden></div>
+      </article></div>
+
+      <div class="col-12 rv"><header class="cg-sec" id="sec-relations"><h2>Relations and density</h2><p>How values relate, where they cluster and what takes up space</p></header></div>
+      <div class="col-12 col-xl-6 rv"><article class="card cg" id="scatter" aria-labelledby="h-scatter">
+        <div class="c-h"><div><h3 id="h-scatter">Scatter</h3><p>Price against units sold, by category</p></div><div class="end cg-tools" data-tools="scatter"></div></div>
+        <div class="vlegend" id="scatter-l"></div>
+        <div class="vbox" id="scatter-c"></div>
+        <div class="cg-more" id="scatter-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card cg" id="bubble" aria-labelledby="h-bubble">
+        <div class="c-h"><div><h3 id="h-bubble">Bubbles</h3><p>Campaigns: cost, return and reach</p></div><div class="end cg-tools" data-tools="bubble"></div></div>
+        <div class="vlegend" id="bubble-l"></div>
+        <div class="vbox" id="bubble-c"></div>
+        <div class="cg-more" id="bubble-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card cg" id="radar" aria-labelledby="h-radar">
+        <div class="c-h"><div><h3 id="h-radar">Radar</h3><p>Three couriers on six measures</p></div><div class="end cg-tools" data-tools="radar"></div></div>
+        <div class="vlegend" id="radar-l"></div>
+        <div class="vbox" id="radar-c"></div>
+        <div class="cg-more" id="radar-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-8 rv"><article class="card cg" id="tree" aria-labelledby="h-tree">
+        <div class="c-h"><div><h3 id="h-tree">Treemap</h3><p>Storage used, by folder</p></div><div class="end cg-tools" data-tools="tree"></div></div>
+        <div class="vlegend" id="tree-l"></div>
+        <div class="vbox" id="tree-c"></div>
+        <div class="cg-more" id="tree-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-xl-7 rv"><article class="card cg" id="heat" aria-labelledby="h-heat">
+        <div class="c-h"><div><h3 id="h-heat">Heatmap</h3><p>Orders by weekday and hour</p></div><div class="end cg-tools" data-tools="heat"><span class="vscale" id="heat-k"></span></div></div>
+        <div class="vlegend" id="heat-l"></div>
+        <div class="vbox" id="heat-c"></div>
+        <div class="cg-more" id="heat-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-xl-5 rv"><article class="card cg" id="cal" aria-labelledby="h-cal">
+        <div class="c-h"><div><h3 id="h-cal">Calendar heatmap</h3><p>Daily sign-ups, last 26 weeks</p></div><div class="end cg-tools" data-tools="cal"><span class="vscale" id="cal-k"></span></div></div>
+        <div class="vlegend" id="cal-l"></div>
+        <div class="vbox vbox-sm" id="cal-c"></div>
+        <div class="cg-facts" id="cal-f"></div>
+        <div class="cg-more" id="cal-m" hidden></div>
+      </article></div>
+
+      <div class="col-12 rv"><header class="cg-sec" id="sec-flows"><h2>Flows and places</h2><p>Steps people drop out of, and where they are</p></header></div>
+      <div class="col-12 col-xl-5 rv"><article class="card cg" id="funnel" aria-labelledby="h-funnel">
+        <div class="c-h"><div><h3 id="h-funnel">Funnel</h3><p>Sign-up steps this month</p></div><div class="end cg-tools" data-tools="funnel"></div></div>
+        <div class="vlegend" id="funnel-l"></div>
+        <div class="vbox" id="funnel-c"></div>
+        <div class="cg-more" id="funnel-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-xl-7 rv"><article class="card cg" id="map" aria-labelledby="h-map">
+        <div class="c-h"><div><h3 id="h-map">World map</h3><p>Revenue by country this year</p></div><div class="end cg-tools" data-tools="map"><span class="vscale" id="map-k"></span></div></div>
+        <div class="vlegend" id="map-l"></div>
+        <div class="vbox" id="map-c"></div>
+        <div class="cg-more" id="map-m" hidden></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card cg" id="pins" aria-labelledby="h-pins">
+        <div class="c-h"><div><h3 id="h-pins">Map with markers</h3><p>Warehouses, shops and this week’s deliveries; zoom with the buttons</p></div><div class="end cg-tools" data-tools="pins"></div></div>
+        <div class="vbox vbox-lg" id="pins-c"></div>
+        <div class="cg-more" id="pins-m" hidden></div>
+      </article></div>
+
+      <div class="col-12 rv"><header class="cg-sec" id="sec-finance"><h2>Finance and planning</h2><p>Prices that move, spreads, ranges, schedules and shares with equal angles</p></header></div>
+      <div class="col-12 col-xl-8 rv"><article class="card cg" id="candle" aria-labelledby="h-candle">
+        <div class="c-h"><div><h3 id="h-candle">Candlesticks</h3><p>Weekly cash position: open, high, low and close, with volume</p></div><div class="end cg-tools" data-tools="candle"></div></div>
+        <div class="vbox vbox-lg" id="candle-c"></div>
+        <div class="cg-more" id="candle-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card cg" id="polar" aria-labelledby="h-polar">
+        <div class="c-h"><div><h3 id="h-polar">Polar area</h3><p>Spending by category this month</p></div><div class="end cg-tools" data-tools="polar"></div></div>
+        <div class="vbox" id="polar-c"></div>
+        <ul class="vlist" id="polar-l"></ul>
+        <div class="cg-more" id="polar-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-5 rv"><article class="card cg" id="box" aria-labelledby="h-box">
+        <div class="c-h"><div><h3 id="h-box">Box plot</h3><p>Days to get paid, by customer tier</p></div><div class="end cg-tools" data-tools="box"></div></div>
+        <div class="vbox" id="box-c"></div>
+        <div class="cg-more" id="box-m" hidden></div>
+      </article></div>
+      <div class="col-12 col-xl-7 rv"><article class="card cg" id="range" aria-labelledby="h-range">
+        <div class="c-h"><div><h3 id="h-range">Range area</h3><p>Revenue with the likely range for the next six months</p></div><div class="end cg-tools" data-tools="range"></div></div>
+        <div class="vlegend" id="range-l"></div>
+        <div class="vbox" id="range-c"></div>
+        <div class="cg-more" id="range-m" hidden></div>
+      </article></div>
+      <div class="col-12 rv"><article class="card cg" id="gantt" aria-labelledby="h-gantt">
+        <div class="c-h"><div><h3 id="h-gantt">Timeline</h3><p>The spring range launch, with the share done and today</p></div><div class="end cg-tools" data-tools="gantt"></div></div>
+        <div class="vbox vbox-lg" id="gantt-c"></div>
+        <div class="cg-more" id="gantt-m" hidden></div>
+      </article></div>
+
+      <div class="col-12 rv"><header class="cg-sec" id="sec-small"><h2>Small charts</h2><p>Stat cards, sparklines and charts inside table rows</p></header></div>
+      <div class="col-12 rv"><article class="card" aria-labelledby="h-stats">
+        <div class="c-h"><div><h3 id="h-stats">Stat cards</h3><p><code>Ombri.stats()</code>: a figure, its change and a sparkline</p></div></div>
+        <div class="stats-row" id="cgStats"></div>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="h-sparks">
+        <div class="c-h"><div><h3 id="h-sparks">Sparklines</h3><p><code>Ombri.viz.spark()</code> as a line, an area and bars</p></div></div>
+        <div class="cg-sparks" id="cgSparks"></div>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="h-inline">
+        <div class="c-h"><div><h3 id="h-inline">In table rows</h3><p><code>Ombri.viz.inline()</code> returns a small chart for a cell</p></div></div>
+        <div class="table-responsive" role="region" tabindex="0" aria-labelledby="h-inline"><table class="table cg-tbl" aria-labelledby="h-inline"><thead><tr><th scope="col">Product</th><th scope="col" class="text-end">Sold</th><th scope="col" class="text-end">Change</th><th scope="col">14 days</th></tr></thead><tbody id="cgInline"></tbody></table></div>
+      </article></div>
+    </div>
+
+    <div class="modal fade" id="cgHow" tabindex="-1" role="dialog" aria-labelledby="cgHowH"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="cgHowH">How charts work</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <ol class="cg-steps">
+          <li><b>Give the chart a box.</b> A <code>.vbox</code> is 280px tall; <code>.vbox-xs</code>, <code>-sm</code> and <code>-lg</code> are 120, 200 and 340px. The chart fills the box and redraws when it changes size.<pre class="code" tabindex="0"><code>&lt;div class="vlegend" id="salesLegend"&gt;&lt;/div&gt;
+&lt;div class="vbox" id="sales"&gt;&lt;/div&gt;</code></pre></li>
+          <li><b>Draw it from a page script.</b> Every chart takes the box and an options object, and returns a function that redraws it.<pre class="code" tabindex="0"><code>const { viz, dom } = window.Ombri;
+const redraw = viz.xy(dom.$('#sales'), {
+  label: 'Sales by month',
+  labels: ['Jan', 'Feb', 'Mar'],
+  money: true,
+  legend: dom.$('#salesLegend'),
+  series: [{ name: 'Online', values: [12, 18, 15], type: 'bar', color: '--ch-1' }],
+});</code></pre></li>
+          <li><b>Colours are tokens.</b> Pass <code>--ch-1</code> to <code>--ch-6</code>, or <code>--good</code>, <code>--warn</code>, <code>--bad</code> and <code>--pri</code>. Charts follow the scheme, the accent colour and dark mode with no redraw.</li>
+          <li><b>Numbers.</b> <code>money: true</code>, <code>pct: true</code>, <code>unit: ' kg'</code> and <code>decimals</code> set how values read on the axis, the tooltip and the data table.</li>
+          <li><b>Read out.</b> Every chart has a <code>label</code> that screen readers announce. Offer the numbers as a table too, as each card on this page does under its table button.</li>
+        </ol>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-accent" data-bs-dismiss="modal">Got it</button></div>
+    </div></div></div>

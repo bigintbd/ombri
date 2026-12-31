@@ -1,0 +1,92 @@
+<!--page {"file": "javascript.html", "title": "JavaScript API · Ombri docs", "description": "window.Ombri: settings, the command palette, toasts, loading and empty states, safe markup helpers, enhance for new markup, charts and tables, and the events Ombri fires.", "current": "doc-javascript"} -->
+        <p class="doc-kicker">Reference</p>
+        <h1>JavaScript API</h1>
+        <p class="doc-lead">Every page loads <code>js/ombri.min.js</code>, which sets up the shell and puts one object on the window, <code>Ombri</code>. A page's own script loads after it and takes what it needs from there. Most features need no script at all: they switch on from <a href="inputs.html">data attributes</a>.</p>
+
+        <h2 id="loading">What loads, and in which order</h2>
+        <ol>
+          <li><code>js/ombri-settings.js</code>, in <code>&lt;head&gt;</code> as a plain blocking script, so saved settings apply before the first paint.</li>
+          <li><code>js/icons.min.js</code>, the icon sprite.</li>
+          <li><code>js/ombri.min.js</code>, the shell and <code>window.Ombri</code>.</li>
+          <li>Only on the pages that use them: <code>js/ombri-data.min.js</code> (charts, stat cards, data tables) and <code>js/ombri-bs.min.js</code> (Bootstrap's dialogs, side sheets, tabs, toasts, alerts, carousel and scrollspy).</li>
+          <li>The page's own script, <code>js/pages/&lt;page&gt;.min.js</code>.</li>
+        </ol>
+        <p>The build adds the two add-ons by itself when a page's markup or script needs them. In a page of your own, load them in this order.</p>
+
+        <h2 id="api">window.Ombri</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">What window.Ombri holds</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>settings</code></td><td><code>get</code>, <code>set</code>, <code>reset</code>, <code>toggleScheme</code>, <code>resolved</code>, <code>export</code>, <code>import</code>, <code>subscribe</code>, and <code>fixed</code> (the settings this page keeps); see <a href="customize.html#settings-api">Customizing</a></td></tr>
+            <tr><td><code>customizer</code></td><td><code>open()</code>, <code>close()</code></td></tr>
+            <tr><td><code>command</code></td><td>The command palette: <code>open(query)</code>, <code>close()</code>, <code>register(items)</code>; <code>null</code> on pages with no sidebar</td></tr>
+            <tr><td><code>i18n</code></td><td>The interface language: <code>use(code)</code>, <code>t(key, vars)</code>, <code>num(n)</code>, <code>add(code, words)</code>, <code>apply(scope)</code>, <code>lang()</code>, <code>languages()</code>; see <a href="languages.html">Languages and right to left</a></td></tr>
+            <tr><td><code>toast(message, { undo, ms })</code></td><td>A short status message at the foot of the page, with an optional Undo; see <a href="feedback.html#toasts">Toasts</a></td></tr>
+            <tr><td><code>states</code></td><td><code>loading(el, ms)</code> and <code>empty(el, options)</code>; see <a href="feedback.html#states">Loading and empty states</a></td></tr>
+            <tr><td><code>dom</code></td><td><code>$</code>, <code>$$</code>, <code>html</code>, <code>svg</code>, <code>raw</code>, <code>render</code>, <code>icon</code>, <code>fmt</code>, <code>initials</code>, <code>tone</code>, <code>esc</code>, <code>reducedMotion</code>, <code>layoutMoving</code>, <code>onResize(element, redraw)</code>: calls <code>redraw</code> when the element changes size, sharing frames with other redraws and waiting while the sidebar moves</td></tr>
+            <tr><td><code>enhance(scope)</code></td><td>Switches on the field helpers, tags, searchable selects, tips, trees and shapes in markup a script adds later</td></tr>
+            <tr><td><code>initTips(scope)</code></td><td>Switches on tooltips and popovers inside <code>scope</code></td></tr>
+            <tr><td><code>lightbox(el)</code></td><td>Opens the picture viewer on an item; see <a href="overlays.html#lightbox">Picture viewer</a></td></tr>
+            <tr><td><code>tour(name)</code></td><td>Starts a guided tour; see <a href="overlays.html#tour">Guided tour</a></td></tr>
+            <tr><td><code>crop(el)</code></td><td>The cropper on an element: <code>area()</code>, <code>toBlob(type)</code>, <code>setImage(src)</code>; see <a href="inputs.html#cropper">Image cropper</a></td></tr>
+            <tr><td><code>autosave(form, { key, days })</code></td><td>Keeps a form's draft in the browser: <code>save()</code>, <code>clear()</code>, <code>restore()</code>, <code>discard()</code>, <code>draft()</code>; see <a href="forms.html#autosave">Autosave</a></td></tr>
+            <tr><td><code>dateRange(host, options)</code></td><td>A date-range picker; see <a href="inputs.html#date-range">Advanced inputs</a></td></tr>
+            <tr><td><code>viz</code>, <code>stats</code>, <code>table</code></td><td>Charts, stat cards and data tables, from the data add-on; each has its own page in this guide</td></tr>
+            <tr><td><code>charts</code></td><td>The dashboards' first-row charts: <code>area</code>, <code>bars</code>, <code>ring</code>, <code>wave</code>, <code>countUp</code>, <code>tabs</code></td></tr>
+            <tr><td><code>faces</code>, <code>scenes</code>, <code>shapes</code></td><td>The drawings; see <a href="avatars.html">Avatars, icons, drawings</a></td></tr>
+            <tr><td><code>data</code></td><td>Seeded sample data: <code>rng(seed)</code>, <code>series(n, options)</code>, <code>pick</code>, <code>days</code>, <code>label</code></td></tr>
+          </tbody>
+        </table></div>
+        <p><code>window.bootstrap</code> is Bootstrap's own API, as in its bundle, so Bootstrap's documented JavaScript works as written.</p>
+
+        <h2 id="dom">Building markup safely</h2>
+        <p><code>html</code> is a template tag that returns a fragment. Every value you put in it is escaped, so text from a server can't inject markup; pass a node or a list of fragments to nest them, and wrap trusted markup in <code>raw()</code>. <code>render(el, …)</code> replaces an element's children.</p>
+        <figure class="dx dx-wide" aria-label="Example: a list built with html"><div class="dx-live"><div class="w-100" id="dxPeople"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/javascript.js", "region": "dom"} -->
+        <!-- /@code -->
+
+        <h2 id="enhance">Markup added later</h2>
+        <p>The helpers switch on once, when the page loads. For a piece that a script adds later, call <code>Ombri.enhance(piece)</code> once, on that piece only. Avatars, scenes, tooltips on <code>data-tip</code> and the click helpers (copy, card actions, chips, drag into order, right-click menus) need nothing: they find new markup by themselves.</p>
+        <figure class="dx dx-wide" aria-label="Example: add a counted field"><div class="dx-live"><div class="w-100" id="dxFields"></div><button type="button" class="btn btn-outline-neutral" id="dxAddField"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add a note</button></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/javascript.js", "region": "enhance"} -->
+        <!-- /@code -->
+
+        <h2 id="command">The command palette</h2>
+        <p>Ctrl K (Command K on a Mac), or <kbd>/</kbd> when you aren't typing, opens it. Every page in the sidebar lists itself; a page adds its own commands with <code>register</code>. An item is <code>{ id, group, label, hint, icon, keywords, run() }</code>. This page added one: open the palette and type "new product".</p>
+        <!-- @code {"lang": "js", "from": "docs/javascript.js", "region": "command"} -->
+        <!-- /@code -->
+
+        <h2 id="events">Events</h2>
+        <p>Ombri tells your page what happened with events whose names start with <code>ombri:</code>.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Events Ombri fires</caption>
+          <thead><tr><th scope="col">Event</th><th scope="col">Fired on</th><th scope="col">detail</th></tr></thead>
+          <tbody>
+            <tr><td><code>ombri:settings</code></td><td>document, on every settings change</td><td><code>{ settings, changed, source }</code></td></tr>
+            <tr><td><code>ombri:relayout</code></td><td>document, after a layout setting changes; redraw anything you measured</td><td>none</td></tr>
+            <tr><td><code>ombri:valid</code></td><td>a <code>data-validate</code> form with <code>data-done-event</code>, once it passes</td><td><code>{ submitter }</code></td></tr>
+            <tr><td><code>ombri:sort</code></td><td>the list an item was dragged into</td><td><code>{ item, from, to, index }</code></td></tr>
+            <tr><td><code>ombri:tree</code></td><td>a tree, when a row opens, shuts or is ticked</td><td><code>{ item, checked, expanded }</code></td></tr>
+            <tr><td><code>ombri:card</code></td><td>a card, on each card action</td><td><code>{ action }</code></td></tr>
+            <tr><td><code>ombri:context</code></td><td>the area of a right-click menu, on a pick</td><td><code>{ action, item }</code></td></tr>
+            <tr><td><code>ombri:repeater</code></td><td>a repeater, on each add, move or removal</td><td><code>{ count }</code></td></tr>
+            <tr><td><code>ombri:signature</code></td><td>a signature pad, on each change</td><td><code>{ empty, typed }</code></td></tr>
+            <tr><td><code>ombri:lightbox</code></td><td>the item the picture viewer shows</td><td><code>{ index, total }</code></td></tr>
+            <tr><td><code>ombri:player</code></td><td>a video player, when it plays, pauses or ends</td><td><code>{ playing, time }</code></td></tr>
+            <tr><td><code>ombri:slide</code></td><td>a slider, when another page of cards comes into view</td><td><code>{ page, pages }</code></td></tr>
+            <tr><td><code>ombri:tab-close</code>, <code>ombri:tab-add</code></td><td>tabs that close and open</td><td><code>{ name }</code>, <code>{ tab, pane }</code></td></tr>
+            <tr><td><code>ombri:tour</code></td><td>document, on each step of a tour and when it ends</td><td><code>{ name, step, done }</code></td></tr>
+            <tr><td><code>ombri:crop</code></td><td>a cropper, when its frame changes</td><td><code>{ x, y, w, h }</code> in the picture's pixels</td></tr>
+            <tr><td><code>ombri:export</code></td><td>a data table, after Export</td><td><code>{ rows, file }</code></td></tr>
+            <tr><td><code>ombri:copy</code></td><td>a data table with <code>cells</code>, after a copy</td><td><code>{ cells, text }</code></td></tr>
+            <tr><td><code>ombri:view</code></td><td>a data table with <code>views</code>, when a view is picked or saved</td><td><code>{ name, saved }</code></td></tr>
+            <tr><td><code>ombri:sent</code></td><td>a <code>data-validate</code> form, each time it passes, before what follows</td><td>none</td></tr>
+            <tr><td><code>ombri:draft-saved</code>, <code>ombri:draft-restored</code>, <code>ombri:draft-discarded</code></td><td>a form with autosave</td><td><code>{ at }</code> (saved and restored)</td></tr>
+            <tr><td><code>ombri:live</code></td><td>a live chart's box, when it pauses or resumes</td><td><code>{ running }</code></td></tr>
+          </tbody>
+        </table></div>
+        <p>Change a setting in the customizer, or switch the scheme from the top bar, and watch them arrive:</p>
+        <figure class="dx dx-wide" aria-label="Example: an events log"><div class="dx-live"><ol class="mb-0" id="dxLog" aria-live="polite"></ol></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/javascript.js", "region": "events"} -->
+        <!-- /@code -->

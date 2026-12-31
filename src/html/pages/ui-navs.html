@@ -1,0 +1,132 @@
+<!--page {"file": "ui-navs.html", "title": "Tabs and navigation · Ombri", "description": "Ombri admin template: underline, pill, segmented and vertical tabs with icons and counts, breadcrumbs in four styles, pagination in three sizes and a step tracker.", "current": "ui-navs", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Components", "components.html"], ["Tabs and navigation", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Tabs and navigation</h1><p>Ways to move between views, pages and steps</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#tabs">Underline tabs</a><a href="#pills">Pills</a><a href="#seg">Segmented</a><a href="#vertical">Vertical tabs</a><a href="#crumbs">Breadcrumbs</a><a href="#paging">Pagination</a><a href="#steps">Step tracker</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-7 rv"><article class="card" id="tabs" aria-labelledby="h-tabs">
+        <div class="c-h"><div><h2 id="h-tabs">Underline tabs</h2><p><code>.nav-tabs</code> with icons, counts and a locked tab</p></div></div>
+        <ul class="nav nav-tabs mt-3" id="nvTabs" role="tablist">
+          <li class="nav-item" role="none"><button class="nav-link active" id="nvT1" data-bs-toggle="tab" data-bs-target="#nvP1" type="button" role="tab" aria-controls="nvP1" aria-selected="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Overview</button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="nvT2" data-bs-toggle="tab" data-bs-target="#nvP2" type="button" role="tab" aria-controls="nvP2" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-shopping-bag"/></svg>Orders<span class="badge badge-soft-accent">12</span></button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="nvT3" data-bs-toggle="tab" data-bs-target="#nvP3" type="button" role="tab" aria-controls="nvP3" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-message-square"/></svg>Reviews</button></li>
+          <li class="nav-item" role="none"><button class="nav-link" type="button" disabled>Billing</button></li>
+        </ul>
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="nvP1" role="tabpanel" aria-labelledby="nvT1" tabindex="0"><p>Northwind sold 1,284 orders this month, 6.1% more than November.</p></div>
+          <div class="tab-pane fade" id="nvP2" role="tabpanel" aria-labelledby="nvT2" tabindex="0"><p>12 orders are waiting to be packed.</p></div>
+          <div class="tab-pane fade" id="nvP3" role="tabpanel" aria-labelledby="nvT3" tabindex="0"><p>4.8 average from 312 reviews.</p></div>
+        </div>
+        <h3 class="cp-h">Underline links, <code>.nav-underline</code></h3>
+        <ul class="nav nav-underline mt-2">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#tabs">All</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tabs">Paid</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tabs">Refunded</a></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="pills" aria-labelledby="h-pills">
+        <div class="c-h"><div><h2 id="h-pills">Pills</h2><p><code>.nav-pills</code>, filled across with <code>.nav-fill</code></p></div></div>
+        <ul class="nav nav-pills mt-3">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#pills">All</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pills">Open</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pills">Closed</a></li>
+          <li class="nav-item"><button class="nav-link" type="button" disabled>Spam</button></li>
+        </ul>
+        <ul class="nav nav-pills nav-fill mt-3">
+          <li class="nav-item"><a class="nav-link" href="#pills"><svg class="ico-sm" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#pills"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Sent</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pills"><svg class="ico-sm" aria-hidden="true"><use href="#i-archive"/></svg>Archive</a></li>
+        </ul>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="seg" aria-labelledby="h-seg">
+        <div class="c-h"><div><h2 id="h-seg">Segmented</h2><p><code>.nav-seg</code>: tabs on a tinted track</p></div></div>
+        <ul class="nav nav-seg mt-3" role="tablist">
+          <li class="nav-item" role="none"><button class="nav-link active" id="sgT1" data-bs-toggle="tab" data-bs-target="#sgP1" type="button" role="tab" aria-controls="sgP1" aria-selected="true">Day</button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="sgT2" data-bs-toggle="tab" data-bs-target="#sgP2" type="button" role="tab" aria-controls="sgP2" aria-selected="false">Week</button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="sgT3" data-bs-toggle="tab" data-bs-target="#sgP3" type="button" role="tab" aria-controls="sgP3" aria-selected="false">Month</button></li>
+          <li class="nav-item" role="none"><button class="nav-link" id="sgT4" data-bs-toggle="tab" data-bs-target="#sgP4" type="button" role="tab" aria-controls="sgP4" aria-selected="false">Year</button></li>
+        </ul>
+        <div class="tab-content mt-3">
+          <div class="tab-pane fade show active" id="sgP1" role="tabpanel" aria-labelledby="sgT1" tabindex="0"><p>42 orders today.</p></div>
+          <div class="tab-pane fade" id="sgP2" role="tabpanel" aria-labelledby="sgT2" tabindex="0"><p>288 orders this week.</p></div>
+          <div class="tab-pane fade" id="sgP3" role="tabpanel" aria-labelledby="sgT3" tabindex="0"><p>1,284 orders this month.</p></div>
+          <div class="tab-pane fade" id="sgP4" role="tabpanel" aria-labelledby="sgT4" tabindex="0"><p>14,920 orders this year.</p></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="vertical" aria-labelledby="h-vertical">
+        <div class="c-h"><div><h2 id="h-vertical">Vertical tabs</h2><p><code>.tabs-v</code>: the tabs down the side, the panel beside them</p></div></div>
+        <div class="tabs-v mt-3">
+          <div class="nav nav-pills" id="vtTabs" role="tablist" aria-orientation="vertical">
+            <button class="nav-link active" id="vtT1" data-bs-toggle="tab" data-bs-target="#vtP1" type="button" role="tab" aria-controls="vtP1" aria-selected="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg>Account</button>
+            <button class="nav-link" id="vtT2" data-bs-toggle="tab" data-bs-target="#vtP2" type="button" role="tab" aria-controls="vtP2" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-bell"/></svg>Notifications</button>
+            <button class="nav-link" id="vtT3" data-bs-toggle="tab" data-bs-target="#vtP3" type="button" role="tab" aria-controls="vtP3" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-shield"/></svg>Security</button>
+            <button class="nav-link" id="vtT4" data-bs-toggle="tab" data-bs-target="#vtP4" type="button" role="tab" aria-controls="vtP4" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-credit-card"/></svg>Billing</button>
+          </div>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="vtP1" role="tabpanel" aria-labelledby="vtT1" tabindex="0"><dl class="dlist"><dt>Name</dt><dd>Alex Morgan</dd><dt>Email</dt><dd>alex@northwind.co</dd><dt>Role</dt><dd>Owner</dd></dl></div>
+            <div class="tab-pane fade" id="vtP2" role="tabpanel" aria-labelledby="vtT2" tabindex="0"><p>Order emails are on; the weekly digest is off.</p></div>
+            <div class="tab-pane fade" id="vtP3" role="tabpanel" aria-labelledby="vtT3" tabindex="0"><p>Two-step sign-in is on for every team member.</p></div>
+            <div class="tab-pane fade" id="vtP4" role="tabpanel" aria-labelledby="vtT4" tabindex="0"><p>Growth plan, $29 a month, renews on January 12.</p></div>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="crumbs" aria-labelledby="h-crumbs">
+        <div class="c-h"><div><h2 id="h-crumbs">Breadcrumbs</h2><p>Chevrons (default), <code>.bc-slash</code>, <code>.bc-dot</code>, <code>.bc-arrow</code> and <code>.bc-box</code></p></div></div>
+        <div class="cp-stack">
+          <nav aria-label="Chevron trail"><ol class="breadcrumb m-0"><li class="breadcrumb-item"><a href="index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-house"/></svg>Home</a></li><li class="breadcrumb-item"><a href="#crumbs">Products</a></li><li class="breadcrumb-item active" aria-current="page">Linen tote</li></ol></nav>
+          <nav aria-label="Slash trail"><ol class="breadcrumb bc-slash m-0"><li class="breadcrumb-item"><a href="index.html">Store</a></li><li class="breadcrumb-item"><a href="#crumbs">Orders</a></li><li class="breadcrumb-item active" aria-current="page">NW-1042</li></ol></nav>
+          <nav aria-label="Dot trail"><ol class="breadcrumb bc-dot m-0"><li class="breadcrumb-item"><a href="index.html">Settings</a></li><li class="breadcrumb-item"><a href="#crumbs">Team</a></li><li class="breadcrumb-item active" aria-current="page">Roles</li></ol></nav>
+          <nav aria-label="Arrow trail"><ol class="breadcrumb bc-arrow m-0"><li class="breadcrumb-item"><a href="index.html">Reports</a></li><li class="breadcrumb-item active" aria-current="page">Sales by channel</li></ol></nav>
+          <nav aria-label="Boxed trail"><ol class="breadcrumb bc-box m-0"><li class="breadcrumb-item"><a href="index.html">Store</a></li><li class="breadcrumb-item"><a href="#crumbs">Customers</a></li><li class="breadcrumb-item active" aria-current="page">Priya Nair</li></ol></nav>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="paging" aria-labelledby="h-paging">
+        <div class="c-h"><div><h2 id="h-paging">Pagination</h2><p><code>.pagination</code> in three sizes, with words or arrows</p></div></div>
+        <div class="cp-stack">
+          <nav aria-label="Large example pages"><ul class="pagination pagination-lg m-0"><li class="page-item active"><a class="page-link" href="#paging" aria-current="page">1</a></li><li class="page-item"><a class="page-link" href="#paging">2</a></li><li class="page-item"><a class="page-link" href="#paging">3</a></li></ul></nav>
+          <nav aria-label="Example pages"><ul class="pagination m-0"><li class="page-item disabled"><span class="page-link"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg><span class="visually-hidden">Previous page</span></span></li><li class="page-item active"><a class="page-link" href="#paging" aria-current="page">1</a></li><li class="page-item"><a class="page-link" href="#paging">2</a></li><li class="page-item"><a class="page-link" href="#paging">3</a></li><li class="page-item disabled" aria-hidden="true"><span class="page-link">…</span></li><li class="page-item"><a class="page-link" href="#paging">12</a></li><li class="page-item"><a class="page-link" href="#paging" aria-label="Next page"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li></ul></nav>
+          <nav aria-label="Pages with words"><ul class="pagination m-0"><li class="page-item"><a class="page-link" href="#paging">Previous</a></li><li class="page-item"><a class="page-link" href="#paging">1</a></li><li class="page-item active"><a class="page-link" href="#paging" aria-current="page">2</a></li><li class="page-item"><a class="page-link" href="#paging">3</a></li><li class="page-item"><a class="page-link" href="#paging">Next</a></li></ul></nav>
+          <nav aria-label="Small example pages"><ul class="pagination pagination-sm m-0"><li class="page-item active"><a class="page-link" href="#paging" aria-current="page">1</a></li><li class="page-item"><a class="page-link" href="#paging">2</a></li><li class="page-item"><a class="page-link" href="#paging">3</a></li><li class="page-item"><a class="page-link" href="#paging">4</a></li></ul></nav>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="steps" aria-labelledby="h-steps">
+        <div class="c-h"><div><h2 id="h-steps">Step tracker</h2><p><code>ol.steps</code>: where an order or a process stands</p></div></div>
+        <ol class="steps mt-4" aria-label="Order NW-1042 progress">
+          <li class="is-done">Ordered<small>Dec 20</small></li>
+          <li class="is-done">Paid<small>Dec 20</small></li>
+          <li class="is-now" aria-current="step">Packed<small>Today</small></li>
+          <li>Shipped<small>Due Dec 23</small></li>
+          <li>Delivered<small>Due Dec 27</small></li>
+        </ol>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="closable" aria-labelledby="h-closable">
+        <div class="c-h"><div><h2 id="h-closable">Tabs that close and open</h2><p>Open reports side by side: close a tab with its button or the Delete key (with Undo), add one with the plus, and scroll the tabs when they don't fit</p></div></div>
+        <div class="tabs-x mt-3" id="nvReports" data-tabs-closable data-tab-name="Report {n}">
+          <div class="tabs-x-bar">
+            <ul class="nav nav-tabs" role="tablist" aria-label="Open reports">
+            <li class="nav-item" role="none"><button class="nav-link active" id="nvC1" data-bs-toggle="tab" data-bs-target="#nvCP1" type="button" role="tab" aria-controls="nvCP1" aria-selected="true" aria-keyshortcuts="Delete">Sales this week</button><button type="button" class="tab-x" tabindex="-1" aria-hidden="true" aria-label="Close Sales this week"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+            <li class="nav-item" role="none"><button class="nav-link" id="nvC2" data-bs-toggle="tab" data-bs-target="#nvCP2" type="button" role="tab" aria-controls="nvCP2" aria-selected="false" aria-keyshortcuts="Delete" tabindex="-1">Refunds</button><button type="button" class="tab-x" tabindex="-1" aria-hidden="true" aria-label="Close Refunds"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+            <li class="nav-item" role="none"><button class="nav-link" id="nvC3" data-bs-toggle="tab" data-bs-target="#nvCP3" type="button" role="tab" aria-controls="nvCP3" aria-selected="false" aria-keyshortcuts="Delete" tabindex="-1">Stock to reorder</button><button type="button" class="tab-x" tabindex="-1" aria-hidden="true" aria-label="Close Stock to reorder"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button></li>
+            </ul>
+            <button type="button" class="tab-add" data-tab-add aria-label="Open a new report"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="nvCP1" role="tabpanel" aria-labelledby="nvC1" tabindex="0"><p class="m-0">$31,480 from 412 orders, 9% up on last week.</p></div>
+            <div class="tab-pane fade" id="nvCP2" role="tabpanel" aria-labelledby="nvC2" tabindex="0"><p class="m-0">14 refunds for $1,212, most of them for the wrong size.</p></div>
+            <div class="tab-pane fade" id="nvCP3" role="tabpanel" aria-labelledby="nvC3" tabindex="0"><p class="m-0">7 products are under their reorder point; the linen throw runs out first.</p></div>
+          </div>
+          <template data-tab-template><p class="m-0">Report {n} is empty. Pick what it shows from the report list.</p></template>
+        </div>
+      </article></div>
+    </div>

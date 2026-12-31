@@ -1,0 +1,112 @@
+<!--page {"file": "charts.html", "title": "Charts · Ombri docs", "description": "Ombri.viz: line, area, bar, round, bloom, gauge, radar, scatter, heatmap, calendar, treemap, funnel, candlestick, box plot, range, polar area, timeline and map charts, a zooming map with pins, drawn in SVG with no library, plus stat cards.", "current": "doc-charts"} -->
+        <p class="doc-kicker">Data</p>
+        <h1>Charts</h1>
+        <p class="doc-lead"><code>Ombri.viz</code> draws every chart the template uses, in SVG, with no chart library. Charts follow the scheme, the seed colour and dark mode with no redraw, redraw themselves when their box changes size, and every one has a text version for screen readers.</p>
+
+        <h2 id="setup">Setting up a chart</h2>
+        <p>A chart draws into a <code>div.vbox</code> (<code>.vbox-xs</code>, <code>-sm</code> or <code>-lg</code> for other heights, <code>.fill</code> to take a card's spare height). A legend goes in a <code>div.vlegend</code> that you pass as <code>legend</code>; its rows hide and show their series. The charts come from <code>js/ombri-data.min.js</code>, which the build adds to every page whose script uses <code>viz</code>.</p>
+        <!-- @code {"lang": "html"} -->
+        <div class="vlegend" id="dxXyLegend"></div>
+        <div class="vbox" id="dxXy"></div>
+        <!-- /@code -->
+        <p>Colours are token names: <code>'--ch-1'</code> to <code>'--ch-6'</code> for categories, and <code>'--good'</code>, <code>'--warn'</code> and <code>'--bad'</code> for meaning. The six chart colours are the seed hue and five more at 60-degree steps, all at one lightness, so no series stands out by weight. Each chart also takes <code>label</code> (its name for screen readers) and <code>money</code>, <code>unit</code> or <code>pct</code> for its figures.</p>
+
+        <h2 id="xy">Lines, areas and bars</h2>
+        <p><code>viz.xy(el, options)</code> mixes lines, areas and bars on one category axis: grouped or stacked bars, stacked areas, dashed comparison lines and a second value axis (<code>axis: 'right'</code> with <code>rightFormat</code>). <code>viz.hbar</code> draws horizontal bars with the names on the left.</p>
+        <figure class="dx dx-wide" aria-label="Example: bars and a dashed line"><div class="dx-live"><div class="vlegend" id="dxXyLegend"></div><div class="vbox" id="dxXy"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "xy"} -->
+        <!-- /@code -->
+
+        <h3 id="explore">Zoom and export</h3>
+        <p><code>viz.explore(el, options)</code> is an xy chart with a tool row: zoom in and out, move earlier and later, show all, and Export as a PNG picture, an SVG drawing or CSV data. Dragging across the chart zooms to that stretch. It takes xy's options, plus <code>file</code> (the download's name) and <code>minSpan</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: a chart to zoom and export"><div class="dx-live"><div class="vlegend" id="dxExploreLegend"></div><div class="vbox" id="dxExplore"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "explore"} -->
+        <!-- /@code -->
+
+        <h3 id="save">Saving a chart</h3>
+        <p>Every chart can be saved as a PNG picture (twice its size on screen, for sharp slides), a standalone SVG drawing with its colours written in, or its figures as CSV, which Excel opens as UTF-8. Each chart remembers its options, so the CSV comes from the data rather than the drawing; a zoomed-in <code>explore</code> chart and a <code>live</code> chart save what they show. From a script, <code>viz.download(el, 'png' | 'svg' | 'csv', { file })</code> saves one and <code>viz.table(el)</code> gives its rows, a header row first.</p>
+        <p>In a page, a button with <code>data-chart-save="png"</code>, <code>"svg"</code> or <code>"csv"</code> saves the chart named by <code>data-chart</code> (a selector), or the first chart in its card, as <code>data-file</code> or the box's id. The build's <code>chart-save</code> block draws the usual menu:</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="HTML code"><code>&lt;div class="end"&gt;&lt;!-- @include chart-save {"chart": "revenue", "name": "the revenue chart", "file": "revenue"} --&gt;&lt;/div&gt;</code></pre>
+
+        <h3 id="sync">Linked charts</h3>
+        <p>Give charts the same <code>sync</code> name and they follow one another: pointing at a category in one shows the hover line, band and dots at the same category in the others, while only the chart under the pointer shows its tooltip. Categories are matched by their label, so a zoomed-in <code>explore</code> chart, or a chart over fewer months, still lines up, and a chart without that label stays clear. <code>xy</code>, <code>explore</code>, <code>live</code>, <code>candle</code>, <code>boxplot</code> and <code>range</code> take it.</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.xy(revenueBox, { sync: 'months', labels: MONTHS, series: [...] });
+viz.range(forecastBox, { sync: 'months', labels: MONTHS, low, high, mid });</code></pre>
+
+        <h3 id="live">Live data</h3>
+        <p><code>viz.live(el, options)</code> is an xy chart that takes a new reading at a steady beat and lets the oldest go: <code>points</code> readings show at once, one every <code>every</code> milliseconds, from <code>next(time)</code> (one value per series, or a promise of them). Leave <code>next</code> out and call <code>push(values, label)</code> from a WebSocket or server-sent events instead. A tool row gives Pause and Resume (moving content has to be stoppable), a Live dot and the latest figure of each series. It stops by itself while the page is in the background or the chart is out of sight. The latest figures are not read out as they change, which would talk over everything; pausing reads them once. Returns <code>{ redraw, push, pause, resume, running }</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: a live chart"><div class="dx-live"><div class="vlegend" id="dxLiveLegend"></div><div class="vbox" id="dxLive"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "live"} -->
+        <!-- /@code -->
+
+        <h2 id="round">Round charts</h2>
+        <p><code>viz.donut</code> (or a pie with <code>pie: true</code>), <code>viz.radialBars</code> for rings of progress, and <code>viz.gauge</code> for a half circle with coloured bands. Hovering a slice or its legend row lifts it. A round chart's legend is a <code>ul.vlist</code>, which lists each item's value and share.</p>
+        <figure class="dx dx-wide" aria-label="Example: a donut and a gauge"><div class="dx-live"><div class="row g-4 align-items-center"><div class="col-md-6"><div class="vbox" id="dxDonut"></div><ul class="vlist" id="dxDonutLegend"></ul></div><div class="col-md-6"><div class="vbox vbox-sm" id="dxGauge"></div></div></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "donut"} -->
+        <!-- /@code -->
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "gauge"} -->
+        <!-- /@code -->
+
+        <h2 id="bloom">Bloom</h2>
+        <p>Ombri's own chart: a flower with one petal for each slot of a cycle (24 hours, 7 days or 12 months), so the busy times show as the big petals. Slots after <code>now</code> are a forecast, drawn as an outline. The box takes focus and the arrow keys step through the petals, each read out. Petals take the text colour of their box, so give it a colour class such as <code>.text-accent</code>; the current slot uses <code>--bloom-now</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: orders by hour as a bloom"><div class="dx-live"><div class="vbox vbox-lg text-accent" id="dxBloom"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "bloom"} -->
+        <!-- /@code -->
+
+        <h2 id="finance">Finance and planning</h2>
+        <p>Five charts for money and plans. <code>viz.candle</code> draws open, high, low and close for each period, rising in <code>--ok</code> and falling in <code>--bad</code>, with optional volume bars under them. <code>viz.boxplot</code> shows a spread: the middle half as a box, the median as a line, whiskers to the lowest and highest value and dots for outliers. <code>viz.range</code> draws a band between a low and a high line with an optional line through it, such as a forecast. <code>viz.polarArea</code> gives each item an equal slice whose length shows its value. <code>viz.gantt</code> lays out rows of dated bars with the share done and a today line.</p>
+        <figure class="dx dx-wide" aria-label="Example: candlesticks and a box plot"><div class="dx-live"><div class="row g-4"><div class="col-lg-7"><div class="vbox" id="dxCandle"></div></div><div class="col-lg-5"><div class="vbox" id="dxBox"></div></div></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "candle"} -->
+        <!-- /@code -->
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "boxplot"} -->
+        <!-- /@code -->
+        <figure class="dx dx-wide" aria-label="Example: a range area and a polar area"><div class="dx-live"><div class="row g-4 align-items-center"><div class="col-lg-7"><div class="vlegend" id="dxRangeLegend"></div><div class="vbox" id="dxRange"></div></div><div class="col-lg-5"><div class="vbox" id="dxPolar"></div><ul class="vlist" id="dxPolarLegend"></ul></div></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "range"} -->
+        <!-- /@code -->
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "polar"} -->
+        <!-- /@code -->
+        <figure class="dx dx-wide" aria-label="Example: a timeline"><div class="dx-live"><div class="vbox" id="dxGantt"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "gantt"} -->
+        <!-- /@code -->
+
+        <h2 id="maps">Maps</h2>
+        <p>Two maps need no map service and no key. <code>viz.worldmap</code> puts a bubble on each country. <code>viz.pinmap</code> places pins by latitude and longitude, with routes between them, and zooms and pans: with its buttons, with Ctrl and the wheel, by dragging, and with the arrow keys and <kbd>+</kbd> and <kbd>-</kbd> while it has focus. Zoomed in to twice the whole world or closer, the land switches to a finer one-degree grid, so coasts and islands read as such, and <code>labels: true</code> shows each pin's name beside it, leaving out any name that would cover another, a pin or a cluster. Each pin is a button, so it is reached with Tab, and <code>onPick</code> hears which one was picked. It returns <code>{ focus(id), zoomTo(scale, [lon, lat]), reset(), redraw() }</code>. For street maps with roads and buildings, use Leaflet as the <a href="integrations.html#leaflet">integrations page</a> shows; <code>css/ombri-vendors.min.css</code> styles its controls.</p>
+        <figure class="dx dx-wide" aria-label="Example: a map with pins"><div class="dx-live"><div class="vbox vbox-lg" id="dxPins"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "pinmap"} -->
+        <!-- /@code -->
+
+        <h2 id="stats">Stat cards</h2>
+        <p><code>Ombri.stats(host, items)</code> writes stat cards into a <code>.stats-row</code>: a label with an icon, the figure, its change and a sparkline. <code>good</code> says whether a change is welcome, so fewer refunds show as good news going down.</p>
+        <figure class="dx dx-wide" aria-label="Example: stat cards"><div class="dx-live"><div class="stats-row" id="dxStats"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/charts.js", "region": "stats"} -->
+        <!-- /@code -->
+
+        <h2 id="all">Every chart</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The charts in Ombri.viz</caption>
+          <thead><tr><th scope="col">Call</th><th scope="col">What it draws, and its main options</th></tr></thead>
+          <tbody>
+            <tr><td><code>xy(el, o)</code></td><td>Lines, areas and bars: <code>labels</code>, <code>series: [{ name, values, color, type, dashed, axis }]</code>, <code>stacked</code></td></tr>
+            <tr><td><code>hbar(el, o)</code></td><td>Horizontal bars: <code>labels</code>, <code>series</code>, <code>stacked</code>, <code>max</code>, <code>total: false</code></td></tr>
+            <tr><td><code>donut(el, o)</code></td><td>Donut or pie: <code>items: [{ name, value, color }]</code>, <code>center</code>, <code>pie</code></td></tr>
+            <tr><td><code>radialBars(el, o)</code></td><td>Rings of progress: <code>items</code> with values from 0 to 100</td></tr>
+            <tr><td><code>gauge(el, o)</code></td><td>Half-circle gauge: <code>value</code>, <code>min</code>, <code>max</code>, <code>bands: [{ to, color }]</code></td></tr>
+            <tr><td><code>bloom(el, o)</code></td><td>One petal a slot: <code>values</code>, <code>labels</code>, <code>now</code>, <code>ticks</code>, <code>onPick(i)</code></td></tr>
+            <tr><td><code>radar(el, o)</code></td><td>Radar: <code>axes</code>, <code>series: [{ name, values, color }]</code>, <code>max</code></td></tr>
+            <tr><td><code>scatter(el, o)</code></td><td>Scatter or bubble: <code>series: [{ name, color, points: [{ x, y, r }] }]</code>, <code>bubble</code></td></tr>
+            <tr><td><code>heatmap(el, o)</code></td><td>A grid of rows by columns: <code>rows</code>, <code>cols</code>, <code>values</code>, <code>scale</code></td></tr>
+            <tr><td><code>calendar(el, o)</code></td><td>One square a day in week columns: <code>start</code> (a Monday), <code>values</code></td></tr>
+            <tr><td><code>treemap(el, o)</code></td><td>Rectangles sized by value: <code>items: [{ name, value, color }]</code></td></tr>
+            <tr><td><code>funnel(el, o)</code></td><td>Steps with the drop between them: <code>steps: [{ name, value }]</code></td></tr>
+            <tr><td><code>worldmap(el, o)</code></td><td>A dotted world map with a bubble on each country: <code>items: [{ code, value }]</code></td></tr>
+            <tr><td><code>pinmap(el, o)</code></td><td>Pins by latitude and longitude, with routes, zoom and pan: <code>pins: [{ id, name, lat, lon, color, size, note }]</code>, <code>routes: [{ from, to, color }]</code>, <code>center</code>, <code>scale</code>, <code>labels</code>, <code>onPick(pin)</code></td></tr>
+            <tr><td><code>candle(el, o)</code></td><td>Candlesticks: <code>labels</code>, <code>items: [{ o, h, l, c }]</code>, <code>volume</code>, <code>up</code>, <code>down</code></td></tr>
+            <tr><td><code>boxplot(el, o)</code></td><td>Box plots: <code>labels</code>, <code>items: [{ min, q1, median, q3, max, out, color }]</code></td></tr>
+            <tr><td><code>range(el, o)</code></td><td>A band from low to high with a line through it: <code>labels</code>, <code>low</code>, <code>high</code>, <code>mid</code>, <code>names</code></td></tr>
+            <tr><td><code>polarArea(el, o)</code></td><td>Equal slices sized by value: <code>items: [{ name, value, color }]</code></td></tr>
+            <tr><td><code>gantt(el, o)</code></td><td>Dated bars on a timeline: <code>rows: [{ name, start, end, done, color }]</code>, <code>from</code>, <code>to</code>, <code>today</code></td></tr>
+            <tr><td><code>spark(el, values, o)</code></td><td>A sparkline sized to its box: <code>type: 'line' | 'area' | 'bar'</code></td></tr>
+            <tr><td><code>inline(values, o)</code></td><td>A small sparkline as an SVG node, for a table cell</td></tr>
+          </tbody>
+        </table></div>
+        <p>Each call returns a function that redraws the chart. The template's Charts page has a playground that builds an <code>xy</code> chart from your choices and shows its code. The world map's land comes from Natural Earth's 1:110m land polygons, which are public domain.</p>

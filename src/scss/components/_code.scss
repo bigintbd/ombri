@@ -1,0 +1,50 @@
+// Code blocks: copy-ready markup and script on the Charts and Icons pages, and in any page that shows code
+@use "../abstracts" as *;
+
+.code {
+  position: relative;
+  max-height: 320px;
+  margin: 0;
+  padding: 12px 14px;
+  overflow: auto;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+
+// code reads left to right in a right-to-left page too
+[dir="rtl"] .code {
+  direction: ltr;
+  text-align: left;
+}
+
+.code code {
+  color: inherit;
+  font-size: inherit;
+}
+
+.code:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 1px;
+}
+
+// a code block that wraps long lines instead of scrolling sideways
+.code.wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// the tool row under a code block
+.code-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}

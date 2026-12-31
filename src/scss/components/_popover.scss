@@ -1,0 +1,398 @@
+// Popovers in the top bar: language, messages, notifications and the account menu, all one panel, and the
+// loading skeleton. The same panel serves menus elsewhere (a table's columns and export, a chart's export).
+@use "../abstracts" as *;
+
+// as wide as its rows need, from 220px up to 380px; a list of messages or notifications (.pop-wide) keeps 380px,
+// so its lines wrap the same way however many arrive
+.pop {
+  --bs-dropdown-bg: var(--surface);
+
+  width: max-content;
+  min-width: min(220px, calc(100vw - 24px));
+  max-width: min(380px, calc(100vw - 24px));
+  padding: 0;
+  overflow: hidden;
+}
+
+.pop-wide {
+  width: min(380px, calc(100vw - 24px));
+}
+
+// On short screens (phones on their side) the panel stays on screen and its list scrolls inside
+.pop.show:has(> .pop-list) {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 64px);
+}
+
+.pop.show:has(> .pop-list) > * {
+  flex: none;
+}
+
+.pop.show > .pop-list {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.pop-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 10px 16px;
+  padding-inline: 16px 12px;
+}
+
+.pop-title {
+  margin: 0;
+  color: inherit;
+  font-size: calc(15px * var(--ts));
+  font-weight: 700;
+  line-height: inherit;
+}
+
+.pop-c {
+  padding: 0 7px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-tag);
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.pop-c:empty {
+  display: none;
+}
+
+.pop-link {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--r-row);
+  background: none;
+  color: var(--pri);
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+  transition: background 0.15s;
+}
+
+[data-bs-theme="dark"] .pop-link {
+  color: var(--pri);
+}
+
+.pop-link:hover {
+  background: var(--s1);
+}
+
+.pop-link[hidden] {
+  display: none;
+}
+
+.pop-ib {
+  margin-inline-start: auto;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-row);
+  background: none;
+  color: var(--ink-2);
+}
+
+.pop-ib:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.pop-seg {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0 16px 8px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--s1);
+}
+
+.pop-seg button {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 550;
+}
+
+.pop-seg [aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 2px shadow(0.06);
+}
+
+.pop-list {
+  max-height: min(380px, 60vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 6px 6px;
+  display: grid;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.pop .dropdown-item.pop-i {
+  height: auto;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px;
+  border-radius: var(--r-ctl);
+  white-space: normal;
+  color: var(--ink-2);
+}
+
+.pop-i .fi,
+.pop-i .av {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font-size: calc(12px * var(--ts));
+  font-weight: 800;
+}
+
+.pop-i .txt {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  font-size: calc(14px * var(--ts));
+  line-height: 1.35;
+}
+
+.pop-i .txt b {
+  font-weight: 550;
+  color: var(--ink);
+}
+
+.pop-i .txt small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.pop-i .txt em {
+  font-style: normal;
+  color: var(--ink-2);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pop-i.unread .txt b {
+  font-weight: 700;
+}
+
+.pop-i .tm {
+  flex: none;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.pop-i .ud {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--pri);
+}
+
+.pop-i:not(.unread) .ud {
+  visibility: hidden;
+}
+
+.pop-f {
+  display: flex;
+  gap: 2px;
+  padding: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.pop .dropdown-item.pop-more {
+  flex: 1;
+  justify-content: center;
+  height: 36px;
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.pop-empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 28px 24px 32px;
+  text-align: center;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.pop-empty b {
+  color: var(--ink);
+  font-size: calc(14px * var(--ts));
+  font-weight: 700;
+}
+
+.pop-empty-i {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.skel {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+}
+
+.skel i {
+  display: block;
+  border-radius: var(--r-row);
+  background: linear-gradient(90deg, var(--s1) 0%, var(--s2) 50%, var(--s1) 100%) 0 0 / 200% 100%;
+  animation: skel 1.1s linear infinite;
+}
+
+.skel i:first-child {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.skel span {
+  flex: 1;
+  display: grid;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.skel span i:first-child {
+  width: 80%;
+  height: 12px;
+  border-radius: var(--r-tag);
+}
+
+.skel span i:last-child {
+  width: 45%;
+  height: 10px;
+}
+
+@keyframes skel {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+// Language and account menus: the same panel as notifications and messages (header, rows with a shaped tile, a
+// title and a line under it, and a footer), so all four menus in the top bar read as one family, each as wide as
+// its own rows need: the lists of messages and notifications take 380px, a language list and an account menu less
+.pop-lang {
+  width: min(280px, calc(100vw - 24px));
+}
+
+.pop-me {
+  width: min(312px, calc(100vw - 24px));
+}
+
+button.dropdown-item.pop-i {
+  text-align: start;
+}
+
+.pop .dropdown-item.pop-danger,
+.pop .dropdown-item.pop-danger .ico-sm {
+  color: var(--bad);
+}
+
+// the account header: who is signed in, in the place of the other panels' titles, with the role as the chip
+.pop-who {
+  gap: 10px;
+}
+
+.pop-who-t {
+  min-width: 0;
+  display: grid;
+}
+
+.pop-who .pop-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pop-who small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pop-who .pop-c {
+  margin-inline-start: auto;
+}
+
+.pop-me .pop-who .av {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--ter-c);
+  color: var(--on-ter-c);
+  font-weight: 800;
+  font-size: calc(12px * var(--ts));
+}
+
+// the top bar has its own theme button on larger screens; on a phone the account menu carries it
+@include above-phone {
+  .pop-me [data-theme-toggle] {
+    display: none;
+  }
+}
+
+// language rows: the code on the tile, the language's own name, its name in the language in use, a tick on the one
+// in use
+.pop-code {
+  font-family: var(--mono);
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pop-lang .dropdown-item[aria-checked="true"] .txt b {
+  color: var(--pri);
+  font-weight: 700;
+}
+
+.pop-tick {
+  flex: none;
+  align-self: center;
+  width: 16px;
+  color: var(--pri);
+}

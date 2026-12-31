@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Email templates · Ombri docs</title>
+<meta name="description" content="Eight HTML email templates in Ombri's look: welcome, sign-in code, password reset, team invite, order confirmation, shipping update, invoice and weekly report, with styles inlined for mail apps.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Get started</p>
+        <h1>Email templates</h1>
+        <p class="doc-lead">Eight emails an admin app sends, in Ombri's look and built to survive mail apps: tables for layout, plain colours and every style copied onto its tag. Open one, or send it through any mail service.</p>
+
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The email templates</caption>
+          <thead><tr><th scope="col">Template</th><th scope="col">Sent when</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../emails/welcome.html">Welcome</a></td><td>A workspace is created; it points to the welcome steps</td></tr>
+            <tr><td><a href="../emails/verify-email.html">Sign-in code</a></td><td>Someone signs in with a code, or confirms their email</td></tr>
+            <tr><td><a href="../emails/reset-password.html">Password reset</a></td><td>Someone asks to choose a new password</td></tr>
+            <tr><td><a href="../emails/team-invite.html">Team invite</a></td><td>A person is invited to the workspace</td></tr>
+            <tr><td><a href="../emails/order-confirmation.html">Order confirmation</a></td><td>A customer pays: the items, the totals and the address</td></tr>
+            <tr><td><a href="../emails/shipping-update.html">Shipping update</a></td><td>An order ships: the steps so far and the tracking link</td></tr>
+            <tr><td><a href="../emails/invoice.html">Invoice</a></td><td>An invoice is sent: the lines, the amount due and how to pay</td></tr>
+            <tr><td><a href="../emails/weekly-report.html">Weekly report</a></td><td>Every Monday: sales, orders, best sellers and stock to watch</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="how">How they're built</h2>
+        <p>The sources are in <code>src/emails/</code>: one file per email with its title and preview line in front matter, a shared <code>_layout.html</code> (the logo, the white card, the footer) and one stylesheet, <code>email.css</code>. The build puts each email in the layout and copies every rule from the stylesheet onto the tags it matches, because many mail apps throw <code>&lt;style&gt;</code> away. The finished emails are in <code>dist/emails/</code>.</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-emails-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-emails-1" tabindex="0" role="group" aria-label="HTML code"><code><span class="tk-c">&lt;!--email {&quot;title&quot;: &quot;Order #4931 confirmed&quot;, &quot;preheader&quot;: &quot;Thanks, Priya. We’re packing your order now.&quot;} --&gt;</span>
+&lt;<span class="tk-t">h1</span>&gt;Thanks for your order, Priya&lt;/<span class="tk-t">h1</span>&gt;
+&lt;<span class="tk-t">p</span>&gt;We’ve got order &lt;<span class="tk-t">b</span>&gt;#4931&lt;/<span class="tk-t">b</span>&gt; and we’re packing it now.&lt;/<span class="tk-t">p</span>&gt;
+&lt;<span class="tk-t">p</span>&gt;&lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;btn&quot;</span> <span class="tk-a">href</span>=<span class="tk-s">&quot;https://example.com/orders/4931&quot;</span>&gt;View your order&lt;/<span class="tk-t">a</span>&gt;&lt;/<span class="tk-t">p</span>&gt;</code></pre></div></div>
+        <p>The preview line is the text mail apps show beside the subject, before the email is opened.</p>
+
+        <h2 id="rules">Rules for the stylesheet</h2>
+        <ul>
+          <li>A selector is a tag, one or more classes, or a tag with classes: <code>td</code>, <code>.card</code>, <code>a.btn.ghost</code>. Anything more (a descendant, <code>:hover</code>) stops the build with a message, so no rule quietly fails to arrive.</li>
+          <li>Colours are hex. Mail apps don't read CSS variables or <code>oklch()</code>.</li>
+          <li>Rules inside <code>@media</code> stay in a <code>&lt;style&gt;</code> in the head, for the apps that read it: the phone layout under 620 pixels, and dark mode.</li>
+          <li>Lay out with tables (<code>role="presentation"</code>), as the templates do. Flexbox and grid don't reach most mail apps.</li>
+        </ul>
+
+        <h2 id="send">Sending them</h2>
+        <p>Use the built files as templates in your mail service or your server's mailer. Replace the sample names, links and figures with your own placeholders, such as <code>{{customer.name}}</code> for most mail services. Every link in the samples points to <code>example.com</code>, so a test send never reaches a real site.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="languages.html"><small>Previous</small>Languages and right to left</a><a class="is-next" href="integrations.html"><small>Next</small>Libraries you use</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#how">How they're built</a></li><li><a href="#rules">Rules for the stylesheet</a></li><li><a href="#send">Sending them</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+
+</body>
+</html>

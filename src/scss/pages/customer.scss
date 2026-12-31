@@ -1,0 +1,190 @@
+// Customer page: the profile card, addresses, habits, notes and the activity list.
+@use "../abstracts" as *;
+
+.cv-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.cv-side > * {
+  flex: none;
+}
+
+.cv-id {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cv-id h3 {
+  margin: 0 0 6px;
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+}
+
+.cv-id p {
+  margin: 0 0 6px;
+}
+
+.cv-id small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.cv-prof .ent-figs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+// ---------- Addresses ----------
+.cv-addrs {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-addrs li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  font-size: calc(14px * var(--ts));
+}
+
+.cv-addrs li.is-main {
+  border-color: color-mix(in oklch, var(--pri) 40%, var(--line));
+  background: color-mix(in oklch, var(--pri) 5%, var(--surface));
+}
+
+.cv-addrs .btn-link {
+  grid-column: 2;
+  justify-self: start;
+  padding: 0;
+}
+
+.cv-addr-i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--s1);
+  color: var(--ink-2);
+}
+
+.cv-addrs address:focus {
+  outline: 0;
+}
+
+// ---------- Overview ----------
+.cv-habits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+  background: var(--line);
+}
+
+.cv-habits > div {
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.cv-habits dt {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.cv-habits dd {
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+
+@include down(md) {
+  .cv-habits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cv-none {
+  margin: 0;
+  color: var(--muted);
+}
+
+// ---------- Activity and notes ----------
+.cv-tl b svg {
+  margin-inline-end: 2px;
+  vertical-align: -3px;
+}
+
+.cv-notes {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cv-notes li {
+  padding: 12px 14px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.cv-note-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cv-note-h small {
+  color: var(--muted);
+}
+
+.cv-note-h .btn {
+  margin-inline-start: auto;
+}
+
+.cv-notes p {
+  margin: 4px 0 0;
+}
+
+// ---------- Merge dialog ----------
+.cv-merge {
+  margin-top: 14px;
+}
+
+.cv-merge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.cv-merge-row span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cv-merge-row small {
+  color: var(--muted);
+}
+
+.cv-merge p {
+  margin: 10px 0 0;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+}

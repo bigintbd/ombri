@@ -1,0 +1,68 @@
+<!--page {"file": "tickets.html", "title": "Tickets · Ombri", "description": "Ombri admin template: a support desk inbox with saved views and their counts, a ticket table with priority, status, reply clock and agent, bulk assign, priority and solve, filters by group and channel, a new ticket form, tickets by group and channel, and the latest ratings.", "current": "app-tickets", "crumbs": [["Northwind", "index.html"], ["Support", ""], ["Tickets", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Tickets</h1><p>What Northwind’s shoppers are asking, and who is answering</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="faq.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-life-buoy"/></svg><span class="lbl-md">Help answers</span></a>
+        <button type="button" class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#tkNew"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New ticket</button>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">The desk at a glance</h2>
+        <div class="stats-row" id="tkStats"></div>
+      </article></div>
+
+      <div class="col-12 col-xxl-3 rv"><nav class="card tk-views" aria-labelledby="tkViewsH">
+        <h2 class="side-h mt-0" id="tkViewsH">Views</h2>
+        <ul class="tk-view-list list-unstyled mb-0" id="tkViews"></ul>
+        <h2 class="side-h">Groups</h2>
+        <ul class="tk-view-list list-unstyled mb-0" id="tkGroups"></ul>
+      </nav></div>
+
+      <div class="col-12 col-xxl-9 rv"><article class="card" aria-labelledby="tkH">
+        <div class="c-h"><div><h2 id="tkH">Open</h2><p class="app-count" id="tkCount" aria-live="polite">12 tickets</p></div></div>
+        <div class="app-tools" role="search" aria-label="Find tickets">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search tickets</span><input class="form-control" type="search" id="tkQ" placeholder="Search tickets" autocomplete="off"></label>
+          <label class="visually-hidden" for="tkPri">Priority</label>
+          <select class="form-select" id="tkPri"><option value="">Any priority</option></select>
+          <label class="visually-hidden" for="tkChan">Channel</label>
+          <select class="form-select" id="tkChan"><option value="">Every channel</option></select>
+        </div>
+        <div id="tkTable" class="mt-3"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="tkChH">
+        <div class="c-h"><div><h2 id="tkChH">How they reach us</h2><p>Tickets this week, by channel</p></div></div>
+        <div class="vbox vbox-sm" id="tkCh"></div>
+        <ul class="vlist" id="tkChL"></ul>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="tkHrH">
+        <div class="c-h"><div><h2 id="tkHrH">Busy hours</h2><p>New tickets by day and hour, last four weeks</p></div></div>
+        <div class="vbox" id="tkHr"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="tkCsH">
+        <div class="c-h"><div><h2 id="tkCsH">Latest ratings</h2><p>What shoppers said after a solved ticket</p></div></div>
+        <ul class="tk-rates list-unstyled mb-0" id="tkCs"></ul>
+      </article></div>
+    </div>
+
+    <div class="modal fade" id="tkNew" tabindex="-1" aria-labelledby="tkNewH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form class="modal-content" id="tkNewForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="tkNewH">New ticket</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="form-label" for="tkNewWho">Customer</label><select class="form-select" id="tkNewWho" required aria-describedby="tkNewWhoErr"><option value="">Choose a customer</option></select><div class="invalid-feedback" id="tkNewWhoErr">Choose the customer.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="tkNewChan">Came in by</label><select class="form-select" id="tkNewChan"></select></div>
+              <div class="col-12"><label class="form-label" for="tkNewSubj">Subject</label><input type="text" class="form-control" id="tkNewSubj" required maxlength="80" autocomplete="off" aria-describedby="tkNewSubjErr"><div class="invalid-feedback" id="tkNewSubjErr">Add a subject.</div></div>
+              <div class="col-12"><label class="form-label" for="tkNewText">What they asked</label><textarea class="form-control" id="tkNewText" rows="3" required maxlength="1000" aria-describedby="tkNewTextErr"></textarea><div class="invalid-feedback" id="tkNewTextErr">Write what they asked.</div></div>
+              <div class="col-sm-4"><label class="form-label" for="tkNewGroup">Group</label><select class="form-select" id="tkNewGroup"></select></div>
+              <div class="col-sm-4"><label class="form-label" for="tkNewPri">Priority</label><select class="form-select" id="tkNewPri"></select></div>
+              <div class="col-sm-4"><label class="form-label" for="tkNewAgent">Agent</label><select class="form-select" id="tkNewAgent"><option value="">Nobody yet</option></select></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Create ticket</button></div>
+        </form>
+      </div>
+    </div>

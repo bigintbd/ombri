@@ -1,0 +1,83 @@
+<!--page {"file": "customers.html", "title": "Customers · Ombri", "description": "Ombri admin template: customers as a table or cards, with segment chips, search, country filter, sorting, bulk email and tagging, segments, a world map of where they live and the top spenders.", "current": "app-customers", "crumbs": [["Northwind", "index.html"], ["E-commerce", "products.html"], ["Customers", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Customers</h1><p>The people who buy from Northwind, and how they come back</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-neutral btn-sm" id="cuExport"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-md">Export</span></button>
+        <a class="btn btn-accent btn-sm" href="customer-edit.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-plus"/></svg>Add customer</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Customers at a glance</h2>
+        <div class="stats-row" id="cuStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="cuH">
+        <div class="c-h">
+          <div><h2 id="cuH">All customers</h2><p class="app-count" id="cuCount" aria-live="polite">30 customers</p></div>
+          <div class="end">
+            <div class="view-sw" role="group" aria-label="View">
+              <button type="button" data-view="table" aria-pressed="true" aria-label="Table" data-bs-toggle="tooltip" data-bs-title="Table"><svg class="ico-sm" aria-hidden="true"><use href="#i-table-2"/></svg></button>
+              <button type="button" data-view="cards" aria-pressed="false" aria-label="Cards" data-bs-toggle="tooltip" data-bs-title="Cards"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="app-chips" id="cuChips" role="group" aria-label="Segment"></div>
+        <div class="app-tools" id="cuTools" role="search" aria-label="Find customers">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search customers</span><input class="form-control" type="search" id="cuQ" placeholder="Name, email, city or tag" autocomplete="off"></label>
+          <label class="visually-hidden" for="cuCountry">Country</label>
+          <select class="form-select" id="cuCountry"><option value="">Every country</option></select>
+          <label class="visually-hidden" for="cuSort">Sort by</label>
+          <select class="form-select" id="cuSort">
+            <option value="spent">Most spent</option>
+            <option value="orders">Most orders</option>
+            <option value="last">Ordered most recently</option>
+            <option value="since">Newest customers</option>
+            <option value="name">Name, A to Z</option>
+          </select>
+          <div class="end">
+            <div class="form-check form-switch m-0 cu-sub"><input class="form-check-input" type="checkbox" role="switch" id="cuSubOnly"><label class="form-check-label" for="cuSubOnly">Subscribed to emails</label></div>
+          </div>
+        </div>
+        <div id="cuTable" class="mt-3"></div>
+        <ul class="cu-cards v-list list-unstyled mb-0" id="cuCards" hidden></ul>
+        <div class="app-more" id="cuMore" hidden><span id="cuShown"></span><button type="button" class="btn btn-outline-neutral btn-sm" id="cuMoreBtn">Show more</button></div>
+        <div class="empty" id="cuNone" hidden>
+          <span class="empty-pic" data-scene="search"></span><b>No customers match</b>
+          <p>Try another name, segment or country.</p>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="cuSegH">
+        <div class="c-h"><div><h2 id="cuSegH">Segments</h2><p>Grouped by how often they buy</p></div></div>
+        <div class="vbox vbox-sm" id="cuSeg"></div>
+        <ul class="vlist" id="cuSegL"></ul>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="cuMapH">
+        <div class="c-h"><div><h2 id="cuMapH">Where they live</h2><p>Customers by country</p></div></div>
+        <div class="vbox" id="cuMap"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="cuTopH">
+        <div class="c-h"><div><h2 id="cuTopH">Top spenders</h2><p>All time</p></div></div>
+        <ol class="mini cu-top" id="cuTop"></ol>
+      </article></div>
+    </div>
+
+    <!-- Email -->
+    <div class="modal fade" id="cuMail" tabindex="-1" aria-labelledby="cuMailH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="cuMailForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="cuMailH">Email customers</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p class="cu-to" id="cuMailTo"></p>
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="cuMailSub">Subject</label><input type="text" class="form-control" id="cuMailSub" required value="Something new at Northwind" aria-describedby="cuMailSubErr"><div class="invalid-feedback" id="cuMailSubErr">Add a subject.</div></div>
+              <div class="col-12"><label class="form-label" for="cuMailBody">Message</label><textarea class="form-control" id="cuMailBody" rows="4" required data-autosize aria-describedby="cuMailBodyErr">Hello {first name}, our winter range has just arrived and we thought of you.</textarea><div class="invalid-feedback" id="cuMailBodyErr">Write a message.</div></div>
+              <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="cuMailSkip" checked><label class="form-check-label" for="cuMailSkip">Skip people who aren’t subscribed</label></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Send</button></div>
+        </form>
+      </div>
+    </div>

@@ -1,0 +1,1171 @@
+// File manager: places and the folder tree on the start side, the files as a grid or a list, a details panel on
+// the end side, the drop zone, the upload list and the preview dialog.
+@use "../abstracts" as *;
+
+.fm {
+  position: relative;
+}
+
+@media (width >= 1200px) {
+  .fm {
+    grid-template-columns: 248px minmax(0, 1fr);
+  }
+
+  .fm.has-info {
+    grid-template-columns: 248px minmax(0, 1fr) 300px;
+  }
+}
+
+// ---------- Places, tree and storage ----------
+.fm-nav {
+  border-inline-end: 1px solid var(--line);
+  background: var(--s1);
+}
+
+.fm-nav .offcanvas-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 12px;
+  overflow-y: auto;
+}
+
+@media (width >= 1200px) {
+  .fm-nav.offcanvas-xl {
+    box-shadow: none;
+  }
+
+  .fm-nav .offcanvas-header {
+    display: none;
+  }
+
+  .fm-nav.offcanvas-xl .offcanvas-body {
+    padding: 16px 12px;
+    overflow-y: auto;
+  }
+}
+
+.fm-places,
+.fm-tree,
+.fm-tree ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fm-place,
+.fm-tn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.fm-place svg,
+.fm-tn > svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.fm-place span,
+.fm-tn span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-place small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+}
+
+.fm-place:hover,
+.fm-tn:hover {
+  background: color-mix(in oklab, var(--ink) 5%, transparent);
+  color: var(--ink);
+}
+
+.fm-place.on,
+.fm-tn.on {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  font-weight: 700;
+}
+
+.fm-place.on :is(svg, small),
+.fm-tn.on > svg {
+  color: inherit;
+}
+
+.fm-tree [role="treeitem"] {
+  border-radius: var(--r-ctl);
+  outline: 0;
+}
+
+.fm-tree [role="treeitem"]:focus-visible > .fm-tn {
+  outline: 2px solid var(--pri);
+  outline-offset: -2px;
+}
+
+.fm-tn {
+  gap: 6px;
+  min-height: 32px;
+  padding-inline-start: 4px;
+}
+
+@for $l from 2 through 6 {
+  .fm-tree [aria-level="#{$l}"] > .fm-tn {
+    padding-inline-start: 4px + ($l - 1) * 16px;
+  }
+}
+
+.fm-tw {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.fm-tw svg {
+  width: 14px;
+  height: 14px;
+}
+
+[aria-expanded="true"] > .fm-tn > .fm-tw {
+  transform: rotate(90deg);
+}
+
+// the arrow itself turns round in right to left (base/_base.scss), so it turns the other way to point down
+[dir="rtl"] [aria-expanded="true"] > .fm-tn > .fm-tw {
+  transform: rotate(-90deg);
+}
+
+.fm-store {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding: 18px 10px 4px;
+  color: var(--muted);
+}
+
+.fm-store-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fm-store small {
+  font-size: calc(12px * var(--ts));
+}
+
+.fm-store b {
+  color: var(--ink);
+}
+
+.fm-meter {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--s2);
+}
+
+.fm-meter i {
+  width: var(--w, 0%);
+  height: 100%;
+}
+
+.fm-legend {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: calc(12px * var(--ts));
+}
+
+.fm-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fm-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.fm-legend span {
+  flex: 1;
+}
+
+.fm-legend b {
+  font-family: var(--mono);
+  font-weight: 500;
+}
+
+.fm .c-1 {
+  background: var(--ch-1);
+}
+
+.fm .c-2 {
+  background: var(--ch-2);
+}
+
+.fm .c-3 {
+  background: var(--ch-3);
+}
+
+// ---------- Head, tools and selection bar ----------
+.fm-main {
+  position: relative;
+}
+
+.fm-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 0;
+}
+
+.fm-where {
+  flex: 1;
+  min-width: 0;
+}
+
+.fm-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.fm-path li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.fm-path svg {
+  width: 13px;
+  height: 13px;
+}
+
+.fm-crumb {
+  min-height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.fm-crumb:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.fm-path [aria-current] {
+  padding: 0 6px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.fm-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 2px;
+}
+
+.fm-title h2 {
+  margin: 0;
+  font-size: calc(18px * var(--ts));
+  letter-spacing: -0.01em;
+}
+
+.fm-title small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+#fInfoOn[aria-pressed="true"] {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.fm-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fm-find {
+  display: flex;
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.fm-tools .app-chips {
+  margin: 0;
+}
+
+.fm-tools .grow {
+  flex: 1;
+}
+
+.fm-tools .form-select {
+  width: auto;
+}
+
+#fDir.is-desc svg {
+  transform: scaleY(-1);
+}
+
+// the selection bar lies over the tools, so picking a file never moves the list under the pointer
+.fm-bar {
+  position: relative;
+}
+
+.fm-bulk {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in oklab, var(--pri-c) 45%, var(--surface));
+}
+
+.fm-bulk[hidden] {
+  display: none;
+}
+
+.fm-bulk-n {
+  flex: 1;
+  min-width: 120px;
+  color: var(--ink);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.fm-bulk-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fm-bulk-acts .btn[hidden] {
+  display: none;
+}
+
+.fm-danger {
+  color: var(--bad);
+}
+
+@media (width < 768px) {
+  .fm-bulk .lbl-md {
+    @include visually-hidden;
+  }
+}
+
+// ---------- The files ----------
+.fm-body {
+  position: relative;
+  padding: 12px 16px 24px;
+}
+
+.fm-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fm-it {
+  position: relative;
+  border-radius: var(--r-ctl);
+  outline: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.fm-it:hover {
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+}
+
+.fm-it:focus-visible {
+  box-shadow: 0 0 0 2px var(--pri);
+}
+
+.fm-it.is-sel {
+  background: color-mix(in oklab, var(--pri-c) 60%, transparent);
+}
+
+.fm-it.is-drag {
+  opacity: 0.45;
+}
+
+.fm-it.is-over,
+.fm-tn.is-over,
+.fm-place.is-over,
+.fm-crumb.is-over {
+  background: var(--pri-c);
+  box-shadow: inset 0 0 0 2px var(--pri);
+  color: var(--on-pri-c);
+}
+
+// the round check: shown on hover, when picked, when focused and always on touch screens
+.fm-ck {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  background: var(--surface);
+  color: transparent;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.12s;
+}
+
+.fm-ck svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 3;
+}
+
+.fm-it:is(:hover, :focus-visible, .is-sel) .fm-ck,
+.fm-items:has(.is-sel) .fm-ck {
+  opacity: 1;
+}
+
+.fm-it.is-sel .fm-ck {
+  border-color: var(--pri);
+  background: var(--pri);
+  color: var(--on-pri);
+}
+
+@media (pointer: coarse) {
+  .fm-ck {
+    opacity: 1;
+  }
+}
+
+// a file's picture: its own picture, or a tinted tile with the kind's icon and ending
+.fm-pic {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: calc(var(--r-ctl) - 2px);
+  background: color-mix(in oklab, var(--kc, var(--muted)) 14%, var(--surface));
+  color: color-mix(in oklab, var(--kc, var(--muted)) 80%, var(--ink));
+}
+
+.fm-pic b {
+  position: absolute;
+  inset-inline-end: 6px;
+  bottom: 5px;
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.fm-pic.is-img {
+  background: var(--s1);
+}
+
+.fm-pic img,
+.fm-pic .art {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.k-folder {
+  --kc: var(--ch-4);
+}
+
+.k-pdf {
+  --kc: var(--bad);
+}
+
+.k-doc {
+  --kc: var(--ch-2);
+}
+
+.k-sheet {
+  --kc: var(--good);
+}
+
+.k-slides {
+  --kc: var(--ch-5);
+}
+
+.k-video,
+.k-audio {
+  --kc: var(--ch-3);
+}
+
+.k-zip,
+.k-code,
+.k-file {
+  --kc: var(--muted);
+}
+
+.fm-nm {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fm-l {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fm-n {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-star {
+  display: inline-flex;
+  flex: none;
+  color: var(--spark);
+}
+
+.fm-star svg {
+  width: 13px;
+  height: 13px;
+  fill: currentcolor;
+}
+
+.fm-sub {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-own,
+.fm-mod,
+.fm-size {
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+}
+
+.fm-own {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fm-own span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-size {
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  text-align: end;
+}
+
+// grid look
+.fm[data-look="grid"] .fm-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 10px;
+}
+
+.fm[data-look="grid"] .fm-it {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
+.fm[data-look="grid"] .fm-ck {
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 14px;
+  top: 14px;
+}
+
+.fm[data-look="grid"] .fm-pic {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.fm[data-look="grid"] .fm-pic:not(.is-img) svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.5;
+}
+
+.fm[data-look="grid"] .is-dir .fm-pic {
+  aspect-ratio: 16 / 7;
+}
+
+.fm[data-look="grid"] :is(.fm-own, .fm-mod, .fm-size) {
+  display: none;
+}
+
+.fm[data-look="grid"] .fm-cols {
+  display: none;
+}
+
+// list look: a check, a picture, the name, the owner, the date and the size in columns
+.fm-cols,
+.fm[data-look="list"] .fm-it {
+  display: grid;
+  grid-template-columns: 22px 36px minmax(0, 1fr) minmax(0, 150px) 104px 80px;
+  align-items: center;
+  gap: 12px;
+}
+
+.fm-cols {
+  position: sticky;
+  z-index: 2;
+  top: -12px;
+  margin: -12px -16px 4px;
+  padding: 10px 24px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.fm-cols[hidden] {
+  display: none;
+}
+
+.fm-cols span:first-child {
+  grid-column: 1 / 4;
+  padding-inline-start: 70px;
+}
+
+.fm-cols span:last-child {
+  text-align: end;
+}
+
+.fm[data-look="list"] .fm-it {
+  min-height: 52px;
+  padding: 6px 8px;
+}
+
+.fm[data-look="list"] .fm-pic {
+  width: 36px;
+  height: 36px;
+}
+
+.fm[data-look="list"] .fm-pic b {
+  display: none;
+}
+
+@media (width < 992px) {
+  .fm-cols,
+  .fm[data-look="list"] .fm-it {
+    grid-template-columns: 22px 36px minmax(0, 1fr) 72px;
+  }
+
+  .fm-cols span:nth-child(2),
+  .fm-cols span:nth-child(3),
+  .fm[data-look="list"] :is(.fm-own, .fm-mod) {
+    display: none;
+  }
+}
+
+@include phone {
+  .fm-body {
+    padding-inline: 10px;
+  }
+
+  .fm-cols {
+    margin-inline: -10px;
+    padding-inline: 18px;
+  }
+
+  .fm[data-look="grid"] .fm-items {
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  }
+}
+
+.fm-empty {
+  padding: 32px 0;
+}
+
+// files dragged in from the computer
+.fm-drop {
+  position: absolute;
+  z-index: 5;
+  inset: 8px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px dashed var(--pri);
+  border-radius: var(--r);
+  background: color-mix(in oklab, var(--pri-c) 70%, transparent);
+  color: var(--on-pri-c);
+  pointer-events: none;
+}
+
+.fm-drop svg {
+  width: 40px;
+  height: 40px;
+}
+
+.fm.is-dropping .fm-drop {
+  display: flex;
+}
+
+// ---------- Uploads ----------
+.fm-ups {
+  border-top: 1px solid var(--line);
+  background: var(--s1);
+}
+
+.fm-ups-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 6px 16px;
+  font-size: calc(13px * var(--ts));
+}
+
+.fm-ups-l {
+  max-height: 156px;
+  margin: 0;
+  padding: 0 16px 10px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.fm-up {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(80px, 140px);
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  font-size: calc(13px * var(--ts));
+}
+
+.fm-up-n {
+  overflow: hidden;
+  color: var(--ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fm-up small {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+}
+
+.fm-up-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--s2);
+}
+
+.fm-up-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pri);
+  transition: width 0.15s linear;
+}
+
+.fm-up-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(12px * var(--ts));
+}
+
+.is-ok .fm-up-end {
+  color: var(--good);
+}
+
+.is-bad .fm-up-end {
+  color: var(--bad);
+}
+
+// ---------- Details panel ----------
+.fm-info {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-inline-start: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.fm-info[hidden] {
+  display: none;
+}
+
+// below 1200px it lies over the list from the end side
+@media (width < 1200px) {
+  .fm-info {
+    position: absolute;
+    z-index: 6;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(320px, 100%);
+    box-shadow: -12px 0 32px -16px shadow(0.3);
+  }
+}
+
+.fm-info-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px 6px 18px;
+}
+
+.fm-info-h h2 {
+  margin: 0;
+  font-size: calc(15px * var(--ts));
+}
+
+.fm-info-b {
+  padding: 6px 18px 20px;
+}
+
+.fm-info-pic {
+  display: grid;
+  place-items: center;
+  height: 150px;
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+  background: color-mix(in oklab, var(--kc, var(--muted)) 12%, var(--surface));
+  color: color-mix(in oklab, var(--kc, var(--muted)) 80%, var(--ink));
+}
+
+.fm-info-pic .fm-pic {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.fm-info-pic svg {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.5;
+}
+
+.fm-info-n {
+  margin: 14px 0 0;
+  font-size: calc(16px * var(--ts));
+  overflow-wrap: anywhere;
+}
+
+.fm-info-say {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.fm-info-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fm-dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 16px 0 18px;
+  font-size: calc(13px * var(--ts));
+}
+
+.fm-dl dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.fm-dl dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.fm-people,
+.fm-log {
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 18px;
+  padding: 0;
+  list-style: none;
+  font-size: calc(13px * var(--ts));
+}
+
+.fm-people li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fm-people span {
+  display: grid;
+}
+
+.fm-people small,
+.fm-log small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.fm-log li {
+  display: grid;
+  padding-inline-start: 14px;
+  border-inline-start: 2px solid var(--line);
+  color: var(--ink-2);
+}
+
+.fm-log b {
+  color: var(--ink);
+}
+
+// ---------- Move dialog ----------
+.fm-pick {
+  display: grid;
+  gap: 2px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.fm-pick-i {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding-inline: calc(8px + var(--d, 0) * 18px) 8px;
+  border-radius: var(--r-ctl);
+  cursor: pointer;
+}
+
+.fm-pick-i:hover {
+  background: var(--s1);
+}
+
+.fm-pick-i:has(input:checked) {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.fm-pick-i:has(input:disabled) {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.fm-pick-i .form-check-input {
+  margin: 0;
+}
+
+.fm-pick-i small {
+  color: inherit;
+  opacity: 0.8;
+}
+
+// ---------- Preview ----------
+.fm-prev {
+  display: grid;
+  gap: 12px;
+}
+
+.fm-prev-img,
+.fm-prev-doc,
+.fm-prev-media,
+.fm-prev-none {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.fm-prev-img .fm-pic {
+  width: 100%;
+  height: min(60vh, 460px);
+}
+
+.fm-prev-img img {
+  object-fit: contain;
+}
+
+.fm-prev-doc {
+  place-items: stretch;
+  align-content: start;
+  gap: 10px;
+  width: min(100%, 420px);
+  margin-inline: auto;
+  padding: 32px 36px;
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 18px 40px -20px shadow(0.35);
+}
+
+.fm-prev-doc b {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: calc(16px * var(--ts));
+}
+
+.fm-prev-doc i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--s2);
+}
+
+.fm-prev-doc.is-slide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  align-content: center;
+  padding: 8%;
+}
+
+.fm-prev-doc.is-sheet {
+  width: 100%;
+  padding: 0;
+  overflow-x: auto;
+}
+
+.fm-prev-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+}
+
+.fm-prev-doc :is(th, td) {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  text-align: end;
+}
+
+.fm-prev-doc th {
+  background: var(--s1);
+  color: var(--muted);
+  text-align: center;
+}
+
+.fm-prev-doc td:first-child {
+  text-align: start;
+}
+
+.fm-prev-media {
+  gap: 14px;
+  align-content: center;
+  color: color-mix(in oklab, var(--kc) 80%, var(--ink));
+}
+
+.fm-prev-media svg {
+  width: 56px;
+  height: 56px;
+  stroke-width: 1.25;
+}
+
+.fm-prev-bar {
+  width: min(320px, 80%);
+  height: 6px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--s2);
+}
+
+.fm-prev-bar i {
+  display: block;
+  height: 100%;
+  background: var(--pri);
+}
+
+.fm-prev-media small,
+.fm-prev-meta {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.fm-prev-meta {
+  margin: 0;
+}
+
+.fm-prev-none {
+  gap: 12px;
+  align-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.fm-prev-none .fm-pic {
+  width: 96px;
+  height: 96px;
+}
+
+.fm-prev-none p {
+  max-width: 320px;
+  margin: 0;
+  color: var(--ink-2);
+}

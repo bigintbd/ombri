@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Moving from AdminLTE · Ombri docs</title>
+<meta name="description" content="Move an AdminLTE 3 or 4 app to Ombri: the shell, the sidebar, cards, small boxes, dark mode and each plugin, with what replaces it.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Get started</p>
+        <h1>Moving from AdminLTE</h1>
+        <p class="doc-lead">AdminLTE and Ombri both sit on Bootstrap 5.3, so your forms, tables, buttons and grid move across as they are. What changes is the shell around them, a few AdminLTE components and the plugins, which Ombri replaces with its own code.</p>
+
+        <h2 id="plan">A plan that works page by page</h2>
+        <ol>
+          <li>Build the shell once: copy <code>src/html/pages/starter.html</code>, and write your sidebar into <code>src/html/menu.json</code> in place of AdminLTE's treeview markup.</li>
+          <li>Move one page at a time into <code>src/html/pages/</code>. Bootstrap markup inside AdminLTE's <code>.app-content</code> goes inside Ombri's page as it is.</li>
+          <li>Swap the AdminLTE components in the table below for Ombri's, then each plugin for its Ombri part. A plugin you can't swap yet can stay: <a href="integrations.html">Libraries you already use</a> gives the common ones Ombri's look.</li>
+          <li>Move page styles and scripts into <code>src/scss/pages/&lt;page&gt;.scss</code> and <code>src/js/pages/&lt;page&gt;.js</code>, then run <code>npm run build</code> and <code>npm run lint</code>.</li>
+        </ol>
+
+        <h2 id="shell">The shell</h2>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">AdminLTE 4</th><th scope="col">AdminLTE 3</th><th scope="col">Ombri</th></tr></thead>
+          <tbody>
+            <tr><td><code>.app-wrapper</code></td><td><code>.wrapper</code></td><td><code>.app</code>, written by the layout</td></tr>
+            <tr><td><code>.app-sidebar</code></td><td><code>.main-sidebar</code></td><td><code>.side</code>, written from <code>menu.json</code></td></tr>
+            <tr><td><code>.app-header</code></td><td><code>.main-header</code></td><td><code>.top</code>, in the layout</td></tr>
+            <tr><td><code>.app-main</code>, <code>.app-content</code></td><td><code>.content-wrapper</code></td><td><code>.main</code>; your page goes where the layout says <code>@content</code></td></tr>
+            <tr><td><code>.app-content-header</code></td><td><code>.content-header</code></td><td><code>section.head</code> with the title, breadcrumbs and actions</td></tr>
+            <tr><td><code>.app-footer</code></td><td><code>.main-footer</code></td><td><code>.foot</code>, in the layout</td></tr>
+            <tr><td><code>data-lte-toggle="sidebar"</code></td><td><code>data-widget="pushmenu"</code></td><td>Built in: the menu button, and the Sidebar setting (full, icon rail, opens on hover)</td></tr>
+            <tr><td><code>data-lte-toggle="treeview"</code></td><td><code>data-widget="treeview"</code></td><td>Built in: groups in <code>menu.json</code> open and close, with flyouts on the icon rail</td></tr>
+            <tr><td><code>SidebarSearch</code> plugin</td><td>—</td><td>The command palette: Ctrl+K, or <code>/</code>, searches every page and action</td></tr>
+            <tr><td><code>data-bs-theme="dark"</code></td><td><code>.dark-mode</code></td><td><code>Ombri.settings.set('scheme', 'dark')</code>, or the customizer; four schemes, saved per browser</td></tr>
+            <tr><td><code>.layout-fixed</code>, <code>.fixed-header</code>, <code>.sidebar-mini</code></td><td>The same</td><td>Settings: <code>header</code>, <code>sidebar</code>, <code>layout</code>, <code>width</code>; fixed per page with <code>"fixed"</code> in front matter</td></tr>
+          </tbody>
+        </table></div>
+        <p>A sidebar entry in <code>menu.json</code> looks like this; children make a group, three levels at most:</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-migrate-adminlte-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-migrate-adminlte-1" tabindex="0" role="group" aria-label="JavaScript code"><code>{ <span class="tk-s">&quot;id&quot;</span>: <span class="tk-s">&quot;app-orders&quot;</span>, <span class="tk-s">&quot;label&quot;</span>: <span class="tk-s">&quot;Orders&quot;</span>, <span class="tk-s">&quot;icon&quot;</span>: <span class="tk-s">&quot;receipt&quot;</span>, <span class="tk-s">&quot;href&quot;</span>: <span class="tk-s">&quot;orders.html&quot;</span> }</code></pre></div></div>
+
+        <h2 id="components">Components</h2>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">AdminLTE</th><th scope="col">Ombri</th></tr></thead>
+          <tbody>
+            <tr><td><code>.small-box</code>, <code>.info-box</code></td><td>Stat cards: <code>Ombri.stats(host, items)</code> with a figure, change and sparkline; see <a href="cards.html">Cards and lists</a></td></tr>
+            <tr><td><code>.card-outline.card-primary</code></td><td><code>.card.card-top-accent</code> (a coloured top edge), or <code>.card-tint-*</code> and <code>.card-solid-*</code></td></tr>
+            <tr><td>Card tools: <code>data-lte-toggle="card-collapse"</code>, <code>card-maximize</code>, <code>card-remove</code></td><td><code>data-card="collapse"</code>, <code>"full"</code>, <code>"remove"</code>, and <code>"refresh"</code></td></tr>
+            <tr><td><code>.callout.callout-info</code></td><td><code>.callout</code>, <code>.callout-warning</code>, <code>.callout-danger</code></td></tr>
+            <tr><td><code>.direct-chat</code></td><td>The Chat app page</td></tr>
+            <tr><td><code>.timeline</code></td><td><code>.tl</code>; see the timeline on Lists and accordions</td></tr>
+            <tr><td><code>.user-block</code>, <code>.widget-user</code></td><td>Rich rows and profile cards, with illustrated avatars (<code>.av</code>)</td></tr>
+            <tr><td><code>.text-bg-primary</code> and the other variants</td><td>The same classes work; Ombri's role names read better: <code>.text-bg-accent</code>, <code>.btn-positive</code>, <code>.alert-caution</code></td></tr>
+            <tr><td>Extra colours (<code>.bg-navy</code>, <code>.bg-teal</code>…)</td><td>The seed colour and the six chart colours, <code>--ch-1</code> to <code>--ch-6</code>; see <a href="colours.html">Colours and helpers</a></td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="plugins">Plugins</h2>
+        <p>Ombri has its own part for each plugin AdminLTE recommends, so most pages lose every third-party script.</p>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Plugin</th><th scope="col">Ombri</th></tr></thead>
+          <tbody>
+            <tr><td>DataTables, Tabulator</td><td><code>Ombri.table</code>: search, filters, sorting, selection, paging, inline editing, grouping, tree rows, virtual scrolling, server paging, saved views, spreadsheet keys, CSV, Excel and PDF export; see <a href="tables.html">Data tables</a></td></tr>
+            <tr><td>Select2, Tom Select</td><td><code>data-combo</code> on a select, <code>data-tags</code> for tags</td></tr>
+            <tr><td>Summernote, Quill</td><td><code>data-editor</code></td></tr>
+            <tr><td>Chart.js, ApexCharts</td><td><code>Ombri.viz</code>: 20 chart kinds with zoom, export and live data; see <a href="charts.html">Charts</a></td></tr>
+            <tr><td>SortableJS</td><td><code>data-sortable</code>, with keyboard moves</td></tr>
+            <tr><td>Bootstrap Dual Listbox</td><td><code>data-transfer</code></td></tr>
+            <tr><td>Flatpickr, daterangepicker</td><td>Native date and time fields, and <code>Ombri.dateRange</code> for ranges</td></tr>
+            <tr><td>Inputmask</td><td><code>data-mask</code></td></tr>
+            <tr><td>bs-stepper</td><td><code>data-wizard</code></td></tr>
+            <tr><td>Dropzone</td><td><code>data-dropzone</code></td></tr>
+            <tr><td>SweetAlert2, Toastr</td><td>Bootstrap modals in Ombri's look, and <code>Ombri.toast(message, { undo })</code></td></tr>
+            <tr><td>jsTree</td><td><code>data-tree</code></td></tr>
+            <tr><td>FullCalendar</td><td>The Calendar app page; or keep FullCalendar with <a href="integrations.html#fullcalendar">the vendors sheet</a></td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="scripts">Scripts</h2>
+        <p>AdminLTE 4's script runs on <code>DOMContentLoaded</code>; Ombri's runs where it is loaded, at the end of <code>&lt;body&gt;</code>, so your page script, loaded after it, can use <code>window.Ombri</code> straight away. Markup your script adds later needs <code>Ombri.enhance(element)</code> once to switch on its data attributes. There is no jQuery in either.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="integrations.html"><small>Previous</small>Libraries you use</a><a class="is-next" href="buttons.html"><small>Next</small>Buttons, badges, chips</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#plan">A plan that works page by page</a></li><li><a href="#shell">The shell</a></li><li><a href="#components">Components</a></li><li><a href="#plugins">Plugins</a></li><li><a href="#scripts">Scripts</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+
+</body>
+</html>

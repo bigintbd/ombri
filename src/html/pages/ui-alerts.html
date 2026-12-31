@@ -1,0 +1,103 @@
+<!--page {"file": "ui-alerts.html", "title": "Alerts and toasts · Ombri", "description": "Ombri admin template: alerts in soft, solid, accent and outline styles with icons and actions, callouts, toasts in every corner and the page toast with Undo.", "current": "ui-alerts", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Components", "components.html"], ["Alerts and toasts", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Alerts and toasts</h1><p>Messages that sit in the page, and ones that pop up and go</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#soft">Soft alerts</a><a href="#icons">With icons</a><a href="#solid">Solid</a><a href="#accent">Edge and outline</a><a href="#actions">With actions</a><a href="#callouts">Callouts</a><a href="#toasts">Toasts</a><a href="#placement">Where toasts appear</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-6 rv"><article class="card" id="soft" aria-labelledby="h-soft">
+        <div class="c-h"><div><h2 id="h-soft">Soft alerts</h2><p><code>.alert-accent</code>, <code>.alert-positive</code> and the other roles; one can be closed. Bootstrap’s <code>.alert-success</code> still works</p></div></div>
+        <div class="cp-stack">
+          <div class="alert alert-accent" role="status">Your export is ready. <a href="#soft" class="alert-link">Download it</a>.</div>
+          <div class="alert alert-positive" role="status">Payment of $4,820 sent to your bank.</div>
+          <div class="alert alert-note" role="status">A new version of the Orders app is out.</div>
+          <div class="alert alert-caution" role="status">Your plan renews in 3 days.</div>
+          <div class="alert alert-critical alert-dismissible fade show" role="alert">The card ending 4242 was declined.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+          <div class="alert alert-neutral" role="status">This store is in test mode.</div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="icons" aria-labelledby="h-icons">
+        <div class="c-h"><div><h2 id="h-icons">With icons and titles</h2><p>An icon and a short heading say what kind of message it is</p></div></div>
+        <div class="cp-stack">
+          <div class="alert alert-positive alert-i" role="status"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg><div><h3 class="alert-heading">Order shipped</h3>NW-1042 left Rotterdam this morning and arrives on Friday.</div></div>
+          <div class="alert alert-note alert-i" role="status"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg><div><h3 class="alert-heading">Heads up</h3>Prices in euros now include VAT on the storefront.</div></div>
+          <div class="alert alert-caution alert-i" role="status"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg><div><h3 class="alert-heading">Low stock</h3>Arc floor lamp has 4 left. Reorder before the weekend sale.</div></div>
+          <div class="alert alert-critical alert-i" role="alert"><svg class="ico" aria-hidden="true"><use href="#i-octagon-x"/></svg><div><h3 class="alert-heading">Sync failed</h3>We couldn’t reach the warehouse system at 09:30. We’ll try again in 10 minutes.</div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="solid" aria-labelledby="h-solid">
+        <div class="c-h"><div><h2 id="h-solid">Solid</h2><p><code>.alert-solid-*</code> for the messages that can’t be missed</p></div></div>
+        <div class="cp-stack">
+          <div class="alert alert-solid-accent alert-i" role="status"><svg class="ico-sm" aria-hidden="true"><use href="#i-sparkles"/></svg><div>Dark mode is here. Try it from the top bar.</div></div>
+          <div class="alert alert-solid-positive alert-i" role="status"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg><div>All 64 orders synced.</div></div>
+          <div class="alert alert-solid-caution alert-i" role="status"><svg class="ico-sm" aria-hidden="true"><use href="#i-clock"/></svg><div>Maintenance on Sunday from 02:00 to 03:00.</div></div>
+          <div class="alert alert-solid-critical alert-i alert-dismissible fade show" role="alert"><svg class="ico-sm" aria-hidden="true"><use href="#i-shield-alert"/></svg><div>A sign-in from a new country was blocked.</div><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="accent" aria-labelledby="h-accent">
+        <div class="c-h"><div><h2 id="h-accent">Edge and outline</h2><p><code>.alert-bar</code> adds a coloured edge; <code>.alert-line-*</code> keeps the card colour</p></div></div>
+        <div class="cp-stack">
+          <div class="alert alert-accent alert-bar" role="status">Tip: press Ctrl K to jump to any page.</div>
+          <div class="alert alert-caution alert-bar" role="status">Two refunds are waiting for approval.</div>
+          <div class="alert alert-line-positive alert-i" role="status"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg><div>Your domain is connected and secure.</div></div>
+          <div class="alert alert-line-critical alert-i" role="alert"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-alert"/></svg><div>Two products have no price.</div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="actions" aria-labelledby="h-actions">
+        <div class="c-h"><div><h2 id="h-actions">With actions</h2><p>Buttons that settle the message right where it is</p></div></div>
+        <div class="cp-stack">
+          <div class="alert alert-note alert-i" role="status"><svg class="ico" aria-hidden="true"><use href="#i-user-plus"/></svg><div><h3 class="alert-heading">Priya asked to join your team</h3>She’ll be able to see orders and reply to customers.<div class="alert-acts"><button type="button" class="btn btn-sm btn-accent" data-dismiss-toast="Priya added to your team">Approve</button><button type="button" class="btn btn-sm btn-outline-neutral" data-dismiss-toast="Request declined">Decline</button></div></div></div>
+          <div class="alert alert-caution alert-i" role="status"><svg class="ico" aria-hidden="true"><use href="#i-credit-card"/></svg><div><h3 class="alert-heading">Your card expires next month</h3>Update it to keep your plan running without a break.<div class="alert-acts"><a class="btn btn-sm btn-caution" href="forms-layouts.html#checkout">Update card</a><button type="button" class="btn btn-sm btn-link" data-dismiss-toast="We’ll remind you next week">Remind me later</button></div></div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="callouts" aria-labelledby="h-callouts">
+        <div class="c-h"><div><h2 id="h-callouts">Callouts</h2><p><code>.callout</code>: a note inside text or a form</p></div></div>
+        <div class="cp-stack">
+          <div class="callout"><b>Good to know</b>Orders placed after 15:00 ship the next working day.</div>
+          <div class="callout callout-warning"><b>Check before you send</b>Customers get this email as soon as you press Send.</div>
+          <div class="callout callout-danger"><b>This can’t be undone</b>Deleting a product removes it from every past order’s page.</div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="toasts" aria-labelledby="h-toasts">
+        <div class="c-h"><div><h2 id="h-toasts">Toasts</h2><p>Bootstrap’s <code>.toast</code> in several styles, and Ombri’s page toast</p></div></div>
+        <div class="kit-toasts">
+          <div class="toast show" role="status" aria-live="off"><div class="toast-header"><span class="av av-xs tone-4 is-round me-2" aria-hidden="true">AM</span><strong class="me-auto">Alex Morgan</strong><small>2 min ago</small><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div><div class="toast-body">Can you check the refund on NW-1031?</div></div>
+          <div class="toast show" role="status" aria-live="off"><div class="toast-body alert-i"><svg class="ico-sm text-positive" aria-hidden="true"><use href="#i-circle-check"/></svg><div>Product saved.</div><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div></div>
+          <div class="toast show" role="status" aria-live="off"><div class="toast-body"><b>Invite sent to Leo</b><p class="mb-2">He has 7 days to accept.</p><div class="d-flex gap-2"><button type="button" class="btn btn-sm btn-accent" data-bs-dismiss="toast">Done</button><button type="button" class="btn btn-sm btn-outline-neutral" data-bs-dismiss="toast">Copy link</button></div></div></div>
+        </div>
+        <h3 class="cp-h">Page toast</h3>
+        <div class="cp-row">
+          <button type="button" class="btn btn-soft-accent" data-page-toast="Saved">Show a toast</button>
+          <button type="button" class="btn btn-soft-critical" data-page-toast-undo>Delete with Undo</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="placement" aria-labelledby="h-placement">
+        <div class="c-h"><div><h2 id="h-placement">Where toasts appear</h2><p>A <code>.toast-container</code> in any corner</p></div></div>
+        <div class="kit-corners" role="group" aria-label="Show a toast in a corner">
+          <button type="button" class="btn btn-outline-neutral" data-corner="top-start">Top start</button>
+          <button type="button" class="btn btn-outline-neutral" data-corner="top-center">Top centre</button>
+          <button type="button" class="btn btn-outline-neutral" data-corner="top-end">Top end</button>
+          <button type="button" class="btn btn-outline-neutral" data-corner="bottom-start">Bottom start</button>
+          <button type="button" class="btn btn-outline-neutral" data-corner="bottom-center">Bottom centre</button>
+          <button type="button" class="btn btn-outline-neutral" data-corner="bottom-end">Bottom end</button>
+        </div>
+      </article></div>
+    </div>
+
+    <!-- Toast containers for the corner demo -->
+    <div class="toast-container position-fixed top-0 start-0 p-3" data-corner-box="top-start"></div>
+    <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" data-corner-box="top-center"></div>
+    <div class="toast-container position-fixed top-0 end-0 p-3" data-corner-box="top-end"></div>
+    <div class="toast-container position-fixed bottom-0 start-0 p-3" data-corner-box="bottom-start"></div>
+    <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" data-corner-box="bottom-center"></div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" data-corner-box="bottom-end"></div>

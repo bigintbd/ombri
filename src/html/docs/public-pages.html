@@ -1,0 +1,76 @@
+<!--page {"file": "public-pages.html", "title": "Sign-in, error and public pages · Ombri docs", "description": "Ombri's pages outside the admin shell: sign in, register, verify email, forgot and reset password, two-step code, lock screen and signed out, each in two designs; the five error pages; coming soon and maintenance; welcome steps; and the public landing, checkout and help centre pages, with the shared blocks and form helpers they use.", "current": "doc-public"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Sign-in, error and public pages</h1>
+        <p class="doc-lead">Pages that people see before, around or instead of the dashboard. They use the blank layout (no sidebar, top bar or command palette) and keep the same colour schemes, dark mode and customizer, so they look like the rest of the product.</p>
+
+        <h2 id="auth">Signing in</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The sign-in pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../auth-sign-in.html">Sign in</a></td><td>Email and password with show password and keep me signed in, or a GitHub or Google button</td></tr>
+            <tr><td><a href="../auth-register.html">Register</a> and <a href="../auth-register-steps.html">in three steps</a></td><td>One form with a password meter, or account, workspace and plan as steps, each checked before the next, with a review</td></tr>
+            <tr><td><a href="../auth-forgot.html">Forgot password</a> and <a href="../auth-reset.html">reset</a></td><td>An email that sends a reset link, then a check-your-email step with send again; two fields for the new password that must match</td></tr>
+            <tr><td><a href="../auth-verify.html">Verify email</a></td><td>After signing up: the address the link went to, three short steps, send again, and the way back to change the address</td></tr>
+            <tr><td><a href="../auth-two-step.html">Two-step code</a></td><td>A six-box code that moves on as you type, takes a pasted code and sends itself when full</td></tr>
+            <tr><td><a href="../auth-lock.html">Lock screen</a></td><td>The person's name and picture with a password to carry on</td></tr>
+            <tr><td><a href="../auth-signed-out.html">Signed out</a></td><td>Where Sign out in the account menu leads: the account to come back to, another account, and a word for shared computers</td></tr>
+          </tbody>
+        </table></div>
+        <p>A sign-in page is two halves: the form, and a showcase that changes with the page. The blocks <code>auth-top</code> (logo, customizer and theme buttons), <code>auth-foot</code> and <code>auth-stage</code> build them. <code>auth-stage</code> takes the showcase to show (<code>sign-in</code>, <code>register</code>, <code>forgot</code>, <code>reset</code>, <code>two-step</code>, <code>verify</code> or <code>signed-out</code>), its tone (<code>is-seed</code>, the scheme's hero colour, on every demo page; <code>is-alt</code> or <code>is-ink</code> to make one page stand apart), a title and a line; <code>sso</code> draws the GitHub and Google buttons with their words.</p>
+        <!-- @code {"lang": "html"} -->
+        <!-- @include auth-stage {"show": "sign-in", "tone": "is-seed", "title": "Every number your team needs, in one calm place.", "text": "Sign in to pick up where you left off."} -->
+        <!-- @include sso {"verb": "Sign in with", "or": "or sign in with email"} -->
+        <!-- /@code -->
+        <p>The forms run on the form helpers, switched on by attributes, so a real page keeps the markup and replaces what happens after the check:</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Form helpers on the sign-in pages</caption>
+          <thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>form[data-validate]</code></td><td>Checks the form when it is sent and shows the messages; then <code>data-next="page.html"</code> goes on, <code>data-done="id"</code> swaps in a done panel, or <code>data-done-event</code> fires <code>ombri:valid</code> for your own script</td></tr>
+            <tr><td><code>data-pw-toggle="id"</code>, <code>data-pw-meter="id"</code></td><td>Shows or hides a password, and rates it from 0 to 4</td></tr>
+            <tr><td><code>input[data-match="id"]</code></td><td>Must equal another field, for a new password typed twice</td></tr>
+            <tr><td><code>[data-otp]</code></td><td>A one-time code split into one box per digit</td></tr>
+            <tr><td><code>[data-resend="30"]</code></td><td>A send-again button that then waits that many seconds</td></tr>
+          </tbody>
+        </table></div>
+        <p>The GitHub and Google buttons only show a message: connect them to your own sign-in provider. See <a href="forms.html">Forms</a> for the helpers in full.</p>
+
+        <h2 id="auth-card">The centred card</h2>
+        <p>Every sign-in page also comes as a single card in the middle of the screen, without the showcase: <a href="../auth-sign-in-card.html">sign in</a>, <a href="../auth-register-card.html">register</a>, <a href="../auth-verify-card.html">verify email</a>, <a href="../auth-forgot-card.html">forgot</a> and <a href="../auth-reset-card.html">reset password</a>, <a href="../auth-two-step-card.html">two-step code</a> and <a href="../auth-signed-out-card.html">signed out</a>. Both designs share one block for each form (<code>auth-box-sign-in</code> and the rest), so a change to a form shows in both; the block's <code>v</code> value (<code>""</code> or <code>"-card"</code>) keeps its links inside the design it is in.</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="HTML code"><code>&lt;div class="auth-solo"&gt;
+  &lt;svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true"&gt;&lt;/svg&gt;
+  &lt;!-- @include auth-top --&gt;
+  &lt;main class="auth-solo-main" id="main" tabindex="-1"&gt;
+    &lt;div class="auth-card"&gt;&lt;!-- @include auth-box-sign-in {"v": "-card"} --&gt;&lt;/div&gt;
+  &lt;/main&gt;
+  &lt;!-- @include auth-foot --&gt;
+&lt;/div&gt;</code></pre>
+
+        <h2 id="errors">Error and status pages</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The error and status pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">When to show it</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../error-400.html">400</a>, <a href="../error-401.html">401</a>, <a href="../error-403.html">403</a>, <a href="../error-404.html">404</a>, <a href="../error-500.html">500</a></td><td>The request couldn't be read, sign in is needed, there is no access, the page isn't there, or the server failed. Each says what happened in plain words and offers a way on; the 404 lists popular pages (the <code>err-links</code> block)</td></tr>
+            <tr><td><a href="../coming-soon.html">Coming soon</a></td><td>A countdown and a field to be told when it opens. The sample counts to <code>data-countdown</code> days after today; set your own date in <code>src/js/pages/coming-soon.js</code></td></tr>
+            <tr><td><a href="../maintenance.html">Maintenance</a></td><td>Down for planned maintenance, with a field to be told when it is back</td></tr>
+          </tbody>
+        </table></div>
+        <p>They share the <code>blank-bar</code> and <code>blank-foot</code> blocks. Point your server's error handling at these pages, for example a 404 rule to <code>error-404.html</code>.</p>
+
+        <h2 id="onboarding">Welcome steps</h2>
+        <p><a href="../onboarding.html">Onboarding</a> greets a new workspace with a checklist that opens one step at a time. Finishing or skipping a step opens the next one left, a ring counts what's done, and the look buttons change the colour scheme as they are pressed, through <code>Ombri.settings</code>. Progress is kept for the tab (in <code>sessionStorage</code>); keep it on your server to carry it across visits.</p>
+
+        <h2 id="front">Public pages</h2>
+        <p>Three pages for a product's public site, for a sample wholesale store called Northwind Trade. They share the <code>front-nav</code> and <code>front-foot</code> blocks.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The public pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../landing.html">Landing</a></td><td>A hero with a live product preview, customer logos and stories, features, and the three plans with a monthly or yearly switch; figures count up as they scroll into view</td></tr>
+            <tr><td><a href="../checkout.html">Checkout</a></td><td>Plan and billing period from the address (<code>?plan=trade&amp;cycle=yearly</code>) or the summary, a promo code, VAT by country, a card number grouped as it is typed with its brand named and checked, and a confirmation. Nothing is charged or sent</td></tr>
+            <tr><td><a href="../help.html">Help centre</a></td><td>Search that marks every word it matches and lists the best first (the slash key jumps to it), topics, an article reader and a was-this-helpful vote</td></tr>
+          </tbody>
+        </table></div>
+        <p>Pricing, FAQ, legal, search, notifications, profile and settings pages live inside the admin shell; see <a href="every-page.html">Every page</a>.</p>

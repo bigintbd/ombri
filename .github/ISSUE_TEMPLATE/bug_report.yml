@@ -1,0 +1,73 @@
+name: Something doesn't work
+description: A page, component or chart that looks wrong, breaks or behaves differently from the docs
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting it. A security problem goes by email to info@bigintbd.com instead (see SECURITY.md).
+  - type: input
+    id: page
+    attributes:
+      label: Page or component
+      description: The page's file name, or the component's name in the docs
+      placeholder: tables-data.html, or the date range picker
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. Open tables-data.html
+        2. Switch to Arabic in the top bar
+        3. Sort by Total
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari 18.3 on an iPhone 15, or Firefox 134 on Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: scheme
+    attributes:
+      label: Colour scheme
+      options:
+        - "Slate"
+        - "Graphite (white)"
+        - "Dark"
+        - "Warm"
+        - "Crimson"
+        - "Any"
+  - type: dropdown
+    id: direction
+    attributes:
+      label: Language and direction
+      options:
+        - "English"
+        - "Spanish"
+        - "French"
+        - "German"
+        - "Arabic (right to left)"
+        - "Bangla"
+        - "Any"
+  - type: input
+    id: version
+    attributes:
+      label: Ombri version
+      description: In the footer of any page, or package.json
+      placeholder: '1.0.0'
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshots or anything else
+      description: A screenshot or a short screen recording helps most with layout and motion problems

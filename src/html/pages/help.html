@@ -1,0 +1,55 @@
+<!--page {"file": "help.html", "title": "Help centre · Northwind Trade · Ombri", "description": "Ombri template: a public help centre with live search over the articles, matches marked, topics with their article counts, popular articles, an article reader with a was-this-helpful vote, questions and ways to contact the team.", "current": "pg-help", "layout": "blank"} -->
+<div class="fr">
+  <!-- @include front-nav -->
+
+  <main id="main" tabindex="-1">
+    <section class="fr-hero hc-hero" aria-labelledby="hcH">
+      <div class="fr-wrap">
+        <p class="fr-eyebrow">Help centre</p>
+        <h1 id="hcH">How can we help?</h1>
+        <form class="hc-search" role="search" id="hcForm">
+          <label class="visually-hidden" for="hcQ">Search the help centre</label>
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="form-control form-control-lg" type="search" id="hcQ" placeholder="Search help articles" autocomplete="off" aria-describedby="hcKey" aria-controls="hcResults">
+          <kbd aria-hidden="true">/</kbd><span class="visually-hidden" id="hcKey">Press the slash key to come back to search.</span>
+          <button type="submit" class="visually-hidden">Search</button>
+        </form>
+        <p class="hc-try" id="hcTry">Popular: <button type="button" data-q="delivery">delivery</button> <button type="button" data-q="invoice">invoice</button> <button type="button" data-q="return">return</button> <button type="button" data-q="team">team</button></p>
+        <div class="hc-results" id="hcResults" hidden>
+          <p class="hc-count" id="hcCount" aria-live="polite"></p>
+          <ul class="list-unstyled hc-list" id="hcList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec hc-topics-sec" aria-labelledby="hcTopicsH">
+      <div class="fr-wrap">
+        <header class="fr-sec-h fr-sec-h-start"><h2 id="hcTopicsH">Browse by topic</h2></header>
+        <ul class="list-unstyled hc-topics" id="hcTopics"></ul>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec-alt" aria-labelledby="hcPopH">
+      <div class="fr-wrap hc-two">
+        <div>
+          <header class="fr-sec-h fr-sec-h-start"><h2 id="hcPopH" tabindex="-1">Popular articles</h2><p id="hcPopP">What other trade customers read this week</p></header>
+          <ol class="list-unstyled hc-pop" id="hcPop"></ol>
+        </div>
+        <div class="card hc-read" id="hcRead" role="region" aria-labelledby="hcReadH" tabindex="-1"></div>
+      </div>
+    </section>
+
+    <section class="fr-sec" id="contact" aria-labelledby="hcContactH">
+      <div class="fr-wrap">
+        <header class="fr-sec-h"><h2 id="hcContactH">Still need help?</h2><p>Our team is in Leeds, Monday to Friday, 8 am to 6 pm UK time.</p></header>
+        <ul class="list-unstyled hc-ways">
+          <li class="hc-way"><span class="hc-way-i tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-message-circle"/></svg></span><h3>Chat with us</h3><p>Replies in about 4 minutes during opening hours.</p><button type="button" class="btn btn-accent btn-sm" id="hcChat">Start a chat</button></li>
+          <li class="hc-way"><span class="hc-way-i tone-2" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-mail"/></svg></span><h3>Email</h3><p>We answer every email within one working day.</p><a class="btn btn-outline-neutral btn-sm" href="mailto:trade@northwind.example">trade@northwind.example</a></li>
+          <li class="hc-way"><span class="hc-way-i tone-3" data-shape="clover" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span><h3>Call</h3><p>For orders that need an answer today.</p><a class="btn btn-outline-neutral btn-sm" href="tel:+441130000000">0113&nbsp;000&nbsp;0000</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- @include front-foot -->
+</div>

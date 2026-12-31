@@ -1,0 +1,82 @@
+// Printing: only the page's content. The shell (sidebar, top bar, footer, customizer tab) stays off paper;
+// a page adds its own rules for the parts of its content that should not print.
+@media print {
+  html body .side,
+  html body .top,
+  html body .foot,
+  html body .scrim,
+  html body .cz-tab,
+  html body .field {
+    display: none;
+  }
+
+  html body .app {
+    display: block;
+  }
+}
+
+// Several papers printed at once (Ombri's printSheets): only they reach paper, one to a page
+.print-sheets {
+  display: none;
+}
+
+@media print {
+  html.is-printing body > *:not(.print-sheets) {
+    display: none;
+  }
+
+  html.is-printing .print-sheets {
+    display: block;
+  }
+
+  .print-sheet {
+    break-after: page;
+  }
+
+  .print-sheet:last-child {
+    break-after: auto;
+  }
+}
+
+// A data table's print view (Ombri.table's export menu, components/datatable-export.js)
+.dt-print h1 {
+  margin: 0 0 4px;
+  font-size: 16pt;
+}
+
+.dt-print p {
+  margin: 0 0 12pt;
+  color: #555;
+  font-size: 9pt;
+}
+
+.dt-print table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9pt;
+}
+
+.dt-print th,
+.dt-print td {
+  padding: 5pt 6pt;
+  border-bottom: 0.5pt solid #ccc;
+  text-align: start;
+  vertical-align: top;
+}
+
+.dt-print th {
+  background: #eef0f2;
+  font-weight: 700;
+}
+
+.dt-print .end {
+  text-align: end;
+}
+
+.dt-print thead {
+  display: table-header-group;
+}
+
+.dt-print tr {
+  break-inside: avoid;
+}

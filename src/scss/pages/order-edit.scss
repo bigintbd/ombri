@@ -1,0 +1,196 @@
+// Create order: the product search, order lines, the empty start, postage tiles, totals and the summary.
+@use "../abstracts" as *;
+
+.oe-main,
+.oe-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.oe-main > *,
+.oe-side > * {
+  flex: none;
+}
+
+@include up(xl) {
+  .oe-sticky {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+.oe-combo .combo-list {
+  max-height: 320px;
+}
+
+// ---------- Lines ----------
+.oe-lines {
+  display: grid;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oe-lines li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto 90px auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.oe-l-t {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.oe-l-t a,
+.oe-l-t b {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.oe-l-t a:hover {
+  text-decoration: underline;
+}
+
+.oe-l-t .form-select {
+  width: auto;
+  max-width: 100%;
+}
+
+.oe-l-t small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.oe-l-t small.oe-warn {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.oe-l-p {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.oe-l-t2 {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.oe-lines .stepper output {
+  min-width: 3ch;
+  font-weight: 700;
+  text-align: center;
+}
+
+@include down(md) {
+  .oe-lines li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .oe-l-p {
+    display: none;
+  }
+
+  .oe-lines .stepper {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .oe-l-t2 {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .oe-lines [data-rm] {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+}
+
+// ---------- Nothing added yet ----------
+.oe-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 28px 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r);
+  text-align: center;
+}
+
+.oe-none p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.oe-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+// ---------- Postage, totals, summary ----------
+.oe-post {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.oe-sums {
+  padding: 16px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.oe-cust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.oe-err {
+  margin: 8px 0 0;
+  color: var(--bad);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.oe-figs {
+  margin-top: 12px;
+}
+
+.oe-checks {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.oe-checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oe-checks li.ok {
+  color: var(--ink);
+}
+
+.oe-checks li.ok svg {
+  color: var(--ok);
+}

@@ -1,0 +1,958 @@
+// UI kit extras on top of Bootstrap's classes, used across the UI pages and free to use anywhere:
+// outline and dot badges, avatar sizes and status, chips, solid and accent alerts, callouts, tinted and
+// media cards, vertical tabs, breadcrumb styles, a step tracker, progress sizes, a ring meter and a dot loader.
+@use "../abstracts" as *;
+
+$kit-tones: (
+  "primary": (
+    var(--pri),
+    var(--pri-c),
+    var(--on-pri-c),
+    var(--on-pri),
+  ),
+  "success": (
+    var(--ok),
+    var(--ok-c),
+    var(--on-ok-c),
+    var(--on-ok),
+  ),
+  "info": (
+    var(--info),
+    var(--info-c),
+    var(--on-info-c),
+    var(--on-info),
+  ),
+  "warning": (
+    var(--warn),
+    var(--warn-c),
+    var(--on-warn-c),
+    var(--on-warn),
+  ),
+  "danger": (
+    var(--err),
+    var(--err-c),
+    var(--on-err-c),
+    var(--on-err),
+  ),
+  "secondary": (
+    var(--muted),
+    var(--s2),
+    var(--ink-2),
+    var(--on-muted),
+  ),
+);
+
+// ---------- Badges: .badge-outline-*, .badge-soft-*, .badge-dot (each under both names, abstracts/_roles.scss) ----------
+@each $name, $t in $kit-tones {
+  #{variant(".badge.badge-outline-", $name)} {
+    background: transparent;
+    color: color-mix(in oklch, nth($t, 1) 85%, var(--ink));
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, nth($t, 1) 60%, transparent);
+  }
+
+  // tint and its text: the same as Bootstrap's .bg-*-subtle with .text-*-emphasis, in one class
+  #{variant(".badge.badge-soft-", $name)} {
+    background: nth($t, 2);
+    color: nth($t, 3);
+  }
+
+  #{variant(".badge-dot.dot-", $name, "::before")} {
+    background: nth($t, 1);
+  }
+}
+
+.badge-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.badge .badge-dot {
+  gap: 5px;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.badge-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.badge-dot.is-live::before {
+  box-shadow: 0 0 0 3px color-mix(in oklch, currentcolor 15%, transparent);
+  animation: dot-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+// A count on the corner of a button or icon
+.has-count {
+  position: relative;
+}
+
+.count-pin {
+  position: absolute;
+  top: -6px;
+  inset-inline-end: -6px;
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: var(--err);
+  color: var(--on-err);
+  font-size: calc(11px * var(--ts));
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.count-pin.is-dot {
+  min-width: 10px;
+  width: 10px;
+  height: 10px;
+  top: -2px;
+  inset-inline-end: -2px;
+  padding: 0;
+}
+
+// ---------- Avatars: sizes, pictures, status and groups ----------
+.av-xs {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+  letter-spacing: -0.02em;
+}
+
+.av-sm {
+  width: 28px;
+  height: 28px;
+  font-size: calc(11px * var(--ts));
+}
+
+.av-lg {
+  width: 44px;
+  height: 44px;
+  font-size: calc(15px * var(--ts));
+}
+
+.av-xl {
+  width: 56px;
+  height: 56px;
+  font-size: calc(18px * var(--ts));
+}
+
+.av-xxl {
+  width: 72px;
+  height: 72px;
+  font-size: calc(22px * var(--ts));
+}
+
+.av.is-round {
+  border-radius: 50%;
+}
+
+.av.is-square {
+  border-radius: var(--r-row);
+}
+
+.av .ico-sm,
+.av .ico {
+  width: 50%;
+  height: 50%;
+}
+
+// a status dot on the corner: wrap the avatar in .av-wrap and add .av-on (online), .av-away, .av-busy, .av-off
+.av-wrap {
+  position: relative;
+  display: inline-grid;
+}
+
+.av-wrap::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -1px;
+  bottom: -1px;
+  width: 30%;
+  height: 30%;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.av-wrap.av-on::after {
+  background: var(--ok);
+}
+
+.av-wrap.av-away::after {
+  background: var(--warn);
+}
+
+.av-wrap.av-busy::after {
+  background: var(--err);
+}
+
+.av-wrap.av-off::after {
+  background: var(--s2);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    inset 0 0 0 2px var(--muted);
+}
+
+.avs .av-more {
+  background: var(--s2);
+  color: var(--ink-2);
+}
+
+.avs-lg .av {
+  width: 40px;
+  height: 40px;
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- Chips: tags you can pick or remove (.chip-pick on a label after a checkbox) ----------
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip-x {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding-inline: 12px 4px;
+  border-radius: 99px;
+  background: var(--s1);
+  color: var(--ink);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.chip-x .av {
+  width: 22px;
+  height: 22px;
+  margin-inline-start: -8px;
+  font-size: 11px;
+  letter-spacing: -0.03em;
+}
+
+.chip-x button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+}
+
+.chip-x button:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.chip-x button:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 1px;
+}
+
+.chip-pick input {
+  @include visually-hidden;
+}
+
+.chip-pick label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--field-line);
+  cursor: pointer;
+  user-select: none;
+}
+
+.chip-pick label .ico-sm {
+  display: none;
+}
+
+.chip-pick input:checked + label {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  box-shadow: none;
+}
+
+.chip-pick input:checked + label .ico-sm {
+  display: block;
+}
+
+.chip-pick input:focus-visible + label {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+// ---------- Alerts: .alert-solid-*, .alert-bar, .alert-line-*, icons and actions ----------
+@each $name, $t in $kit-tones {
+  #{variant(".alert.alert-solid-", $name)} {
+    --bs-alert-bg: #{nth($t, 1)};
+    --bs-alert-color: #{nth($t, 4)};
+    --bs-alert-link-color: #{nth($t, 4)};
+  }
+
+  #{variant(".alert.alert-bar.alert-", $name)} {
+    box-shadow: inset 4px 0 0 nth($t, 1);
+  }
+
+  #{variant("[dir=\"rtl\"] .alert.alert-bar.alert-", $name)} {
+    box-shadow: inset -4px 0 0 nth($t, 1);
+  }
+
+  #{variant(".alert.alert-line-", $name)} {
+    --bs-alert-bg: var(--surface);
+    --bs-alert-color: var(--ink);
+
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, nth($t, 1) 55%, transparent);
+  }
+
+  #{variant(".alert.alert-line-", $name, " .alert-i")} {
+    color: nth($t, 1);
+  }
+}
+
+.alert-i {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.alert-i > .ico,
+.alert-i > .ico-sm {
+  flex: none;
+  margin-top: 2px;
+}
+
+.alert-i > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+// a quiet text button inside an alert takes the alert's own ink, so it reads on every tone
+.alert .btn-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+// ---------- Callout: a note in running text ----------
+.callout {
+  padding: 14px 16px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  box-shadow: inset 3px 0 0 var(--pri);
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+}
+
+[dir="rtl"] .callout {
+  box-shadow: inset -3px 0 0 var(--pri);
+}
+
+.callout b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+
+.callout.callout-warning {
+  box-shadow: inset 3px 0 0 var(--warn);
+}
+
+.callout.callout-danger {
+  box-shadow: inset 3px 0 0 var(--err);
+}
+
+[dir="rtl"] .callout.callout-warning {
+  box-shadow: inset -3px 0 0 var(--warn);
+}
+
+[dir="rtl"] .callout.callout-danger {
+  box-shadow: inset -3px 0 0 var(--err);
+}
+
+// ---------- Cards: a media panel, tints, horizontal ----------
+.card-media {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  background: linear-gradient(135deg, var(--pri-c), color-mix(in oklch, var(--ter-c) 70%, var(--pri-c)));
+  color: var(--on-pri-c);
+}
+
+.card-media .ico {
+  width: 40px;
+  height: 40px;
+  opacity: 0.85;
+}
+
+// a product drawing (js/apps/art.js) on the media panel
+.card-media .pic {
+  width: min(70%, 180px);
+  height: 150px;
+}
+
+.card-media.m2 {
+  background: linear-gradient(135deg, var(--ter-c), var(--qua-c));
+  color: var(--on-ter-c);
+}
+
+.card-media.m3 {
+  background: linear-gradient(135deg, var(--qua-c), var(--sec-c));
+  color: var(--on-qua-c);
+}
+
+.card > .card-media:first-child {
+  border-radius: var(--r-card) var(--r-card) 0 0;
+}
+
+.card-h {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.card-h > .card-media {
+  min-height: 100%;
+}
+
+@include phone {
+  .card-h {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.card-over {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-over > .card-media {
+  min-height: 240px;
+}
+
+.card-over > .card-body {
+  position: absolute;
+  inset: auto 0 0;
+
+  // a photo scrim stays dark in every scheme, so the white text always reads
+  background: linear-gradient(rgb(8 12 10 / 0%), rgb(8 12 10 / 30%)) rgb(8 12 10 / 64%);
+  color: #fff;
+}
+
+.card-over .card-title,
+.card-over .card-text {
+  color: #fff;
+}
+
+@each $name, $t in $kit-tones {
+  #{variant(".card.card-tint-", $name)} {
+    --bs-card-color: #{nth($t, 3)};
+    --bs-card-title-color: #{nth($t, 3)};
+
+    background: nth($t, 2);
+    color: nth($t, 3);
+    box-shadow: none;
+  }
+
+  #{variant(".card.card-tint-", $name, " :is(.card-title, .card-text, h2, h3, p)")} {
+    color: inherit;
+  }
+
+  #{variant(".card.card-solid-", $name)} {
+    --bs-card-color: #{nth($t, 4)};
+    --bs-card-title-color: #{nth($t, 4)};
+
+    background: nth($t, 1);
+    color: nth($t, 4);
+    box-shadow: none;
+  }
+
+  #{variant(".card.card-solid-", $name, " :is(.card-title, .card-text, h2, h3, p, small)")} {
+    color: inherit;
+  }
+
+  #{variant(".card.card-tint-", $name, " code")},
+  #{variant(".card.card-solid-", $name, " code")} {
+    padding: 1px 4px;
+    border-radius: 4px;
+    background: color-mix(in srgb, currentcolor 12%, transparent);
+    color: inherit;
+  }
+
+  // on a solid fill a darker chip keeps the light text readable
+  #{variant(".card.card-solid-", $name, " code")} {
+    background: rgb(0 0 0 / 16%);
+  }
+
+  #{variant(".card.card-top-", $name)} {
+    box-shadow:
+      inset 0 3px 0 nth($t, 1),
+      0 0 0 1px var(--line);
+  }
+}
+
+// ---------- Vertical tabs: .tabs-v holds a .nav column and the .tab-content ----------
+.tabs-v {
+  display: grid;
+  grid-template-columns: minmax(160px, 200px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tabs-v > .nav {
+  flex-direction: column;
+  gap: 4px;
+  border-radius: var(--r-ctl);
+}
+
+.tabs-v > .nav-pills {
+  --bs-nav-pills-border-radius: var(--r-row);
+
+  align-self: stretch;
+}
+
+.tabs-v > .nav .nav-link {
+  justify-content: flex-start;
+  width: 100%;
+  text-align: start;
+}
+
+@include phone {
+  .tabs-v {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tabs-v > .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .tabs-v > .nav .nav-link {
+    width: auto;
+  }
+}
+
+// a segmented row of tabs on a tinted track
+.nav-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.nav-seg .nav-link {
+  min-height: 32px;
+  padding: 0 14px;
+  white-space: nowrap;
+  border-radius: calc(var(--r-ctl) - 2px);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+// two choices side by side on a phone share the row, so neither label has to break
+@include phone {
+  .nav-seg .nav-link {
+    padding-inline: 10px;
+  }
+}
+
+.nav-seg .nav-link.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px shadow(0.12);
+}
+
+.nav-link .badge {
+  margin-inline-start: 6px;
+}
+
+.nav-link > .ico-sm {
+  margin-inline-end: 6px;
+}
+
+// ---------- Breadcrumbs: .bc-slash, .bc-dot, .bc-arrow and a boxed trail ----------
+.breadcrumb.bc-slash {
+  --bs-breadcrumb-divider: "/";
+}
+
+.breadcrumb.bc-dot {
+  --bs-breadcrumb-divider: "•";
+}
+
+.breadcrumb.bc-arrow {
+  --bs-breadcrumb-divider: "→";
+}
+
+.breadcrumb.bc-slash .breadcrumb-item + .breadcrumb-item::before,
+.breadcrumb.bc-dot .breadcrumb-item + .breadcrumb-item::before,
+.breadcrumb.bc-arrow .breadcrumb-item + .breadcrumb-item::before {
+  content: var(--bs-breadcrumb-divider);
+  width: auto;
+  height: auto;
+  background: none;
+  mask: none;
+  color: var(--muted);
+}
+
+[dir="rtl"] .breadcrumb.bc-arrow {
+  --bs-breadcrumb-divider: "←";
+}
+
+.breadcrumb.bc-box {
+  display: inline-flex;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--s1);
+}
+
+.breadcrumb-item > a > .ico-sm,
+.breadcrumb-item > .ico-sm {
+  margin-inline-end: 4px;
+  vertical-align: -3px;
+}
+
+// ---------- Step tracker: ol.steps with li.is-done / li.is-now ----------
+.steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  text-align: center;
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--s2);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 800;
+}
+
+.steps li + li::after {
+  content: "";
+  position: absolute;
+  top: 13px;
+  inset-inline: calc(-50% + 14px) calc(50% + 14px);
+  height: 2px;
+  background: var(--s2);
+}
+
+.steps li.is-done::before {
+  content: "✓";
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  box-shadow: none;
+}
+
+.steps li.is-now {
+  color: var(--ink);
+}
+
+.steps li.is-now::before {
+  background: var(--pri);
+  color: var(--on-pri);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--pri) 20%, transparent);
+}
+
+.steps li.is-done + li::after,
+.steps li.is-done + li.is-now::after {
+  background: var(--pri);
+}
+
+.steps small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 500;
+}
+
+// ---------- Progress: sizes, a label inside, and a label beside ----------
+.progress.progress-xs {
+  height: 4px;
+}
+
+.progress.progress-sm {
+  height: 6px;
+}
+
+.progress.progress-lg {
+  height: 20px;
+}
+
+.progress-lg .progress-bar {
+  justify-content: center;
+  color: var(--on-pri);
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+}
+
+.prog-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.prog-row > span:first-child {
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.prog-row > .tn {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.prog-row > .progress {
+  grid-column: 1 / -1;
+}
+
+// Widths in steps of 5% for sample bars (.w-p5 … .w-p100), so no inline style is needed
+@for $i from 1 through 20 {
+  .w-p#{$i * 5} {
+    width: #{$i * 5%};
+  }
+}
+
+// ---------- Ring meter: .cring[data-meter="72"] (components/inputs.js sets --v) ----------
+.cring {
+  --v: 0;
+  --c: var(--pri);
+
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--c) calc(var(--v) * 1%), var(--s2) 0);
+}
+
+.cring::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.cring > span {
+  position: relative;
+  font-weight: 800;
+  font-size: calc(15px * var(--ts));
+  font-variant-numeric: tabular-nums;
+}
+
+.cring.cring-sm {
+  width: 48px;
+  height: 48px;
+}
+
+.cring.cring-sm::before {
+  inset: 5px;
+}
+
+.cring.cring-sm > span {
+  font-size: calc(11px * var(--ts));
+}
+
+.cring.cring-lg {
+  width: 104px;
+  height: 104px;
+}
+
+.cring.cring-lg::before {
+  inset: 10px;
+}
+
+.cring.cring-lg > span {
+  font-size: calc(20px * var(--ts));
+}
+
+.cring.is-ok {
+  --c: var(--ok);
+}
+
+.cring.is-warn {
+  --c: var(--warn);
+}
+
+.cring.is-err {
+  --c: var(--err);
+}
+
+// ---------- Dot loader ----------
+.dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentcolor;
+  animation: dots-b 1.2s ease-in-out infinite;
+}
+
+.dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dots-b {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots i,
+  .badge-dot.is-live::before {
+    animation: none;
+  }
+}
+
+// ---------- Description list: key and value rows ----------
+.dlist {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) minmax(0, 1fr);
+  gap: 10px 20px;
+  margin: 0;
+  font-size: calc(14px * var(--ts));
+}
+
+.dlist dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.dlist dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+// ---------- Rows with an avatar, two lines and a time (in a list group) ----------
+.kit-rich .list-group-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kit-rich-t {
+  flex: 1;
+  min-width: 0;
+}
+
+.kit-rich-t b,
+.kit-rich-t small {
+  display: block;
+}
+
+.kit-rich-t small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kit-rich time {
+  flex: none;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// a danger tone for icon shapes (empty states, confirm dialogs)
+.kit-danger {
+  background: var(--err-c);
+  color: var(--on-err-c);
+}
+
+// a small heading inside dialog or panel text
+.kit-h {
+  margin: 16px 0 4px;
+  font-size: calc(14px * var(--ts));
+  font-weight: 700;
+}
+
+.kit-h:first-child {
+  margin-top: 0;
+}

@@ -1,0 +1,150 @@
+<!--page {"file": "icons.html", "title": "Icons · Ombri", "description": "Ombri admin template: a searchable gallery of the Lucide icons Ombri ships, plus all of Lucide on demand, with categories, sizes, line weight, colours, tiles, starred icons and copy-ready markup.", "current": "ui-icons", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Icons", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Icons</h1><p id="icLead">Lucide line icons, drawn from one SVG sprite that follows the theme</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="modal" data-bs-target="#icHow"><svg class="ico-sm" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl-md">How icons work</span></button>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card ic-bar" aria-labelledby="icBarH">
+        <h2 class="visually-hidden" id="icBarH">Find and style icons</h2>
+        <div class="ic-set" role="group" aria-label="Icon set">
+          <div class="tabs" id="icSet"><span class="ind"></span><button type="button" class="on" data-r="ombri">In Ombri <small id="icSetN"></small></button><button type="button" data-r="all">All of Lucide <small id="icAllN"></small></button></div>
+          <p class="ic-set-note" id="icSetNote" aria-live="polite"></p>
+        </div>
+        <div class="app-tools" role="search" aria-label="Find icons">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search icons</span><input class="form-control" type="search" id="icQ" placeholder="Search icons" autocomplete="off" aria-describedby="icCount"></label>
+          <div class="end">
+            <span class="ic-count" id="icCount" aria-live="polite"></span>
+            <div class="view-sw" role="group" aria-label="View">
+              <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid" data-bs-toggle="tooltip" data-bs-title="Grid"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg></button>
+              <button type="button" data-view="list" aria-pressed="false" aria-label="List with search words" data-bs-toggle="tooltip" data-bs-title="List"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="app-chips" id="icCats" role="group" aria-label="Category"></div>
+        <div class="ic-style">
+          <div class="ic-ctl">
+            <span class="ic-ctl-l" id="icSizeL">Size</span>
+            <div class="seg seg-sm" role="radiogroup" aria-labelledby="icSizeL" id="icSize">
+              <input type="radio" name="icSize" id="icS16" value="16"><label for="icS16">16</label>
+              <input type="radio" name="icSize" id="icS20" value="20"><label for="icS20">20</label>
+              <input type="radio" name="icSize" id="icS24" value="24" checked><label for="icS24">24</label>
+              <input type="radio" name="icSize" id="icS32" value="32"><label for="icS32">32</label>
+              <input type="radio" name="icSize" id="icS48" value="48"><label for="icS48">48</label>
+            </div>
+          </div>
+          <div class="ic-ctl ic-weight">
+            <label class="ic-ctl-l" for="icW">Line weight</label>
+            <div class="range-out"><input type="range" class="form-range" id="icW" min="1" max="2.5" step="0.25" value="1.75" data-range-out="icWOut"><output id="icWOut" for="icW">1.75</output></div>
+          </div>
+          <div class="ic-ctl">
+            <span class="ic-ctl-l" id="icColL">Colour</span>
+            <div class="ic-cols" role="radiogroup" aria-labelledby="icColL" id="icCol">
+              <input type="radio" name="icCol" id="icCInk" value="ink" checked><label for="icCInk" class="ic-sw sw-ink-t"><span class="visually-hidden">Text</span></label>
+              <input type="radio" name="icCol" id="icCPri" value="pri"><label for="icCPri" class="ic-sw sw-pri-t"><span class="visually-hidden">Accent</span></label>
+              <input type="radio" name="icCol" id="icCGood" value="good"><label for="icCGood" class="ic-sw sw-good-t"><span class="visually-hidden">Success</span></label>
+              <input type="radio" name="icCol" id="icCWarn" value="warn"><label for="icCWarn" class="ic-sw sw-warn-t"><span class="visually-hidden">Warning</span></label>
+              <input type="radio" name="icCol" id="icCBad" value="bad"><label for="icCBad" class="ic-sw sw-bad-t"><span class="visually-hidden">Danger</span></label>
+              <input type="radio" name="icCol" id="icCMuted" value="muted"><label for="icCMuted" class="ic-sw sw-muted-t"><span class="visually-hidden">Muted</span></label>
+            </div>
+          </div>
+          <div class="ic-ctl">
+            <span class="ic-ctl-l" id="icTileL">Tile</span>
+            <div class="seg seg-sm" role="radiogroup" aria-labelledby="icTileL" id="icTile">
+              <input type="radio" name="icTile" id="icTNone" value="none" checked><label for="icTNone">None</label>
+              <input type="radio" name="icTile" id="icTSoft" value="soft"><label for="icTSoft">Soft</label>
+              <input type="radio" name="icTile" id="icTShape" value="shape"><label for="icTShape">Shape</label>
+              <input type="radio" name="icTile" id="icTRound" value="round"><label for="icTRound">Round</label>
+            </div>
+          </div>
+          <button type="button" class="btn btn-light btn-sm ic-reset" id="icReset"><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Reset</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv">
+        <div class="ic-wrap">
+          <section class="card ic-main" aria-labelledby="icGridH">
+            <h2 class="visually-hidden" id="icGridH">Icons</h2>
+            <div class="ic-grid v-list" id="icGrid" data-view="grid" data-tile="none" data-col="ink"></div>
+            <div class="ic-more" id="icMoreWrap" hidden><button type="button" class="btn btn-neutral btn-sm" id="icMore"></button></div>
+          </section>
+
+          <aside class="ic-side offcanvas-xl offcanvas-end" id="icSide" tabindex="-1" aria-labelledby="icName">
+            <div class="offcanvas-header">
+              <h2 class="offcanvas-title h6">Icon</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#icSide" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body" id="icDetail">
+              <div class="ic-pv" id="icPv" aria-hidden="true"></div>
+              <div class="ic-dh">
+                <h3 class="ic-name" id="icName">house</h3>
+                <button type="button" class="btn btn-light btn-icon btn-sm ic-star" id="icStar" aria-pressed="false" aria-label="Star this icon" data-bs-toggle="tooltip" data-bs-title="Star"><svg class="ico-sm" aria-hidden="true"><use href="#i-star"/></svg></button>
+              </div>
+              <p class="ic-in" id="icIn"></p>
+              <div class="ic-sizes" id="icSizes" aria-hidden="true"></div>
+              <h4 class="ic-sub">Search words</h4>
+              <div class="ic-tags" id="icTags"></div>
+              <h4 class="ic-sub">Use it</h4>
+              <div class="seg seg-sm ic-fmt" role="radiogroup" aria-label="Code to copy" id="icFmt">
+                <input type="radio" name="icFmt" id="icFHtml" value="html" checked><label for="icFHtml">HTML</label>
+                <input type="radio" name="icFmt" id="icFJs" value="js"><label for="icFJs">Script</label>
+                <input type="radio" name="icFmt" id="icFSvg" value="svg"><label for="icFSvg">SVG</label>
+              </div>
+              <pre class="code" role="region" id="icCode" tabindex="0" aria-label="Code for this icon"><code></code></pre>
+              <div class="ic-acts">
+                <button type="button" class="btn btn-accent btn-sm" id="icCopy"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy code</button>
+                <button type="button" class="btn btn-neutral btn-sm" id="icCopyName"><svg class="ico-sm" aria-hidden="true"><use href="#i-hash"/></svg>Copy name</button>
+                <button type="button" class="btn btn-neutral btn-sm" id="icSave"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download SVG</button>
+              </div>
+              <h4 class="ic-sub">Looks like</h4>
+              <div class="ic-near" id="icNear"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="icStarH">
+        <div class="c-h"><div><h2 id="icStarH">Starred icons</h2><p>Kept in this browser, ready to copy as one list</p></div>
+          <div class="end"><button type="button" class="btn btn-neutral btn-sm" id="icStarCopy" disabled><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy names</button></div></div>
+        <div class="ic-shelf" id="icStars"></div>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="icRecentH">
+        <div class="c-h"><div><h2 id="icRecentH">Recently copied</h2><p>The last icons you copied code for</p></div>
+          <div class="end"><button type="button" class="btn btn-light btn-sm" id="icRecentClear" disabled>Clear</button></div></div>
+        <div class="ic-shelf" id="icRecent"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="icInH">
+        <div class="c-h"><div><h2 id="icInH">Icons in context</h2><p>The same sprite inside buttons, fields, badges, menus and lists, following the settings above</p></div></div>
+        <div class="ic-ctx" id="icCtx">
+          <div class="ic-ctx-i"><span class="ic-ctx-l">Buttons</span>
+            <div class="cp-row"><button type="button" class="btn btn-accent btn-sm"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New order</button><button type="button" class="btn btn-neutral btn-sm"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button><button type="button" class="btn btn-light btn-icon btn-sm" aria-label="Settings"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings"/></svg></button></div></div>
+          <div class="ic-ctx-i"><span class="ic-ctx-l">Field</span>
+            <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Sample search</span><input class="form-control" type="search" placeholder="Search orders"></label></div>
+          <div class="ic-ctx-i"><span class="ic-ctx-l">Badges</span>
+            <div class="cp-row"><span class="badge rounded-pill badge-soft-positive"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-check"/></svg>Paid</span><span class="badge rounded-pill badge-soft-caution"><svg class="ico-sm" aria-hidden="true"><use href="#i-clock"/></svg>Waiting</span><span class="badge rounded-pill badge-soft-critical"><svg class="ico-sm" aria-hidden="true"><use href="#i-triangle-alert"/></svg>Overdue</span></div></div>
+          <div class="ic-ctx-i"><span class="ic-ctx-l">List</span>
+            <ul class="ic-ctx-list">
+              <li><span class="shape tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-truck"/></svg></span><span><b>Order shipped</b><small>#1042 left the warehouse</small></span></li>
+              <li><span class="shape tone-3" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-credit-card"/></svg></span><span><b>Payment received</b><small>$248.00 from Elena Brooks</small></span></li>
+            </ul></div>
+        </div>
+      </article></div>
+    </div>
+
+    <div class="modal fade" id="icHow" tabindex="-1" role="dialog" aria-labelledby="icHowH"><div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="icHowH">How icons work</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body ic-how">
+        <ol class="ic-steps">
+          <li><b>Write the icon where you need it.</b> Every icon is a small <code>&lt;svg&gt;</code> that points to a symbol in the sprite by name.<pre class="code" tabindex="0"><code>&lt;svg class="ico" aria-hidden="true"&gt;&lt;use href="#i-truck"/&gt;&lt;/svg&gt;</code></pre></li>
+          <li><b>Build.</b> <code>npm run build</code> reads every page and script, and puts only the icons they name into <code>js/icons.min.js</code>. Any Lucide name works, so an icon from the All of Lucide tab is added the first time a page uses it.</li>
+          <li><b>Size it.</b> <code>.ico</code> is 20px and <code>.ico-sm</code> is 16px. Any other size is a width and height in your own CSS.</li>
+          <li><b>Colour it.</b> Icons draw in <code>currentColor</code>, so they take the colour of the text around them in every scheme.</li>
+          <li><b>Weight.</b> Set <code>--ico-sw</code> on any element to change the line weight of the icons inside it. Ombri uses 1.75.</li>
+          <li><b>Read out.</b> Keep <code>aria-hidden="true"</code> on icons next to words. A button with only an icon needs an <code>aria-label</code>.</li>
+        </ol>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-accent" data-bs-dismiss="modal">Got it</button></div>
+    </div></div></div>

@@ -1,0 +1,169 @@
+// Cards' inner parts, dropdown extras, navbar and carousel in Ombri's shape.
+@use "../abstracts" as *;
+
+// ---------- Card: Ombri's card (components/_card.scss) also takes Bootstrap's inner parts ----------
+.card {
+  --bs-card-spacer-y: var(--pad);
+  --bs-card-spacer-x: var(--pad);
+  --bs-card-cap-padding-y: 14px;
+  --bs-card-cap-padding-x: var(--pad);
+  --bs-card-cap-bg: transparent;
+  --bs-card-cap-color: var(--ink);
+  --bs-card-bg: var(--surface);
+  --bs-card-color: var(--ink);
+  --bs-card-title-color: var(--ink);
+  --bs-card-subtitle-color: var(--muted);
+  --bs-card-border-color: var(--line);
+  --bs-card-inner-border-radius: var(--r);
+}
+
+// Bootstrap markup puts the padding on .card-body; an Ombri card pads itself, so a card built from
+// Bootstrap's parts drops its own padding
+.card:has(> .card-body, > .card-header, > .card-footer, > .card-img-top) {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--line);
+  font-weight: 650;
+}
+
+.card-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.card-title {
+  font-size: calc(16px * var(--ts));
+  font-weight: 700;
+}
+
+.card-subtitle {
+  font-size: calc(13px * var(--ts));
+}
+
+.card-text {
+  color: var(--ink-2);
+}
+
+// ---------- Dropdown extras ----------
+.dropdown-item.active,
+.dropdown-item:active {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.dropdown-item.disabled,
+.dropdown-item:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+}
+
+.dropdown-header {
+  padding: 8px 10px 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.dropdown-divider {
+  margin: 6px 4px;
+  border-color: var(--line);
+  opacity: 1;
+}
+
+.dropdown-item-text {
+  padding: 6px 10px;
+  color: var(--ink-2);
+}
+
+.dropdown-toggle::after {
+  width: 14px;
+  height: 14px;
+  margin-inline-start: 2px;
+  border: 0;
+  background: currentcolor;
+  vertical-align: middle;
+  mask: var(--mask-down) center / 14px no-repeat;
+}
+
+// ---------- Navbar ----------
+.navbar {
+  --bs-navbar-color: var(--muted);
+  --bs-navbar-hover-color: var(--ink);
+  --bs-navbar-disabled-color: color-mix(in srgb, var(--muted) 55%, transparent);
+  --bs-navbar-active-color: var(--ink);
+  --bs-navbar-brand-color: var(--ink);
+  --bs-navbar-brand-hover-color: var(--ink);
+  --bs-navbar-brand-font-size: calc(17px * var(--ts));
+  --bs-navbar-toggler-border-color: transparent;
+  --bs-navbar-toggler-border-radius: var(--r-ctl);
+  --bs-navbar-toggler-focus-width: 2px;
+
+  font-weight: 600;
+}
+
+.navbar-brand {
+  font-weight: 800;
+}
+
+// ---------- Carousel ----------
+.carousel {
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+
+// The dot is 8px; padding makes each one a 24px target, drawn only in its content box
+.carousel-indicators [data-bs-target] {
+  box-sizing: content-box;
+  width: 8px;
+  height: 8px;
+  padding: 8px;
+  margin: 0;
+  border: 0;
+  border-radius: 99px;
+  background: $white content-box;
+  opacity: 0.6;
+  transition:
+    width 0.35s var(--spring),
+    opacity 0.2s;
+}
+
+.carousel-indicators .active {
+  width: 24px;
+  opacity: 1;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  width: 64px;
+  opacity: 1;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  position: relative;
+}
+
+.carousel-control-prev-icon::before,
+.carousel-control-next-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  mask: var(--mask-left) center / 20px no-repeat;
+}
+
+.carousel-control-next-icon::before {
+  mask-image: var(--mask-right);
+}
+
+.carousel-caption {
+  color: $white;
+}

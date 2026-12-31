@@ -1,0 +1,126 @@
+<!--page {"file": "forms.html", "title": "Form controls · Ombri docs", "description": "Ombri's text fields, selects, checks, switches, choice tiles and sliders, form layouts, and validation, password and one-time code helpers switched on by data attributes.", "current": "doc-forms"} -->
+        <p class="doc-kicker">Forms</p>
+        <h1>Form controls</h1>
+        <p class="doc-lead">Bootstrap's form markup, in Ombri's field shape. Validation, password and code helpers switch on with a data attribute: no script of your own.</p>
+
+        <h2 id="fields">Text fields</h2>
+        <p>Every field has a visible <code>&lt;label&gt;</code>. <code>.field-i</code> puts an icon inside the field; Bootstrap's input groups put text, buttons or a select beside it; <code>.form-floating</code> sits the label inside.</p>
+        <!-- @example {"title": "An icon field, an input group and a floating label", "wide": true} -->
+        <div class="row g-3">
+          <div class="col-md-4"><label class="form-label" for="dxName">Full name</label><div class="field-i"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg><input type="text" class="form-control" id="dxName" autocomplete="name" value="Alex Morgan"></div></div>
+          <div class="col-md-4"><label class="form-label" for="dxWeight">Weight</label><div class="input-group"><input type="number" class="form-control" id="dxWeight" value="1.2" step="0.1" min="0" inputmode="decimal"><span class="input-group-text">kg</span></div></div>
+          <div class="col-md-4"><div class="form-floating"><input type="email" class="form-control" id="dxFloat" placeholder="Email" autocomplete="email"><label for="dxFloat">Email address</label></div></div>
+        </div>
+        <!-- /@example -->
+
+        <h3 id="count">Help text and counts</h3>
+        <p>Point the field at its help with <code>aria-describedby</code>. <code>data-count="120"</code> keeps a count in the <code>.count</code> element it names, amber near the limit and red over it. <code>data-autosize</code> lets a text area grow, up to <code>data-max-rows</code>.</p>
+        <!-- @example {"title": "A counted text area that grows", "wide": true} -->
+        <label class="form-label" for="dxSum">Short summary</label>
+        <textarea class="form-control" id="dxSum" rows="2" data-count="120" maxlength="140" data-autosize data-max-rows="6" aria-describedby="dxSumN">Linen cushions in five colours.</textarea>
+        <span class="count" id="dxSumN" aria-live="polite"></span>
+        <!-- /@example -->
+
+        <h2 id="choices">Checks, switches and tiles</h2>
+        <p>Bootstrap's <code>.form-check</code> and <code>.form-switch</code>, with <code>.check-ok</code>, <code>.check-info</code>, <code>.check-warn</code> colours and <code>.form-check-sm</code> or <code>-lg</code> sizes. <code>.sw-rows</code> lays out a list of settings, one switch a row.</p>
+        <!-- @example {"title": "Checks, then a list of switches", "wide": true} -->
+        <div class="form-check"><input class="form-check-input" type="checkbox" id="dxCk1" checked><label class="form-check-label" for="dxCk1">Email me a receipt</label></div>
+        <div class="form-check"><input class="form-check-input check-ok" type="radio" name="dxShip" id="dxCk2" checked><label class="form-check-label" for="dxCk2">Standard delivery</label></div>
+        <div class="form-check mb-3"><input class="form-check-input check-ok" type="radio" name="dxShip" id="dxCk3"><label class="form-check-label" for="dxCk3">Next day</label></div>
+        <ul class="sw-rows">
+          <li class="sw-row"><label for="dxSw1"><b>Order emails</b><small>A note for every new order</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="dxSw1" checked></div></li>
+          <li class="sw-row"><label for="dxSw2"><b>Weekly digest</b><small>Mondays at 8:00</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="dxSw2"></div></li>
+        </ul>
+        <!-- /@example -->
+        <p><code>.tiles</code> draws radios or checkboxes as cards, each a <code>.tile</code> with an icon, a title, a line and a price.</p>
+        <!-- @example {"title": "Choice tiles", "wide": true} -->
+        <fieldset class="tiles">
+          <legend class="form-label">Plan</legend>
+          <div class="tile"><input class="form-check-input" type="radio" name="dxPlan" id="dxPlan1" value="starter"><label for="dxPlan1"><span class="tile-i tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-sprout"/></svg></span><span class="tile-t"><b>Starter</b><small>One store, up to 500 orders a month</small></span><span class="tile-price">$0 <small>a month</small></span></label></div>
+          <div class="tile"><input class="form-check-input" type="radio" name="dxPlan" id="dxPlan2" value="growth" checked><label for="dxPlan2"><span class="tile-i tone-4" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-rocket"/></svg></span><span class="tile-t"><b>Growth</b><small>Three stores, no order limit</small></span><span class="tile-price">$29 <small>a month</small></span></label></div>
+        </fieldset>
+        <!-- /@example -->
+
+        <h3 id="ranges">Sliders</h3>
+        <p><code>data-range-out="id"</code> shows the value in an <code>&lt;output&gt;</code>, with <code>data-unit</code>, <code>data-prefix</code> or <code>data-labels="Low|Mid|High"</code>, and fills the track up to the thumb.</p>
+        <!-- @example {"title": "A slider that reads out", "wide": true} -->
+        <label class="form-label" for="dxRange">Discount</label>
+        <div class="range-out"><input type="range" class="form-range" id="dxRange" min="0" max="50" step="5" value="15" data-range-out="dxRangeOut" data-unit="%"><output id="dxRangeOut" for="dxRange">15%</output></div>
+        <!-- /@example -->
+
+        <h2 id="validation">Validation</h2>
+        <p>Add <code>novalidate data-validate</code> to a form. On submit it checks the browser's own rules (<code>required</code>, <code>type</code>, <code>pattern</code>, <code>minlength</code>, <code>min</code> and <code>max</code>) and shows each field's <code>.invalid-feedback</code>, which the field names in <code>aria-describedby</code>.</p>
+        <ul>
+          <li><code>data-live</code> marks each field as soon as you leave it, not only on submit.</li>
+          <li><code>data-summary="id"</code> fills the box <code>id</code> with a link to each field that needs fixing and moves focus there.</li>
+          <li>After a valid submit: <code>data-next="page.html"</code> goes to a page, <code>data-done="id"</code> swaps in a done panel, and <code>data-done-toast="…"</code> shows a toast. <code>data-busy="Saving…"</code> is the button's label meanwhile.</li>
+          <li><code>data-done-event</code> fires <code>ombri:valid</code> on the form instead (with <code>detail.submitter</code>), so your own script sends it. Sample forms send nothing.</li>
+        </ul>
+        <!-- @example {"title": "Press Check form with the fields empty", "wide": true} -->
+        <form class="row g-3" action="#" novalidate data-validate data-live data-summary="dxSumBox" data-done-toast="Everything checks out. Nothing was sent.">
+          <div class="col-12 form-sum" id="dxSumBox" tabindex="-1" role="alert" hidden><p class="form-sum-t"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-alert"/></svg><span class="form-sum-t-text"></span></p><ul></ul></div>
+          <div class="col-md-6"><label class="form-label" for="dxVName">Name</label><input type="text" class="form-control" id="dxVName" required aria-describedby="dxVNameErr"><div class="invalid-feedback" id="dxVNameErr">Enter your name.</div></div>
+          <div class="col-md-6"><label class="form-label" for="dxVMail">Email</label><input type="email" class="form-control" id="dxVMail" required aria-describedby="dxVMailErr"><div class="invalid-feedback" id="dxVMailErr">Enter an email like name@company.com.</div></div>
+          <div class="col-12"><button type="submit" class="btn btn-accent">Check form</button></div>
+        </form>
+        <!-- /@example -->
+
+        <h2 id="passwords">Passwords</h2>
+        <p>Wrap the field in <code>.pw</code> with a <code>.pw-eye</code> button: <code>data-pw-toggle="id"</code> shows or hides it. <code>data-pw-meter="id"</code> rates the password from 0 to 4 and says how to make it stronger. <code>data-match="id"</code> asks for the same password again.</p>
+        <!-- @example {"title": "Show, rate and confirm a password", "wide": true} -->
+        <form class="row g-3" action="#" novalidate data-validate data-done-toast="Password saved on this sample page only">
+          <div class="col-md-6">
+            <label class="form-label" for="dxPw">New password</label>
+            <div class="pw"><input class="form-control" type="password" id="dxPw" autocomplete="new-password" required minlength="8" aria-describedby="dxPwHelp dxPwErr"><button type="button" class="pw-eye" data-pw-toggle="dxPw" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button><div class="invalid-feedback" id="dxPwErr">Use 8 characters or more.</div></div>
+            <div class="pw-meter" data-pw-meter="dxPw" data-level="0"><span class="pw-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="pw-say" id="dxPwHelp" aria-live="polite">Use 8 or more characters with letters, numbers and a symbol.</span></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="dxPw2">Type it again</label>
+            <div class="pw"><input class="form-control" type="password" id="dxPw2" autocomplete="new-password" required data-match="dxPw" aria-describedby="dxPw2Err"><button type="button" class="pw-eye" data-pw-toggle="dxPw2" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button><div class="invalid-feedback" id="dxPw2Err">The two passwords don't match yet.</div></div>
+          </div>
+          <div class="col-12"><button type="submit" class="btn btn-accent">Save password</button></div>
+        </form>
+        <!-- /@example -->
+
+        <h2 id="otp">One-time codes</h2>
+        <p>A <code>fieldset.otp[data-otp]</code> splits a code over one box per digit: typing moves on, Backspace moves back, a paste fills every box, and a full code submits the form. <code>data-resend="30"</code> makes a "send again" button wait that many seconds, saying <code>data-resend-say</code> when pressed.</p>
+        <!-- @example {"title": "A six-digit code", "wide": true} -->
+        <form action="#" novalidate data-validate data-done-toast="Code accepted on this sample page">
+          <fieldset class="otp" data-otp>
+            <legend class="form-label">6-digit code</legend>
+            <div class="otp-row">
+              <input class="form-control otp-i" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" pattern="[0-9]" required aria-label="Digit 1 of 6" name="d1">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 2 of 6" name="d2">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 3 of 6" name="d3">
+              <span class="otp-gap" aria-hidden="true"></span>
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 4 of 6" name="d4">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 5 of 6" name="d5">
+              <input class="form-control otp-i" type="text" inputmode="numeric" maxlength="1" pattern="[0-9]" required aria-label="Digit 6 of 6" name="d6">
+            </div>
+            <div class="invalid-feedback">Enter all 6 digits.</div>
+          </fieldset>
+          <div class="d-flex flex-wrap align-items-center gap-3 mt-3"><button type="submit" class="btn btn-accent">Verify</button><button type="button" class="btn btn-link px-0" data-resend="30" data-resend-say="A new code is on its way">Send a new code</button></div>
+        </form>
+        <!-- /@example -->
+
+        <h2 id="autosave">Autosave</h2>
+        <p><code>data-autosave="name"</code> on a form keeps a draft in the browser as it is filled in, once typing pauses, and fills it back in on the next visit with a note that says when it was saved and a Discard draft button. <code>data-autosave-status</code> marks where "Draft saved at 10:42" shows, and <code>data-autosave-note</code> where the note goes (else the top of the form). Passwords, files, card fields and anything under <code>data-autosave-skip</code> are never saved. The draft goes when the form is sent or reset, and after <code>data-autosave-days</code> (7 by default). Restored fields send <code>input</code> and <code>change</code>, so counters and the text editor catch up. Drafts are kept unencrypted in this browser only, so leave private fields out. For a form your script fills first, call <code>Ombri.autosave(form, { key })</code> after filling it.</p>
+        <!-- @example {"title": "A request that keeps its draft", "wide": true} -->
+        <form data-autosave="docs-feedback" data-validate data-done-toast="Thanks, that's sent" novalidate>
+          <div data-autosave-note hidden></div>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label" for="dxAsTopic">Topic</label><input class="form-control" type="text" id="dxAsTopic" name="topic" required autocomplete="off"><div class="invalid-feedback">Add a topic</div></div>
+            <div class="col-md-6"><label class="form-label" for="dxAsKind">Kind</label><select class="form-select" id="dxAsKind" name="kind"><option>Idea</option><option>Problem</option><option>Question</option></select></div>
+            <div class="col-12"><label class="form-label" for="dxAsMsg">Message</label><textarea class="form-control" id="dxAsMsg" name="message" rows="3" required></textarea><div class="invalid-feedback">Write a message</div></div>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+            <p class="me-auto" data-autosave-status></p>
+            <button type="reset" class="btn btn-outline-neutral">Clear</button>
+            <button type="submit" class="btn btn-accent">Send</button>
+          </div>
+        </form>
+        <!-- /@example -->
+
+        <h2 id="layouts">Form layouts</h2>
+        <p>Lay forms out with Bootstrap's grid: <code>.row.g-3</code> and a column class on each field, as in the examples above. The template's Form layouts page has a horizontal form, a settings page with sections, a two-column edit page with a sticky save bar, and a form in a card, a dialog and a side sheet.</p>
+        <p>More fields that switch on by attribute, from tags to a signature pad, are on <a href="inputs.html">Advanced inputs</a>.</p>

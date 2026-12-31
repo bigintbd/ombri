@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Sign-in, error and public pages · Ombri docs</title>
+<meta name="description" content="Ombri's pages outside the admin shell: sign in, register, verify email, forgot and reset password, two-step code, lock screen and signed out, each in two designs; the five error pages; coming soon and maintenance; welcome steps; and the public landing, checkout and help centre pages, with the shared blocks and form helpers they use.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Get started</p>
+        <h1>Sign-in, error and public pages</h1>
+        <p class="doc-lead">Pages that people see before, around or instead of the dashboard. They use the blank layout (no sidebar, top bar or command palette) and keep the same colour schemes, dark mode and customizer, so they look like the rest of the product.</p>
+
+        <h2 id="auth">Signing in</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The sign-in pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../auth-sign-in.html">Sign in</a></td><td>Email and password with show password and keep me signed in, or a GitHub or Google button</td></tr>
+            <tr><td><a href="../auth-register.html">Register</a> and <a href="../auth-register-steps.html">in three steps</a></td><td>One form with a password meter, or account, workspace and plan as steps, each checked before the next, with a review</td></tr>
+            <tr><td><a href="../auth-forgot.html">Forgot password</a> and <a href="../auth-reset.html">reset</a></td><td>An email that sends a reset link, then a check-your-email step with send again; two fields for the new password that must match</td></tr>
+            <tr><td><a href="../auth-verify.html">Verify email</a></td><td>After signing up: the address the link went to, three short steps, send again, and the way back to change the address</td></tr>
+            <tr><td><a href="../auth-two-step.html">Two-step code</a></td><td>A six-box code that moves on as you type, takes a pasted code and sends itself when full</td></tr>
+            <tr><td><a href="../auth-lock.html">Lock screen</a></td><td>The person's name and picture with a password to carry on</td></tr>
+            <tr><td><a href="../auth-signed-out.html">Signed out</a></td><td>Where Sign out in the account menu leads: the account to come back to, another account, and a word for shared computers</td></tr>
+          </tbody>
+        </table></div>
+        <p>A sign-in page is two halves: the form, and a showcase that changes with the page. The blocks <code>auth-top</code> (logo, customizer and theme buttons), <code>auth-foot</code> and <code>auth-stage</code> build them. <code>auth-stage</code> takes the showcase to show (<code>sign-in</code>, <code>register</code>, <code>forgot</code>, <code>reset</code>, <code>two-step</code>, <code>verify</code> or <code>signed-out</code>), its tone (<code>is-seed</code>, the scheme's hero colour, on every demo page; <code>is-alt</code> or <code>is-ink</code> to make one page stand apart), a title and a line; <code>sso</code> draws the GitHub and Google buttons with their words.</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-public-pages-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-public-pages-1" tabindex="0" role="group" aria-label="HTML code"><code><span class="tk-c">&lt;!-- @include auth-stage {&quot;show&quot;: &quot;sign-in&quot;, &quot;tone&quot;: &quot;is-seed&quot;, &quot;title&quot;: &quot;Every number your team needs, in one calm place.&quot;, &quot;text&quot;: &quot;Sign in to pick up where you left off.&quot;} --&gt;</span>
+<span class="tk-c">&lt;!-- @include sso {&quot;verb&quot;: &quot;Sign in with&quot;, &quot;or&quot;: &quot;or sign in with email&quot;} --&gt;</span></code></pre></div></div>
+        <p>The forms run on the form helpers, switched on by attributes, so a real page keeps the markup and replaces what happens after the check:</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Form helpers on the sign-in pages</caption>
+          <thead><tr><th scope="col">Attribute</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>form[data-validate]</code></td><td>Checks the form when it is sent and shows the messages; then <code>data-next="page.html"</code> goes on, <code>data-done="id"</code> swaps in a done panel, or <code>data-done-event</code> fires <code>ombri:valid</code> for your own script</td></tr>
+            <tr><td><code>data-pw-toggle="id"</code>, <code>data-pw-meter="id"</code></td><td>Shows or hides a password, and rates it from 0 to 4</td></tr>
+            <tr><td><code>input[data-match="id"]</code></td><td>Must equal another field, for a new password typed twice</td></tr>
+            <tr><td><code>[data-otp]</code></td><td>A one-time code split into one box per digit</td></tr>
+            <tr><td><code>[data-resend="30"]</code></td><td>A send-again button that then waits that many seconds</td></tr>
+          </tbody>
+        </table></div>
+        <p>The GitHub and Google buttons only show a message: connect them to your own sign-in provider. See <a href="forms.html">Forms</a> for the helpers in full.</p>
+
+        <h2 id="auth-card">The centred card</h2>
+        <p>Every sign-in page also comes as a single card in the middle of the screen, without the showcase: <a href="../auth-sign-in-card.html">sign in</a>, <a href="../auth-register-card.html">register</a>, <a href="../auth-verify-card.html">verify email</a>, <a href="../auth-forgot-card.html">forgot</a> and <a href="../auth-reset-card.html">reset password</a>, <a href="../auth-two-step-card.html">two-step code</a> and <a href="../auth-signed-out-card.html">signed out</a>. Both designs share one block for each form (<code>auth-box-sign-in</code> and the rest), so a change to a form shows in both; the block's <code>v</code> value (<code>""</code> or <code>"-card"</code>) keeps its links inside the design it is in.</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="HTML code"><code>&lt;div class="auth-solo"&gt;
+  &lt;svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true"&gt;&lt;/svg&gt;
+  &lt;!-- @include auth-top --&gt;
+  &lt;main class="auth-solo-main" id="main" tabindex="-1"&gt;
+    &lt;div class="auth-card"&gt;&lt;!-- @include auth-box-sign-in {"v": "-card"} --&gt;&lt;/div&gt;
+  &lt;/main&gt;
+  &lt;!-- @include auth-foot --&gt;
+&lt;/div&gt;</code></pre>
+
+        <h2 id="errors">Error and status pages</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The error and status pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">When to show it</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../error-400.html">400</a>, <a href="../error-401.html">401</a>, <a href="../error-403.html">403</a>, <a href="../error-404.html">404</a>, <a href="../error-500.html">500</a></td><td>The request couldn't be read, sign in is needed, there is no access, the page isn't there, or the server failed. Each says what happened in plain words and offers a way on; the 404 lists popular pages (the <code>err-links</code> block)</td></tr>
+            <tr><td><a href="../coming-soon.html">Coming soon</a></td><td>A countdown and a field to be told when it opens. The sample counts to <code>data-countdown</code> days after today; set your own date in <code>src/js/pages/coming-soon.js</code></td></tr>
+            <tr><td><a href="../maintenance.html">Maintenance</a></td><td>Down for planned maintenance, with a field to be told when it is back</td></tr>
+          </tbody>
+        </table></div>
+        <p>They share the <code>blank-bar</code> and <code>blank-foot</code> blocks. Point your server's error handling at these pages, for example a 404 rule to <code>error-404.html</code>.</p>
+
+        <h2 id="onboarding">Welcome steps</h2>
+        <p><a href="../onboarding.html">Onboarding</a> greets a new workspace with a checklist that opens one step at a time. Finishing or skipping a step opens the next one left, a ring counts what's done, and the look buttons change the colour scheme as they are pressed, through <code>Ombri.settings</code>. Progress is kept for the tab (in <code>sessionStorage</code>); keep it on your server to carry it across visits.</p>
+
+        <h2 id="front">Public pages</h2>
+        <p>Three pages for a product's public site, for a sample wholesale store called Northwind Trade. They share the <code>front-nav</code> and <code>front-foot</code> blocks.</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The public pages</caption>
+          <thead><tr><th scope="col">Page</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../landing.html">Landing</a></td><td>A hero with a live product preview, customer logos and stories, features, and the three plans with a monthly or yearly switch; figures count up as they scroll into view</td></tr>
+            <tr><td><a href="../checkout.html">Checkout</a></td><td>Plan and billing period from the address (<code>?plan=trade&amp;cycle=yearly</code>) or the summary, a promo code, VAT by country, a card number grouped as it is typed with its brand named and checked, and a confirmation. Nothing is charged or sent</td></tr>
+            <tr><td><a href="../help.html">Help centre</a></td><td>Search that marks every word it matches and lists the best first (the slash key jumps to it), topics, an article reader and a was-this-helpful vote</td></tr>
+          </tbody>
+        </table></div>
+        <p>Pricing, FAQ, legal, search, notifications, profile and settings pages live inside the admin shell; see <a href="every-page.html">Every page</a>.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="dashboards.html"><small>Previous</small>Dashboards and widgets</a><a class="is-next" href="customize.html"><small>Next</small>Customize</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#auth">Signing in</a></li><li><a href="#auth-card">The centred card</a></li><li><a href="#errors">Error and status pages</a></li><li><a href="#onboarding">Welcome steps</a></li><li><a href="#front">Public pages</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+
+</body>
+</html>

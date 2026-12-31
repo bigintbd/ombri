@@ -1,0 +1,1 @@
+.ct-mail{color:var(--ink-2)}.ct-cold-t{color:var(--warn);font-weight:600}.ct-cold li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.ct-cold li:last-child{border-bottom:0}.ct-cold .rec{flex:1}.ct-ago{color:var(--warn);font-size:calc(12px*var(--ts));font-weight:600;white-space:nowrap}.ct-none{color:var(--muted)}

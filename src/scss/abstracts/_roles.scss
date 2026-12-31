@@ -1,0 +1,28 @@
+// Ombri's own names for Bootstrap's colour variants. Every variant class answers to both names, so
+// .btn-success and .btn-positive are the same button and Bootstrap markup keeps working unchanged.
+//   primary: accent   secondary: neutral   success: positive   info: note
+//   warning: caution  danger: critical     dark: ink           (light has no second name)
+@use "sass:map";
+
+$roles: (
+  "primary": "accent",
+  "secondary": "neutral",
+  "success": "positive",
+  "info": "note",
+  "warning": "caution",
+  "danger": "critical",
+  "dark": "ink",
+);
+
+// The selector for one variant under both names: variant(".btn-", "success") is ".btn-success, .btn-positive";
+// $after follows the name, as in variant(".dot-", "success", "::before")
+@function variant($before, $name, $after: "") {
+  $role: map.get($roles, $name);
+  $sel: "#{$before}#{$name}#{$after}";
+
+  @if $role {
+    $sel: "#{$sel}, #{$before}#{$role}#{$after}";
+  }
+
+  @return unquote($sel);
+}

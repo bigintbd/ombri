@@ -1,0 +1,61 @@
+<!--page {"file": "cart.html", "title": "Shopping cart · Ombri", "description": "Ombri admin template: a shopping cart with quantities and live totals, remove with undo, save for later, a free-delivery meter, a discount code, delivery choices, an order summary that stays in view, suggestions and an empty state.", "current": "app-cart", "crumbs": [["Northwind", "index.html"], ["E-commerce", "products.html"], ["Cart", ""]], "about": "Shopping cart: lines with quantities and live totals, save for later, discount code, delivery and summary"} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Shopping cart</h1><p id="ctSub" aria-live="polite">4 items, kept for 7 days</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="products.html"><svg class="ico-sm flip-rtl" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">Keep shopping</span></a>
+      </div>
+    </section>
+
+    <div class="ct-wrap rv">
+      <div class="ct-main">
+        <section class="card ct-cart" aria-labelledby="ctCartH">
+          <div class="c-h">
+            <div><h2 id="ctCartH">In your cart</h2><p>Prices include tax; delivery is worked out on the right</p></div>
+            <div class="end"><button type="button" class="btn btn-neutral btn-sm" id="ctClear"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg><span class="lbl-md">Empty the cart</span></button></div>
+          </div>
+          <div class="ct-free" id="ctFree" aria-live="polite">
+            <svg class="ico-sm" aria-hidden="true"><use href="#i-truck"/></svg>
+            <span id="ctFreeT"></span>
+            <div class="progress progress-xs" role="progressbar" aria-label="Towards free delivery" aria-valuemin="0" aria-valuemax="100" id="ctFreeBar"><div class="progress-bar"></div></div>
+          </div>
+          <ul class="ct-lines" id="ctLines" aria-label="Items"></ul>
+          <div class="ct-empty" id="ctEmpty" hidden></div>
+        </section>
+
+        <section class="card ct-later" id="ctLaterCard" aria-labelledby="ctLaterH">
+          <div class="c-h"><div><h2 id="ctLaterH">Saved for later</h2><p>Not in the total until you move them back</p></div></div>
+          <ul class="ct-lines ct-lines-later" id="ctLater" aria-label="Saved items"></ul>
+        </section>
+      </div>
+
+      <aside class="ct-side" aria-labelledby="ctSumH">
+        <div class="card ct-sum">
+          <h2 id="ctSumH">Order summary</h2>
+          <form class="ct-code" id="ctCode" novalidate>
+            <label class="form-label" for="ctCodeIn">Discount code</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="ctCodeIn" autocomplete="off" spellcheck="false" placeholder="Try SPRING10" aria-describedby="ctCodeM">
+              <button class="btn btn-outline-neutral" type="submit">Apply</button>
+            </div>
+            <p class="ct-code-m" id="ctCodeM" aria-live="polite"></p>
+          </form>
+          <fieldset class="ct-ship">
+            <legend class="form-label">Delivery</legend>
+            <label class="ct-opt"><input class="form-check-input" type="radio" name="ctShip" value="standard" checked><span><b>Standard</b><small>3 to 5 working days</small></span><span class="ct-opt-p tn" id="ctStdP">$6.00</span></label>
+            <label class="ct-opt"><input class="form-check-input" type="radio" name="ctShip" value="express"><span><b>Express</b><small>Next working day</small></span><span class="ct-opt-p tn">$14.00</span></label>
+            <label class="ct-opt"><input class="form-check-input" type="radio" name="ctShip" value="pickup"><span><b>Pick up in store</b><small>Leith, from tomorrow</small></span><span class="ct-opt-p tn">Free</span></label>
+          </fieldset>
+          <dl class="ct-tot" id="ctTot"></dl>
+          <button type="button" class="btn btn-accent btn-lg w-100" id="ctGo"><svg class="ico-sm" aria-hidden="true"><use href="#i-lock"/></svg><span>Check out</span></button>
+          <ul class="ct-safe list-unstyled">
+            <li><svg class="ico-sm" aria-hidden="true"><use href="#i-rotate-ccw"/></svg>Free returns within 30 days</li>
+            <li><svg class="ico-sm" aria-hidden="true"><use href="#i-shield-check"/></svg>Paid through a secure payment page</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card ct-recs rv" aria-labelledby="ctRecH">
+      <div class="c-h"><div><h2 id="ctRecH">Goes well with</h2><p>Picked from the same collections as your cart</p></div></div>
+      <div id="ctRecs" class="mt-3"></div>
+    </section>

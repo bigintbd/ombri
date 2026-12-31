@@ -1,0 +1,81 @@
+<!--page {"file": "deals.html", "title": "Deals · Ombri", "description": "Ombri admin template: a CRM sales pipeline board whose deal cards drag between stages, with each stage's count, value and weighted value, a table view, a new deal form, the weighted forecast by month, the stage funnel and why deals were won or lost.", "current": "app-deals", "crumbs": [["Northwind", "index.html"], ["CRM", "crm.html"], ["Deals", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Deals</h1><p>The sales pipeline, from first call to signed order</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="leads.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-sparkles"/></svg><span class="lbl-md">Leads</span></a>
+        <button type="button" class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#dlNew"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New deal</button>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Pipeline at a glance</h2>
+        <div class="stats-row" id="dlStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="dlH">
+        <div class="c-h">
+          <div><h2 id="dlH">Pipeline</h2><p class="app-count" id="dlCount" aria-live="polite">24 deals</p></div>
+          <div class="end">
+            <div class="view-sw" role="group" aria-label="View">
+              <button type="button" data-view="board" aria-pressed="true" aria-label="Board" data-bs-toggle="tooltip" data-bs-title="Board"><svg class="ico-sm" aria-hidden="true"><use href="#i-kanban"/></svg></button>
+              <button type="button" data-view="table" aria-pressed="false" aria-label="Table" data-bs-toggle="tooltip" data-bs-title="Table"><svg class="ico-sm" aria-hidden="true"><use href="#i-table-2"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="app-tools" role="search" aria-label="Find deals">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search deals</span><input class="form-control" type="search" id="dlQ" placeholder="Search deals" autocomplete="off"></label>
+          <label class="visually-hidden" for="dlOwner">Owner</label>
+          <select class="form-select" id="dlOwner"><option value="">Any owner</option></select>
+          <label class="visually-hidden" for="dlClose">Closing</label>
+          <select class="form-select" id="dlClose">
+            <option value="">Any close date</option>
+            <option value="30">Closing in 30 days</option>
+            <option value="late">Past the close date</option>
+          </select>
+          <div class="end">
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="dlClosed" checked><label class="form-check-label" for="dlClosed">Show won and lost</label></div>
+          </div>
+        </div>
+        <p class="board-hint" id="dlHint">Drag a deal to another stage, or use its grip with Alt and the left or right arrow.</p>
+        <div class="board dl-board mt-2" id="dlBoard"></div>
+        <div id="dlTable" class="mt-3" hidden></div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="dlFcH">
+        <div class="c-h"><div><h2 id="dlFcH">Forecast</h2><p>Open deals by the month they should close</p></div></div>
+        <div class="vbox" id="dlFc"></div>
+        <div class="vlegend" id="dlFcL"></div>
+      </article></div>
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="dlFunH">
+        <div class="c-h"><div><h2 id="dlFunH">How far deals get</h2><p>Deals that reached each stage this year</p></div></div>
+        <div class="vbox" id="dlFun"></div>
+      </article></div>
+      <div class="col-12 rv"><article class="card" aria-labelledby="dlWhyH">
+        <div class="c-h"><div><h2 id="dlWhyH">Won and lost</h2><p>The deals closed in the last 60 days and what decided them</p></div></div>
+        <ul class="dl-closed list-unstyled mb-0" id="dlWhy"></ul>
+      </article></div>
+    </div>
+
+    <div class="modal fade" id="dlNew" tabindex="-1" aria-labelledby="dlNewH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="dlNewForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="dlNewH">New deal</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="dlNewName">Deal name</label><input type="text" class="form-control" id="dlNewName" required maxlength="60" autocomplete="off" aria-describedby="dlNewNameErr"><div class="invalid-feedback" id="dlNewNameErr">Give the deal a name.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="dlNewCo">Company</label><select class="form-select" id="dlNewCo" required aria-describedby="dlNewCoErr"><option value="">Choose a company</option></select><div class="invalid-feedback" id="dlNewCoErr">Choose a company.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="dlNewCt">Contact</label><select class="form-select" id="dlNewCt" required disabled aria-describedby="dlNewCtErr"><option value="">Choose a company first</option></select><div class="invalid-feedback" id="dlNewCtErr">Choose who the deal is with.</div></div>
+              <div class="col-sm-6">
+                <label class="form-label" for="dlNewValue">Value</label>
+                <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="dlNewValue" required min="100" step="100" inputmode="numeric" aria-describedby="dlNewValueErr"></div>
+                <div class="invalid-feedback" id="dlNewValueErr">Enter a value of $100 or more.</div>
+              </div>
+              <div class="col-sm-6"><label class="form-label" for="dlNewClose">Expected close</label><input type="date" class="form-control" id="dlNewClose" required></div>
+              <div class="col-12"><label class="form-label" for="dlNewStage">Stage</label><select class="form-select" id="dlNewStage"></select></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add deal</button></div>
+        </form>
+      </div>
+    </div>

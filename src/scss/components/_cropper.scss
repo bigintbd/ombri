@@ -1,0 +1,120 @@
+// Image cropper (components/cropper.js): the picture, the frame with corner handles and a rule-of-thirds grid.
+@use "../abstracts" as *;
+
+.crop-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  user-select: none;
+  touch-action: none;
+}
+
+.crop-stage img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 420px;
+  pointer-events: none;
+}
+
+.crop-box {
+  position: absolute;
+  top: var(--y, 0);
+  left: var(--x, 0);
+  width: var(--w, 0);
+  height: var(--hh, 0);
+  outline: 0;
+  box-shadow:
+    0 0 0 2px oklch(1 0 0),
+    0 0 0 9999px oklch(0.1 0 0 / 0.5);
+  cursor: move;
+}
+
+.crop-box:focus-visible {
+  box-shadow:
+    0 0 0 2px oklch(1 0 0),
+    0 0 0 4px var(--pri),
+    0 0 0 9999px oklch(0.1 0 0 / 0.5);
+}
+
+.crop-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(33.33% - 0.5px),
+      oklch(1 0 0 / 0.5) 0 calc(33.33% + 0.5px),
+      transparent 0 calc(66.66% - 0.5px),
+      oklch(1 0 0 / 0.5) 0 calc(66.66% + 0.5px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(33.33% - 0.5px),
+      oklch(1 0 0 / 0.5) 0 calc(33.33% + 0.5px),
+      transparent 0 calc(66.66% - 0.5px),
+      oklch(1 0 0 / 0.5) 0 calc(66.66% + 0.5px),
+      transparent 0
+    );
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.is-cropping .crop-grid,
+.crop-box:focus-visible .crop-grid {
+  opacity: 1;
+}
+
+.crop-h {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid oklch(1 0 0);
+}
+
+.crop-nw {
+  top: -4px;
+  left: -4px;
+  border-right: 0;
+  border-bottom: 0;
+  cursor: nwse-resize;
+}
+
+.crop-ne {
+  top: -4px;
+  right: -4px;
+  border-bottom: 0;
+  border-left: 0;
+  cursor: nesw-resize;
+}
+
+.crop-sw {
+  bottom: -4px;
+  left: -4px;
+  border-top: 0;
+  border-right: 0;
+  cursor: nesw-resize;
+}
+
+.crop-se {
+  right: -4px;
+  bottom: -4px;
+  border-top: 0;
+  border-left: 0;
+  cursor: nwse-resize;
+}
+
+// a bigger target for the corners on touch screens
+@media (pointer: coarse) {
+  .crop-h::after {
+    position: absolute;
+    inset: -12px;
+    content: "";
+  }
+}

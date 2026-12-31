@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Northwind Trade · Ombri landing page</title>
+<meta name="description" content="Ombri template: a SaaS landing page with a hero and live product preview, customer logos, features, three steps, figures, customer stories, pricing with a monthly or yearly switch, questions and a closing call to action.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/landing.min.css">
+</head>
+<body class="blank" data-content-lang="en">
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="fr">
+  <header class="fr-nav">
+  <div class="fr-wrap fr-nav-in">
+    <a class="auth-brand fr-brand" href="landing.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Northwind <span>Trade</span></b></a>
+    <div class="fr-tools">
+      <button type="button" class="ib" data-theme-toggle aria-label="Switch to dark mode" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+    </div>
+    <button class="ib fr-menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#frMenu" aria-controls="frMenu" aria-expanded="false" aria-label="Menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <div class="collapse fr-menu" id="frMenu">
+      <nav class="fr-links" aria-label="Site">
+        <a href="landing.html#features">Features</a>
+        <a href="landing.html#pricing">Pricing</a>
+        <a href="landing.html#stories">Customers</a>
+        <a href="help.html">Help centre</a>
+      </nav>
+      <div class="fr-acts">
+        <a class="btn btn-sm btn-outline-neutral" href="auth-sign-in.html">Sign in</a>
+        <a class="btn btn-sm btn-accent" href="checkout.html">Start free trial</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+  <main id="main" tabindex="-1">
+    <section class="fr-hero" aria-labelledby="lpH">
+      <div class="fr-wrap lp-hero">
+        <div class="lp-hero-t">
+          <a class="fr-pill" href="#features"><span class="badge text-bg-positive">New</span>Reorder in two taps from your phone<svg class="ico-sm flip-rtl" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <h1 id="lpH">Stock your shop without the spreadsheets</h1>
+          <p class="fr-lead">Northwind Trade gives independent shops, cafés and hotels trade prices, monthly terms and one place to reorder 900 homeware lines, delivered in two days.</p>
+          <div class="fr-ctas">
+            <a class="btn btn-accent btn-lg" href="checkout.html?plan=trade">Start 14 days free</a>
+            <a class="btn btn-outline-neutral btn-lg" href="#pricing">See prices</a>
+          </div>
+          <ul class="lp-proof list-unstyled">
+            <li><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>No card needed for the trial</li>
+            <li><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Cancel at any time</li>
+          </ul>
+        </div>
+
+        <figure class="lp-shot" aria-labelledby="lpShotC">
+          <div class="lp-shot-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="lp-shot-b">
+            <div class="lp-shot-k">
+              <span>Spent this month</span><b class="num" id="lpSpend">$4,820</b>
+              <small class="lp-up"><svg class="ico-sm" aria-hidden="true"><use href="#i-trending-down"/></svg>12% less than last month</small>
+            </div>
+            <div class="vbox lp-shot-chart" id="lpChart"></div>
+            <ul class="lp-shot-list list-unstyled" id="lpOrders"></ul>
+          </div>
+          <div class="lp-float" aria-hidden="true"><span class="lp-float-i" data-shape="cookie"><svg class="ico-sm"><use href="#i-truck"/></svg></span><span><b>Order NW-4931 is on its way</b><small>Arrives tomorrow before 12</small></span></div>
+          <figcaption id="lpShotC" class="visually-hidden">A preview of the trade account: this month’s spend, spending by week and the last three orders</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="fr-logos" aria-labelledby="lpLogosH">
+      <div class="fr-wrap">
+        <h2 id="lpLogosH">Trusted by 1,200 independent shops, cafés and hotels</h2>
+        <ul class="list-unstyled lp-logos" id="lpLogos"></ul>
+      </div>
+    </section>
+
+    <section class="fr-sec" id="features" aria-labelledby="lpFeatH">
+      <div class="fr-wrap">
+        <header class="fr-sec-h">
+          <p class="fr-eyebrow">Why shops switch</p>
+          <h2 id="lpFeatH">Everything a trade account should do</h2>
+          <p>From the first order to the monthly statement, in one place your whole team can use.</p>
+        </header>
+        <ul class="lp-feats list-unstyled">
+          <li class="lp-feat"><span class="lp-feat-i tone-1" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-tag"/></svg></span><h3>Trade prices on every line</h3><p>Up to 40% below the shelf price, shown on every product, with bigger breaks when you buy by the case.</p></li>
+          <li class="lp-feat"><span class="lp-feat-i tone-2" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-calendar-clock"/></svg></span><h3>Pay in 30 or 45 days</h3><p>Monthly terms on Trade and Pro, one statement for every order, and reminders before anything is due.</p></li>
+          <li class="lp-feat"><span class="lp-feat-i tone-3" data-shape="clover" aria-hidden="true"><svg class="ico"><use href="#i-repeat"/></svg></span><h3>Reorders that run themselves</h3><p>Set the stock you like to keep, and we suggest the order before you run out. Approve it in two taps.</p></li>
+          <li class="lp-feat"><span class="lp-feat-i tone-4" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-users"/></svg></span><h3>One account for the team</h3><p>Add your buyers and managers, set a spending limit for each, and see who ordered what.</p></li>
+          <li class="lp-feat"><span class="lp-feat-i tone-5" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-truck"/></svg></span><h3>Two-day delivery</h3><p>From Leeds to the UK and Ireland, and from Rotterdam to the rest of Europe, tracked to your door.</p></li>
+          <li class="lp-feat"><span class="lp-feat-i tone-1" data-shape="clover" aria-hidden="true"><svg class="ico"><use href="#i-package"/></svg></span><h3>Your own label</h3><p>On Pro, the bestsellers can carry your shop’s name on the box, from 200 pieces.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec-alt" aria-labelledby="lpStepsH">
+      <div class="fr-wrap lp-how">
+        <header class="fr-sec-h fr-sec-h-start">
+          <p class="fr-eyebrow">How it works</p>
+          <h2 id="lpStepsH">Open an account in an afternoon</h2>
+          <p>Most shops place their first trade order the same day they sign up.</p>
+          <a class="btn btn-accent" href="checkout.html">Start your trial</a>
+        </header>
+        <ol class="lp-steps list-unstyled">
+          <li><span class="lp-step-n" aria-hidden="true">1</span><div><h3>Tell us about your shop</h3><p>Your business name, address and VAT number. We check it within the hour on working days.</p></div></li>
+          <li><span class="lp-step-n" aria-hidden="true">2</span><div><h3>Pick a plan</h3><p>Start with 14 days of Trade for free, then keep it, move up or drop down at any time.</p></div></li>
+          <li><span class="lp-step-n" aria-hidden="true">3</span><div><h3>Order at trade prices</h3><p>Browse the catalogue, add your team and place the first order. It ships the next working day.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="fr-sec" aria-labelledby="lpNumH">
+      <div class="fr-wrap">
+        <h2 class="visually-hidden" id="lpNumH">Northwind Trade in figures</h2>
+        <dl class="lp-nums">
+          <div><dt>Shops, cafés and hotels</dt><dd><b class="num" data-count="1200">1,200</b>+</dd></div>
+          <div><dt>Products at trade prices</dt><dd><b class="num" data-count="900">900</b></dd></div>
+          <div><dt>Orders on time this year</dt><dd><b class="num" data-count="98.6" data-decimals="1">98.6</b>%</dd></div>
+          <div><dt>Saved on shelf prices, on average</dt><dd><b class="num" data-count="31">31</b>%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec-alt" id="stories" aria-labelledby="lpStoriesH">
+      <div class="fr-wrap">
+        <header class="fr-sec-h">
+          <p class="fr-eyebrow">Customer stories</p>
+          <h2 id="lpStoriesH">Shops that stopped chasing suppliers</h2>
+        </header>
+        <ul class="lp-quotes list-unstyled" id="lpQuotes"></ul>
+      </div>
+    </section>
+
+    <section class="fr-sec" id="pricing" aria-labelledby="lpPriceH">
+      <div class="fr-wrap">
+        <header class="fr-sec-h">
+          <p class="fr-eyebrow">Pricing</p>
+          <h2 id="lpPriceH">One plan for every size of shop</h2>
+          <p>Every plan starts with 14 days free. Pay yearly and save 20%.</p>
+          <div class="nav nav-seg lp-cycle" role="group" aria-label="Billing period">
+            <button type="button" class="nav-link active" data-cycle="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="nav-link" data-cycle="yearly" aria-pressed="false">Yearly <span class="badge text-bg-positive">Save 20%</span></button>
+          </div>
+        </header>
+        <ul class="lp-plans list-unstyled" id="lpPlans"></ul>
+        <p class="lp-plans-note">Prices are per account, before VAT. Every plan includes the full catalogue and two-day delivery.</p>
+      </div>
+    </section>
+
+    <section class="fr-sec fr-sec-alt" aria-labelledby="lpFaqH">
+      <div class="fr-wrap lp-faq">
+        <header class="fr-sec-h fr-sec-h-start">
+          <p class="fr-eyebrow">Questions</p>
+          <h2 id="lpFaqH">Before you start</h2>
+          <p>Anything else? The <a href="help.html">help centre</a> has 120 answers, and our team replies within the hour.</p>
+        </header>
+        <div class="accordion accordion-flush lp-acc" id="lpAcc">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#lpA1" aria-expanded="true" aria-controls="lpA1">Who can open a trade account?</button></h3><div id="lpA1" class="accordion-collapse collapse show" data-bs-parent="#lpAcc"><div class="accordion-body">Any registered business that sells to the public or uses our products in its rooms or tables: shops, cafés, restaurants, hotels and studios. We ask for a VAT or company number.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lpA2" aria-expanded="false" aria-controls="lpA2">What happens when the trial ends?</button></h3><div id="lpA2" class="accordion-collapse collapse" data-bs-parent="#lpAcc"><div class="accordion-body">We email you three days before. If you have added a payment method, your plan carries on; if not, the account keeps your orders and history and you can choose a plan later.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lpA3" aria-expanded="false" aria-controls="lpA3">Is there a minimum order?</button></h3><div id="lpA3" class="accordion-collapse collapse" data-bs-parent="#lpAcc"><div class="accordion-body">$150 on Starter. Trade and Pro have no minimum, and delivery is free over $400.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lpA4" aria-expanded="false" aria-controls="lpA4">Can I change plan later?</button></h3><div id="lpA4" class="accordion-collapse collapse" data-bs-parent="#lpAcc"><div class="accordion-body">Yes, at any time from your account. Moving up takes effect straight away; moving down applies from your next renewal.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fr-sec" aria-labelledby="lpEndH">
+      <div class="fr-wrap">
+        <div class="fr-band">
+          <h2 id="lpEndH">Your next order could be at trade price</h2>
+          <p>Open an account today. It takes five minutes, and the first 14 days are on us.</p>
+          <div class="fr-ctas"><a class="btn btn-lg btn-light" href="checkout.html?plan=trade">Start 14 days free</a><a class="btn btn-lg fr-band-link" href="help.html#contact">Talk to our team</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fr-foot">
+  <div class="fr-wrap">
+    <div class="fr-foot-top">
+      <div class="fr-foot-brand">
+        <a class="auth-brand fr-brand" href="landing.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Northwind <span>Trade</span></b></a>
+        <p>Wholesale homeware for independent shops, cafés and hotels, shipped from Leeds and Rotterdam.</p>
+      </div>
+      <nav class="fr-foot-col" aria-labelledby="frF1"><h2 id="frF1">Product</h2><a href="landing.html#features">Features</a><a href="landing.html#pricing">Pricing</a><a href="checkout.html">Start a trial</a><a href="index.html">Admin demo</a></nav>
+      <nav class="fr-foot-col" aria-labelledby="frF2"><h2 id="frF2">Help</h2><a href="help.html">Help centre</a><a href="help.html#contact">Contact us</a><a href="faq.html#status">Service status</a></nav>
+      <nav class="fr-foot-col" aria-labelledby="frF3"><h2 id="frF3">Company</h2><a href="landing.html#stories">Customers</a><a href="legal.html">Terms</a><a href="legal.html#privacy">Privacy</a></nav>
+    </div>
+    <p class="fr-foot-end">© 2026 Big Integer. Ombri is free and open source under the MIT licence. Northwind and every figure here are sample data.</p>
+  </div>
+</footer>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+<script src="js/ombri-data.min.js"></script>
+<script src="js/pages/landing.min.js"></script>
+</body>
+</html>

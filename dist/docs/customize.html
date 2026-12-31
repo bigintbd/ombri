@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Customize · Ombri docs</title>
+<meta name="description" content="Change Ombri's scheme, seed colour, density, radius and direction, read and save settings from a script, and change tokens and Sass.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+<link rel="stylesheet" href="../css/docs/customize.min.css">
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Get started</p>
+        <h1>Customize</h1>
+        <p class="doc-lead">One seed colour themes every accent, and four schemes set the mood. Each choice in the customizer is a setting that a script can read, change and listen to.</p>
+
+        <h2 id="try">Try it on this page</h2>
+        <p>These buttons send settings to the page you are reading, as the customizer does. They stay after a reload, in this browser only.</p>
+        <div class="doc-try" role="group" aria-label="Colour scheme"><span class="doc-try-l">Scheme</span>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:slate">Slate</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:white">White</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:warm">Warm</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:crimson">Crimson</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:dark">Dark</button>
+        </div>
+        <div class="doc-try" role="group" aria-label="Seed colour"><span class="doc-try-l">Seed</span>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:165">Jade 165</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:240">Ocean 240</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:290">Iris 290</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:355">Rose 355</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:35">Coral 35</button>
+        </div>
+        <div class="doc-try" role="group" aria-label="Corner radius"><span class="doc-try-l">Radius</span>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="radius:sharp">Sharp</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="radius:default">Default</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="radius:round">Round</button>
+        </div>
+        <div class="doc-try" role="group" aria-label="Direction"><span class="doc-try-l">Direction</span>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="dir:ltr">Left to right</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="dir:rtl">Right to left</button>
+        </div>
+        <p>The script behind them is a few lines:</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-customize-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-customize-1" tabindex="0" role="group" aria-label="JavaScript code"><code>document.addEventListener(<span class="tk-s">'click'</span>, (e) =&gt; {
+  <span class="tk-k">const</span> b = e.target.closest(<span class="tk-s">'[data-try]'</span>);
+  <span class="tk-k">if</span> (!b) <span class="tk-k">return</span>;
+  <span class="tk-k">const</span> change = Object.fromEntries(
+    b.dataset.try.split(<span class="tk-s">' '</span>).map((pair) =&gt; {
+      <span class="tk-k">const</span> [k, v] = pair.split(<span class="tk-s">':'</span>);
+      <span class="tk-k">return</span> [k, k === <span class="tk-s">'seed'</span> ? Number(v) : v];
+    }),
+  );
+  settings.set(change);
+});</code></pre></div></div>
+
+        <h2 id="settings">Settings</h2>
+        <p><code>js/ombri-settings.min.js</code> runs first, in <code>&lt;head&gt;</code>. It reads the saved choices from local storage (<code>ombri.settings</code>), checks each against the list below and writes them on <code>&lt;html&gt;</code> before the first paint, so a reload never flashes the default look.</p>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">On <code>&lt;html&gt;</code></th></tr></thead>
+          <tbody>
+            <tr><td><code>scheme</code></td><td><code>slate</code>, <code>white</code>, <code>warm</code>, <code>crimson</code>, <code>dark</code>, <code>system</code></td><td><code>slate</code></td><td><code>data-scheme</code></td></tr>
+            <tr><td><code>light</code></td><td>the light scheme that <code>system</code> and the moon button use</td><td><code>slate</code></td><td><code>data-light</code></td></tr>
+            <tr><td><code>shade</code></td><td><code>navy</code>, <code>deep</code>, <code>ink</code>, <code>charcoal</code>, <code>graphite</code>, <code>black</code>, <code>tinted</code> (Slate's sidebar)</td><td><code>ink</code></td><td><code>data-shade</code></td></tr>
+            <tr><td><code>seed</code></td><td>a hue from 0 to 359 (OKLCH degrees)</td><td><code>165</code></td><td><code>--h</code></td></tr>
+            <tr><td><code>layout</code></td><td><code>vertical</code> (the sidebar), <code>horizontal</code> (a menu bar under the top bar), <code>detached</code> (sidebar and top bar as floating panels)</td><td><code>vertical</code></td><td><code>data-layout</code></td></tr>
+            <tr><td><code>sidebar</code></td><td><code>full</code>, <code>rail</code> (icons only), <code>hover</code> (icons that open on hover)</td><td><code>full</code></td><td><code>data-sb</code></td></tr>
+            <tr><td><code>nav</code></td><td><code>solid</code>, <code>glass</code></td><td><code>solid</code></td><td><code>data-nav</code></td></tr>
+            <tr><td><code>width</code></td><td><code>fluid</code> (up to 1680px), <code>boxed</code> (1280px)</td><td><code>fluid</code></td><td><code>data-width</code></td></tr>
+            <tr><td><code>header</code></td><td><code>static</code>, <code>sticky</code></td><td><code>static</code></td><td><code>data-header</code></td></tr>
+            <tr><td><code>density</code></td><td><code>compact</code>, <code>default</code>, <code>comfortable</code></td><td><code>default</code></td><td><code>data-density</code></td></tr>
+            <tr><td><code>text</code></td><td><code>small</code>, <code>default</code>, <code>large</code></td><td><code>default</code></td><td><code>data-text</code></td></tr>
+            <tr><td><code>radius</code></td><td><code>sharp</code>, <code>default</code>, <code>round</code></td><td><code>default</code></td><td><code>data-radius</code></td></tr>
+            <tr><td><code>cards</code></td><td><code>flat</code>, <code>outlined</code>, <code>raised</code></td><td><code>flat</code></td><td><code>data-cards</code></td></tr>
+            <tr><td><code>figures</code></td><td><code>mono</code> (Geist Mono), <code>sans</code> (the text face)</td><td><code>mono</code></td><td><code>data-figures</code></td></tr>
+            <tr><td><code>motion</code></td><td><code>system</code>, <code>full</code>, <code>reduced</code></td><td><code>system</code></td><td><code>data-motion</code></td></tr>
+            <tr><td><code>dir</code></td><td><code>ltr</code>, <code>rtl</code></td><td><code>ltr</code></td><td><code>dir</code></td></tr>
+            <tr><td><code>lang</code></td><td><code>en</code>, <code>es</code>, <code>fr</code>, <code>de</code>, <code>ar</code>, <code>bn</code></td><td><code>en</code></td><td><code>lang</code>; see <a href="languages.html">Languages</a></td></tr>
+          </tbody>
+        </table></div>
+        <p>To change a default for everyone, change <code>def</code> in the schema at the top of <code>src/js/ombri-settings.js</code>. To make a component of your own follow a setting, style it against the attribute:</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">CSS</span><button type="button" class="dx-copy" data-copy="dx-customize-2" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-customize-2" tabindex="0" role="group" aria-label="CSS code"><code>html[data-density=<span class="tk-s">&quot;compact&quot;</span>] .report-row { padding-block: 6px; }
+html[data-scheme=<span class="tk-s">&quot;dark&quot;</span>] .report-chart { opacity: 0.9; }</code></pre></div></div>
+
+        <h2 id="settings-api">Settings from a script</h2>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-customize-3" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-customize-3" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-k">const</span> { settings } = window.Ombri;
+
+settings.get(<span class="tk-s">'seed'</span>);                          <span class="tk-c">// 165</span>
+settings.set({ <span class="tk-p">scheme</span>: <span class="tk-s">'dark'</span>, <span class="tk-p">seed</span>: <span class="tk-n">240</span> });   <span class="tk-c">// change one or several</span>
+settings.toggleScheme();                       <span class="tk-c">// dark, and back to the chosen light scheme</span>
+settings.reset();                              <span class="tk-c">// back to the defaults</span>
+
+<span class="tk-k">const</span> off = settings.subscribe((all, changed, source) =&gt; {
+  <span class="tk-k">if</span> (changed.includes(<span class="tk-s">'scheme'</span>)) redrawMyThing();
+});
+
+<span class="tk-k">const</span> saved = settings.<span class="tk-k">export</span>();               <span class="tk-c">// JSON text, to keep on a server</span>
+settings.<span class="tk-k">import</span>(saved);                        <span class="tk-c">// returns { applied, ignored }</span></code></pre></div></div>
+        <p>Each change also fires <code>ombri:settings</code> on <code>document</code>, with <code>detail</code> holding <code>settings</code>, <code>changed</code> and <code>source</code> (<code>api</code>, <code>storage</code> for another tab, <code>system</code> or <code>init</code>).</p>
+
+        <h2 id="fixed">Settings a page keeps</h2>
+        <p>A page can hold some settings whatever the user saved, with <code>fixed</code> in its front matter. The Layouts pages use it: each shows its own layout, and the user's choice still applies on every other page.</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-customize-4" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-customize-4" tabindex="0" role="group" aria-label="HTML code"><code><span class="tk-c">&lt;!--page {&quot;file&quot;: &quot;board.html&quot;, &quot;title&quot;: &quot;Board · Ombri&quot;, &quot;current&quot;: &quot;app-board&quot;,
+          &quot;fixed&quot;: {&quot;layout&quot;: &quot;horizontal&quot;, &quot;width&quot;: &quot;fluid&quot;}} --&gt;</span></code></pre></div></div>
+        <p>The build writes it on <code>&lt;html&gt;</code> as <code>data-fixed</code>. The settings script checks each value against the list above, applies it over the saved ones and never saves it. <code>Ombri.settings.fixed</code> holds what the page fixed, <code>settings.get()</code> still returns the user's own choice, and the customizer says under the control that this page keeps its own value.</p>
+
+        <h2 id="schemes">The five schemes</h2>
+        <ul>
+          <li><b>Slate</b> (the default): a cool grey page, white cards and a dark sidebar in one of seven shades.</li>
+          <li><b>White:</b> ink and paper. Near-black actions and links, a light sidebar; the seed colour stays for charts and data.</li>
+          <li><b>Warm:</b> cream surfaces, warm borders, brown ink, a terracotta hero and brown shadows.</li>
+          <li><b>Crimson:</b> a deep crimson sidebar, accent and hero (<code>#840021</code>) on a rose-white page with wine-brown ink, and gold as the second accent. Its accent stays crimson whatever the seed, and when Crimson is the light scheme, dark mode keeps its accents on wine-black surfaces.</li>
+          <li><b>Dark:</b> deep surfaces with lighter versions of every colour, measured for contrast.</li>
+        </ul>
+        <p>Scheme colours are in <code>src/scss/tokens/_schemes.scss</code> and the dark sidebar shades in <code>_shades.scss</code>.</p>
+
+        <h2 id="tokens">Tokens</h2>
+        <p>Every colour, radius and font is a CSS custom property, so a component written with tokens follows the seed, the scheme and dark mode without a line of its own. The main ones:</p>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Token</th><th scope="col">What it is for</th></tr></thead>
+          <tbody>
+            <tr><td><code>--bg</code>, <code>--surface</code>, <code>--s1</code>, <code>--s2</code></td><td>The page, cards, and two quiet fills inside a card.</td></tr>
+            <tr><td><code>--ink</code>, <code>--ink-2</code>, <code>--muted</code>, <code>--line</code></td><td>Text, secondary text, hints and hairlines.</td></tr>
+            <tr><td><code>--pri</code>, <code>--on-pri</code>, <code>--pri-c</code>, <code>--on-pri-c</code></td><td>The seed: actions and the current place, the text on it, and a soft container with its text.</td></tr>
+            <tr><td><code>--spark</code>, <code>--spark-c</code>, <code>--on-spark-c</code></td><td>The second accent, opposite the seed, for the one thing that should catch the eye.</td></tr>
+            <tr><td><code>--good</code>, <code>--warn</code>, <code>--bad</code>, <code>--info</code></td><td>Status colours, for reporting a state only.</td></tr>
+            <tr><td><code>--hero</code>, <code>--hero-ink</code>, <code>--hero-alt</code></td><td>The three hero card colours.</td></tr>
+            <tr><td><code>--ch-1</code> to <code>--ch-6</code></td><td>Chart series: the seed and five more hues at one lightness.</td></tr>
+            <tr><td><code>--r-card</code>, <code>--r-ctl</code>, <code>--r-row</code>, <code>--r-tag</code></td><td>Corner radii for cards, controls, rows and tags; the radius setting changes them all.</td></tr>
+            <tr><td><code>--f</code>, <code>--mono</code>, <code>--ts</code></td><td>The text face, the figures face and the text-size factor.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">Sass</span><button type="button" class="dx-copy" data-copy="dx-customize-5" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-customize-5" tabindex="0" role="group" aria-label="Sass code"><code>// a component of your own, in its page's stylesheet
+.report-tile {
+  padding: 16px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 8px 24px -12px shadow(0.3); // shadow() mixes from the scheme's shadow colour
+}</code></pre></div></div>
+
+        <h2 id="bootstrap">Bootstrap</h2>
+        <p>All of Bootstrap 5.3 is compiled from its own Sass into <code>css/bootstrap.min.css</code>. The pages link <code>css/bootstrap-slim.min.css</code>: the same file with only the rules the pages and scripts use (18 KB compressed instead of 32 KB). The build makes it from whatever the pages hold, so a page you add is covered once you build again. Building pages another way? Link <code>css/bootstrap.min.css</code> in the layouts instead.</p>
+        <p>Bootstrap's <code>xl</code> breakpoint is 1280px, so Bootstrap and Ombri change layout at the same width. Its scripts are split: dropdowns, collapse, tooltips and popovers are in <code>js/ombri.min.js</code>; modals, side sheets, tabs, toasts, dismissible alerts, toggle buttons, carousels and scrollspy are in <code>js/ombri-bs.min.js</code>. Both fill the same <code>window.bootstrap</code>.</p>
+
+        <h2 id="rtl">Right to left</h2>
+        <p>Set <code>dir: 'rtl'</code> (or pick it in the customizer) and the whole layout mirrors: the sidebar, menus, arrows, sliders and the data table's pinned columns. Ombri's styles use logical properties (<code>margin-inline-start</code>, <code>inset-inline-end</code>), so a component of your own mirrors too if it does the same.</p>
+
+        <h2 id="motion">Motion</h2>
+        <p>Pages crossfade with the sidebar held still, tab panels rise in, and lists a script redraws bring their items in one after another: add <code>.v-list</code> to a list of your own for the same. The Motion setting, or the system's reduced-motion setting, turns all of it off.</p>
+        <p>The sidebar opens and closes in <code>--sb-t</code> (0.24s) on the curve <code>--sb-ease</code>, and the hover rail waits <code>--sb-wait</code> (0.08s) before it opens. The page is laid out once at its new width and slides into place, so the move stays smooth on a page full of charts or table rows. While it moves, <code>&lt;html&gt;</code> carries <code>.is-moving</code>: charts keep the size they were drawn at and redraw once it settles. Give a chart or a widget of your own the same with <code>Ombri.dom.onResize(element, redraw)</code>; see <a href="javascript.html#api">window.Ombri</a>.</p>
+
+        <h2 id="fonts">Fonts</h2>
+        <p>Roboto Flex (text) and Geist Mono (figures) are bundled as latin subsets under the SIL Open Font License 1.1. <code>tools/fonts.md</code> explains how to add other scripts. With <code>figures: 'sans'</code>, numbers use the text face.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="public-pages.html"><small>Previous</small>Sign-in and public pages</a><a class="is-next" href="colours.html"><small>Next</small>Colours and helpers</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#try">Try it on this page</a></li><li><a href="#settings">Settings</a></li><li><a href="#settings-api">Settings from a script</a></li><li><a href="#fixed">Settings a page keeps</a></li><li><a href="#schemes">The five schemes</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#bootstrap">Bootstrap</a></li><li><a href="#rtl">Right to left</a></li><li><a href="#motion">Motion</a></li><li><a href="#fonts">Fonts</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+<script src="../js/docs/customize.min.js"></script>
+</body>
+</html>

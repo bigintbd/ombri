@@ -1,0 +1,218 @@
+// Dark sidebar shades for the Slate scheme, <html data-shade="...">, plus the customizer preview tokens (concepts/tools/sidebar_shades.py).
+html[data-scheme="slate"][data-shade="tinted"] {
+  --nav-bg: color-mix(in oklch, #0f172a 86%, oklch(0.42 0.1 var(--h)));
+  --nav-hover: color-mix(in oklch, #18223a 84%, oklch(0.46 0.1 var(--h)));
+  --nav-on: color-mix(in oklch, #1f2b47 80%, oklch(0.5 0.11 var(--h)));
+  --nav-glow: radial-gradient(130% 42% at var(--glow-x, 0%) 0%, oklch(0.62 0.13 var(--h) / 0.34), transparent 72%);
+}
+
+html[data-scheme="slate"][data-shade="navy"] {
+  --nav-bg: #0f172a;
+  --nav-panel: #0f172a;
+  --nav-hover: #19233a;
+  --nav-on: #232f49;
+  --nav-sub-on: #19233a;
+  --nav-line: #27334c;
+  --nav-strong: #f8fafc;
+  --nav-ink: #cbd5e1;
+  --nav-muted: #8f9bb0;
+  --nav-icon: #94a3b8;
+  --nav-hover-ink: #f8fafc;
+  --nav-on-ink: #f8fafc;
+  --nav-sub-on-ink: #f8fafc;
+  --nav-hover-icon: oklch(0.8 0.13 var(--h));
+  --nav-on-icon: oklch(0.8 0.13 var(--h));
+  --nav-ind: oklch(0.8 0.13 var(--h));
+  --nav-dot: oklch(0.8 0.13 var(--h));
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --nav-edge: transparent;
+  --nav-glow: none;
+  --nav-logo: oklch(0.8 0.12 var(--h));
+  --nav-logo-ink: oklch(0.24 0.07 var(--h));
+  --nav-av: oklch(0.84 0.08 var(--h));
+  --nav-av-ink: oklch(0.26 0.06 var(--h));
+}
+
+.pvs-navy {
+  --sb: #0f172a;
+  --so: #232f49;
+  --sl: #27334c;
+  --si: #8f9bb0;
+}
+
+html[data-scheme="slate"][data-shade="deep"] {
+  --nav-bg: #1e293b;
+  --nav-panel: #1e293b;
+  --nav-hover: #28354a;
+  --nav-on: #334258;
+  --nav-sub-on: #28354a;
+  --nav-line: #36445a;
+  --nav-strong: #f8fafc;
+  --nav-ink: #e2e8f0;
+  --nav-muted: #a3b1c4;
+  --nav-icon: #a3b1c4;
+  --nav-hover-ink: #f8fafc;
+  --nav-on-ink: #f8fafc;
+  --nav-sub-on-ink: #f8fafc;
+  --nav-hover-icon: oklch(0.8 0.13 var(--h));
+  --nav-on-icon: oklch(0.8 0.13 var(--h));
+  --nav-ind: oklch(0.8 0.13 var(--h));
+  --nav-dot: oklch(0.8 0.13 var(--h));
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --nav-edge: transparent;
+  --nav-glow: none;
+  --nav-logo: oklch(0.8 0.12 var(--h));
+  --nav-logo-ink: oklch(0.24 0.07 var(--h));
+  --nav-av: oklch(0.84 0.08 var(--h));
+  --nav-av-ink: oklch(0.26 0.06 var(--h));
+}
+
+.pvs-deep {
+  --sb: #1e293b;
+  --so: #334258;
+  --sl: #36445a;
+  --si: #a3b1c4;
+}
+
+html[data-scheme="slate"][data-shade="ink"] {
+  --nav-bg: #0c0f16;
+  --nav-panel: #0c0f16;
+  --nav-hover: #161a23;
+  --nav-on: #1f2431;
+  --nav-sub-on: #161a23;
+  --nav-line: #22272f;
+  --nav-strong: #f5f7fa;
+  --nav-ink: #c8ced9;
+  --nav-muted: #8a919e;
+  --nav-icon: #8f97a5;
+  --nav-hover-ink: #f5f7fa;
+  --nav-on-ink: #f5f7fa;
+  --nav-sub-on-ink: #f5f7fa;
+  --nav-hover-icon: oklch(0.8 0.13 var(--h));
+  --nav-on-icon: oklch(0.8 0.13 var(--h));
+  --nav-ind: oklch(0.8 0.13 var(--h));
+  --nav-dot: oklch(0.8 0.13 var(--h));
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --nav-edge: transparent;
+  --nav-glow: none;
+  --nav-logo: oklch(0.8 0.12 var(--h));
+  --nav-logo-ink: oklch(0.24 0.07 var(--h));
+  --nav-av: oklch(0.84 0.08 var(--h));
+  --nav-av-ink: oklch(0.26 0.06 var(--h));
+}
+
+.pvs-ink {
+  --sb: #0c0f16;
+  --so: #1f2431;
+  --sl: #22272f;
+  --si: #8a919e;
+}
+
+html[data-scheme="slate"][data-shade="charcoal"] {
+  --nav-bg: #18181b;
+  --nav-panel: #18181b;
+  --nav-hover: #222226;
+  --nav-on: #2c2c31;
+  --nav-sub-on: #222226;
+  --nav-line: #2e2e33;
+  --nav-strong: #fafafa;
+  --nav-ink: #d4d4d8;
+  --nav-muted: #9b9ba4;
+  --nav-icon: #a1a1aa;
+  --nav-hover-ink: #fafafa;
+  --nav-on-ink: #fafafa;
+  --nav-sub-on-ink: #fafafa;
+  --nav-hover-icon: oklch(0.8 0.13 var(--h));
+  --nav-on-icon: oklch(0.8 0.13 var(--h));
+  --nav-ind: oklch(0.8 0.13 var(--h));
+  --nav-dot: oklch(0.8 0.13 var(--h));
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --nav-edge: transparent;
+  --nav-glow: none;
+  --nav-logo: oklch(0.8 0.12 var(--h));
+  --nav-logo-ink: oklch(0.24 0.07 var(--h));
+  --nav-av: oklch(0.84 0.08 var(--h));
+  --nav-av-ink: oklch(0.26 0.06 var(--h));
+}
+
+.pvs-charcoal {
+  --sb: #18181b;
+  --so: #2c2c31;
+  --sl: #2e2e33;
+  --si: #9b9ba4;
+}
+
+html[data-scheme="slate"][data-shade="graphite"] {
+  --nav-bg: #1c1917;
+  --nav-panel: #1c1917;
+  --nav-hover: #272320;
+  --nav-on: #322d29;
+  --nav-sub-on: #272320;
+  --nav-line: #36302b;
+  --nav-strong: #fafaf9;
+  --nav-ink: #d6d3d1;
+  --nav-muted: #a29c96;
+  --nav-icon: #a8a29e;
+  --nav-hover-ink: #fafaf9;
+  --nav-on-ink: #fafaf9;
+  --nav-sub-on-ink: #fafaf9;
+  --nav-hover-icon: oklch(0.8 0.13 var(--h));
+  --nav-on-icon: oklch(0.8 0.13 var(--h));
+  --nav-ind: oklch(0.8 0.13 var(--h));
+  --nav-dot: oklch(0.8 0.13 var(--h));
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --nav-edge: transparent;
+  --nav-glow: none;
+  --nav-logo: oklch(0.8 0.12 var(--h));
+  --nav-logo-ink: oklch(0.24 0.07 var(--h));
+  --nav-av: oklch(0.84 0.08 var(--h));
+  --nav-av-ink: oklch(0.26 0.06 var(--h));
+}
+
+.pvs-graphite {
+  --sb: #1c1917;
+  --so: #322d29;
+  --sl: #36302b;
+  --si: #a29c96;
+}
+
+html[data-scheme="slate"][data-shade="black"] {
+  --nav-bg: #0a0a0a;
+  --nav-panel: #0a0a0a;
+  --nav-hover: #151515;
+  --nav-on: #1f1f1f;
+  --nav-sub-on: #151515;
+  --nav-line: #242424;
+  --nav-strong: #fafafa;
+  --nav-ink: #d4d4d4;
+  --nav-muted: #9a9a9a;
+  --nav-icon: #a3a3a3;
+  --nav-hover-ink: #fafafa;
+  --nav-on-ink: #fafafa;
+  --nav-sub-on-ink: #fafafa;
+  --nav-hover-icon: oklch(0.8 0.13 var(--h));
+  --nav-on-icon: oklch(0.8 0.13 var(--h));
+  --nav-ind: oklch(0.8 0.13 var(--h));
+  --nav-dot: oklch(0.8 0.13 var(--h));
+  --nav-on-lift: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.35);
+  --nav-edge: transparent;
+  --nav-glow: none;
+  --nav-logo: oklch(0.8 0.12 var(--h));
+  --nav-logo-ink: oklch(0.24 0.07 var(--h));
+  --nav-av: oklch(0.84 0.08 var(--h));
+  --nav-av-ink: oklch(0.26 0.06 var(--h));
+}
+
+.pvs-black {
+  --sb: #0a0a0a;
+  --so: #1f1f1f;
+  --sl: #242424;
+  --si: #9a9a9a;
+}
+
+.pvs-tinted {
+  --sb: color-mix(in oklch, #0f172a 86%, oklch(0.42 0.1 var(--h)));
+  --so: color-mix(in oklch, #1f2b47 80%, oklch(0.5 0.11 var(--h)));
+  --sl: #263350;
+  --si: #8f9bb0;
+}

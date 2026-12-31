@@ -1,0 +1,78 @@
+// Tabs that close and open (components/tabs.js): a close button on each tab, an add button, sideways scroll.
+@use "../abstracts" as *;
+
+.tabs-x-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs-x .nav-tabs {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  border-bottom: 0;
+  scrollbar-width: thin;
+}
+
+.tabs-x .nav-item {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.tabs-x .nav-link {
+  padding-inline-end: 36px;
+  white-space: nowrap;
+}
+
+.tab-x {
+  position: absolute;
+  inset-inline-end: 6px;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.tab-x:hover {
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+.tab-x[hidden] {
+  display: none;
+}
+
+.tabs-x .nav-item:has(.tab-x[hidden]) .nav-link {
+  padding-inline-end: var(--bs-nav-link-padding-x, 16px);
+}
+
+.tab-add {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 6px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.tab-add:hover {
+  border-style: solid;
+  color: var(--ink);
+}
+
+.tabs-x .tab-content {
+  padding-top: 16px;
+}

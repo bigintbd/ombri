@@ -1,0 +1,26 @@
+// Badges and avatars page only: the list of people with a status.
+@use "../abstracts" as *;
+
+.kit-people {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-people li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kit-people b,
+.kit-people small {
+  display: block;
+}
+
+.kit-people small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}

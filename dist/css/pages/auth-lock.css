@@ -1,0 +1,141 @@
+.lock {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 24px;
+  padding-inline-end: calc(var(--cz-w) + 12px);
+  background: var(--hero-fill, var(--hero));
+  color: var(--on-hero);
+  overflow: clip;
+  isolation: isolate;
+}
+
+@media (min-width: 992px) {
+  .lock {
+    padding: 24px 40px;
+    padding-inline-end: calc(var(--cz-w) + 32px);
+  }
+}
+.lock::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(70% 60% at 50% 0%, rgba(255, 255, 255, 0.14), transparent 70%), radial-gradient(60% 50% at 50% 100%, rgba(0, 0, 0, 0.22), transparent 70%);
+}
+
+.lock .hero-art {
+  inset: 50% auto auto 50%;
+  width: min(1100px, 160vw);
+  height: min(1100px, 160vw);
+  translate: -50% -50%;
+}
+
+.lock-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lock-bar .logo-mark {
+  background: var(--on-hero);
+  color: var(--hero);
+}
+
+.lock-bar .ib {
+  color: var(--on-hero);
+}
+
+.lock-bar .ib:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lock-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 72px;
+  padding-block: 24px;
+}
+
+.lock-clock {
+  text-align: center;
+}
+
+.lock-clock p {
+  margin: 0;
+}
+
+.lock-time {
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "wdth" 100, "opsz" 144;
+  font-size: clamp(64px, 14vw, 112px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.lock-date {
+  margin-top: 8px;
+  font-size: calc(17px * var(--ts));
+  font-weight: 600;
+  color: color-mix(in oklch, var(--on-hero) 88%, var(--hero));
+}
+
+.lock-card {
+  width: min(380px, 100%);
+  align-items: center;
+  text-align: center;
+  color: var(--ink);
+  box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--shadow-c) 60%, transparent);
+}
+
+.lock-av {
+  width: 72px;
+  height: 72px;
+  margin-top: -52px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  font-size: calc(22px * var(--ts));
+  font-weight: 800;
+}
+
+.lock-card h1 {
+  margin: 0 0 6px;
+  font-size: calc(22px * var(--ts));
+  font-weight: 700;
+}
+
+.lock-card .auth-sub {
+  margin-bottom: 20px;
+  font-size: calc(14px * var(--ts));
+}
+
+.lock-form {
+  --pw-h: 44px;
+  width: 100%;
+  display: grid;
+  gap: 12px;
+  text-align: start;
+}
+
+.lock-form .form-control {
+  min-height: 44px;
+}
+
+.lock-card .auth-alt {
+  margin-top: 16px;
+}
+
+.lock ~ .cz-tab {
+  --cz-ring: var(--on-hero);
+  background: var(--surface);
+  color: var(--pri);
+  box-shadow: 0 8px 20px -8px color-mix(in srgb, var(--shadow-c) 50%, transparent);
+}

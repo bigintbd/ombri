@@ -1,0 +1,57 @@
+<!--page {"file": "orders.html", "title": "Orders · Ombri", "description": "Ombri admin template: orders as a table or a fulfilment board, with status chips, search, a date range, channel and payment filters, bulk packing and shipping, row details, orders per day, where orders ship and the orders that need attention.", "current": "app-orders", "crumbs": [["Northwind", "index.html"], ["E-commerce", "products.html"], ["Orders", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Orders</h1><p>Every order from every channel, from payment to the doorstep</p></div>
+      <div class="head-acts">
+        <div id="odRange"></div>
+        <button type="button" class="btn btn-neutral btn-sm" id="odExport"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-md">Export</span></button>
+        <a class="btn btn-accent btn-sm" href="order-edit.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Create order</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Orders at a glance</h2>
+        <div class="stats-row" id="odStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="odH">
+        <div class="c-h">
+          <div><h2 id="odH">All orders</h2><p class="app-count" id="odCount" aria-live="polite">96 orders</p></div>
+          <div class="end">
+            <div class="view-sw" role="group" aria-label="View">
+              <button type="button" data-view="table" aria-pressed="true" aria-label="Table" data-bs-toggle="tooltip" data-bs-title="Table"><svg class="ico-sm" aria-hidden="true"><use href="#i-table-2"/></svg></button>
+              <button type="button" data-view="board" aria-pressed="false" aria-label="Board" data-bs-toggle="tooltip" data-bs-title="Board"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-kanban"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="app-chips" id="odChips" role="group" aria-label="Status"></div>
+        <div class="app-tools" id="odTools" role="search" aria-label="Find orders">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search orders</span><input class="form-control" type="search" id="odQ" placeholder="Search orders" autocomplete="off"></label>
+          <label class="visually-hidden" for="odChannel">Channel</label>
+          <select class="form-select" id="odChannel"><option value="">Every channel</option><option>Online store</option><option>Marketplace</option><option>In person</option></select>
+          <label class="visually-hidden" for="odPay">Payment</label>
+          <select class="form-select" id="odPay"><option value="">Any payment</option><option>Paid</option><option>Pending</option><option>Partly refunded</option><option>Refunded</option></select>
+          <div class="end">
+            <div class="form-check form-switch m-0 od-risk"><input class="form-check-input" type="checkbox" role="switch" id="odRisky"><label class="form-check-label" for="odRisky">Flagged only</label></div>
+          </div>
+        </div>
+        <div class="app-active" id="odActive" data-chip-own></div>
+
+        <div id="odTable" class="mt-3"></div>
+        <div class="od-board" id="odBoard" hidden></div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="odDayH">
+        <div class="c-h"><div><h2 id="odDayH">Orders per day</h2><p>In the date range, by channel</p></div></div>
+        <div class="vlegend" id="odDaysL"></div>
+        <div class="vbox" id="odDays"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-3 rv"><article class="card" aria-labelledby="odWhereH">
+        <div class="c-h"><div><h2 id="odWhereH">Where orders ship</h2><p>Share of orders</p></div></div>
+        <div class="vbox" id="odWhere"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-3 rv"><article class="card" aria-labelledby="odAttH">
+        <div class="c-h"><div><h2 id="odAttH">Needs attention</h2><p>Payment, risk and late parcels</p></div></div>
+        <ul class="mini" id="odAttention"></ul>
+      </article></div>
+    </div>

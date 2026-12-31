@@ -1,0 +1,140 @@
+<!--page {"file": "customize.html", "title": "Customize · Ombri docs", "description": "Change Ombri's scheme, seed colour, density, radius and direction, read and save settings from a script, and change tokens and Sass.", "current": "doc-customize"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Customize</h1>
+        <p class="doc-lead">One seed colour themes every accent, and four schemes set the mood. Each choice in the customizer is a setting that a script can read, change and listen to.</p>
+
+        <h2 id="try">Try it on this page</h2>
+        <p>These buttons send settings to the page you are reading, as the customizer does. They stay after a reload, in this browser only.</p>
+        <div class="doc-try" role="group" aria-label="Colour scheme"><span class="doc-try-l">Scheme</span>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:slate">Slate</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:white">White</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:warm">Warm</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:crimson">Crimson</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="scheme:dark">Dark</button>
+        </div>
+        <div class="doc-try" role="group" aria-label="Seed colour"><span class="doc-try-l">Seed</span>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:165">Jade 165</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:240">Ocean 240</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:290">Iris 290</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:355">Rose 355</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="seed:35">Coral 35</button>
+        </div>
+        <div class="doc-try" role="group" aria-label="Corner radius"><span class="doc-try-l">Radius</span>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="radius:sharp">Sharp</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="radius:default">Default</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="radius:round">Round</button>
+        </div>
+        <div class="doc-try" role="group" aria-label="Direction"><span class="doc-try-l">Direction</span>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="dir:ltr">Left to right</button>
+          <button type="button" class="btn btn-sm btn-outline-neutral" data-try="dir:rtl">Right to left</button>
+        </div>
+        <p>The script behind them is a few lines:</p>
+        <!-- @code {"lang": "js", "from": "docs/customize.js", "region": "try"} -->
+        <!-- /@code -->
+
+        <h2 id="settings">Settings</h2>
+        <p><code>js/ombri-settings.min.js</code> runs first, in <code>&lt;head&gt;</code>. It reads the saved choices from local storage (<code>ombri.settings</code>), checks each against the list below and writes them on <code>&lt;html&gt;</code> before the first paint, so a reload never flashes the default look.</p>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Values</th><th scope="col">Default</th><th scope="col">On <code>&lt;html&gt;</code></th></tr></thead>
+          <tbody>
+            <tr><td><code>scheme</code></td><td><code>slate</code>, <code>white</code>, <code>warm</code>, <code>crimson</code>, <code>dark</code>, <code>system</code></td><td><code>slate</code></td><td><code>data-scheme</code></td></tr>
+            <tr><td><code>light</code></td><td>the light scheme that <code>system</code> and the moon button use</td><td><code>slate</code></td><td><code>data-light</code></td></tr>
+            <tr><td><code>shade</code></td><td><code>navy</code>, <code>deep</code>, <code>ink</code>, <code>charcoal</code>, <code>graphite</code>, <code>black</code>, <code>tinted</code> (Slate's sidebar)</td><td><code>ink</code></td><td><code>data-shade</code></td></tr>
+            <tr><td><code>seed</code></td><td>a hue from 0 to 359 (OKLCH degrees)</td><td><code>165</code></td><td><code>--h</code></td></tr>
+            <tr><td><code>layout</code></td><td><code>vertical</code> (the sidebar), <code>horizontal</code> (a menu bar under the top bar), <code>detached</code> (sidebar and top bar as floating panels)</td><td><code>vertical</code></td><td><code>data-layout</code></td></tr>
+            <tr><td><code>sidebar</code></td><td><code>full</code>, <code>rail</code> (icons only), <code>hover</code> (icons that open on hover)</td><td><code>full</code></td><td><code>data-sb</code></td></tr>
+            <tr><td><code>nav</code></td><td><code>solid</code>, <code>glass</code></td><td><code>solid</code></td><td><code>data-nav</code></td></tr>
+            <tr><td><code>width</code></td><td><code>fluid</code> (up to 1680px), <code>boxed</code> (1280px)</td><td><code>fluid</code></td><td><code>data-width</code></td></tr>
+            <tr><td><code>header</code></td><td><code>static</code>, <code>sticky</code></td><td><code>static</code></td><td><code>data-header</code></td></tr>
+            <tr><td><code>density</code></td><td><code>compact</code>, <code>default</code>, <code>comfortable</code></td><td><code>default</code></td><td><code>data-density</code></td></tr>
+            <tr><td><code>text</code></td><td><code>small</code>, <code>default</code>, <code>large</code></td><td><code>default</code></td><td><code>data-text</code></td></tr>
+            <tr><td><code>radius</code></td><td><code>sharp</code>, <code>default</code>, <code>round</code></td><td><code>default</code></td><td><code>data-radius</code></td></tr>
+            <tr><td><code>cards</code></td><td><code>flat</code>, <code>outlined</code>, <code>raised</code></td><td><code>flat</code></td><td><code>data-cards</code></td></tr>
+            <tr><td><code>figures</code></td><td><code>mono</code> (Geist Mono), <code>sans</code> (the text face)</td><td><code>mono</code></td><td><code>data-figures</code></td></tr>
+            <tr><td><code>motion</code></td><td><code>system</code>, <code>full</code>, <code>reduced</code></td><td><code>system</code></td><td><code>data-motion</code></td></tr>
+            <tr><td><code>dir</code></td><td><code>ltr</code>, <code>rtl</code></td><td><code>ltr</code></td><td><code>dir</code></td></tr>
+            <tr><td><code>lang</code></td><td><code>en</code>, <code>es</code>, <code>fr</code>, <code>de</code>, <code>ar</code>, <code>bn</code></td><td><code>en</code></td><td><code>lang</code>; see <a href="languages.html">Languages</a></td></tr>
+          </tbody>
+        </table></div>
+        <p>To change a default for everyone, change <code>def</code> in the schema at the top of <code>src/js/ombri-settings.js</code>. To make a component of your own follow a setting, style it against the attribute:</p>
+        <!-- @code {"lang": "css"} -->
+        html[data-density="compact"] .report-row { padding-block: 6px; }
+        html[data-scheme="dark"] .report-chart { opacity: 0.9; }
+        <!-- /@code -->
+
+        <h2 id="settings-api">Settings from a script</h2>
+        <!-- @code {"lang": "js"} -->
+        const { settings } = window.Ombri;
+
+        settings.get('seed');                          // 165
+        settings.set({ scheme: 'dark', seed: 240 });   // change one or several
+        settings.toggleScheme();                       // dark, and back to the chosen light scheme
+        settings.reset();                              // back to the defaults
+
+        const off = settings.subscribe((all, changed, source) => {
+          if (changed.includes('scheme')) redrawMyThing();
+        });
+
+        const saved = settings.export();               // JSON text, to keep on a server
+        settings.import(saved);                        // returns { applied, ignored }
+        <!-- /@code -->
+        <p>Each change also fires <code>ombri:settings</code> on <code>document</code>, with <code>detail</code> holding <code>settings</code>, <code>changed</code> and <code>source</code> (<code>api</code>, <code>storage</code> for another tab, <code>system</code> or <code>init</code>).</p>
+
+        <h2 id="fixed">Settings a page keeps</h2>
+        <p>A page can hold some settings whatever the user saved, with <code>fixed</code> in its front matter. The Layouts pages use it: each shows its own layout, and the user's choice still applies on every other page.</p>
+        <!-- @code {"lang": "html"} -->
+        <!--page {"file": "board.html", "title": "Board · Ombri", "current": "app-board",
+                  "fixed": {"layout": "horizontal", "width": "fluid"}} -->
+        <!-- /@code -->
+        <p>The build writes it on <code>&lt;html&gt;</code> as <code>data-fixed</code>. The settings script checks each value against the list above, applies it over the saved ones and never saves it. <code>Ombri.settings.fixed</code> holds what the page fixed, <code>settings.get()</code> still returns the user's own choice, and the customizer says under the control that this page keeps its own value.</p>
+
+        <h2 id="schemes">The five schemes</h2>
+        <ul>
+          <li><b>Slate</b> (the default): a cool grey page, white cards and a dark sidebar in one of seven shades.</li>
+          <li><b>White:</b> ink and paper. Near-black actions and links, a light sidebar; the seed colour stays for charts and data.</li>
+          <li><b>Warm:</b> cream surfaces, warm borders, brown ink, a terracotta hero and brown shadows.</li>
+          <li><b>Crimson:</b> a deep crimson sidebar, accent and hero (<code>#840021</code>) on a rose-white page with wine-brown ink, and gold as the second accent. Its accent stays crimson whatever the seed, and when Crimson is the light scheme, dark mode keeps its accents on wine-black surfaces.</li>
+          <li><b>Dark:</b> deep surfaces with lighter versions of every colour, measured for contrast.</li>
+        </ul>
+        <p>Scheme colours are in <code>src/scss/tokens/_schemes.scss</code> and the dark sidebar shades in <code>_shades.scss</code>.</p>
+
+        <h2 id="tokens">Tokens</h2>
+        <p>Every colour, radius and font is a CSS custom property, so a component written with tokens follows the seed, the scheme and dark mode without a line of its own. The main ones:</p>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Token</th><th scope="col">What it is for</th></tr></thead>
+          <tbody>
+            <tr><td><code>--bg</code>, <code>--surface</code>, <code>--s1</code>, <code>--s2</code></td><td>The page, cards, and two quiet fills inside a card.</td></tr>
+            <tr><td><code>--ink</code>, <code>--ink-2</code>, <code>--muted</code>, <code>--line</code></td><td>Text, secondary text, hints and hairlines.</td></tr>
+            <tr><td><code>--pri</code>, <code>--on-pri</code>, <code>--pri-c</code>, <code>--on-pri-c</code></td><td>The seed: actions and the current place, the text on it, and a soft container with its text.</td></tr>
+            <tr><td><code>--spark</code>, <code>--spark-c</code>, <code>--on-spark-c</code></td><td>The second accent, opposite the seed, for the one thing that should catch the eye.</td></tr>
+            <tr><td><code>--good</code>, <code>--warn</code>, <code>--bad</code>, <code>--info</code></td><td>Status colours, for reporting a state only.</td></tr>
+            <tr><td><code>--hero</code>, <code>--hero-ink</code>, <code>--hero-alt</code></td><td>The three hero card colours.</td></tr>
+            <tr><td><code>--ch-1</code> to <code>--ch-6</code></td><td>Chart series: the seed and five more hues at one lightness.</td></tr>
+            <tr><td><code>--r-card</code>, <code>--r-ctl</code>, <code>--r-row</code>, <code>--r-tag</code></td><td>Corner radii for cards, controls, rows and tags; the radius setting changes them all.</td></tr>
+            <tr><td><code>--f</code>, <code>--mono</code>, <code>--ts</code></td><td>The text face, the figures face and the text-size factor.</td></tr>
+          </tbody>
+        </table></div>
+        <!-- @code {"lang": "scss"} -->
+        // a component of your own, in its page's stylesheet
+        .report-tile {
+          padding: 16px;
+          border-radius: var(--r-card);
+          background: var(--surface);
+          color: var(--ink);
+          box-shadow: 0 8px 24px -12px shadow(0.3); // shadow() mixes from the scheme's shadow colour
+        }
+        <!-- /@code -->
+
+        <h2 id="bootstrap">Bootstrap</h2>
+        <p>All of Bootstrap 5.3 is compiled from its own Sass into <code>css/bootstrap.min.css</code>. The pages link <code>css/bootstrap-slim.min.css</code>: the same file with only the rules the pages and scripts use (18 KB compressed instead of 32 KB). The build makes it from whatever the pages hold, so a page you add is covered once you build again. Building pages another way? Link <code>css/bootstrap.min.css</code> in the layouts instead.</p>
+        <p>Bootstrap's <code>xl</code> breakpoint is 1280px, so Bootstrap and Ombri change layout at the same width. Its scripts are split: dropdowns, collapse, tooltips and popovers are in <code>js/ombri.min.js</code>; modals, side sheets, tabs, toasts, dismissible alerts, toggle buttons, carousels and scrollspy are in <code>js/ombri-bs.min.js</code>. Both fill the same <code>window.bootstrap</code>.</p>
+
+        <h2 id="rtl">Right to left</h2>
+        <p>Set <code>dir: 'rtl'</code> (or pick it in the customizer) and the whole layout mirrors: the sidebar, menus, arrows, sliders and the data table's pinned columns. Ombri's styles use logical properties (<code>margin-inline-start</code>, <code>inset-inline-end</code>), so a component of your own mirrors too if it does the same.</p>
+
+        <h2 id="motion">Motion</h2>
+        <p>Pages crossfade with the sidebar held still, tab panels rise in, and lists a script redraws bring their items in one after another: add <code>.v-list</code> to a list of your own for the same. The Motion setting, or the system's reduced-motion setting, turns all of it off.</p>
+        <p>The sidebar opens and closes in <code>--sb-t</code> (0.24s) on the curve <code>--sb-ease</code>, and the hover rail waits <code>--sb-wait</code> (0.08s) before it opens. The page is laid out once at its new width and slides into place, so the move stays smooth on a page full of charts or table rows. While it moves, <code>&lt;html&gt;</code> carries <code>.is-moving</code>: charts keep the size they were drawn at and redraw once it settles. Give a chart or a widget of your own the same with <code>Ombri.dom.onResize(element, redraw)</code>; see <a href="javascript.html#api">window.Ombri</a>.</p>
+
+        <h2 id="fonts">Fonts</h2>
+        <p>Roboto Flex (text) and Geist Mono (figures) are bundled as latin subsets under the SIL Open Font License 1.1. <code>tools/fonts.md</code> explains how to add other scripts. With <code>figures: 'sans'</code>, numbers use the text face.</p>

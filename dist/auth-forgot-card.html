@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Forgot password · Ombri</title>
+<meta name="description" content="Get a link to reset your Ombri password.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+
+</head>
+<body class="blank" data-content-lang="en">
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="auth-solo">
+  <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true"></svg>
+  <header class="auth-solo-top"><div class="auth-top">
+      <a class="auth-brand" href="index.html"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></a>
+      <span class="grow"></span>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" data-theme-toggle aria-label="Switch to dark mode" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div></header>
+  <main class="auth-solo-main" id="main" tabindex="-1">
+    <div class="auth-card">
+      <div class="auth-box rv" data-step="ask">
+  <span class="auth-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-key-round"/></svg></span>
+  <h1>Forgot your password?</h1>
+  <p class="auth-sub">Enter the email you sign in with and we’ll send you a reset link.</p>
+  <form class="auth-form" novalidate data-validate data-done="forgotDone" data-busy="Sending the link…">
+    <div>
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control" type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailErr">
+      <div class="invalid-feedback" id="emailErr">Enter an email address like name@company.com.</div>
+    </div>
+    <button class="btn btn-accent btn-lg auth-go" type="submit"><span>Send reset link</span><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg></button>
+  </form>
+  <p class="auth-alt"><a href="auth-sign-in-card.html" class="auth-back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to sign in</a></p>
+</div>
+<div class="auth-box auth-done" id="forgotDone" hidden>
+  <span class="auth-mark auth-mark-ok" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-mail-check"/></svg></span>
+  <h1 tabindex="-1">Check your email</h1>
+  <p class="auth-sub">If an account uses <b data-echo="email">that address</b>, a reset link is on its way. It works once and expires in 30 minutes.</p>
+  <a class="btn btn-accent btn-lg auth-go" href="auth-reset-card.html"><span>Open the reset page</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  <p class="auth-alt">No email after a minute? <button type="button" class="auth-link" data-resend="30" data-resend-say="A new link is on its way">Send it again</button></p>
+  <p class="auth-alt"><a href="auth-sign-in-card.html" class="auth-back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to sign in</a></p>
+</div>
+    </div>
+  </main>
+  <footer class="auth-foot">
+      <span>© 2026 Ombri. Sample pages; nothing you type is sent anywhere.</span>
+      <nav aria-label="Legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html">Terms</a><a href="faq.html">Help</a></nav>
+    </footer>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+
+</body>
+</html>

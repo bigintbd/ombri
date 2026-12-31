@@ -1,0 +1,64 @@
+<!--page {"file": "subscriptions.html", "title": "Subscriptions · Ombri", "description": "Ombri admin template: trade plan subscriptions with recurring revenue, status chips, plan and cycle filters, a plan change form with the price difference, pause, resume and cancel with Undo, the plans with their subscribers, recurring revenue over the year and renewals coming up.", "current": "app-subscriptions", "crumbs": [["Northwind", "index.html"], ["Subscriptions", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Subscriptions</h1><p>The trade plans Northwind’s wholesale customers pay for each month or year</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="dashboard-finance.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-landmark"/></svg><span class="lbl-md">Finance</span></a>
+        <a class="btn btn-accent btn-sm" href="pricing.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-tag"/></svg>Pricing page</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Subscriptions at a glance</h2>
+        <div class="stats-row" id="sbStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="sbPlansH">
+        <div class="c-h"><div><h2 id="sbPlansH">Plans</h2><p>What each plan costs and who is on it</p></div></div>
+        <ul class="rcards list-unstyled mb-0 mt-3" id="sbPlans"></ul>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="sbH">
+        <div class="c-h"><div><h2 id="sbH">All subscriptions</h2><p class="app-count" id="sbCount" aria-live="polite">14 subscriptions</p></div></div>
+        <div class="app-chips" id="sbChips" role="group" aria-label="Status"></div>
+        <div class="app-tools" role="search" aria-label="Find subscriptions">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search subscriptions</span><input class="form-control" type="search" id="sbQ" placeholder="Search subscriptions" autocomplete="off"></label>
+          <label class="visually-hidden" for="sbPlan">Plan</label>
+          <select class="form-select" id="sbPlan"><option value="">Every plan</option></select>
+          <label class="visually-hidden" for="sbCycle">Billed</label>
+          <select class="form-select" id="sbCycle"><option value="">Monthly or yearly</option><option value="monthly">Monthly</option><option value="yearly">Yearly</option></select>
+        </div>
+        <div id="sbTable" class="mt-3"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card" aria-labelledby="sbMrrH">
+        <div class="c-h"><div><h2 id="sbMrrH">Recurring revenue</h2><p>What the plans bring in each month, at the end of each month</p></div></div>
+        <div class="vbox" id="sbMrr"></div>
+        <div class="vlegend" id="sbMrrL"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="sbRenH">
+        <div class="c-h"><div><h2 id="sbRenH">Renewing soon</h2><p>The next 30 days</p></div></div>
+        <ol class="dated" id="sbRen"></ol>
+      </article></div>
+    </div>
+
+    <div class="modal fade" id="sbChange" tabindex="-1" aria-labelledby="sbChangeH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="sbChangeForm" novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="sbChangeH">Change plan</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="rec" id="sbChangeWho"></div>
+            <fieldset class="tiles sb-tiles mt-3" id="sbTiles"><legend class="form-label">Plan</legend></fieldset>
+            <fieldset class="mt-3">
+              <legend class="form-label">Billed</legend>
+              <div class="chips">
+                <span class="chip-pick"><input type="radio" name="sbCyc" id="sbCyc1" value="monthly"><label for="sbCyc1">Monthly</label></span>
+                <span class="chip-pick"><input type="radio" name="sbCyc" id="sbCyc2" value="yearly"><label for="sbCyc2">Yearly, 20% less</label></span>
+              </div>
+            </fieldset>
+            <p class="sb-diff" id="sbDiff" aria-live="polite"></p>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg>Change plan</button></div>
+        </form>
+      </div>
+    </div>

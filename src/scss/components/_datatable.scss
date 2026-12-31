@@ -1,0 +1,1088 @@
+// Data table (Ombri.table): toolbar, native table with a sticky header, sorting, selection, row menu and pager.
+@use "../abstracts" as *;
+
+.dt {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 12px;
+}
+
+// ---------- Toolbar ----------
+.dt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dt-search,
+.dt-filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border-radius: 99px;
+  background: var(--s1);
+  color: var(--muted);
+}
+
+.dt-search {
+  flex: 1 1 220px;
+  max-width: 320px;
+  padding-inline: 12px 4px;
+  gap: 8px;
+}
+
+.dt-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: calc(14px * var(--ts));
+  outline: 0;
+}
+
+.dt-search input::placeholder {
+  color: var(--muted);
+}
+
+.dt-search:focus-within,
+.dt-filter:focus-within {
+  box-shadow: 0 0 0 2px var(--pri);
+}
+
+.dt-filter select {
+  appearance: none;
+  height: 100%;
+  padding-inline: 14px 34px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  outline: 0;
+  cursor: pointer;
+}
+
+.dt-filter svg {
+  position: absolute;
+  inset-inline-end: 12px;
+  pointer-events: none;
+}
+
+.dt-picked {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.dt-clear {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--s1);
+  color: var(--pri);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.dt-clear:hover {
+  background: var(--s2);
+}
+
+// ---------- Table: Bootstrap's .table (skin/_tables.scss) plus a scroll box and a sticky header ----------
+// position: relative keeps hidden labels and handles that sit past the box's edge inside it, so a wide
+// table scrolls in its box and never widens the page
+.dt-scroll {
+  position: relative;
+  max-height: 520px;
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  border-radius: var(--r-ctl);
+}
+
+.dt-t {
+  margin: 0;
+}
+
+.dt-t th,
+.dt-t td {
+  white-space: nowrap;
+}
+
+.dt-t > thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.dt-t .end {
+  text-align: end;
+}
+
+.dt-t small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// a cell with an avatar or thumbnail beside two lines of text
+.dt-who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dt-who b {
+  display: block;
+  font-weight: 600;
+}
+
+.dt-who .av {
+  border-radius: 50%;
+}
+
+.dt-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  margin-inline: -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.dt-sort:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.dt-sort svg {
+  opacity: 0.5;
+}
+
+th[aria-sort="ascending"] .dt-sort,
+th[aria-sort="descending"] .dt-sort {
+  color: var(--ink);
+}
+
+th[aria-sort="ascending"] .dt-sort svg,
+th[aria-sort="descending"] .dt-sort svg {
+  opacity: 1;
+  color: var(--pri);
+}
+
+th[aria-sort="descending"] .dt-sort svg {
+  transform: scaleY(-1);
+}
+
+.dt-ck {
+  width: 44px;
+}
+
+.dt-t th.dt-ck,
+.dt-t td.dt-ck {
+  padding-inline-end: 0;
+}
+
+.dt-ck .form-check-input {
+  margin: 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.dt-act {
+  width: 52px;
+  text-align: end;
+}
+
+.dt-t td.dt-act {
+  padding-block: 4px;
+}
+
+.dt-more {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.dt-more:hover,
+.dt-more[aria-expanded="true"] {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.dt-menu {
+  width: auto;
+  min-width: 200px;
+  padding: 6px;
+}
+
+.dropdown-item.danger {
+  color: var(--bad);
+}
+
+.dropdown-item.danger:hover {
+  background: color-mix(in srgb, var(--bad) 12%, transparent);
+  color: var(--bad);
+}
+
+.dt-t tr.dt-empty td {
+  border-bottom: 0;
+  white-space: normal;
+}
+
+// ---------- Footer and pager ----------
+.dt-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.dt-pager {
+  margin-inline-start: auto;
+}
+
+// columns that step aside on smaller screens
+@include down(xl) {
+  .dt-hide-md {
+    display: none;
+  }
+}
+
+@include phone {
+  .dt-hide-sm {
+    display: none;
+  }
+
+  // no scroll inside a scroll on a phone: the page scrolls the rows
+  .dt-scroll {
+    max-height: none;
+  }
+
+  // on a phone a cell keeps to one line, so a name never breaks into three; the table scrolls sideways
+  // instead, with a shade at the edge that has more columns (components/_table.scss)
+  .dt-t td {
+    white-space: nowrap;
+  }
+
+  .dt-t th,
+  .dt-t td {
+    padding-inline: 8px;
+  }
+
+  .dt-t .num {
+    white-space: nowrap;
+  }
+
+  // a full 24px touch target for the row boxes on a phone
+  .dt-ck .form-check-input {
+    width: 24px;
+    height: 24px;
+  }
+
+  .dt-search {
+    max-width: none;
+  }
+
+  .dt-pager {
+    margin-inline: auto;
+  }
+
+  .dt-foot {
+    justify-content: center;
+  }
+}
+
+// ---------- Columns menu, export, rows per page, bulk actions, detail rows ----------
+.dt-off {
+  display: none;
+}
+
+.dt-cols .btn,
+.dt-csv,
+.dt-bulk {
+  gap: 6px;
+}
+
+.dt-colmenu {
+  min-width: 200px;
+}
+
+.dt-colopt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.dt-colopt .form-check-input {
+  margin: 0;
+  flex: none;
+}
+
+.dt-size {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dt-size .form-select {
+  width: auto;
+  min-height: 32px;
+  padding-block: 2px;
+}
+
+.dt-t .dt-x {
+  width: 40px;
+  padding-inline-end: 0;
+}
+
+.dt-xbtn {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--muted);
+  transition:
+    rotate 0.25s var(--spring),
+    background-color 0.15s;
+}
+
+.dt-xbtn:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.dt-xbtn[aria-expanded="true"] {
+  rotate: 90deg;
+  color: var(--pri);
+}
+
+[dir="rtl"] .dt-xbtn[aria-expanded="true"] {
+  rotate: -90deg;
+}
+
+.dt-t tr.open > td {
+  border-bottom-color: transparent;
+}
+
+.dt-t tr.dt-detail > td {
+  padding-block: 0 16px;
+  white-space: normal;
+  background: transparent;
+}
+
+// row height, columns and export keep together at the bar's end, and wrap to a line of their own together
+.dt-acts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.dt-acts:not(:has(*)),
+.dt-picked:empty {
+  display: none;
+}
+
+// a narrow bar (a phone, or a table in a small card) shows its Columns and Export buttons as icons, so the
+// tools stay on one row; the label stays the button's name for screen readers and its tooltip
+.dt-bar {
+  container: dt-bar / inline-size;
+}
+
+@container dt-bar (max-width: 440px) {
+  .dt-filter select {
+    padding-inline: 12px 30px;
+  }
+
+  .dt-vbtn {
+    padding-inline: 10px;
+  }
+
+  :is(.dt-cols, .dt-exp) > .btn,
+  .dt-csv {
+    width: 36px;
+    padding-inline: 0;
+  }
+
+  :is(.dt-cols, .dt-exp) > .btn > span,
+  .dt-csv > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@include phone {
+  .dt-size {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+// ---------- Row height buttons ----------
+.dt-dens {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.dt-dens button {
+  width: 32px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--r-ctl) - 2px);
+  background: transparent;
+  color: var(--muted);
+}
+
+.dt-dens button:hover {
+  color: var(--ink);
+}
+
+.dt-dens button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px shadow(0.12);
+}
+
+.dt-dens button:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 1px;
+}
+
+.dt-t.dt-compact > tbody > tr > * {
+  padding-block: 5px;
+}
+
+.dt-t.dt-roomy > tbody > tr > * {
+  padding-block: 16px;
+}
+
+// ---------- Filters under the header ----------
+.dt-t > thead > tr.dt-cf > td {
+  position: sticky;
+  top: 40px;
+  z-index: 1;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.dt-cf .form-control,
+.dt-cf .form-select {
+  min-width: 96px;
+}
+
+// ---------- Cells you can edit ----------
+.dt-editbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+.dt-editbtn .ico-sm {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.dt-editbtn:hover,
+.dt-editbtn:focus-visible {
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.dt-editbtn:hover .ico-sm,
+.dt-editbtn:focus-visible .ico-sm {
+  opacity: 1;
+}
+
+.dt-editbtn:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 1px;
+}
+
+.dt-editbtn > span:not(.visually-hidden) {
+  border-bottom: 1px dashed var(--field-line);
+}
+
+.dt-editbox {
+  display: inline-grid;
+  gap: 4px;
+  min-width: 120px;
+}
+
+.dt-editerr {
+  color: color-mix(in oklch, var(--err) 80%, var(--ink));
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  white-space: normal;
+}
+
+.dt-t td.end .dt-editbtn {
+  flex-direction: row-reverse;
+}
+
+// ---------- Group heading rows ----------
+.dt-t > tbody > tr.dt-group > th {
+  padding: 0;
+  background: var(--s1);
+}
+
+.dt-gbtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+}
+
+.dt-gbtn .ico-sm {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: rotate 0.2s;
+}
+
+.dt-gbtn[aria-expanded="false"] .ico-sm {
+  rotate: -90deg;
+}
+
+[dir="rtl"] .dt-gbtn[aria-expanded="false"] .ico-sm {
+  rotate: 90deg;
+}
+
+.dt-gn {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.dt-gbtn:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: -2px;
+}
+
+// ---------- Column width: a handle on each heading's far edge (resizable) ----------
+.dt-rz {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-end: 0;
+  z-index: 2;
+  width: 10px;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.dt-rz::after {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-end: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  transition:
+    background 0.15s,
+    inset 0.15s;
+}
+
+.dt-rz:hover::after,
+.dt-rz:focus-visible::after,
+.dt-resizing .dt-rz:active::after {
+  inset-block: 0;
+  background: var(--pri);
+}
+
+.dt-rz:focus-visible {
+  outline: 0;
+}
+
+// a finger needs a wider edge to catch (24px, the smallest target WCAG asks for)
+@media (pointer: coarse) {
+  .dt-rz {
+    width: 24px;
+  }
+}
+
+.dt-resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+
+// once a column has been resized, every column keeps its width and long text ends in an ellipsis
+.dt-t.dt-fixed {
+  width: var(--dt-tw);
+  table-layout: fixed;
+}
+
+.dt-fixed > thead > tr > th[data-col] {
+  width: var(--dt-w, 120px);
+}
+
+.dt-fixed > thead > tr > th.dt-drag {
+  width: 40px;
+}
+
+.dt-fixed > tbody > tr > td,
+.dt-fixed > tfoot > tr > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ---------- Moving columns (reorder) ----------
+.dt-t > thead > tr > th.dt-movable {
+  cursor: grab;
+}
+
+.dt-t > thead > tr > th.dt-dragging {
+  opacity: 0.45;
+}
+
+.dt-thl {
+  display: inline-block;
+}
+
+.dt-drop-l::before,
+.dt-drop-r::before {
+  content: "";
+  position: absolute;
+  inset-block: 6px;
+  z-index: 3;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--pri);
+}
+
+.dt-drop-l::before {
+  inset-inline-start: -2px;
+}
+
+.dt-drop-r::before {
+  inset-inline-end: -2px;
+}
+
+// the place of a column in a sort by several (multiSort)
+.dt-rank {
+  min-width: 16px;
+  height: 16px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+}
+
+th.dt-sorted .dt-sort {
+  color: var(--ink);
+}
+
+th.dt-sorted .dt-sort svg {
+  opacity: 1;
+  color: var(--pri);
+}
+
+th.dt-sorted.dt-desc .dt-sort svg {
+  transform: scaleY(-1);
+}
+
+// ---------- Moving rows (rowDrag) ----------
+.dt-t .dt-drag {
+  width: 40px;
+  padding-inline: 6px 0;
+}
+
+.dt-grip {
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.dt-grip:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.dt-grip:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.dt-rowdrag {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.dt-t > tbody > tr.dt-lifted > td {
+  background: var(--s1);
+  opacity: 0.7;
+}
+
+.dt-t > tbody > tr.dt-drop-t > td {
+  box-shadow: inset 0 2px 0 var(--pri);
+}
+
+.dt-t > tbody > tr.dt-drop-b > td {
+  box-shadow: inset 0 -2px 0 var(--pri);
+}
+
+// ---------- Rows a batch at a time (infinite) ----------
+.dt-scroll.dt-inf {
+  max-height: 440px;
+}
+
+// tree rows: indented by depth, with a button that opens and closes the rows under each one
+.dt-tree {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline-start: calc(var(--l, 0) * 22px);
+}
+
+.dt-tbtn,
+.dt-tsp {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.dt-tbtn {
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.dt-tbtn:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.dt-tbtn svg {
+  transition: transform 0.15s;
+}
+
+.dt-tbtn[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+// virtual rows: the empty rows above and below hold the scroll length; anchoring is off so the box keeps its place
+.dt-scroll.dt-virt {
+  max-height: 480px;
+  overflow-anchor: none;
+}
+
+.dt-gap > td {
+  height: var(--h, 0);
+  padding: 0;
+  border: 0;
+}
+
+.dt-loadmore {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+}
+
+// a batch loading: Ombri's spinner and a line of text, as tall as the button it stands in for
+.dt-more-wait {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.dt-more-wait .spinner-border,
+.dt-waiting .spinner-border {
+  color: var(--pri);
+}
+
+// ---------- Pinned columns (pin) ----------
+.dt-t .dt-pin {
+  position: sticky;
+  inset-inline-start: var(--pin-x, 0);
+  z-index: 1;
+}
+
+.dt-t > tbody > tr > .dt-pin,
+.dt-t > tbody > tr > .dt-pin-end {
+  background: var(--surface);
+}
+
+.dt-t > thead > tr > .dt-pin,
+.dt-t > tfoot > tr > .dt-pin {
+  z-index: 3;
+}
+
+.dt-t .dt-pin-end {
+  position: sticky;
+  inset-inline-end: 0;
+  z-index: 1;
+}
+
+.dt-t > thead > tr > .dt-pin-end {
+  z-index: 3;
+}
+
+.dt-t > tbody > tr.on > :is(.dt-pin, .dt-pin-end) {
+  background: color-mix(in srgb, var(--pri-c) 45%, var(--surface));
+}
+
+.dt-t > tbody > tr:hover > :is(.dt-pin, .dt-pin-end) {
+  background: color-mix(in srgb, var(--s1) 70%, var(--surface));
+}
+
+// a soft edge once the table has scrolled under the pinned columns
+.dt-scrolled .dt-pin-last {
+  box-shadow: 8px 0 10px -8px shadow(0.25);
+}
+
+[dir="rtl"] .dt-scrolled .dt-pin-last {
+  box-shadow: -8px 0 10px -8px shadow(0.25);
+}
+
+.dt-pinned .dt-pin-end {
+  box-shadow: -8px 0 10px -8px shadow(0.18);
+}
+
+[dir="rtl"] .dt-pinned .dt-pin-end {
+  box-shadow: 8px 0 10px -8px shadow(0.18);
+}
+
+// ---------- Totals (column.total) ----------
+// the totals row stays in sight at the foot of the scroll box
+.dt-totals > tr > * {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--s1);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dt-totals > tr > th {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// ---------- Cell keys (cells: true): the cell with focus and a picked block ----------
+.dt-cells > * > tr > :is(td, th):focus {
+  outline: 2px solid var(--pri);
+  outline-offset: -2px;
+}
+
+.dt-cells > * > tr > .dt-insel {
+  background-color: color-mix(in oklch, var(--pri) 12%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--pri) 35%, transparent);
+}
+
+.dt-picking .dt-cells {
+  user-select: none;
+}
+
+// ---------- Server paging (server): the last page dims while the next loads; a failed load says so ----------
+// only the rows of the last page dim; the "Loading rows" line of a first load keeps its full colour
+.dt-loading .dt-t > tbody > tr[data-k] {
+  opacity: 0.55;
+  transition: opacity 0.2s 0.15s; // a quick answer never flickers
+}
+
+.dt-loading .dt-scroll {
+  position: relative;
+}
+
+.dt-loading .dt-scroll::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--pri), transparent);
+  background-size: 50% 100%;
+  background-repeat: no-repeat;
+  animation: dt-wait 1.1s linear infinite;
+}
+
+@keyframes dt-wait {
+  from {
+    background-position: -50% 0;
+  }
+
+  to {
+    background-position: 150% 0;
+  }
+}
+
+.dt-waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 12px;
+  color: var(--muted);
+}
+
+.dt-srverr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--err);
+  font-size: calc(13px * var(--ts));
+}
+
+.dt-srverr[hidden] {
+  display: none;
+}
+
+.dt-scroll[tabindex="-1"]:focus {
+  outline: none;
+}
+
+// ---------- Saved views (views): the View menu ----------
+.dt-vbtn {
+  gap: 6px;
+  max-width: 260px;
+}
+
+.dt-vname {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dt-vbtn .badge {
+  font-size: calc(11px * var(--ts));
+}
+
+.pop.dt-vmenu {
+  width: 280px;
+}
+
+.dt-vhead {
+  margin: 4px 10px 6px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.dt-vpick .ico-sm {
+  visibility: hidden;
+}
+
+.dt-vpick[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.dt-vpick[aria-pressed="true"] .ico-sm {
+  visibility: visible;
+  color: var(--pri);
+}
+
+.dt-vpick small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+}
+
+.dt-vform {
+  display: grid;
+  gap: 6px;
+  padding: 6px 10px 8px;
+}
+
+.dt-vform[hidden] {
+  display: none;
+}
+
+.dt-vform .form-label {
+  margin: 0;
+}
+
+.dt-vrow {
+  display: flex;
+  gap: 6px;
+}
+
+.dt-vform .invalid-feedback {
+  margin: 0;
+}
+
+.dt-vform .is-invalid ~ .invalid-feedback,
+.dt-vform:has(.is-invalid) .invalid-feedback {
+  display: block;
+}

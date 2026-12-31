@@ -1,0 +1,74 @@
+<!--page {"file": "dashboard-finance.html", "title": "Finance dashboard · Ombri", "description": "Ombri admin template: the finance dashboard with cash in the bank and runway, revenue against a forecast range, spending by category, the weekly cash position as candlesticks, days to get paid as box plots, profit and loss, the finance calendar as a timeline, recurring revenue moves and payments due.", "current": "dash-finance", "crumbs": [["Northwind", "index.html"], ["Dashboards", ""], ["Finance", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Finance</h1><p>Cash, revenue and costs for December 2026</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="invoices.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-receipt-text"/></svg><span class="lbl-md">Invoices</span></a>
+        <!-- @include arrange-btns {"grid": "fdGrid", "size": " btn-sm"} -->
+        <a class="btn btn-accent btn-sm" href="subscriptions.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-repeat"/></svg>Subscriptions</a>
+      </div>
+    </section>
+
+    <div class="row bento" id="fdGrid" data-arrange="finance">
+      <div class="col-12 col-xl-7 rv"><div class="card hero hero-alt">
+        <svg class="hero-art" viewBox="0 0 400 400" fill="none" aria-hidden="true"></svg>
+        <div class="lab"><svg class="ico-sm" aria-hidden="true"><use href="#i-landmark"/></svg>Cash in the bank<span class="chip"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>8.4%</span></div>
+        <div class="amt"><small>$</small><span id="fdCash">0</span></div>
+        <div class="note" id="fdNote">Across three accounts, at 9 am today</div>
+        <div class="stats" id="fdStats"></div>
+        <div class="fd-run">
+          <div class="wave-top"><span>Runway at this month’s spending</span><span class="tn" id="fdRunT">14 months</span></div>
+          <div class="fd-run-bar" id="fdRun" role="img"><i></i></div>
+        </div>
+      </div></div>
+
+      <div class="col-12 col-xl-5"><div class="kgrid">
+        <div class="kpi k1 rv"><span class="shape" data-shape="cookie" data-hover="clover"><svg class="ico" aria-hidden="true"><use href="#i-trending-up"/></svg></span><div class="kv tn" id="fdK1">$0</div><div class="kl"><span>Revenue this month</span><span>+12%</span></div></div>
+        <div class="kpi k2 rv"><span class="shape" data-shape="flower" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-percent"/></svg></span><div class="kv tn" id="fdK2">0%</div><div class="kl"><span>Gross margin</span><span>+1.8 pts</span></div></div>
+        <div class="kpi k3 rv"><span class="shape" data-shape="clover" data-hover="soft"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg></span><div class="kv tn" id="fdK3">$0</div><div class="kl"><span>Recurring a month</span><span id="fdK3d">+4%</span></div></div>
+        <div class="kpi k4 rv"><span class="shape" data-shape="soft" data-hover="cookie"><svg class="ico" aria-hidden="true"><use href="#i-file-clock"/></svg></span><div class="kv tn" id="fdK4">$0</div><div class="kl"><span>Overdue invoices</span><span>3 invoices</span></div></div>
+      </div></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card" aria-labelledby="fdRevH">
+        <div class="c-h"><div><h2 id="fdRevH">Revenue against the forecast</h2><p>Each month so far, and the likely range for the next six</p></div></div>
+        <div class="vbox vbox-lg" id="fdRev"></div>
+        <div class="vlegend" id="fdRevL"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="fdSpendH">
+        <div class="c-h"><div><h2 id="fdSpendH">Where the money went</h2><p>Spending in December, by category</p></div></div>
+        <div class="vbox vbox-sm" id="fdSpend"></div>
+        <ul class="vlist" id="fdSpendL"></ul>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card" aria-labelledby="fdCashH">
+        <div class="c-h">
+          <div><h2 id="fdCashH">Cash position</h2><p>Each week’s opening, highest, lowest and closing balance, with the number of payments under it</p></div>
+          <div class="end"><!-- @include chart-save {"chart": "fdCandle", "name": "the cash position chart", "file": "cash-position"} --></div>
+        </div>
+        <div class="vbox vbox-lg" id="fdCandle"></div>
+        <div class="vlegend"><span class="vl-i fd-up"><i></i>Closed higher</span><span class="vl-i fd-down"><i></i>Closed lower</span></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="fdPaidH">
+        <div class="c-h"><div><h2 id="fdPaidH">Days to get paid</h2><p>Trade invoices paid this year, by customer tier</p></div></div>
+        <div class="vbox vbox-lg" id="fdPaid"></div>
+        <p class="fd-hint">The box holds the middle half of invoices; the line across it is the median.</p>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="fdPlH">
+        <div class="c-h"><div><h2 id="fdPlH">Profit and loss</h2><p>December so far, against November and the budget</p></div></div>
+        <div id="fdPl" class="mt-2"></div>
+      </article></div>
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="fdCalH">
+        <div class="c-h"><div><h2 id="fdCalH">Finance calendar</h2><p>Closing the year and the filings around it</p></div></div>
+        <div class="vbox" id="fdCal"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="fdMrrH">
+        <div class="c-h"><div><h2 id="fdMrrH">Recurring revenue moves</h2><p>What new, bigger, smaller and lost trade plans did to each month</p></div><div class="end"><a class="btn btn-neutral btn-sm" href="subscriptions.html">Plans</a><!-- @include chart-save {"chart": "fdMrr", "name": "the recurring revenue chart", "file": "recurring-revenue-moves"} --></div></div>
+        <div class="vbox" id="fdMrr"></div>
+        <div class="vlegend" id="fdMrrL"></div>
+      </article></div>
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="fdDueH">
+        <div class="c-h"><div><h2 id="fdDueH">Payments due</h2><p>Bills to pay in the next 14 days</p></div></div>
+        <ol class="dated fd-due" id="fdDue"></ol>
+      </article></div>
+    </div>

@@ -1,0 +1,71 @@
+<!--page {"file": "leads.html", "title": "Leads · Ombri", "description": "Ombri admin template: CRM leads with a score bar for each, status chips, source and owner filters, bulk assign and status changes, a form that turns a lead into a contact with an optional deal, the hottest leads still waiting, and leads by source.", "current": "app-leads", "crumbs": [["Northwind", "index.html"], ["CRM", "crm.html"], ["Leads", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Leads</h1><p>New interest from the website, trade fairs and referrals</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="deals.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-handshake"/></svg><span class="lbl-md">Pipeline</span></a>
+        <a class="btn btn-accent btn-sm" href="contacts.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-contact"/></svg>Contacts</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Leads at a glance</h2>
+        <div class="stats-row" id="ldStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="ldH">
+        <div class="c-h"><div><h2 id="ldH">All leads</h2><p class="app-count" id="ldCount" aria-live="polite">18 leads</p></div></div>
+        <div class="app-chips" id="ldChips" role="group" aria-label="Status"></div>
+        <div class="app-tools" role="search" aria-label="Find leads">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search leads</span><input class="form-control" type="search" id="ldQ" placeholder="Search leads" autocomplete="off"></label>
+          <label class="visually-hidden" for="ldSource">Source</label>
+          <select class="form-select" id="ldSource"><option value="">Every source</option></select>
+          <label class="visually-hidden" for="ldOwner">Owner</label>
+          <select class="form-select" id="ldOwner"><option value="">Any owner</option></select>
+          <div class="end">
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="ldHot"><label class="form-check-label" for="ldHot">Score of 70 or more</label></div>
+          </div>
+        </div>
+        <div id="ldTable" class="mt-3"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" aria-labelledby="ldWaitH">
+        <div class="c-h"><div><h2 id="ldWaitH">Waiting for a reply</h2><p>The highest scores nobody has contacted yet</p></div></div>
+        <ul class="ld-wait list-unstyled mb-0" id="ldWait"></ul>
+      </article></div>
+      <div class="col-12 col-xl-5 rv"><article class="card" aria-labelledby="ldSrcH">
+        <div class="c-h"><div><h2 id="ldSrcH">Where leads come from</h2><p>Leads and their average score, by source</p></div></div>
+        <div class="vbox" id="ldSrc"></div>
+        <div class="vlegend" id="ldSrcL"></div>
+      </article></div>
+    </div>
+
+    <div class="modal fade" id="ldConv" tabindex="-1" aria-labelledby="ldConvH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="ldConvForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="ldConvH">Convert lead</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="rec ld-who" id="ldConvWho"></div>
+            <p class="ld-say">They become a contact at a new company, owned by the person you pick.</p>
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="form-label" for="ldConvOwner">Owner</label><select class="form-select" id="ldConvOwner"></select></div>
+              <div class="col-sm-6"><label class="form-label" for="ldConvStage">Contact stage</label><select class="form-select" id="ldConvStage"><option>Prospect</option><option>Customer</option></select></div>
+              <div class="col-12">
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ldConvDeal" checked aria-controls="ldConvDealBox"><label class="form-check-label" for="ldConvDeal">Open a deal for them too</label></div>
+              </div>
+              <div class="col-12" id="ldConvDealBox">
+                <div class="row g-3">
+                  <div class="col-sm-7"><label class="form-label" for="ldConvName">Deal name</label><input type="text" class="form-control" id="ldConvName" maxlength="60" required autocomplete="off" aria-describedby="ldConvNameErr"><div class="invalid-feedback" id="ldConvNameErr">Give the deal a name.</div></div>
+                  <div class="col-sm-5">
+                    <label class="form-label" for="ldConvValue">Value</label>
+                    <div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="ldConvValue" min="100" step="100" required inputmode="numeric" aria-describedby="ldConvValueErr"></div>
+                    <div class="invalid-feedback" id="ldConvValueErr">Enter $100 or more.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-check"/></svg>Convert</button></div>
+        </form>
+      </div>
+    </div>

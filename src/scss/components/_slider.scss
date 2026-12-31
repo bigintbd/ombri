@@ -1,0 +1,120 @@
+// Slider (js/components/slider.js): a row of cards that scrolls sideways and snaps to each, with dots and
+// arrow buttons under it. .slider-2, -3 and -4 show up to that many cards at once.
+@use "../abstracts" as *;
+
+.slider {
+  --per: 1;
+  --gap: 16px;
+
+  position: relative;
+  min-width: 0;
+}
+
+.slider-track {
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--r-ctl);
+  outline-offset: -2px;
+
+  // room for a card's hover lift and shadow, which the scrolling box would otherwise cut off
+  margin: -6px -6px -14px;
+  padding: 6px 6px 14px;
+  scroll-padding-inline: 6px;
+}
+
+.slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.slider-item {
+  flex: 0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@include up(sm) {
+  .slider-2,
+  .slider-3,
+  .slider-4 {
+    --per: 2;
+  }
+}
+
+@include up(lg) {
+  .slider-3,
+  .slider-4 {
+    --per: 3;
+  }
+}
+
+@include up(xxl) {
+  .slider-4 {
+    --per: 4;
+  }
+}
+
+.slider-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.slider-dots {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+
+// each dot is a 24px target, drawn small in its content box; the current page stretches into a bar
+.slider-dot {
+  box-sizing: content-box;
+  width: 8px;
+  height: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--s2) content-box;
+  transition:
+    width 0.35s var(--spring),
+    background-color 0.2s;
+}
+
+.slider-dot[aria-current="true"] {
+  width: 22px;
+  background-color: var(--pri);
+}
+
+.slider-b {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background 0.2s;
+}
+
+.slider-b:hover:not(:disabled) {
+  background: var(--s1);
+}
+
+.slider-b:disabled {
+  color: var(--muted);
+  opacity: 0.5;
+}
+
+// with everything in view there is nothing to scroll to
+.slider.is-static .slider-bar {
+  display: none;
+}

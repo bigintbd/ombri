@@ -1,0 +1,135 @@
+<!--page {"file": "tables.html", "title": "Tables · Ombri docs", "description": "Ombri's table classes for header styles, row heights, stacked rows on phones and sticky headers, and Ombri.table: a data table with search, filters, sorting, selection, editing, totals, resizing, reordering, row drag and infinite scrolling.", "current": "doc-tables"} -->
+        <p class="doc-kicker">Data</p>
+        <h1>Tables</h1>
+        <p class="doc-lead">Two kinds. A plain <code>&lt;table class="table"&gt;</code> for rows you write in the page, with a few classes on top of Bootstrap's. And <code>Ombri.table</code>, a data table built from rows in a script, with no library.</p>
+
+        <h2 id="plain">Plain tables</h2>
+        <p>Bootstrap's <code>.table</code>, <code>.table-hover</code>, <code>.table-striped</code>, <code>.table-sm</code> and <code>.table-bordered</code> all work. Give each table a <code>&lt;caption&gt;</code> (visually hidden if the card's heading already names it) and <code>scope</code> on header cells; put figures in <code>.num</code> cells so they line up.</p>
+        <!-- @example {"title": "Rows become cards on phones: narrow the window", "wide": true} -->
+        <table class="table t-stack">
+          <caption class="visually-hidden">Recent returns</caption>
+          <thead><tr><th scope="col">Return</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col" class="text-end">Refund</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="Return">RT-208</th><td data-label="Customer">Priya Nair</td><td data-label="Status"><span class="badge rounded-pill badge-soft-positive">Refunded</span></td><td data-label="Refund" class="num">$58.00</td></tr>
+            <tr><th scope="row" data-label="Return">RT-207</th><td data-label="Customer">Tom Becker</td><td data-label="Status"><span class="badge rounded-pill badge-soft-caution">In transit</span></td><td data-label="Refund" class="num">$36.00</td></tr>
+            <tr><th scope="row" data-label="Return">RT-206</th><td data-label="Customer">Ana Lima</td><td data-label="Status"><span class="badge rounded-pill badge-soft-note">Received</span></td><td data-label="Refund" class="num">$189.00</td></tr>
+          </tbody>
+        </table>
+        <!-- /@example -->
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Ombri's table classes</caption>
+          <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>.t-head-ink</code>, <code>.t-head-pri</code>, <code>.t-head-plain</code></td><td>The header as solid ink, an accent tint, or plain; a soft band is the default</td></tr>
+            <tr><td><code>.t-lg</code></td><td>Roomy rows; <code>.table-sm</code> is the compact one</td></tr>
+            <tr><td><code>.t-stack</code></td><td>Each row becomes a small card on phones, labelled by each cell's <code>data-label</code></td></tr>
+            <tr><td><code>.t-scroll</code> with <code>.t-sticky-head</code></td><td>The rows scroll in a box and the header stays put</td></tr>
+            <tr><td><code>.t-pick</code></td><td>Rows you can tick: a row shows as picked while the tick box in its <code>.t-check</code> cell is ticked</td></tr>
+            <tr><td><code>.t-wrap</code></td><td>Long text wraps instead of keeping to one line</td></tr>
+            <tr><td><code>.t-nested</code></td><td>A table inside a row</td></tr>
+            <tr><td><code>.table-positive</code> and the other roles</td><td>A row or a cell in a status colour; Bootstrap's <code>.table-success</code> still works</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="wide-tables">Tables wider than their box</h2>
+        <p>A table in <code>.table-responsive</code> (or an <code>Ombri.table</code>) scrolls sideways when its columns need more room, and fades out at the edge that has more columns behind it, so on a phone it is plain that the table goes on; the fade goes once that edge is reached. A row of chips or tabs that scrolls (<code>.app-chips</code>, <code>.app-tabs</code>) fades the same way, and a chip you pick scrolls clear of the fade. Any other box that scrolls sideways gets the fades with <code>data-scroll-hint</code>. A table whose first column stays put (<code>.t-sticky</code>, or <code>pin</code> in <code>Ombri.table</code>) keeps the fade at that column's edge, and on a phone a swipe stops with the next column against it. The fade takes the card's colour; set <code>--sh-bg</code> on a box that sits on another colour. In a table on a phone, an old price (<code>.was</code>) sits under the new one.</p>
+
+        <h2 id="data-table">Data tables</h2>
+        <p><code>Ombri.table(host, options)</code> fills an empty element with a table and its tools. It comes from <code>js/ombri-data.min.js</code>, which the build adds to every page whose script calls <code>table(</code>, <code>viz.</code> or <code>stats(</code>. These examples share a list of made-up orders:</p>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "rows"} -->
+        <!-- /@code -->
+
+        <h3 id="basic">Search, filter, sort, select and row actions</h3>
+        <figure class="dx dx-wide" aria-label="Example: a data table"><div class="dx-live"><div id="dxBasic"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "basic"} -->
+        <!-- /@code -->
+        <p>A column takes <code>key</code>, <code>label</code>, <code>sort</code>, <code>align: 'end'</code>, <code>cell(row)</code> (text or a node), <code>sortValue(row)</code>, and <code>hide: 'sm'</code> or <code>'md'</code> to drop it on small screens. Name the icons a row's actions use in a comment, so the build adds them to the sprite.</p>
+
+        <h3 id="editing">Editing in place, with totals</h3>
+        <p>Give a column <code>edit: 'text'</code>, <code>'number'</code> or <code>'select'</code>, and press a value to change it: Enter or leaving the field saves, Escape cancels. <code>validate(value)</code> returns a message to keep the field open. A column's <code>total</code> (<code>'sum'</code>, <code>'avg'</code>, <code>'count'</code> or a function) adds a totals row.</p>
+        <figure class="dx dx-wide" aria-label="Example: editing and totals"><div class="dx-live"><div id="dxEdit"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "edit"} -->
+        <!-- /@code -->
+
+        <h3 id="arrange">Resize, reorder and drag rows</h3>
+        <p><code>resizable</code> puts a handle on each heading's edge (or use the arrow keys on it; a double-click fits the column). <code>reorder</code> lets you drag a heading onto another, or press Alt with an arrow. <code>rowDrag</code> adds a grip to each row, with <code>onRowMove(rows)</code> getting the new order. <code>multiSort</code> adds a second sort on Shift-click, and <code>pin: 1</code> keeps the first column in view.</p>
+        <figure class="dx dx-wide" aria-label="Example: resize, reorder and drag rows"><div class="dx-live"><div id="dxArrange"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "arrange"} -->
+        <!-- /@code -->
+
+        <h3 id="infinite">Infinite scrolling</h3>
+        <p><code>infinite</code> loads rows a batch at a time as the box scrolls, in place of pages, asking <code>fetch(from, count)</code> for each batch until there are <code>total</code> rows. A Load more button does the same from the keyboard.</p>
+        <figure class="dx dx-wide" aria-label="Example: infinite scrolling"><div class="dx-live"><div id="dxInfinite"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "infinite"} -->
+        <!-- /@code -->
+
+        <h3 id="tree">Rows in a tree</h3>
+        <p><code>tree: true</code> (or <code>{ children: 'children', open: [keys] }</code>) shows rows held in <code>row.children</code> under their row, indented, with a button that opens and closes each branch (and the right and left arrows on it). Sorting sorts each level; a search or filter keeps the matches and the branches that lead to them, opened. The handle's <code>openAll(open)</code> opens or closes every branch.</p>
+        <figure class="dx dx-wide" aria-label="Example: rows in a tree"><div class="dx-live"><div id="dxTree"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "tree"} -->
+        <!-- /@code -->
+
+        <h3 id="virtual">Virtual scrolling</h3>
+        <p><code>virtual: true</code> draws only the rows in sight, and a few either side, in a scrolling box, so tens of thousands of rows stay quick to search, sort and scroll. Every row is the same height; the table tells screen readers the full row count and each row's place. Not with <code>groupBy</code>, <code>expand</code>, <code>rowDrag</code> or <code>infinite</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: 20,000 rows"><div class="dx-live"><div id="dxVirtual"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "virtual"} -->
+        <!-- /@code -->
+
+        <h3 id="cells">Cell keys and copying</h3>
+        <p><code>cells: true</code> makes the table a grid, as in a spreadsheet: one Tab stop for the whole table, the arrow keys move between cells (Home, End, Page Up and Page Down too, and Control with Home or End for the first and last cell), and Shift with any of them, a drag or a Shift-click picks a block. <kbd>Control</kbd> or <kbd>Command</kbd> with <kbd>C</kbd> copies the block as tab-separated text that pastes into a spreadsheet, and <kbd>Control</kbd> with <kbd>A</kbd> picks every row in view. Enter or F2 uses a cell (sorts by a heading, opens an editable cell's field, opens a menu), Escape comes back out, Space ticks a row's checkbox, and typing on an editable cell starts editing with what you typed. A column's <code>copy(row)</code> gives its copied text, else <code>csv(row)</code>, else the row's value. It works with virtual scrolling, so a block can run past the rows on screen.</p>
+        <figure class="dx dx-wide" aria-label="Example: cell keys and copying"><div class="dx-live"><div id="dxCells"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "cells"} -->
+        <!-- /@code -->
+
+        <h3 id="server">Server paging</h3>
+        <p><code>server(query)</code> takes over from <code>rows</code>: each page, sort, search and filter is asked of it, so the browser only holds one page. It gets <code>{ page, size, sort, q, filter, filters, signal }</code> and returns a promise of <code>{ rows, total }</code>. <code>sort</code> lists <code>{ key, dir }</code>, <code>filters</code> holds the column filters by key, and <code>signal</code> aborts a request a newer one replaces, so a slow answer never shows over a newer one. While a page loads the last one stays, dimmed, with a thin bar along the top; a failed request shows its message with Try again. A new sort goes back to page 1, picks stay as the pages change, and <code>reload()</code> on the handle asks again. Give column filters their <code>options</code>, since one page can't list them. Not with <code>tree</code>, <code>virtual</code>, <code>infinite</code>, <code>groupBy</code> or <code>rowDrag</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: server paging"><div class="dx-live"><div id="dxServer"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "server"} -->
+        <!-- /@code -->
+
+        <h3 id="views">Saved views</h3>
+        <p><code>views: { key, presets }</code> adds a View menu that keeps how the table is set up under a name: the search, the filter and column filters, the sorts, the hidden columns and their order, the widths, the row height and rows per page. Presets come with the page; a person can save their own, rename and delete them, and the button says Edited once the table no longer matches the view in use. Views stay in the browser (<code>localStorage</code>, under <code>ombri.views.</code> and the key), and the last one in use opens again on the next visit. A preset's <code>state</code> needs only the parts it changes. The handle's <code>state()</code> and <code>setState(state)</code> read and set the same thing, to keep views on a server instead.</p>
+        <figure class="dx dx-wide" aria-label="Example: saved views"><div class="dx-live"><div id="dxViews"></div></div></figure>
+        <!-- @code {"lang": "js", "from": "docs/tables.js", "region": "views"} -->
+        <!-- /@code -->
+
+        <h3 id="options">More options</h3>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Other data table options</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>pageSizes: [10, 25, 50]</code></td><td>A rows-per-page choice in the footer</td></tr>
+            <tr><td><code>columnsMenu: true</code></td><td>A menu to show and hide columns; <code>toggle: false</code> keeps a column, <code>hidden: true</code> starts it hidden</td></tr>
+            <tr><td><code>csv: 'orders.csv'</code></td><td>An Export button that downloads the rows in view as CSV</td></tr>
+            <tr><td><code>export: 'orders'</code></td><td>An Export menu: the rows in view as a CSV file, an Excel workbook, a PDF or a print view; see <a href="#export">Export</a></td></tr>
+            <tr><td><code>bulk</code>, <code>onBulk(id, rows)</code></td><td>Buttons that act on the selected rows</td></tr>
+            <tr><td><code>expand(row)</code></td><td>A detail row under each row</td></tr>
+            <tr><td><code>density: true</code></td><td>Compact, default and roomy rows. The row height, Columns and Export buttons keep together at the end of the table's bar, and in a narrow bar (a phone, or a table in a small card) Columns and Export show as icons</td></tr>
+            <tr><td><code>columnFilters: true</code></td><td>A filter under each heading: a column's <code>filter</code> is <code>'text'</code> or <code>'select'</code></td></tr>
+            <tr><td><code>groupBy</code>, <code>groupLabel</code>, <code>groupOrder</code></td><td>Rows in groups that fold away</td></tr>
+            <tr><td><code>empty: { title, text }</code></td><td>What the table says when nothing matches</td></tr>
+          </tbody>
+        </table></div>
+        <h3 id="export">Export</h3>
+        <p><code>export</code> puts an Export menu in the table's bar. Every format takes the rows in view, as the table shows them: the search, filters and sort applied, and hidden columns left out. A column's <code>csv(row)</code> gives its value, else the row's own value, so the files hold plain figures rather than formatted cells. It takes the place of <code>csv</code>.</p>
+        <!-- @code {"lang": "js"} -->
+        Ombri.table(host, {
+          label: 'Orders',
+          rows,
+          columns,
+          export: { file: 'northwind-orders', title: 'Northwind orders', formats: ['xlsx', 'pdf', 'print'] },
+        });
+        <!-- /@code -->
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Export formats</caption>
+          <thead><tr><th scope="col">Format</th><th scope="col">What you get</th></tr></thead>
+          <tbody>
+            <tr><td><code>csv</code></td><td>UTF-8 with a byte-order mark, so spreadsheet apps read accented letters right</td></tr>
+            <tr><td><code>xlsx</code></td><td>An Excel workbook with a bold, frozen header row and a filter on it, numbers kept as numbers (sums work), and columns sized to their text. It opens in Excel, Numbers, LibreOffice and Google Sheets</td></tr>
+            <tr><td><code>pdf</code></td><td>An A4 page, turned sideways for more than five columns, with the title, the date, the header repeated on every page and <q>Page n of N</q> at the foot. It uses the PDF's built-in Helvetica, which covers Western European letters; other scripts print as <q>?</q>, so a table in Arabic, Bangla or Chinese is better printed</td></tr>
+            <tr><td><code>print</code></td><td>The table alone on paper, in any script and either direction, through the browser's print dialog (where <q>Save as PDF</q> is one choice)</td></tr>
+          </tbody>
+        </table></div>
+        <p>All four are written in the browser, with no library and no server. Each fires <code>ombri:export</code> on the table, with <code>{ rows, file, format }</code>, so a page can log it or count it. The menu's words follow the interface language.</p>
+
+        <p>The handle it returns has <code>setRows(rows)</code>, <code>refresh()</code>, <code>picked()</code>, <code>csv()</code>, <code>edit(rowKey, columnKey)</code> and, for a tree, <code>openAll(open)</code>. The template's Data tables page shows every option at work.</p>

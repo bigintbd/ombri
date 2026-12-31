@@ -1,0 +1,298 @@
+<!--page {"file": "inputs.html", "title": "Advanced inputs · Ombri docs", "description": "Ombri's tag fields, searchable selects, steppers, ranges, formatted fields, file drop, click-to-edit, transfer lists, a text editor, repeating fields, a signature pad, a step-by-step form, a date-range picker and Ombri's own date, time and colour pickers.", "current": "doc-inputs"} -->
+        <p class="doc-kicker">Forms</p>
+        <h1>Advanced inputs</h1>
+        <p class="doc-lead">The fields an admin needs beyond Bootstrap's. Each one switches on from its markup and a data attribute, with no script of your own and no library, and each one keeps a plain hidden field for the form to send.</p>
+        <p>Markup that a script adds later needs one call: <code>Ombri.enhance(newPart)</code>. The examples here are the template's own.</p>
+
+        <h2 id="tags">Tags</h2>
+        <p><code>data-tags</code>: Enter or a comma adds a tag and Backspace removes the last. <code>data-max</code> caps the count, <code>data-suggest="A|B"</code> offers words, and <code>data-required</code> asks for one. The tags go in the hidden field, separated by commas.</p>
+        <!-- @example {"title": "A tag field with suggestions", "wide": true} -->
+        <label class="form-label" for="faTagIn">Product tags</label>
+        <div class="tags" data-tags data-required data-max="8" data-suggest="Bestseller|New in|Handmade|Gift idea|Eco|Limited|Sale" data-placeholder="Type a tag and press Enter">
+          <ul class="tag-list"></ul>
+          <input class="tag-in" id="faTagIn" type="text" list="faTagHints" autocomplete="off" aria-describedby="faTagHelp faTagErr">
+          <input type="hidden" name="tags" value="Handmade,Eco">
+          <span class="tag-live visually-hidden" aria-live="polite"></span>
+        </div>
+        <datalist id="faTagHints"><option value="Bestseller"></option><option value="New in"></option><option value="Handmade"></option><option value="Gift idea"></option><option value="Eco"></option><option value="Limited"></option><option value="Sale"></option></datalist>
+        <div class="invalid-feedback" id="faTagErr">Add at least one tag.</div>
+        <div class="form-text" id="faTagHelp">Up to 8. Enter or a comma adds a tag; Backspace removes the last one.</div>
+        <!-- /@example -->
+
+        <h2 id="combo">Searchable select</h2>
+        <p><code>data-combo</code> follows the ARIA combobox pattern: type to filter, arrow keys to move, Enter to pick, Escape to close. Each option's <code>data-value</code> goes in the hidden field.</p>
+        <!-- @example {"title": "Pick a teammate", "wide": true} -->
+        <label class="form-label" for="faOwner">Assign to</label>
+        <div class="combo" data-combo>
+          <input class="form-control combo-in" id="faOwner" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="faOwnerList" autocomplete="off" required placeholder="Search the team" aria-describedby="faOwnerErr">
+          <!-- [html-validate-disable-next prefer-native-element: a searchable list needs the ARIA combobox pattern] -->
+          <ul class="combo-list" id="faOwnerList" role="listbox" aria-label="Team members">
+            <li role="option" data-value="mia" data-label="Mia Reyes"><span class="av tone-1" data-shape="clover" aria-hidden="true">MR</span><span>Mia Reyes<small>Store manager</small></span></li>
+            <li role="option" data-value="leo" data-label="Leo Kim"><span class="av tone-2" data-shape="flower" aria-hidden="true">LK</span><span>Leo Kim<small>Buyer</small></span></li>
+            <li role="option" data-value="sara" data-label="Sara Patel"><span class="av tone-3" data-shape="cookie" aria-hidden="true">SP</span><span>Sara Patel<small>Photographer</small></span></li>
+            <li role="option" data-value="jordan" data-label="Jordan Lee"><span class="av tone-4" data-shape="clover" aria-hidden="true">JL</span><span>Jordan Lee<small>Support agent</small></span></li>
+            <li role="option" data-value="noor" data-label="Noor Haddad"><span class="av tone-5" data-shape="flower" aria-hidden="true">NH</span><span>Noor Haddad<small>Copywriter</small></span></li>
+            <li role="option" data-value="tom" data-label="Tom Okafor"><span class="av tone-1" data-shape="cookie" aria-hidden="true">TO</span><span>Tom Okafor<small>Warehouse lead</small></span></li>
+          </ul>
+          <p class="combo-none" hidden>No one by that name.</p>
+          <input type="hidden" name="owner" value="">
+        </div>
+        <!-- /@example -->
+
+        <h2 id="numbers">Steppers and two-handle ranges</h2>
+        <p><code>data-stepper</code> puts minus and plus buttons on a number field that stop at <code>min</code> and <code>max</code>. <code>data-dual-range</code> sets a from and to value on one track; <code>data-gap</code> keeps the thumbs apart.</p>
+        <!-- @example {"title": "Steppers, then a price range", "wide": true} -->
+        <div class="num-rows">
+          <div class="num-row">
+            <label for="faQty"><b>Quantity</b><small>1 to 20 a customer</small></label>
+            <div class="stepper" data-stepper>
+              <button type="button" aria-label="One fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input type="number" id="faQty" value="2" min="1" max="20" inputmode="numeric">
+              <button type="button" aria-label="One more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+          <div class="num-row">
+            <label for="faSeats"><b>Team seats</b><small>Steps of 5, up to 50</small></label>
+            <div class="stepper" data-stepper>
+              <button type="button" aria-label="5 fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+              <input type="number" id="faSeats" value="10" min="5" max="50" step="5" inputmode="numeric">
+              <button type="button" aria-label="5 more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="dual" data-dual-range data-prefix="$" data-gap="10">
+          <input type="range" class="form-range" min="0" max="500" step="10" value="40" aria-label="Lowest price">
+          <input type="range" class="form-range" min="0" max="500" step="10" value="320" aria-label="Highest price">
+          <div class="dual-out" aria-hidden="true"><output data-low>$40</output><output data-high>$320</output></div>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="masks">Formatted fields</h2>
+        <p><code>data-mask="card|expiry|cvc|phone|date|time|money|digits"</code> formats as you type and sets the matching <code>pattern</code> and keyboard. A card field names its brand in the element given by <code>data-mask-brand</code>.</p>
+        <!-- @example {"title": "A card number and an amount", "wide": true} -->
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="mkCard">Card number</label>
+            <div class="card-no"><input type="text" class="form-control" id="mkCard" data-mask="card" data-mask-brand="mkBrand" autocomplete="cc-number" placeholder="4242 4242 4242 4242" aria-describedby="mkBrand"><span class="card-brand" id="mkBrand" aria-live="polite">Card</span></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="mkMoney">Amount</label>
+            <div class="input-group"><span class="input-group-text">$</span><input type="text" class="form-control" id="mkMoney" data-mask="money" value="1250000.5"></div>
+            <span class="mask-hint">Commas for thousands, two decimals at most</span>
+          </div>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="dropzone">Files</h2>
+        <p><code>data-dropzone="listId"</code> makes a drop area that lists each file with its size and a Remove button; <code>data-max-mb</code> caps the size. <code>data-avatar="imgId"</code> on a file field previews the chosen picture.</p>
+        <!-- @example {"title": "Drop files here", "wide": true} -->
+        <div class="dz" data-dropzone="feFiles" data-max-mb="10">
+          <span class="dz-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-cloud-upload"/></svg></span>
+          <b>Drop product photos here</b>
+          <small>or <span class="dz-pick">choose files</span>. PNG, JPG or PDF, up to 10 MB each.</small>
+          <input type="file" id="feUpload" multiple accept="image/png,image/jpeg,application/pdf" aria-label="Choose product photos or PDFs, up to 10 MB each">
+        </div>
+        <ul class="dz-list" id="feFiles" aria-live="polite"></ul>
+        <!-- /@example -->
+
+        <h2 id="inline-edit">Click to edit</h2>
+        <p><code>data-inline-edit</code> shows a value as text with an Edit button. Editing swaps in a field with Save and Cancel; Enter saves and Escape cancels.</p>
+        <!-- @example {"title": "A value you can edit in place", "wide": true} -->
+        <div class="ie" data-inline-edit="Store name">
+          <span class="ie-label" id="ieL1">Store name</span>
+          <div class="ie-view"><span class="ie-value">Northwind Home</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit store name"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+          <form class="ie-form" action="#" hidden><input type="text" class="form-control" required maxlength="60" aria-labelledby="ieL1"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="transfer">Transfer list</h2>
+        <p><code>data-transfer</code>: two lists of checkboxes with buttons to move items across, a filter and counts. A double-click moves one item. The right-hand values go in the hidden field.</p>
+        <!-- @example {"title": "Move permissions across", "wide": true} -->
+        <div class="xfer" data-transfer>
+          <div class="xfer-pane">
+            <div class="xfer-h"><b id="xfA">Available</b><span class="xfer-n"></span></div>
+            <input type="search" class="form-control form-control-sm" placeholder="Filter" aria-label="Filter available permissions">
+            <ul class="xfer-list" aria-labelledby="xfA">
+              <li class="xfer-item" data-value="orders.view"><label><input class="form-check-input" type="checkbox">View orders<small>Orders</small></label></li>
+              <li class="xfer-item" data-value="orders.refund"><label><input class="form-check-input" type="checkbox">Refund orders<small>Orders</small></label></li>
+              <li class="xfer-item" data-value="products.edit"><label><input class="form-check-input" type="checkbox">Edit products<small>Catalogue</small></label></li>
+              <li class="xfer-item" data-value="products.price"><label><input class="form-check-input" type="checkbox">Change prices<small>Catalogue</small></label></li>
+              <li class="xfer-item" data-value="customers.export"><label><input class="form-check-input" type="checkbox">Export customers<small>Customers</small></label></li>
+              <li class="xfer-item" data-value="reports.view"><label><input class="form-check-input" type="checkbox">See reports<small>Reports</small></label></li>
+              <li class="xfer-item" data-value="team.invite"><label><input class="form-check-input" type="checkbox">Invite teammates<small>Team</small></label></li>
+            </ul>
+            <p class="xfer-empty" hidden>Nothing here matches.</p>
+          </div>
+          <div class="xfer-ctl" role="group" aria-label="Move permissions">
+            <button type="button" class="btn btn-outline-neutral" data-xfer="add" aria-label="Move ticked to Granted"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="add-all" aria-label="Move all shown to Granted"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-right"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="remove" aria-label="Move ticked back to Available"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+            <button type="button" class="btn btn-outline-neutral" data-xfer="remove-all" aria-label="Move all shown back to Available"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevrons-left"/></svg></button>
+          </div>
+          <div class="xfer-pane">
+            <div class="xfer-h"><b id="xfB">Granted</b><span class="xfer-n"></span></div>
+            <input type="search" class="form-control form-control-sm" placeholder="Filter" aria-label="Filter granted permissions">
+            <ul class="xfer-list" aria-labelledby="xfB">
+              <li class="xfer-item" data-value="dashboard.view"><label><input class="form-check-input" type="checkbox">See the dashboard<small>General</small></label></li>
+              <li class="xfer-item" data-value="orders.ship"><label><input class="form-check-input" type="checkbox">Ship orders<small>Orders</small></label></li>
+            </ul>
+            <p class="xfer-empty" hidden>Nothing granted yet.</p>
+          </div>
+          <input type="hidden" name="permissions">
+          <p class="visually-hidden xfer-live" aria-live="polite"></p>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="editor">Text editor</h2>
+        <p><code>data-editor</code>: a toolbar, Ctrl or Command shortcuts, paste as plain text, a word count, and the HTML in a hidden field. It uses the browser's <code>execCommand</code>, which every current browser runs but no longer develops; swap in a full editor for heavy use.</p>
+        <!-- @example {"title": "A small text editor", "wide": true} -->
+        <span class="form-label" id="edLabel">Product description</span>
+        <div class="ed" data-editor>
+          <div class="ed-bar" role="toolbar" aria-label="Formatting" aria-controls="edArea">
+            <button type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold"><svg class="ico-sm" aria-hidden="true"><use href="#i-bold"/></svg></button>
+            <button type="button" data-cmd="italic" aria-pressed="false" aria-label="Italic"><svg class="ico-sm" aria-hidden="true"><use href="#i-italic"/></svg></button>
+            <button type="button" data-cmd="underline" aria-pressed="false" aria-label="Underline"><svg class="ico-sm" aria-hidden="true"><use href="#i-underline"/></svg></button>
+            <button type="button" data-cmd="strikeThrough" aria-pressed="false" aria-label="Strikethrough"><svg class="ico-sm" aria-hidden="true"><use href="#i-strikethrough"/></svg></button>
+            <span class="ed-sep" aria-hidden="true"></span>
+            <button type="button" data-cmd="h3" aria-pressed="false" aria-label="Heading"><svg class="ico-sm" aria-hidden="true"><use href="#i-heading"/></svg></button>
+            <button type="button" data-cmd="blockquote" aria-pressed="false" aria-label="Quote"><svg class="ico-sm" aria-hidden="true"><use href="#i-quote"/></svg></button>
+            <button type="button" data-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg></button>
+            <button type="button" data-cmd="insertOrderedList" aria-pressed="false" aria-label="Numbered list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list-ordered"/></svg></button>
+            <span class="ed-sep" aria-hidden="true"></span>
+            <button type="button" data-cmd="link" aria-label="Add a link"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg></button>
+            <button type="button" data-cmd="removeFormat" aria-label="Clear formatting"><svg class="ico-sm" aria-hidden="true"><use href="#i-remove-formatting"/></svg></button>
+            <span class="ed-sep" aria-hidden="true"></span>
+            <button type="button" data-cmd="undo" aria-label="Undo"><svg class="ico-sm" aria-hidden="true"><use href="#i-undo-2"/></svg></button>
+            <button type="button" data-cmd="redo" aria-label="Redo"><svg class="ico-sm" aria-hidden="true"><use href="#i-redo-2"/></svg></button>
+          </div>
+          <div class="ed-link" hidden><input type="url" class="form-control form-control-sm" aria-label="Link address"><button type="button" class="btn btn-accent btn-sm ed-link-ok">Add link</button><button type="button" class="btn btn-outline-neutral btn-sm ed-link-cancel">Cancel</button></div>
+          <!-- [html-validate-disable-next prefer-native-element: formatted text needs an editable region, not a textarea] -->
+          <div class="ed-area" id="edArea" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="edLabel" data-placeholder="Write about this product…"><h3>Linen cushion cover</h3><p>Stonewashed <b>European linen</b> that softens with every wash. Hidden zip, fits a 45 cm insert.</p><ul><li>Five colours, dyed in small batches</li><li>Machine washable at 40°C</li></ul><blockquote>“The nicest cushion I own.” — Priya, Sydney</blockquote></div>
+          <div class="ed-foot"><span class="ed-count" aria-live="polite"></span></div>
+          <input type="hidden" name="description">
+        </div>
+        <!-- /@example -->
+
+        <h2 id="repeater">Repeating fields</h2>
+        <p><code>data-repeater</code> repeats the fields in its <code>&lt;template&gt;</code>. Write <code>__n__</code> where the number goes in ids, labels and names; every add, move and removal numbers them again. <code>data-repeater-min</code> and <code>-max</code> set the limits. Each change fires <code>ombri:repeater</code>.</p>
+        <!-- @example {"title": "Contacts, from one to six", "wide": true} -->
+        <form novalidate data-validate data-done-toast="Contacts saved">
+          <div data-repeater data-repeater-min="1" data-repeater-max="6" data-repeater-name="Contact">
+            <ol class="rep-list" aria-label="Contacts"></ol>
+            <template><span class="rep-n" aria-hidden="true">__n__</span>
+              <div class="row g-2">
+                <div class="col-12 col-md-4"><label class="form-label" for="ct__n__-name">Name</label><input class="form-control" type="text" id="ct__n__-name" name="contact[__n__][name]" required autocomplete="off"><div class="invalid-feedback">Add a name</div></div>
+                <div class="col-12 col-md-5"><label class="form-label" for="ct__n__-mail">Email</label><input class="form-control" type="email" id="ct__n__-mail" name="contact[__n__][email]" required autocomplete="off"><div class="invalid-feedback">Add a valid email</div></div>
+                <div class="col-12 col-md-3"><label class="form-label" for="ct__n__-role">Role</label><select class="form-select" id="ct__n__-role" name="contact[__n__][role]"><option>Billing</option><option>Shipping</option><option>Owner</option></select></div>
+              </div>
+              <div class="rep-acts"><button type="button" class="btn btn-sm btn-neutral" data-repeater-up aria-label="Move contact __n__ up"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up"/></svg></button><button type="button" class="btn btn-sm btn-neutral" data-repeater-down aria-label="Move contact __n__ down"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-down"/></svg></button><button type="button" class="btn btn-sm btn-soft-critical" data-repeater-remove aria-label="Remove contact __n__"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button></div></template>
+              <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-outline-neutral" data-repeater-add><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Add a contact</button><button type="submit" class="btn btn-accent">Save contacts</button></div>
+            </div>
+          </form>
+        <!-- /@example -->
+
+        <h2 id="signature">Signature pad</h2>
+        <p><code>data-signature</code> takes a mouse, pen or finger (a pen's pressure shapes the line), with Undo, Clear and Type instead. The drawing goes in the hidden field as a PNG, and each change fires <code>ombri:signature</code> with <code>detail { empty, typed }</code>.</p>
+        <!-- @example {"title": "Sign, or type your name", "wide": true} -->
+        <div class="sig is-empty" data-signature>
+          <div class="sig-surface"><canvas class="sig-pad" role="img" aria-label="Signature pad: draw here, or choose Type instead"></canvas><span class="sig-typed" aria-hidden="true"></span><span class="sig-hint" aria-hidden="true">Sign above the line</span></div>
+          <div class="sig-type"><label class="form-label" for="sigName">Your full name</label><input class="form-control" type="text" id="sigName" autocomplete="name"></div>
+          <input type="hidden" name="signature">
+          <div class="sig-tools"><button type="button" class="btn btn-sm btn-neutral" data-sig="undo"><svg class="ico-sm" aria-hidden="true"><use href="#i-undo-2"/></svg>Undo</button><button type="button" class="btn btn-sm btn-neutral" data-sig="clear"><svg class="ico-sm" aria-hidden="true"><use href="#i-eraser"/></svg>Clear</button><button type="button" class="btn btn-sm btn-outline-neutral" data-sig="type" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-keyboard"/></svg>Type instead</button><span class="sig-state ms-auto small" id="sigState" aria-live="polite">Not signed yet</span></div>
+        </div>
+        <!-- /@example -->
+        <!-- @code {"lang": "js", "from": "docs/inputs.js", "region": "signature"} -->
+        <!-- /@code -->
+
+        <h2 id="wizard">Step-by-step forms</h2>
+        <p><code>form[data-wizard]</code> holds a step list, one <code>section.wz-panel</code> a step, a progress bar, and Back, Next and submit buttons. Next checks the step's fields before moving on; <code>[data-review="name"]</code> on the last step repeats a field's value. The step bar comes in four looks: numbers (the default), <code>.wz-v</code> down the side, <code>.wz-t</code> tabs and <code>.wz-dot</code> with icons.</p>
+        <!-- @example {"title": "A three-step form with tabs", "wide": true} -->
+        <form class="wz-t wz-n3" action="#" novalidate data-wizard data-wz-fill="count" data-done-toast="Product published on this sample page only">
+          <div class="wz-head">
+            <span class="wz-bar" aria-hidden="true"></span>
+            <ol class="wz-steps" aria-label="Product steps">
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>1</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Details</b><small>Name and type</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>2</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Price</b><small>And stock</small></span></button></li>
+              <li><button type="button" class="wz-step"><span class="wz-dot"><span>3</span><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg></span><span class="wz-name"><b>Publish</b><small>Where it shows</small></span></button></li>
+            </ol>
+          </div>
+          <section class="wz-panel" aria-labelledby="wt1">
+            <h3 class="wz-ph" id="wt1" tabindex="-1">Details</h3>
+            <p>What customers see first.</p>
+            <div class="row g-3">
+              <div class="col-md-8"><label class="form-label" for="wtTitle">Title</label><input type="text" class="form-control" id="wtTitle" name="title" required aria-describedby="wtTitleErr"><div class="invalid-feedback" id="wtTitleErr">Give the product a name.</div></div>
+              <div class="col-md-4"><label class="form-label" for="wtType">Type</label><select class="form-select" id="wtType" name="type"><option>Lighting</option><option>Textiles</option><option>Furniture</option></select></div>
+            </div>
+          </section>
+          <section class="wz-panel" aria-labelledby="wt2" hidden>
+            <h3 class="wz-ph" id="wt2" tabindex="-1">Price and stock</h3>
+            <p>You can change these later from the product page.</p>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="wtPrice">Price</label><div class="input-group has-validation"><span class="input-group-text">$</span><input type="text" class="form-control" id="wtPrice" name="price" data-mask="money" required aria-describedby="wtPriceErr"><div class="invalid-feedback" id="wtPriceErr">Enter a price, like 49.00.</div></div></div>
+              <div class="col-md-6"><label class="form-label" for="wtStock">In stock</label><div class="stepper" data-stepper><button type="button" aria-label="One fewer"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button><input type="number" id="wtStock" name="stock" value="10" min="0" max="999" inputmode="numeric"><button type="button" aria-label="One more"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
+            </div>
+          </section>
+          <section class="wz-panel" aria-labelledby="wt3" hidden>
+            <h3 class="wz-ph" id="wt3" tabindex="-1">Publish</h3>
+            <p>Choose where the product shows up.</p>
+            <fieldset class="tiles">
+              <legend class="visually-hidden">Visibility</legend>
+              <div class="tile"><input class="form-check-input" type="radio" name="vis" id="wtV1" value="Online store" checked><label for="wtV1"><span class="tile-t"><b>Online store</b><small>Visible to everyone</small></span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="vis" id="wtV2" value="Hidden"><label for="wtV2"><span class="tile-t"><b>Hidden</b><small>Only with a direct link</small></span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="vis" id="wtV3" value="Draft"><label for="wtV3"><span class="tile-t"><b>Draft</b><small>Only your team sees it</small></span></label></div>
+            </fieldset>
+          </section>
+          <div class="wz-acts">
+            <span class="wz-count" aria-live="polite"></span>
+            <button type="button" class="btn btn-outline-neutral" data-wz="back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back</button>
+            <button type="button" class="btn btn-accent" data-wz="next">Next<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-rocket"/></svg>Publish</button>
+          </div>
+        </form>
+        <!-- /@example -->
+
+        <h2 id="cropper">Image cropper</h2>
+        <p>A <code>data-cropper</code> box with a <code>.crop-stage</code> holding the picture. The frame moves by dragging or the arrow keys (<kbd>Shift</kbd> for bigger steps) and changes size by its corners or <kbd>Alt</kbd> with the arrows; it stays on the picture. <code>data-crop-ratio</code> sets the shape (<code>1</code>, <code>4:3</code>, <code>free</code>), and buttons inside with their own <code>data-crop-ratio</code> change it. <code>data-crop-out</code> names a canvas that shows the crop; <code>data-crop-size</code> on it gives its long side. Each change fires <code>ombri:crop</code> with the area in the picture's own pixels, and <code>Ombri.crop(el).toBlob()</code> gives the cropped picture. The picture must come from the same site, or be picked by the user.</p>
+        <!-- @example {"title": "A square crop with a preview", "wide": true} -->
+        <div class="row g-3">
+          <div class="col-md-8">
+            <div class="crop" id="dxCrop" data-cropper data-crop-ratio="1" data-crop-out="#dxCropOut">
+              <div class="view-sw is-text" role="group" aria-label="Frame shape"><button type="button" data-crop-ratio="1" aria-pressed="true">Square</button><button type="button" data-crop-ratio="16:9" aria-pressed="false">16:9</button><button type="button" data-crop-ratio="free" aria-pressed="false">Free</button></div>
+              <div class="crop-stage mt-2"><img src="../img/sample-shop.svg" alt="A shop window with a lamp, a chair and plants" width="1200" height="800"></div>
+            </div>
+          </div>
+          <div class="col-md-4"><canvas id="dxCropOut" width="160" height="160" data-crop-size="160" role="img" aria-label="The crop"></canvas></div>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="date-range">Date-range picker</h2>
+        <p><code>Ombri.dateRange(host, options)</code> draws a button that opens quick ranges and a two-month calendar (one month on phones). Days after <code>today</code> can't be picked. It returns <code>{ set(from, to) }</code>.</p>
+        <div id="dxRange"></div>
+        <!-- @code {"lang": "js", "from": "docs/inputs.js", "region": "range"} -->
+        <!-- /@code -->
+
+        <h2 id="pickers">Date, time and colour pickers</h2>
+        <p>Every <code>&lt;input type="date"&gt;</code>, <code>"time"</code>, <code>"datetime-local"</code>, <code>"month"</code>, <code>"week"</code> and <code>"color"</code> opens Ombri's own panel in place of the browser's, with no markup and no setup, including fields a script adds later. The field stays the browser's input: its <code>id</code>, <code>name</code>, standard value (<code>2027-01-12</code>, <code>09:30</code>, <code>2027-W02</code>, <code>#1e7a5f</code>), <code>min</code>, <code>max</code>, <code>step</code> and <code>required</code> all work as before, and choosing fires <code>input</code> and <code>change</code>.</p>
+        <ul>
+          <li>A click, <kbd>Alt</kbd>+<kbd>↓</kbd> or <kbd>F4</kbd> opens the panel; <kbd>Esc</kbd> closes it. In the calendar the arrows move a day or a week, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> a month (with <kbd>Shift</kbd>, a year). The month title opens months, then years, for a far-off date.</li>
+          <li>Times come as a list in the field's <code>step</code> (15 minutes when the step is shorter). Names, the first day of the week and the clock follow the interface language; the week picker uses ISO weeks.</li>
+          <li>The colour panel has a shade square, a hue strip, a hex field, Ombri's colours and, where the browser allows it, picking from the screen.</li>
+          <li>On phones the date and time panel opens from the bottom of the screen.</li>
+          <li>Add <code>data-picker="native"</code> to a field to keep the browser's own. From a script: <code>Ombri.picker.open(input)</code> and <code>Ombri.colorPicker.open(input)</code>.</li>
+        </ul>
+        <!-- @example -->
+        <div class="row g-3">
+          <div class="col-sm-6 col-lg-3"><label class="form-label" for="dxPkDate">Ship on</label><input type="date" class="form-control" id="dxPkDate" value="2027-01-12"></div>
+          <div class="col-sm-6 col-lg-3"><label class="form-label" for="dxPkTime">At</label><input type="time" class="form-control" id="dxPkTime" value="09:30" step="900"></div>
+          <div class="col-sm-6 col-lg-3"><label class="form-label" for="dxPkWeek">Week</label><input type="week" class="form-control" id="dxPkWeek" value="2027-W02"></div>
+          <div class="col-sm-6 col-lg-3"><label class="form-label" for="dxPkColor">Label colour</label><input type="color" class="form-control form-control-color" id="dxPkColor" value="#1e7a5f"></div>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="suggest">Suggestions from a list</h2>
+        <p>A field with a <code>&lt;datalist&gt;</code> (<code>list="id"</code>) shows Ombri's suggestion list as you type, the suggestions that start with the text first, in place of the browser's grey one. <kbd>↓</kbd> shows them all, <kbd>Enter</kbd> picks. The datalist stays the source, so a script can keep filling it, and a pick fires <code>input</code> the way the browser's list does, so a tag field adds the word.</p>
+        <p>Selects open an Ombri list too, in every browser: Chrome and Edge 135 and later draw their own list in Ombri's style (<code>appearance: base-select</code>), and other browsers, phones and tablets among them, get Ombri's list from a script, with the same keys and the select still the source of the value. Either way the list opens under the field, and the chosen option sits in the middle of it, ticked; on a touch screen its rows are 44px tall, and a swipe that starts on the field still scrolls the page. <code>data-picker="native"</code> keeps the system's own picker on any one field.</p>
+        <p>Every panel that hangs from a field (the date, time and colour pickers, the suggestion list and the select list) opens under the field, lined up with its start edge, its right edge in a right-to-left page, and turns up over the field only when the window has no room under it, never out to a side. Where the browser would show its grey "Please fill out this field" bubble, Ombri marks the field and writes the message under it, and a plain <code>title</code> shows as an Ombri tooltip.</p>
+
+        <h2 id="reference">All the attributes</h2>
+        <p>The attributes for plain fields (validation, passwords, codes, counts, sliders, autosize) are on <a href="forms.html">Form controls</a>. Card actions, drag into order, trees and right-click menus are on <a href="cards.html">Cards and lists</a> and <a href="overlays.html#context">Modals and menus</a>. Every attribute is also listed in the README.</p>

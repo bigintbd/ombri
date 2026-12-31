@@ -1,0 +1,160 @@
+<!--page {"file": "customer.html", "title": "Customer · Ombri", "description": "Ombri admin template: one customer with their profile, spend figures, contact details, addresses, email and text consent, tags and a note, plus tabs for an overview with charts, their orders, activity and the team's notes.", "current": "app-customers", "crumbs": [["Northwind", "index.html"], ["Customers", "customers.html"], ["Customer", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="cvName">Customer</h1><p id="cvSub">Customer since March 2023</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="customers.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All customers</span></a>
+        <a class="btn btn-neutral btn-sm" id="cvMail" href="mailto:mia.reyes@example.com"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl-md">Email</span></a>
+        <div class="dropdown">
+          <button type="button" class="btn btn-neutral btn-sm btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button" data-copy="cvEmailText"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy email address</button></li>
+            <li><button class="dropdown-item" type="button" data-bs-toggle="modal" data-bs-target="#cvMerge"><svg class="ico-sm" aria-hidden="true"><use href="#i-merge"/></svg>Merge with another customer</button></li>
+            <li><button class="dropdown-item" type="button" id="cvExport"><svg class="ico-sm" aria-hidden="true"><use href="#i-file-down"/></svg>Download their data</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item danger" type="button" data-bs-toggle="modal" data-bs-target="#cvDelete"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete customer</button></li>
+          </ul>
+        </div>
+        <a class="btn btn-neutral btn-sm" id="cvEdit" href="customer-edit.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg><span class="lbl-md">Edit</span></a>
+        <a class="btn btn-accent btn-sm" id="cvOrder" href="order-edit.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-shopping-cart"/></svg>Create order</a>
+        <span class="visually-hidden" id="cvEmailText">mia.reyes@example.com</span>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-4 cv-side">
+        <article class="card rv cv-prof" aria-labelledby="cvProfH">
+          <h2 class="visually-hidden" id="cvProfH">Profile</h2>
+          <div class="cv-id" id="cvId"></div>
+          <dl class="ent-figs" id="cvFigs"></dl>
+          <h3 class="side-h">Contact</h3>
+          <ul class="contact-list cv-contact" id="cvContact"></ul>
+          <h3 class="side-h">Addresses<button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#cvAddr">Add</button></h3>
+          <ul class="cv-addrs" id="cvAddrs"></ul>
+        </article>
+
+        <article class="card rv" aria-labelledby="cvMktH">
+          <div class="c-h"><div><h2 id="cvMktH">Marketing</h2><p>What they agreed to hear about</p></div></div>
+          <div class="sw-rows mt-2">
+            <div class="sw-row"><label for="cvMk1"><b>Email news and offers</b><small id="cvMk1Say">Agreed at checkout</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="cvMk1"></div></div>
+            <div class="sw-row"><label for="cvMk2"><b>Text messages</b><small>Delivery updates and offers</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="cvMk2"></div></div>
+            <div class="sw-row"><label for="cvMk3"><b>Post</b><small>The printed catalogue twice a year</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="cvMk3"></div></div>
+          </div>
+        </article>
+
+        <article class="card rv" aria-labelledby="cvTagH">
+          <div class="c-h"><div><h2 id="cvTagH">Tags and note</h2></div></div>
+          <div class="mt-3">
+            <label class="form-label" for="cvTagIn">Tags</label>
+            <div class="tags" data-tags data-max="6" data-suggest="VIP|Wholesale|Newsletter|Gift buyer|Repeat|Local pickup" data-placeholder="Add a tag">
+              <ul class="tag-list"></ul>
+              <input class="tag-in" id="cvTagIn" type="text" list="cvTagHints" autocomplete="off">
+              <input type="hidden" name="tags" value="">
+              <span class="tag-live visually-hidden" aria-live="polite"></span>
+            </div>
+            <datalist id="cvTagHints"><option value="VIP"></option><option value="Wholesale"></option><option value="Newsletter"></option><option value="Gift buyer"></option><option value="Repeat"></option><option value="Local pickup"></option></datalist>
+          </div>
+          <div class="ie mt-3" data-inline-edit="Note">
+            <span class="ie-label" id="cvNoteL">Note</span>
+            <div class="ie-view"><span class="ie-value" id="cvNoteV">No note</span><button type="button" class="btn btn-sm btn-outline-neutral ie-edit" aria-label="Edit the note"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></div>
+            <form class="ie-form" action="#" hidden><input type="text" class="form-control" maxlength="200" aria-labelledby="cvNoteL"><button type="submit" class="btn btn-accent">Save</button><button type="button" class="btn btn-outline-neutral ie-cancel">Cancel</button></form>
+          </div>
+        </article>
+      </div>
+
+      <div class="col-12 col-xl-8">
+        <article class="card rv" aria-label="Customer details">
+          <nav class="app-tabs" aria-label="Customer sections">
+            <div class="nav nav-tabs nav-underline" role="tablist">
+              <button class="nav-link active" id="cvT1" data-bs-toggle="tab" data-bs-target="#cvP1" type="button" role="tab" aria-controls="cvP1" aria-selected="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg>Overview</button>
+              <button class="nav-link" id="cvT2" data-bs-toggle="tab" data-bs-target="#cvP2" type="button" role="tab" aria-controls="cvP2" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-receipt-text"/></svg>Orders<span class="badge badge-soft-neutral" id="cvOrdN">0</span></button>
+              <button class="nav-link" id="cvT3" data-bs-toggle="tab" data-bs-target="#cvP3" type="button" role="tab" aria-controls="cvP3" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-activity"/></svg>Activity</button>
+              <button class="nav-link" id="cvT4" data-bs-toggle="tab" data-bs-target="#cvP4" type="button" role="tab" aria-controls="cvP4" aria-selected="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-sticky-note"/></svg>Notes<span class="badge badge-soft-neutral" id="cvNoteN">0</span></button>
+            </div>
+          </nav>
+          <div class="tab-content app-panes">
+            <!-- Overview -->
+            <div class="tab-pane fade show active" id="cvP1" role="tabpanel" aria-labelledby="cvT1" tabindex="0">
+              <h3 class="app-h">Spend by month</h3>
+              <div class="vlegend" id="cvSpendL"></div>
+              <div class="vbox vbox-sm" id="cvSpend"></div>
+              <div class="row g-4">
+                <div class="col-lg-6">
+                  <h3 class="app-h">What they buy</h3>
+                  <div class="vbox vbox-sm" id="cvCats"></div>
+                </div>
+                <div class="col-lg-6">
+                  <h3 class="app-h">Last orders</h3>
+                  <ul class="mini mt-0" id="cvLast"></ul>
+                </div>
+              </div>
+              <h3 class="app-h">Habits</h3>
+              <dl class="cv-habits" id="cvHabits"></dl>
+            </div>
+            <!-- Orders -->
+            <div class="tab-pane fade" id="cvP2" role="tabpanel" aria-labelledby="cvT2" tabindex="0">
+              <div id="cvOrders"></div>
+            </div>
+            <!-- Activity -->
+            <div class="tab-pane fade" id="cvP3" role="tabpanel" aria-labelledby="cvT3" tabindex="0">
+              <ol class="tl cv-tl" id="cvActivity"></ol>
+            </div>
+            <!-- Notes -->
+            <div class="tab-pane fade" id="cvP4" role="tabpanel" aria-labelledby="cvT4" tabindex="0">
+              <form class="note-form mt-0" id="cvNoteForm">
+                <span class="av av-sm tone-4 is-round" aria-hidden="true">AM</span>
+                <label class="visually-hidden" for="cvNote">Add a note</label>
+                <textarea class="form-control" id="cvNote" rows="1" data-autosize data-max-rows="6" placeholder="Something the team should know" required></textarea>
+                <button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg><span class="lbl-md">Add</span></button>
+              </form>
+              <ul class="cv-notes" id="cvNotes"></ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Add address -->
+    <div class="modal fade" id="cvAddr" tabindex="-1" aria-labelledby="cvAddrH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="cvAddrForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="cvAddrH">Add an address</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="cvA1">Label</label><input type="text" class="form-control" id="cvA1" placeholder="Work, Mum’s house…" value="Work"></div>
+              <div class="col-12"><label class="form-label" for="cvA2">Street</label><input type="text" class="form-control" id="cvA2" required autocomplete="address-line1" aria-describedby="cvA2Err"><div class="invalid-feedback" id="cvA2Err">Enter the street.</div></div>
+              <div class="col-7"><label class="form-label" for="cvA3">Town or city</label><input type="text" class="form-control" id="cvA3" required autocomplete="address-level2" aria-describedby="cvA3Err"><div class="invalid-feedback" id="cvA3Err">Enter the town.</div></div>
+              <div class="col-5"><label class="form-label" for="cvA4">Postcode</label><input type="text" class="form-control" id="cvA4" required autocomplete="postal-code" aria-describedby="cvA4Err"><div class="invalid-feedback" id="cvA4Err">Enter the postcode.</div></div>
+              <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="cvA5"><label class="form-check-label" for="cvA5">Make this the default address</label></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Add address</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Merge -->
+    <div class="modal fade" id="cvMerge" tabindex="-1" aria-labelledby="cvMergeH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="cvMergeForm" novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="cvMergeH">Merge with another customer</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p class="form-text mt-0">Use this when one person has two accounts. The other account’s orders, tags and email move to this one, and the other account goes.</p>
+            <label class="form-label" for="cvMergeWho">Other account</label>
+            <select class="form-select" id="cvMergeWho" aria-describedby="cvMergeSay"></select>
+            <div class="cv-merge" id="cvMergeSay" aria-live="polite"></div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Merge accounts</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete -->
+    <div class="modal fade" id="cvDelete" tabindex="-1" aria-labelledby="cvDeleteH" role="alertdialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title" id="cvDeleteH">Delete this customer?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body"><p class="mb-0">Their account, addresses and notes go. Their orders stay, without a name on them. You can undo this for a few seconds after.</p></div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep them</button><button type="button" class="btn btn-critical" id="cvDeleteGo">Delete customer</button></div>
+        </div>
+      </div>
+    </div>

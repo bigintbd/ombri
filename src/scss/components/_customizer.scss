@@ -1,0 +1,916 @@
+// Customizer panel (a native modal dialog).
+@use "../abstracts" as *;
+
+.cz {
+  --cz-x: 24px;
+
+  position: fixed;
+  inset-block: 12px;
+  inset-inline: auto 12px;
+  width: min(400px, calc(100vw - 24px));
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 32px 80px -24px shadow(0.45);
+  overflow: hidden;
+}
+
+[dir="rtl"] .cz {
+  --cz-x: -24px;
+}
+
+.cz[open] {
+  display: flex;
+  animation: czIn 0.34s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cz.closing {
+  animation: czOut 0.17s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.cz::backdrop {
+  background: rgba(8, 12, 24, 0.16);
+  animation: czFade 0.3s ease;
+}
+
+[data-bs-theme="dark"] .cz::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.cz.closing::backdrop {
+  animation: czFade 0.17s ease reverse forwards;
+}
+
+@keyframes czIn {
+  from {
+    opacity: 0;
+    transform: translateX(var(--cz-x)) scale(0.985);
+  }
+}
+
+@keyframes czOut {
+  to {
+    opacity: 0;
+    transform: translateX(var(--cz-x)) scale(0.985);
+  }
+}
+
+@keyframes czFade {
+  from {
+    opacity: 0;
+  }
+}
+
+.cz-in {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.cz-grab {
+  display: none;
+}
+
+.cz-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 12px 12px 16px;
+  padding-inline: 16px 12px;
+}
+
+.cz-mark {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.cz-t {
+  flex: 1;
+  min-width: 0;
+}
+
+.cz-t h2 {
+  margin: 0;
+  font-size: calc(16px * var(--ts));
+  font-weight: 700;
+  line-height: 1.2;
+  font-variation-settings:
+    "wdth" 108,
+    "opsz" 20;
+}
+
+.cz-save {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  transition: color 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cz-save .ico-sm {
+  width: 14px;
+  height: 14px;
+}
+
+.cz-save.on {
+  color: var(--good);
+}
+
+// the standing hint may take two lines in a narrow panel or a long language; a "Saved" line stays on one
+.cz-save:not(.on) span {
+  white-space: normal;
+}
+
+.cz-save span {
+  // a flex item keeps its text's width unless told it may shrink, and then the ellipsis never shows
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cz-ib {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: none;
+  color: var(--ink-2);
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.cz-ib:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.cz-ind {
+  position: absolute;
+  top: 3px;
+  height: 32px;
+  border-radius: 99px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 3px shadow(0.08);
+  transition:
+    left 0.32s cubic-bezier(0.2, 0, 0, 1),
+    width 0.32s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cz-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px 16px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.cz-p:focus-visible {
+  outline-offset: -2px;
+}
+
+.cz-g {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cz-g:first-child {
+  border-top: 0;
+}
+
+.cz-l {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+}
+
+.cz-l small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 550;
+  font-family: var(--mono);
+  letter-spacing: -0.02em;
+}
+
+.cz-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  line-height: 1.45;
+}
+
+.cz-fixed {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.cz-fixed .ico-sm {
+  flex: none;
+  margin-top: 1px;
+  color: var(--pri);
+}
+
+.cz-hint-top {
+  margin: -4px 0 10px;
+}
+
+.cz-hint code,
+.cz-code {
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+}
+
+.cz-hint code {
+  color: var(--ink-2);
+}
+
+.cz-seg {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.cz-seg [role="radio"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: max(2px, calc(var(--r-ctl) - 3px));
+  background: none;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 550;
+  line-height: 1.15;
+  text-align: center;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+
+.cz-seg [role="radio"]:hover {
+  color: var(--ink);
+  background: color-mix(in oklch, var(--surface) 55%, transparent);
+}
+
+.cz-seg [aria-checked="true"],
+.cz-seg [aria-checked="true"]:hover {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 3px shadow(0.08);
+}
+
+.cz-seg .gl {
+  font-weight: 700;
+  font-size: calc(13px * var(--ts));
+}
+
+.cz-seg .gl-s {
+  font-size: calc(11px * var(--ts));
+}
+
+.cz-seg .gl-l {
+  font-size: calc(16px * var(--ts));
+}
+
+.cz-seg .cn {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-inline-end: 0;
+  border-block-end: 0;
+  border-start-start-radius: 5px;
+  opacity: 0.8;
+}
+
+.cz-seg .cn-s {
+  border-start-start-radius: 1px;
+}
+
+.cz-seg .cn-l {
+  border-start-start-radius: 10px;
+}
+
+.cz-seg .fg {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cz-seg .fg-m {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  letter-spacing: -0.05em;
+}
+
+.cz-seg [role="radio"] > span:has(.gl, .cn, .fg) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.cz-seg:has(.gl, .cn, .fg) [role="radio"] {
+  min-height: 52px;
+}
+
+.cz-seg .cn {
+  display: block;
+}
+
+.cz-cards {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cz-cards [role="radio"] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 6px 6px 8px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  text-align: center;
+  transition:
+    box-shadow 0.15s,
+    background 0.15s,
+    color 0.15s;
+}
+
+.cz-cards [role="radio"]:hover {
+  color: var(--ink);
+  background: var(--s2);
+}
+
+.cz-cards [aria-checked="true"],
+.cz-cards [aria-checked="true"]:hover {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--pri);
+}
+
+.pv {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  height: 52px;
+  overflow: hidden;
+  border-radius: max(2px, calc(var(--r-ctl) - 4px));
+  background: var(--pv-main);
+  box-shadow: inset 0 0 0 1px shadow(0.08);
+}
+
+.pv i {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 5px;
+}
+
+.pv-s {
+  background: var(--pv-side);
+}
+
+.pv b {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--pv-side), $grey-500 45%);
+}
+
+.pv-s b:first-child {
+  width: 70%;
+  background: oklch(0.7 0.14 var(--h));
+}
+
+.pv-m b {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--pv-card);
+  box-shadow: 0 0 0 1px shadow(0.06);
+}
+
+.pv-m b:first-child {
+  background: oklch(0.55 0.13 var(--h));
+}
+
+.pv-rail,
+.pv-hover {
+  grid-template-columns: 14% 1fr;
+}
+
+.pv-hover::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 38%;
+  background: var(--pv-side);
+  opacity: 0.92;
+  box-shadow: 6px 0 12px -6px shadow(0.5);
+  clip-path: inset(0 0 0 0);
+  mask: linear-gradient(90deg, $black 60%, transparent);
+}
+
+[dir="rtl"] .pv-hover::after {
+  mask: linear-gradient(-90deg, $black 60%, transparent);
+}
+
+// layout pictures: the menu as a strip across the top, or the sidebar floating with a gap round it
+.pv-hnav {
+  grid-template-columns: 1fr;
+  grid-template-rows: 14px 1fr;
+}
+
+.pv-hnav .pv-s {
+  flex-direction: row;
+  align-items: center;
+  padding: 0 5px;
+}
+
+.pv-hnav .pv-s b {
+  width: 14%;
+  height: 3px;
+}
+
+.pv-hnav .pv-s b:first-child {
+  width: 10%;
+}
+
+.pv-detached {
+  gap: 4px;
+  padding: 4px;
+}
+
+.pv-detached .pv-s {
+  border-radius: 3px;
+}
+
+.pv-split {
+  display: block;
+  height: 52px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.pv-split .pv {
+  position: absolute;
+  inset: 0;
+}
+
+.pv-split .pv + .pv {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.cz-seeds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cz-sw {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+
+.cz-sw span {
+  background: oklch(0.62 0.15 var(--sw));
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transition: transform 0.3s var(--spring);
+}
+
+.cz-sw:hover span {
+  transform: rotate(30deg) scale(1.06);
+}
+
+.cz-sw[aria-checked="true"] {
+  background: var(--s1);
+  box-shadow: inset 0 0 0 2px var(--pri);
+}
+
+.cz-custom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cz-hue {
+  flex: 1;
+  display: block;
+}
+
+.cz-hue input {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.cz-hue input::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 99px;
+  background: linear-gradient(90deg in oklch longer hue, oklch(0.65 0.15 0), oklch(0.65 0.15 359.9));
+  background: linear-gradient(
+    90deg,
+    oklch(0.65 0.15 0),
+    oklch(0.65 0.15 60),
+    oklch(0.65 0.15 120),
+    oklch(0.65 0.15 180),
+    oklch(0.65 0.15 240),
+    oklch(0.65 0.15 300),
+    oklch(0.65 0.15 359)
+  );
+  box-shadow: inset 0 0 0 1px shadow(0.1);
+}
+
+.cz-hue input::-moz-range-track {
+  height: 12px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    oklch(0.65 0.15 0),
+    oklch(0.65 0.15 60),
+    oklch(0.65 0.15 120),
+    oklch(0.65 0.15 180),
+    oklch(0.65 0.15 240),
+    oklch(0.65 0.15 300),
+    oklch(0.65 0.15 359)
+  );
+}
+
+.cz-hue input::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: oklch(0.62 0.15 var(--h));
+  border: 3px solid $white;
+  box-shadow:
+    0 0 0 1px shadow(0.2),
+    0 2px 6px shadow(0.25);
+}
+
+.cz-hue input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: oklch(0.62 0.15 var(--h));
+  border: 3px solid $white;
+  box-shadow:
+    0 0 0 1px shadow(0.2),
+    0 2px 6px shadow(0.25);
+}
+
+.cz-pick {
+  position: relative;
+  width: 40px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.cz-pick:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.cz-pick:focus-within {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.cz-pick input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+
+.cz-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 700;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cz-btn:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.cz-btn:active {
+  transform: scale(0.97);
+}
+
+.cz-danger {
+  color: var(--bad);
+}
+
+.cz-danger:hover {
+  color: var(--bad);
+  background: color-mix(in oklch, var(--bad) 12%, var(--s1));
+}
+
+.cz-paste {
+  margin-top: 10px;
+}
+
+.cz-paste summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cz-paste summary::-webkit-details-marker {
+  display: none;
+}
+
+.cz-paste textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 8px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  line-height: 1.5;
+  resize: vertical;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.cz-paste textarea:focus {
+  outline: 2px solid var(--pri);
+  outline-offset: 0;
+}
+
+.cz-paste .cz-btn {
+  width: 100%;
+}
+
+.cz-code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  color: var(--ink-2);
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+  direction: ltr;
+  text-align: left;
+}
+
+.cz-shades {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cz-shades [role="radio"] {
+  font-size: calc(11px * var(--ts));
+}
+
+.pvs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 52px;
+  padding: 6px;
+  border-radius: max(2px, calc(var(--r-ctl) - 4px));
+  background: var(--sb);
+  box-shadow: inset 0 0 0 1px shadow(0.1);
+}
+
+.pvs i {
+  display: block;
+  height: 5px;
+  width: 70%;
+  border-radius: 2px;
+  background: var(--si);
+  opacity: 0.55;
+}
+
+// the logo mark in the shade's accent
+.pvs .pvs-f {
+  height: 9px;
+  width: 9px;
+  border-radius: 3px;
+  background: oklch(0.8 0.12 var(--h));
+  opacity: 1;
+}
+
+.pvs .pvs-a {
+  height: 9px;
+  width: 100%;
+  border-radius: 3px;
+  background: var(--so);
+  box-shadow: inset 2px 0 0 oklch(0.8 0.13 var(--h));
+  opacity: 1;
+}
+
+.pvs-tinted {
+  background: radial-gradient(130% 42% at 0% 0%, oklch(0.62 0.13 var(--h) / 0.34), transparent 72%), var(--sb);
+}
+
+.cz-toast {
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 8px 8px 14px;
+  padding-inline: 14px 8px;
+  border-radius: var(--r-ctl);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: calc(13px * var(--ts));
+  font-weight: 550;
+  box-shadow: 0 12px 32px -12px shadow(0.5);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cz-toast.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.cz-toast span {
+  flex: 1;
+}
+
+.cz-toast button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: max(2px, calc(var(--r-ctl) - 4px));
+  background: color-mix(in oklch, var(--bg) 16%, transparent);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+@include phone {
+  .cz {
+    --cz-x: 0px;
+
+    inset: auto 0 0 0;
+    width: 100%;
+    max-height: 88dvh;
+    border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+
+  .cz[open] {
+    animation-name: czUp;
+  }
+
+  .cz.closing {
+    animation-name: czDown;
+  }
+
+  @keyframes czUp {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes czDown {
+    to {
+      transform: translateY(100%);
+    }
+  }
+
+  .cz-grab {
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 8px auto 0;
+    border-radius: 99px;
+    background: var(--line);
+  }
+
+  .cz-h {
+    padding-top: 8px;
+  }
+
+  .cz-cards.cz-n-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Option counts, so the segmented and card rows share one grid rule
+@for $n from 2 through 7 {
+  .cz-n-#{$n} {
+    --n: #{$n};
+  }
+}
+
+// the reduced-motion setting also stills the customizer's backdrop fade (::backdrop is not matched by *)
+[data-motion="reduced"] .cz::backdrop,
+[data-motion="reduced"] .cz.closing::backdrop {
+  animation: none;
+  transition: none;
+}

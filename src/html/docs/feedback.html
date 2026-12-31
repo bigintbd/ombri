@@ -1,0 +1,76 @@
+<!--page {"file": "feedback.html", "title": "Alerts and progress · Ombri docs", "description": "Ombri's alerts, callouts and toasts; progress bars, ring meters, spinners and skeletons; and loading and empty states.", "current": "doc-feedback"} -->
+        <p class="doc-kicker">Components</p>
+        <h1>Alerts and progress</h1>
+        <p class="doc-lead">Messages that say what happened, and parts that show how far along something is. Each one has a role, so screen readers hear it too.</p>
+
+        <h2 id="alerts">Alerts</h2>
+        <p>A soft alert in each role. Use <code>role="status"</code> for news and <code>role="alert"</code> only for something that needs attention now.</p>
+        <!-- @example {"title": "Soft alerts, one that closes", "wide": true} -->
+        <div class="alert alert-accent" role="status">Your export is ready. <a href="#alerts" class="alert-link">Download it</a>.</div>
+        <div class="alert alert-positive" role="status">Payment of $4,820 sent to your bank.</div>
+        <div class="alert alert-caution" role="status">Your plan renews in 3 days.</div>
+        <div class="alert alert-critical alert-dismissible fade show" role="alert">The card ending 4242 was declined.<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>
+        <!-- /@example -->
+
+        <h3 id="alert-kinds">Icons, solid, edge and actions</h3>
+        <p><code>.alert-i</code> lays out an icon beside the text; <code>.alert-solid-*</code> is for the messages that can't be missed; <code>.alert-bar</code> adds a coloured edge and <code>.alert-line-*</code> keeps the card colour; <code>.alert-acts</code> holds buttons that settle the message where it is.</p>
+        <!-- @example {"title": "Kinds of alert", "wide": true} -->
+        <div class="alert alert-positive alert-i" role="status"><svg class="ico" aria-hidden="true"><use href="#i-circle-check"/></svg><div><h3 class="alert-heading">Order shipped</h3>NW-1042 left Rotterdam this morning and arrives on Friday.</div></div>
+        <div class="alert alert-solid-accent alert-i" role="status"><svg class="ico-sm" aria-hidden="true"><use href="#i-sparkles"/></svg><div>Dark mode is here. Try it from the top bar.</div></div>
+        <div class="alert alert-caution alert-bar" role="status">Two refunds are waiting for approval.</div>
+        <div class="alert alert-line-critical alert-i" role="status"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-alert"/></svg><div>Two products have no price.</div></div>
+        <div class="alert alert-note alert-i" role="status"><svg class="ico" aria-hidden="true"><use href="#i-user-plus"/></svg><div><h3 class="alert-heading">Priya asked to join your team</h3>She'll be able to see orders and reply to customers.<div class="alert-acts"><button type="button" class="btn btn-sm btn-accent">Approve</button><button type="button" class="btn btn-sm btn-outline-neutral">Decline</button></div></div></div>
+        <!-- /@example -->
+
+        <h3 id="callouts">Callouts</h3>
+        <p>A <code>.callout</code> is a note inside text or a form, quieter than an alert.</p>
+        <!-- @example {"title": "Callouts", "wide": true} -->
+        <div class="callout"><b>Good to know</b>Orders placed after 15:00 ship the next working day.</div>
+        <div class="callout callout-warning"><b>Check before you send</b>Customers get this email as soon as you press Send.</div>
+        <div class="callout callout-danger"><b>This can't be undone</b>Deleting a product removes it from every past order's page.</div>
+        <!-- /@example -->
+
+        <h2 id="toasts">Toasts</h2>
+        <p>Ombri's page toast shows one short message at a time at the foot of the page, read out to screen readers, with an optional Undo. Use it after an action, never for something the reader must act on.</p>
+        <div class="cp-row"><button type="button" class="btn btn-outline-neutral" id="dxToast">Show a toast</button><button type="button" class="btn btn-outline-neutral" id="dxToastUndo">Show one with Undo</button></div>
+        <!-- @code {"lang": "js", "from": "docs/feedback.js", "region": "toast"} -->
+        <!-- /@code -->
+        <p>Bootstrap's own <code>.toast</code> works too, styled to match, for a stack of messages in a corner:</p>
+        <!-- @example {"title": "A Bootstrap toast"} -->
+        <div class="toast show" role="status" aria-live="off"><div class="toast-header"><span class="av av-xs tone-4 is-round me-2" aria-hidden="true">AM</span><strong class="me-auto">Alex Morgan</strong><small>2 min ago</small><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div><div class="toast-body">Can you check the refund on NW-1031?</div></div>
+        <!-- /@example -->
+
+        <h2 id="progress">Progress bars</h2>
+        <p>Bootstrap's <code>.progress</code>, thin by default, with <code>.progress-xs</code>, <code>-sm</code> and <code>-lg</code>. The <code>.w-p5</code> to <code>.w-p100</code> helpers set a sample width in steps of 5%; a script sets <code>--v</code> or the width from its own value.</p>
+        <!-- @example {"title": "Bars in tones and sizes", "wide": true} -->
+        <div class="progress mb-3" role="progressbar" aria-label="Orders packed" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar w-p75"></div></div>
+        <div class="progress progress-sm mb-3" role="progressbar" aria-label="Storage used" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-note w-p60"></div></div>
+        <div class="progress progress-lg mb-3" role="progressbar" aria-label="Upload" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar progress-bar-striped progress-bar-animated bg-caution w-p70"></div></div>
+        <div class="prog-row"><span>Monthly goal</span><span class="tn">$86k of $100k</span><div class="progress" role="progressbar" aria-label="Monthly goal" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-positive w-p85"></div></div></div>
+        <!-- /@example -->
+
+        <h3 id="rings">Ring meters</h3>
+        <p><code>.cring</code> draws a ring from <code>data-meter</code>, in three sizes, with <code>.is-ok</code>, <code>.is-warn</code> and <code>.is-err</code>.</p>
+        <!-- @example {"title": "Ring meters"} -->
+        <div class="cring cring-sm" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" data-meter="25" aria-label="Setup, 25%"><span>25%</span></div>
+        <div class="cring" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" data-meter="50" aria-label="Halfway, 50%"><span>50%</span></div>
+        <div class="cring cring-lg is-ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" data-meter="86" aria-label="Goal, 86%"><span>86%</span></div>
+        <div class="cring is-warn" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" data-meter="64" aria-label="Disk, 64%"><span>64%</span></div>
+        <!-- /@example -->
+
+        <h3 id="spinners">Spinners and skeletons</h3>
+        <!-- @example {"title": "Spinners, dots and a skeleton row"} -->
+        <div class="spinner-border text-accent" role="status"><span class="visually-hidden">Loading…</span></div>
+        <div class="spinner-grow spinner-grow-sm text-caution" role="status"><span class="visually-hidden">Loading…</span></div>
+        <span class="dots text-accent" role="status"><i></i><i></i><i></i><span class="visually-hidden">Loading…</span></span>
+        <span class="placeholder-glow w-50" aria-hidden="true"><span class="placeholder col-8"></span> <span class="placeholder col-3"></span></span>
+        <!-- /@example -->
+
+        <h2 id="states">Loading and empty states</h2>
+        <p><code>Ombri.states.loading(el, ms)</code> lays a shimmer over a block while it loads and marks it busy; with reduced motion it resolves at once. <code>Ombri.states.empty(el, options)</code> writes an empty state with a scene drawing.</p>
+        <article class="card mb-3" id="dxLoadCard" aria-labelledby="dxLoadH"><div class="c-h"><div><h3 class="h6 mb-0" id="dxLoadH">Today's sales</h3><p>$4,280 from 64 orders</p></div><div class="end"><button type="button" class="btn btn-sm btn-outline-neutral" id="dxLoad">Refresh</button></div></div></article>
+        <!-- @code {"lang": "js", "from": "docs/feedback.js", "region": "loading"} -->
+        <!-- /@code -->
+        <div id="dxEmpty"></div>
+        <!-- @code {"lang": "js", "from": "docs/feedback.js", "region": "empty"} -->
+        <!-- /@code -->

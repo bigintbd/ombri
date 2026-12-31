@@ -1,0 +1,105 @@
+<!--page {"file": "customer-edit.html", "title": "Add customer · Ombri", "description": "Ombri admin template: add or edit a customer with name, contact details, language, customer type, tax status, an address, marketing consent, tags, a note and an account invitation, with a live preview.", "current": "app-customers", "crumbs": [["Northwind", "index.html"], ["Customers", "customers.html"], ["Add customer", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="ceTitle">Add customer</h1><p id="ceSub">Only a name and one way to reach them are needed</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="customers.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All customers</span></a>
+      </div>
+    </section>
+
+    <form id="ceForm" data-validate data-summary="ceSum" data-live data-done-event data-busy="Saving…" novalidate>
+      <div class="row bento">
+        <div class="col-12 col-xl-8 ce-main">
+          <div class="form-sum" id="ceSum" tabindex="-1" role="alert" hidden>
+            <p class="form-sum-t"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-alert"/></svg><span class="form-sum-t-text"></span></p>
+            <ul></ul>
+          </div>
+
+          <article class="card" aria-labelledby="ceWhoH">
+            <div class="c-h"><div><h2 id="ceWhoH">Who they are</h2><p>Shown on orders, emails and receipts</p></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6"><label class="form-label" for="ceFirst">First name</label><input type="text" class="form-control" id="ceFirst" name="first" required autocomplete="off" aria-describedby="ceFirstErr"><div class="invalid-feedback" id="ceFirstErr">Enter a first name.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="ceLast">Last name</label><input type="text" class="form-control" id="ceLast" name="last" autocomplete="off"></div>
+              <div class="col-sm-6"><label class="form-label" for="ceEmail">Email</label><input type="email" class="form-control" id="ceEmail" name="email" required autocomplete="off" aria-describedby="ceEmailErr"><div class="invalid-feedback" id="ceEmailErr">Enter an email address like name@example.com.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="cePhone">Phone</label><input type="tel" class="form-control" id="cePhone" name="phone" autocomplete="off" pattern="[+0-9 ()\-]{7,20}" aria-describedby="cePhoneErr"><div class="invalid-feedback" id="cePhoneErr">Use digits, spaces and a + only.</div></div>
+              <div class="col-sm-6">
+                <label class="form-label" for="ceLang">Language for emails</label>
+                <select class="form-select" id="ceLang" name="lang"><option>English</option><option>Nederlands</option><option>Français</option><option>Deutsch</option><option>Norsk</option><option>日本語</option></select>
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="ceBirthday">Birthday <span class="text-body-secondary fw-normal">(for a birthday treat)</span></label>
+                <input type="date" class="form-control" id="ceBirthday" name="birthday">
+              </div>
+            </div>
+            <fieldset class="mt-3">
+              <legend class="form-label">Customer type</legend>
+              <div class="tiles ce-type">
+                <div class="tile"><input class="form-check-input" type="radio" name="type" id="ceTypeR" value="retail" checked><label for="ceTypeR"><span class="tile-i tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-shopping-bag"/></svg></span><span class="tile-t"><b>Shopper</b><small>Pays store prices</small></span></label></div>
+                <div class="tile"><input class="form-check-input" type="radio" name="type" id="ceTypeW" value="trade"><label for="ceTypeW"><span class="tile-i tone-4" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-building-2"/></svg></span><span class="tile-t"><b>Trade</b><small>Wholesale prices and 30 days to pay</small></span></label></div>
+              </div>
+            </fieldset>
+            <div class="row g-3 mt-1" id="ceTrade" hidden>
+              <div class="col-sm-6"><label class="form-label" for="ceCompany">Company</label><input type="text" class="form-control" id="ceCompany" name="company" autocomplete="off"></div>
+              <div class="col-sm-6"><label class="form-label" for="ceVat">VAT number</label><input type="text" class="form-control mono" id="ceVat" name="vat" autocomplete="off" pattern="[A-Z]{2}[A-Z0-9]{6,12}" placeholder="GB123456789" aria-describedby="ceVatErr"><div class="invalid-feedback" id="ceVatErr">Two letters for the country, then 6 to 12 letters or numbers.</div></div>
+              <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ceTaxFree" name="taxFree"><label class="form-check-label" for="ceTaxFree">Don’t charge VAT (they reclaim it themselves)</label></div></div>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="ceAddrH">
+            <div class="c-h"><div><h2 id="ceAddrH">Address</h2><p>Used for deliveries and the tax region</p></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-12">
+                <label class="form-label" for="ceCountry">Country</label>
+                <select class="form-select" id="ceCountry" name="country"><option>United Kingdom</option><option>Ireland</option><option>Netherlands</option><option>France</option><option>Germany</option><option>Norway</option><option>United States</option><option>Canada</option><option>Australia</option><option>Japan</option></select>
+              </div>
+              <div class="col-12"><label class="form-label" for="ceStreet">Street and number</label><input type="text" class="form-control" id="ceStreet" name="street" autocomplete="off"></div>
+              <div class="col-12"><label class="form-label" for="ceStreet2">Flat, floor or building <span class="text-body-secondary fw-normal">(optional)</span></label><input type="text" class="form-control" id="ceStreet2" name="street2" autocomplete="off"></div>
+              <div class="col-sm-7"><label class="form-label" for="ceCity">Town or city</label><input type="text" class="form-control" id="ceCity" name="city" autocomplete="off"></div>
+              <div class="col-sm-5"><label class="form-label" for="cePost" id="cePostL">Postcode</label><input type="text" class="form-control" id="cePost" name="post" autocomplete="off"></div>
+              <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="ceBillSame" checked><label class="form-check-label" for="ceBillSame">Use it for billing too</label></div></div>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="ceMktH">
+            <div class="c-h"><div><h2 id="ceMktH">Marketing</h2><p>Only tick what they agreed to</p></div></div>
+            <div class="sw-rows mt-2">
+              <div class="sw-row"><label for="ceMk1"><b>Email news and offers</b><small>About once a week</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ceMk1" name="mkEmail"></div></div>
+              <div class="sw-row"><label for="ceMk2"><b>Text messages</b><small>Offers, at most twice a month</small></label><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ceMk2" name="mkSms"></div></div>
+            </div>
+            <div class="form-check mt-3" id="ceConsentRow" hidden><input class="form-check-input" type="checkbox" id="ceConsent" aria-describedby="ceConsentErr"><label class="form-check-label" for="ceConsent">They told me they want these messages</label><div class="invalid-feedback" id="ceConsentErr">Confirm that they agreed, or switch the messages off.</div></div>
+          </article>
+
+          <article class="card" aria-labelledby="ceNoteH">
+            <div class="c-h"><div><h2 id="ceNoteH">Tags and note</h2><p>Only the team sees these</p></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-12">
+                <label class="form-label" for="ceTagIn">Tags</label>
+                <div class="tags" data-tags data-max="6" data-suggest="VIP|Wholesale|Newsletter|Gift buyer|Repeat|Local pickup" data-placeholder="Add a tag">
+                  <ul class="tag-list"></ul>
+                  <input class="tag-in" id="ceTagIn" type="text" list="ceTagHints" autocomplete="off">
+                  <input type="hidden" name="tags" value="">
+                  <span class="tag-live visually-hidden" aria-live="polite"></span>
+                </div>
+                <datalist id="ceTagHints"><option value="VIP"></option><option value="Wholesale"></option><option value="Newsletter"></option><option value="Gift buyer"></option><option value="Repeat"></option><option value="Local pickup"></option></datalist>
+              </div>
+              <div class="col-12"><label class="form-label" for="ceNote">Note</label><textarea class="form-control" id="ceNote" name="note" rows="2" data-autosize data-count="300" aria-describedby="ceNoteN"></textarea><div class="form-text count" id="ceNoteN"></div></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-xl-4 ce-side">
+          <article class="card ce-sticky" aria-labelledby="cePrevH">
+            <div class="c-h"><div><h2 id="cePrevH">Preview</h2><p>How they show in lists</p></div></div>
+            <div class="ce-prev" id="cePrev"></div>
+            <h3 class="side-h">Account</h3>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ceInvite" name="invite"><label class="form-check-label" for="ceInvite">Email them an invitation to make an account</label></div>
+            <p class="form-text">With an account they can see their orders and save addresses.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="app-bar" id="ceBar">
+        <span class="app-bar-note" id="ceBarNote" aria-live="polite">No changes yet</span>
+        <a class="btn btn-outline-neutral" href="customers.html">Cancel</a>
+        <button type="submit" class="btn btn-accent">Save customer</button>
+      </div>
+    </form>

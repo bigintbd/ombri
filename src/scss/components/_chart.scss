@@ -1,0 +1,246 @@
+// Chart frame, legend, tooltip and bars.
+.tip b {
+  font-size-adjust: ex-height 0.45;
+}
+
+.lgd {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 550;
+}
+
+.lgd span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lgd i {
+  width: 16px;
+  height: 0;
+  border-top: 3px solid var(--ch-1);
+  border-radius: 3px;
+}
+
+.lgd i.l2 {
+  height: 4px;
+  border: 0;
+  background: radial-gradient(circle, var(--ch-2) 1.6px, transparent 2px) 0 50% / 6px 4px repeat-x;
+}
+
+.chart {
+  flex: 1;
+  min-height: 240px;
+  margin-top: 4px;
+  position: relative;
+}
+
+.is-moving .chart {
+  overflow: hidden;
+}
+
+.is-moving .chart svg {
+  width: auto;
+}
+
+.chart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+
+  // charts are drawn in left-to-right coordinates, so their labels anchor left to right in RTL too
+  direction: ltr;
+}
+
+.tip {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 16px));
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 12px;
+  border-radius: var(--r-ctl);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.tip b {
+  display: block;
+  font-family: var(--mono);
+  font-size: calc(16px * var(--ts));
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.tip.show {
+  opacity: 1;
+}
+
+[data-figures="sans"] .tip b {
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  font-size-adjust: none;
+}
+
+.tip span {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.75;
+}
+
+.bar-r {
+  fill: var(--c);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 0.7s var(--spring) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.lgd i.l3 {
+  height: 10px;
+  width: 10px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ch-1);
+}
+
+.lgd i.l4 {
+  height: 10px;
+  width: 10px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ch-2);
+}
+
+// SVG parts of the area and bar charts; colours arrive as --c from the series token
+.ch-grid {
+  stroke: var(--line);
+  stroke-dasharray: 1 7;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.ch-axis {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 550;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.ch-x {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.ch-x-start {
+  text-anchor: start;
+}
+
+.ch-grad stop {
+  stop-color: var(--c);
+}
+
+.ch-comp {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-dasharray: 1 9;
+  stroke-linecap: round;
+}
+
+.ch-glow {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 12;
+  opacity: 0.45;
+}
+
+.ch-line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+// the line draws itself once, from left to right
+.ch-line.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.ch-line.draw.drawn {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ch-guide {
+  stroke: var(--c);
+  stroke-width: 2;
+  stroke-dasharray: 2 5;
+  opacity: 0;
+}
+
+.ch-dot {
+  fill: var(--surface);
+  stroke: var(--c);
+  stroke-width: 5;
+  opacity: 0;
+}
+
+.hover > :is(.ch-guide, .ch-dot) {
+  opacity: 1;
+}
+
+.ch-hit {
+  fill: transparent;
+}
+
+.bar-r.ahead {
+  opacity: 0.45;
+}
+
+.ch-band {
+  fill: var(--s1);
+}
+
+.ch-band-t {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+// Wavy progress line in a hero card
+.wv-track {
+  stroke: var(--on-hero);
+  stroke-opacity: 0.25;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.wv-end {
+  fill: var(--on-hero);
+}
+
+.wv-line {
+  fill: none;
+  stroke: var(--on-hero);
+  stroke-width: 5;
+  stroke-linecap: round;
+}

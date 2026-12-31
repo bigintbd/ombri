@@ -1,0 +1,137 @@
+<!--page {"file": "index.html", "title": "E-commerce dashboard · Ombri", "description": "Ombri admin template: the e-commerce dashboard with revenue, orders, channels and activity.", "current": "dash-ecommerce", "crumbs": [["Northwind", "index.html"], ["Dashboards", "index.html"], ["E-commerce", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="greet">Good morning, Alex</h1><p>Northwind store, all channels</p></div>
+      <div class="head-acts">
+        <div id="range"></div>
+        <!-- @include arrange-btns {"grid": "ecGrid", "size": ""} -->
+        <button class="btn btn-accent" type="button" id="ecExport"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-md">Export</span></button>
+      </div>
+    </section>
+
+    <div class="row bento" id="ecGrid" data-arrange="ecommerce">
+      <div class="col-12 rv"><section class="card hero ec-stage" aria-label="Today at a glance">
+        <svg class="hero-art" id="heroArt" viewBox="0 0 400 400" fill="none" aria-hidden="true"></svg>
+        <div class="ec-year">
+          <div class="lab"><svg class="ico-sm" aria-hidden="true"><use href="#i-wallet"/></svg>Net revenue this year<span class="chip"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>21.7%</span></div>
+          <div class="amt"><span>$<span id="amt">726<i class="sep">,</i>300</span></span><small>.00</small></div>
+          <div class="note">Compared with $596,700 in 2025</div>
+          <div class="stats"><div><small>Orders</small><b>11<i class="sep">,</i>204</b></div><div><small>Payouts</small><b>$688<i class="sep">,</i>140</b></div><div><small>Fees</small><b>$21<i class="sep">,</i>790</b></div></div>
+          <div class="acts"><button type="button" class="hb w"><svg class="ico-sm" aria-hidden="true"><use href="#i-chart-column"/></svg>View report</button><button type="button" class="hb"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button></div>
+          <div class="wave">
+            <div class="wave-top"><span>Quarter target</span><span class="tn">$302k / $420k · 72%</span></div>
+            <svg id="wave" role="img" aria-label="72 percent of the quarter target"></svg>
+          </div>
+        </div>
+        <div class="ec-orbit">
+          <figure class="ec-bloom">
+            <div class="ec-bloom-c" id="ecBloom"></div>
+            <div class="ec-bloom-mid" aria-hidden="true"><b class="tn" id="ecBloomV">0</b><small id="ecBloomL">orders today</small></div>
+            <figcaption id="ecBloomCap">Orders by hour today</figcaption>
+          </figure>
+          <ul class="ec-figs" aria-label="This month">
+            <li><span class="ef-i" data-shape="cookie"><svg class="ico-sm" aria-hidden="true"><use href="#i-package"/></svg></span><span class="ef-v tn">1<i class="sep">,</i>284</span><span class="ef-l">Orders <em class="up">+6.1%</em></span></li>
+            <li><span class="ef-i" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-users"/></svg></span><span class="ef-v tn">8<i class="sep">,</i>931</span><span class="ef-l">Customers <em class="up">+12.4%</em></span></li>
+            <li><span class="ef-i" data-shape="clover"><svg class="ico-sm" aria-hidden="true"><use href="#i-receipt"/></svg></span><span class="ef-v tn">$65<i class="sep">.</i>64</span><span class="ef-l">Avg. order <em class="dn">−1.4%</em></span></li>
+            <li><span class="ef-i" data-shape="soft"><svg class="ico-sm" aria-hidden="true"><use href="#i-zap"/></svg></span><span class="ef-v tn">3<i class="sep">.</i>82%</span><span class="ef-l">Conversion <em class="up">+0.4 pt</em></span></li>
+          </ul>
+        </div>
+      </section></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Revenue over time</h2><p>Net sales after refunds</p></div>
+          <div class="end"><div class="tabs" id="tabs"><span class="ind"></span><button type="button" class="on" data-r="y">Year</button><button type="button" data-r="m">Month</button><button type="button" data-r="w">Week</button></div></div></div>
+        <div class="lgd"><span><i class="l1"></i>2026</span><span><i class="l2"></i>2025</span></div>
+        <div class="chart" id="area"><div class="tip" id="tip"></div></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card c-chan">
+        <div class="c-h"><div><h2>Channels</h2><p>Share of revenue</p></div></div>
+        <div class="ring"><svg id="ring" viewBox="0 0 200 200"></svg><div class="ctr"><b class="tn">$726k</b><small>this year</small></div></div>
+        <ul class="rl" id="rl"></ul>
+      </article></div>
+
+      <div class="col-12 col-xl-8 order-md-1 order-xl-0 rv"><article class="card">
+        <div class="c-h"><div><h2>Recent orders</h2><p>Last 24 hours</p></div><div class="end"><a href="orders.html" class="btn btn-neutral btn-sm">View all<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div></div>
+        <div class="ohead" aria-hidden="true"><span>Customer</span><span>Placed</span><span>Amount</span><span>Status</span></div>
+        <div class="olist" id="orders"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Activity</h2><p>Today</p></div></div>
+        <ul class="feed" id="feed"></ul>
+        <a href="profile.html#activity" class="btn btn-neutral btn-sm feed-more">All activity<svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Store health</h2>
+        <div class="stats-row" id="ecStats"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Sessions and conversion</h2><p id="convSub">Visits by day, with the share that bought</p></div><div class="end"><!-- @include chart-save {"chart": "conv", "name": "the sessions chart", "file": "sessions-and-conversion"} --></div></div>
+        <div class="vlegend" id="convL"></div>
+        <div class="vbox" id="conv"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Checkout funnel</h2><p>From product view to paid order</p></div></div>
+        <div class="vbox vbox-lg" id="ecFunnel"></div>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Customer satisfaction</h2><p>From 1,482 reviews this month</p></div></div>
+        <div class="vbox vbox-sm" id="csat"></div>
+        <ul class="goals" id="stars"></ul>
+      </article></div>
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Orders by hour</h2><p>When customers buy, last 7 days</p></div><div class="end"><span class="vscale" id="hourKey"></span></div></div>
+        <div class="vbox fill" id="hours"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-8 rv"><article class="card">
+        <div class="c-h"><div><h2>Top products</h2><p>Best sellers this month, by revenue</p></div><div class="end"><button type="button" class="btn btn-neutral btn-sm" id="ecProdCsv"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button></div></div>
+        <div id="products"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Monthly goals</h2><p>December, day 20 of 31</p></div></div>
+        <div class="vbox vbox-sm" id="goalRings"></div>
+        <ul class="goals" id="goalList"></ul>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-5 rv"><article class="card">
+        <div class="c-h"><div><h2>Sales by category</h2><p>Share of December revenue</p></div></div>
+        <div class="vbox" id="cats"></div>
+      </article></div>
+      <div class="col-12 col-xl-7 rv"><article class="card">
+        <div class="c-h"><div><h2>Sales by country</h2><p>Revenue this year, 31 countries</p></div><div class="end"><span class="vscale" id="geoKey"></span></div></div>
+        <div class="ec-geo">
+          <div class="vbox" id="geo"></div>
+          <ol class="mini" id="geoTop"></ol>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card">
+        <div class="c-h"><div><h2>Revenue by channel</h2><p>Monthly net sales, stacked</p></div></div>
+        <div class="vlegend" id="chanL"></div>
+        <div class="vbox" id="chanBars"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-3 rv"><article class="card">
+        <div class="c-h"><div><h2>Returns by reason</h2><p>312 returns this month</p></div></div>
+        <div class="vbox" id="returns"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-3 rv"><article class="card">
+        <div class="c-h"><div><h2>Low stock</h2><p>Reorder before they run out</p></div></div>
+        <ul class="mini" id="stock"></ul>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Order #AR-3926</h2><p>Hana Sato · 2 items · express</p></div><div class="end"><span class="st ship">On its way</span></div></div>
+        <ol class="tl" id="track"></ol>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card">
+        <div class="c-h"><div><h2>Average order value</h2><p>By customer type, last 12 months</p></div><div class="end"><!-- @include chart-save {"chart": "aov", "name": "the average order chart", "file": "average-order-value"} --></div></div>
+        <div class="vlegend" id="aovL"></div>
+        <div class="vbox" id="aov"></div>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card" id="disputes">
+        <div class="c-h"><div><h2>Open disputes</h2><p>Chargebacks and payment claims</p></div><div class="end"><button type="button" class="btn btn-neutral btn-sm" id="disputesRefresh"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Refresh</button></div></div>
+        <div class="disp" id="disputesBody"></div>
+      </article></div>
+    </div>

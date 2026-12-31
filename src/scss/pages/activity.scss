@@ -1,0 +1,533 @@
+// Activity feed page: the composer, the view bar, posts (head, text, photos, poll, actions, comments) and the
+// side column (my card with its cover, topics, people to follow, coming up).
+@use "../abstracts" as *;
+
+// ---------- Composer ----------
+.af-new {
+  display: flex;
+  gap: 12px;
+}
+
+.af-me {
+  flex: none;
+}
+
+.af-new-b {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+}
+
+.af-new-b textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.af-poll {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.af-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.af-files:empty {
+  display: none;
+}
+
+.af-file {
+  position: relative;
+}
+
+.af-file-x {
+  position: absolute;
+  inset: -6px -6px auto auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.af-file-x svg {
+  width: 12px;
+  height: 12px;
+}
+
+.af-new-f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.af-tools {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.af-tools .btn {
+  flex: none;
+}
+
+.af-tools .form-select {
+  width: auto;
+  min-width: 0;
+  margin-inline-start: 4px;
+}
+
+.af-tools .btn[aria-pressed="true"] {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.af-left {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.af-left.is-low {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+// ---------- View bar ----------
+.af-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 18px 0 12px;
+}
+
+.af-bar .seg {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.af-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: calc(13px * var(--ts));
+}
+
+// ---------- Posts ----------
+.af-feed {
+  display: grid;
+  gap: 16px;
+}
+
+.af-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.af-head-t {
+  flex: 1;
+  min-width: 0;
+}
+
+.af-head-t h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: calc(15px * var(--ts));
+  font-weight: 700;
+}
+
+.af-head-t h3 .badge svg {
+  width: 12px;
+  height: 12px;
+  margin-inline-end: 4px;
+}
+
+.af-head-t small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.af-save[aria-pressed="true"] {
+  color: var(--pri);
+}
+
+.af-text {
+  margin: 14px 0 0;
+  font-size: calc(15px * var(--ts));
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.af-hash {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pri);
+  font-weight: 600;
+}
+
+.af-hash:hover {
+  text-decoration: underline;
+}
+
+.af-pics {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.af-pics-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.af-pics-3 {
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.af-pics-1 .af-pic {
+  aspect-ratio: 2 / 1;
+}
+
+.af-pics-2 .af-pic {
+  aspect-ratio: 4 / 3;
+}
+
+.af-pics-3 .af-pic:first-child {
+  grid-row: span 2;
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.af-pics-3 .af-pic:not(:first-child) {
+  aspect-ratio: 4 / 3;
+}
+
+.af-pic .pic {
+  width: 60%;
+  height: 60%;
+}
+
+// a poll: buttons to vote, then bars with the share of each choice
+.af-vote {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.af-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding: 8px 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-align: start;
+  isolation: isolate;
+}
+
+button.af-opt:hover {
+  border-color: var(--pri);
+  background: var(--s1);
+}
+
+.af-opt::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: var(--w, 0);
+  background: var(--s2);
+  content: "";
+}
+
+[dir="rtl"] .af-opt::before {
+  inset: 0 0 0 auto;
+}
+
+.af-opt.is-mine {
+  border-color: var(--pri);
+}
+
+.af-opt.is-mine::before {
+  background: color-mix(in oklab, var(--pri) 22%, var(--surface));
+}
+
+.af-opt small {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.af-vote-n {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.af-acts {
+  display: flex;
+  gap: 4px;
+  margin-top: 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.af-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: none;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: calc(13px * var(--ts));
+}
+
+.af-act:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.af-act svg {
+  width: 18px;
+  height: 18px;
+}
+
+.af-like[aria-pressed="true"] {
+  color: var(--bad);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .af-like[aria-pressed="true"] svg {
+    animation: af-pop 0.3s ease-out;
+  }
+}
+
+@keyframes af-pop {
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+// comments
+.af-com {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.af-com ul {
+  display: grid;
+  gap: 10px;
+}
+
+.af-c {
+  display: flex;
+  gap: 10px;
+}
+
+.af-c-b p {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  font-size: calc(14px * var(--ts));
+}
+
+.af-c-b small {
+  margin-inline-start: 12px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.af-reply {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.af-none {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.af-none p {
+  margin: 0;
+  color: var(--muted);
+}
+
+// ---------- Side ----------
+.af-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.af-side > * {
+  flex: none;
+}
+
+.af-side > :last-child {
+  flex: 1 1 auto;
+}
+
+.af-who {
+  padding-top: 0;
+  overflow: hidden;
+}
+
+.af-cover {
+  height: 84px;
+  margin: 0 calc(var(--pad) * -1);
+  background:
+    radial-gradient(circle at 20% 30%, color-mix(in oklab, var(--ch-2) 55%, transparent), transparent 60%),
+    radial-gradient(circle at 80% 70%, color-mix(in oklab, var(--ch-4) 50%, transparent), transparent 55%), var(--s2);
+}
+
+.af-who-b {
+  display: grid;
+  justify-items: center;
+  margin-top: -34px;
+  text-align: center;
+}
+
+.af-who-b .av {
+  box-shadow: 0 0 0 4px var(--surface);
+}
+
+.af-who-b h2 {
+  margin: 10px 0 0;
+  font-size: calc(17px * var(--ts));
+}
+
+.af-who-b p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.af-me-figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.af-me-figs dt {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 500;
+}
+
+.af-me-figs dd {
+  margin: 0;
+  font-size: calc(17px * var(--ts));
+  font-weight: 700;
+}
+
+.af-tags {
+  display: grid;
+  gap: 2px;
+}
+
+.af-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: start;
+}
+
+.af-tag:hover,
+.af-tag[aria-pressed="true"] {
+  background: var(--s1);
+}
+
+.af-tag[aria-pressed="true"] {
+  color: var(--pri);
+}
+
+.af-tag svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.af-tag span {
+  flex: 1;
+}
+
+.af-tag small {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: calc(12px * var(--ts));
+}
+
+.af-people {
+  display: grid;
+  gap: 12px;
+}
+
+.af-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.af-person-t {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.af-person-t small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.af-soon-ic svg {
+  width: 18px;
+  height: 18px;
+}

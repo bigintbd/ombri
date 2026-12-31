@@ -1,0 +1,59 @@
+<!--page {"file": "invoices.html", "title": "Invoices · Ombri", "description": "Ombri admin template: trade invoices with status chips, search, a table with balances and due dates, reminders, recording payments, ageing of unpaid invoices, money coming in by month and the clients who owe the most.", "current": "app-invoices", "crumbs": [["Northwind", "index.html"], ["Invoices", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Invoices</h1><p>Trade orders billed to cafés, hotels and shops</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-neutral btn-sm" id="ivExport"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg><span class="lbl-md">Export</span></button>
+        <a class="btn btn-accent btn-sm" href="invoice-edit.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New invoice</a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Invoices at a glance</h2>
+        <div class="stats-row" id="ivStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="ivH">
+        <div class="c-h"><div><h2 id="ivH">All invoices</h2><p class="app-count" id="ivCount" aria-live="polite">40 invoices</p></div></div>
+        <div class="app-chips" id="ivChips" role="group" aria-label="Status"></div>
+        <div class="app-tools" role="search" aria-label="Find invoices">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search invoices</span><input class="form-control" type="search" id="ivQ" placeholder="Search invoices" autocomplete="off"></label>
+          <label class="visually-hidden" for="ivTerms">Payment terms</label>
+          <select class="form-select" id="ivTerms"><option value="">Any terms</option><option value="14">14 days</option><option value="30">30 days</option><option value="60">60 days</option></select>
+        </div>
+        <div id="ivTable" class="mt-3"></div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="ivInH">
+        <div class="c-h"><div><h2 id="ivInH">Money in</h2><p>Paid and still owed, by month invoiced</p></div></div>
+        <div class="vlegend" id="ivMonthsL"></div>
+        <div class="vbox" id="ivMonths"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-3 rv"><article class="card" aria-labelledby="ivAgeH">
+        <div class="c-h"><div><h2 id="ivAgeH">How late</h2><p>Unpaid, by days past due</p></div></div>
+        <div class="vbox" id="ivAge"></div>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-3 rv"><article class="card" aria-labelledby="ivOweH">
+        <div class="c-h"><div><h2 id="ivOweH">Who owes most</h2><p>Unpaid balances</p></div></div>
+        <ul class="mini" id="ivOwe"></ul>
+      </article></div>
+    </div>
+
+    <!-- Record payment -->
+    <div class="modal fade" id="ivPay" tabindex="-1" aria-labelledby="ivPayH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="ivPayForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="ivPayH">Record a payment</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p class="iv-pay-for" id="ivPayFor"></p>
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="form-label" for="ivPayAmt">Amount</label><div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="ivPayAmt" required min="0.01" step="any" aria-describedby="ivPayErr"><div class="invalid-feedback" id="ivPayErr">Enter an amount up to the balance.</div></div></div>
+              <div class="col-sm-6"><label class="form-label" for="ivPayDate">Received on</label><input type="date" class="form-control" id="ivPayDate" required value="2026-12-20"></div>
+              <div class="col-12"><label class="form-label" for="ivPayHow">How</label><select class="form-select" id="ivPayHow"><option>Bank transfer</option><option>Card</option><option>Cheque</option><option>Cash</option></select></div>
+              <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ivPayMail" checked><label class="form-check-label" for="ivPayMail">Email a receipt to the client</label></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Record payment</button></div>
+        </form>
+      </div>
+    </div>

@@ -1,0 +1,132 @@
+<!--page {"file": "chat.html", "title": "Chat · Ombri", "description": "Ombri admin template: team chat with direct messages and channels, unread counts, presence, message groups by day, replies, reactions, pinning, editing and deleting with Undo, files and pictures, an emoji picker, search inside a conversation and a details panel.", "current": "app-chat", "crumbs": [["Northwind", "index.html"], ["Chat", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Chat</h1><p>Talk to the team without leaving the admin</p></div>
+      <div class="head-acts">
+        <div class="dropdown">
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="dropdown" aria-expanded="false" id="cMeBtn"><span class="ch-me-dot on" aria-hidden="true"></span><span id="cMeTxt">Online</span><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <div class="dropdown-menu dropdown-menu-end" id="cMeMenu">
+            <button type="button" class="dropdown-item" data-me="on"><span class="ch-me-dot on" aria-hidden="true"></span>Online</button>
+            <button type="button" class="dropdown-item" data-me="away"><span class="ch-me-dot away" aria-hidden="true"></span>Away</button>
+            <button type="button" class="dropdown-item" data-me="busy"><span class="ch-me-dot busy" aria-hidden="true"></span>Do not disturb</button>
+            <button type="button" class="dropdown-item" data-me="off"><span class="ch-me-dot off" aria-hidden="true"></span>Appear offline</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#cNew"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-pen"/></svg>New chat</button>
+      </div>
+    </section>
+
+    <div class="app-split chat rv" id="chat" data-view="list">
+      <section class="app-pane ch-list" data-pane="list" aria-labelledby="cListH">
+        <div class="ch-lh">
+          <h2 id="cListH">Conversations</h2>
+          <small id="cUnread" aria-live="polite"></small>
+        </div>
+        <div class="ch-find" role="search" aria-label="Find a conversation">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search chats</span><input class="form-control" type="search" id="cQ" placeholder="Search chats" autocomplete="off"></label>
+        </div>
+        <div class="app-chips ch-chips" id="cChips" role="group" aria-label="Show"></div>
+        <div class="app-scroll" id="cConvs"></div>
+      </section>
+
+      <section class="app-pane ch-main" data-pane="main" aria-labelledby="cTitle">
+        <header class="ch-mh">
+          <button type="button" class="btn btn-light btn-icon btn-sm app-back" id="cBack" aria-label="Back to conversations"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+          <span id="cFace"></span>
+          <div class="ch-mt"><h2 id="cTitle" tabindex="-1">Chat</h2><small id="cSub"></small></div>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="cCall" aria-label="Start a voice call" data-tip="Voice call"><svg class="ico-sm" aria-hidden="true"><use href="#i-phone"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="cVideo" aria-label="Start a video call" data-tip="Video call"><svg class="ico-sm" aria-hidden="true"><use href="#i-video"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="cFindOn" aria-label="Search this conversation" aria-expanded="false" aria-controls="cFindBar" data-tip="Search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="cInfoOn" aria-label="Details" data-bs-toggle="offcanvas" data-bs-target="#cInfo" aria-controls="cInfo" data-tip="Details"><svg class="ico-sm" aria-hidden="true"><use href="#i-info"/></svg></button>
+        </header>
+        <div class="ch-findbar" id="cFindBar" role="search" aria-label="Search this conversation" hidden>
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search messages</span><input class="form-control form-control-sm" type="search" id="cFind" placeholder="Search messages" autocomplete="off"></label>
+          <small id="cFindN" aria-live="polite"></small>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="cFindPrev" aria-label="Previous match"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="cFindNext" aria-label="Next match"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="cFindOff" aria-label="Close search"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+        <button type="button" class="ch-pin" id="cPin" hidden></button>
+        <ol class="app-scroll ch-msgs" id="cMsgs" aria-live="polite" aria-relevant="additions" tabindex="-1" aria-labelledby="cTitle"></ol>
+        <p class="ch-typing" id="cTyping" aria-live="polite"></p>
+        <form class="ch-send" id="cForm" novalidate>
+          <div class="ch-quote" id="cQuote" hidden>
+            <span class="ch-quote-t" id="cQuoteT"></span>
+            <button type="button" class="btn btn-light btn-icon btn-sm" id="cQuoteX" aria-label="Cancel"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <ul class="ch-up" id="cUp"></ul>
+          <div class="ch-box">
+            <label class="btn btn-light btn-icon btn-sm" for="cFile" data-tip="Add files"><svg class="ico-sm" aria-hidden="true"><use href="#i-paperclip"/></svg><span class="visually-hidden">Add files</span></label>
+            <input type="file" id="cFile" class="visually-hidden" multiple>
+            <label class="visually-hidden" for="cText">Message</label>
+            <textarea class="form-control ch-text" id="cText" rows="1" data-autosize data-max-rows="6" placeholder="Message"></textarea>
+            <div class="dropdown">
+              <button type="button" class="btn btn-light btn-icon btn-sm" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Add an emoji" data-tip="Emoji"><svg class="ico-sm" aria-hidden="true"><use href="#i-smile"/></svg></button>
+              <div class="dropdown-menu dropdown-menu-end ch-emoji" id="cEmoji"></div>
+            </div>
+            <button type="submit" class="btn btn-accent btn-icon ch-go" aria-label="Send"><svg class="ico-sm" aria-hidden="true"><use href="#i-send-horizontal"/></svg></button>
+          </div>
+          <small class="ch-hint">Enter sends, Shift + Enter adds a line. Up arrow edits your last message.</small>
+        </form>
+      </section>
+
+      <aside class="ch-info offcanvas-xxl offcanvas-end" id="cInfo" tabindex="-1" aria-labelledby="cInfoH">
+        <div class="offcanvas-header"><h2 class="offcanvas-title" id="cInfoH">Details</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#cInfo" aria-label="Close"></button></div>
+        <div class="offcanvas-body" id="cInfoB"></div>
+      </aside>
+    </div>
+
+    <!-- New chat -->
+    <div class="modal fade ch-call-m" id="cCallBox" tabindex="-1" aria-labelledby="ccName" role="dialog" data-bs-backdrop="static" data-bs-keyboard="false"><div class="modal-dialog modal-dialog-centered modal-fullscreen-sm-down"><div class="modal-content ch-call">
+      <div class="ch-call-stage" id="ccStage">
+        <div class="ch-call-who" id="ccWho"></div>
+        <div class="ch-call-grid" id="ccGrid" hidden></div>
+        <div class="ch-call-self" id="ccSelf" hidden><span>You</span></div>
+      </div>
+      <div class="ch-call-t">
+        <h2 class="h5" id="ccName">Call</h2>
+        <p id="ccState" aria-live="polite">Calling…</p>
+      </div>
+      <div class="ch-call-ctl" role="group" aria-label="Call controls">
+        <button type="button" class="ch-call-b" id="ccMute" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><span>Mute</span></button>
+        <button type="button" class="ch-call-b" id="ccCam" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg><span>Camera</span></button>
+        <button type="button" class="ch-call-b" id="ccShare" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><span>Share screen</span></button>
+        <button type="button" class="ch-call-b" id="ccHand" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg><span>Raise hand</span></button>
+        <button type="button" class="ch-call-b is-end" id="ccEnd"><svg class="ico" aria-hidden="true"><use href="#i-phone-off"/></svg><span>Hang up</span></button>
+      </div>
+      <div class="ch-call-miss" id="ccMiss" hidden>
+        <button type="button" class="btn btn-neutral btn-sm" id="ccRetry"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Call again</button>
+        <button type="button" class="btn btn-accent btn-sm" id="ccWrite"><svg class="ico-sm" aria-hidden="true"><use href="#i-message-square"/></svg>Send a message</button>
+      </div>
+    </div></div></div>
+
+    <div class="modal fade" id="cFileBox" tabindex="-1" aria-labelledby="cfName" role="dialog"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h6" id="cfName">File</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Close</button><button type="button" class="btn btn-accent" data-file-save><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download</button></div>
+    </div></div></div>
+
+    <div class="modal fade" id="cNew" tabindex="-1" aria-labelledby="cNewH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="cNewForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="cNewH">New chat</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="seg mb-3" role="radiogroup" aria-label="Kind of chat">
+              <input type="radio" name="kind" id="cKindDm" value="dm" checked><label for="cKindDm">With one person</label>
+              <input type="radio" name="kind" id="cKindCh" value="ch"><label for="cKindCh">A channel</label>
+            </div>
+            <div id="cNewDm">
+              <label class="form-label" for="cNewWho">Person</label>
+              <select class="form-select" id="cNewWho"></select>
+            </div>
+            <div id="cNewCh" hidden>
+              <label class="form-label" for="cNewName">Channel name</label>
+              <div class="input-group"><span class="input-group-text">#</span><input class="form-control" type="text" id="cNewName" maxlength="24" autocomplete="off" aria-describedby="cNewErr cNewHelp"><div class="invalid-feedback" id="cNewErr">Use letters, numbers and dashes.</div></div>
+              <div class="form-text" id="cNewHelp">Everyone in the store can find and join a channel.</div>
+              <label class="form-label mt-3" for="cNewAbout">What it is for</label>
+              <input class="form-control" type="text" id="cNewAbout" maxlength="80" autocomplete="off">
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Start</button></div>
+        </form>
+      </div>
+    </div>

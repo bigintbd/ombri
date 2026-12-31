@@ -1,0 +1,88 @@
+<!--page {"file": "legal.html", "title": "Terms and privacy · Ombri", "description": "Ombri admin template: a legal page with terms of service, a privacy policy and a cookie notice, a contents list that follows the reader, a summary of the key points, and print.", "current": "pg-legal", "crumbs": [["Northwind", "index.html"], ["Pages", "profile.html"], ["Terms and privacy", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Terms and privacy</h1><p>Last updated 1 December 2026 · Sample text for a fictional store, to replace with your own</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-neutral btn-sm" id="lgPrint"><svg class="ico-sm" aria-hidden="true"><use href="#i-printer"/></svg><span class="lbl-md">Print</span></button>
+      </div>
+    </section>
+
+    <div class="lg-wrap rv">
+      <nav class="card lg-toc" aria-labelledby="lgTocH">
+        <h2 class="side-h" id="lgTocH">On this page</h2>
+        <ol id="lgToc">
+          <li><a href="#terms">Terms of service</a>
+            <ol><li><a href="#t-use">Using the store</a></li><li><a href="#t-orders">Orders and prices</a></li><li><a href="#t-returns">Returns</a></li><li><a href="#t-liability">Liability</a></li></ol></li>
+          <li><a href="#privacy">Privacy policy</a>
+            <ol><li><a href="#p-collect">What we collect</a></li><li><a href="#p-use">How we use it</a></li><li><a href="#p-rights">Your rights</a></li></ol></li>
+          <li><a href="#cookies">Cookies</a></li>
+          <li><a href="#contact-us">Contact us</a></li>
+        </ol>
+      </nav>
+
+      <div class="card lg-doc">
+        <aside class="lg-sum" aria-labelledby="lgSumH">
+          <h2 class="lg-sum-h" id="lgSumH"><svg class="ico-sm" aria-hidden="true"><use href="#i-sparkles"/></svg>The short version</h2>
+          <ul>
+            <li>You can return anything within 30 days, and we pay for the return label.</li>
+            <li>We only keep what we need to send your order and answer you.</li>
+            <li>We never sell your details, and you can ask us to delete them at any time.</li>
+          </ul>
+        </aside>
+
+        <section id="terms" aria-labelledby="terms-h">
+          <h2 id="terms-h">Terms of service</h2>
+          <p>These terms apply when you buy from Northwind Home Ltd, 4 Mill Lane, Leeds LS1 4AB, through northwind.store. By placing an order you agree to them.</p>
+          <h3 id="t-use">Using the store</h3>
+          <p>You need to be 18 or over to place an order. Keep your password to yourself, and tell us straight away if you think someone else has used your account.</p>
+          <h3 id="t-orders">Orders and prices</h3>
+          <p>Prices include VAT. We confirm your order by email, and the contract starts when we send it. If we priced something wrongly, we tell you before we ship and you can cancel for a full refund.</p>
+          <ul>
+            <li>Standard delivery is free over $120.</li>
+            <li>Express orders placed before 14:00 leave the same day.</li>
+            <li>Gift cards are valid for 24 months.</li>
+          </ul>
+          <h3 id="t-returns">Returns</h3>
+          <p>You can return any item within 30 days of delivery for a full refund. Items need to be unused and in their box. Made-to-order pieces can be returned only if they arrive faulty.</p>
+          <h3 id="t-liability">Liability</h3>
+          <p>We are responsible for loss or damage that is a foreseeable result of our breaking these terms. Nothing in these terms limits your rights as a consumer.</p>
+        </section>
+
+        <section id="privacy" aria-labelledby="privacy-h">
+          <h2 id="privacy-h">Privacy policy</h2>
+          <p>Northwind Home Ltd is the controller of your personal data. This explains what we keep, why, and what you can ask us to do with it.</p>
+          <h3 id="p-collect">What we collect</h3>
+          <div class="table-responsive">
+            <table class="table lg-table">
+              <caption class="visually-hidden">The data we keep and how long for</caption>
+              <thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Kept for</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Name, address, email</th><td>To send your order and receipts</td><td>6 years, for tax records</td></tr>
+                <tr><th scope="row">Order history</th><td>Returns, warranties and your account</td><td>6 years</td></tr>
+                <tr><th scope="row">Payment card</th><td>Handled by our payment provider; we never see the full number</td><td>Not kept by us</td></tr>
+                <tr><th scope="row">Newsletter choice</th><td>Only if you sign up</td><td>Until you unsubscribe</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="p-use">How we use it</h3>
+          <p>We use your details to deliver orders, answer messages and, if you agree, send our newsletter. We share them only with the courier, our payment provider and our email service, each under a contract.</p>
+          <h3 id="p-rights">Your rights</h3>
+          <p>You can ask for a copy of your data, ask us to correct or delete it, and object to its use. We answer within one month. You can also complain to your data protection authority.</p>
+        </section>
+
+        <section id="cookies" aria-labelledby="cookies-h">
+          <h2 id="cookies-h">Cookies</h2>
+          <p>We use a few cookies to keep your basket and sign-in working. Analytics cookies are off until you allow them.</p>
+          <div class="lg-cookies">
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="lgCkNeed" checked disabled><label class="form-check-label" for="lgCkNeed"><b>Needed</b> Basket, sign-in and security. Always on.</label></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="lgCkStats"><label class="form-check-label" for="lgCkStats"><b>Statistics</b> Which pages are read, without your name.</label></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="lgCkAds"><label class="form-check-label" for="lgCkAds"><b>Marketing</b> Ads for Northwind on other sites.</label></div>
+            <button type="button" class="btn btn-accent btn-sm" id="lgCkSave">Save cookie choices</button>
+          </div>
+        </section>
+
+        <section id="contact-us" aria-labelledby="contact-h">
+          <h2 id="contact-h">Contact us</h2>
+          <p>Questions about these terms or your data go to <b>privacy@northwind.store</b>, or by post to the address above. For anything else, the <a href="faq.html">help centre</a> has answers and a chat.</p>
+        </section>
+      </div>
+    </div>

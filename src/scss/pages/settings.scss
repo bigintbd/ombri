@@ -1,0 +1,541 @@
+// Settings page only: the side menu that follows the page, section cards, setting rows, lists,
+// the notification grid, scheme tiles, the plan panel, team and app rows, and the danger zone.
+@use "../abstracts" as *;
+
+// ---------- Layout: a sticky side menu beside the sections ----------
+.set {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--main-gap);
+}
+
+.set-nav {
+  position: sticky;
+  top: 84px;
+  display: grid;
+  gap: 2px;
+  padding: 8px;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.set-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-row);
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.set-nav a:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.set-nav a:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 1px;
+}
+
+.set-nav a[aria-current="true"] {
+  background: var(--sec-c);
+  color: var(--on-sec-c);
+}
+
+.set-nav .set-nav-danger {
+  margin-top: 6px;
+  color: var(--err);
+}
+
+.set-body {
+  display: grid;
+  gap: var(--main-gap);
+  min-width: 0;
+}
+
+.main .set-sec {
+  scroll-margin-top: 84px;
+}
+
+@include down(lg) {
+  .set {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // below desktop the menu becomes a row of chips that scrolls sideways under the top bar
+  .set-nav {
+    top: 64px;
+    z-index: 4;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .set-nav a {
+    flex: none;
+  }
+
+  .set-nav .set-nav-danger {
+    margin-top: 0;
+  }
+
+  .main .set-sec {
+    scroll-margin-top: 132px;
+  }
+}
+
+// ---------- Pieces inside a section ----------
+.set-form {
+  margin-top: 16px;
+}
+
+.set-h {
+  margin: 28px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: calc(15px * var(--ts));
+  font-weight: 700;
+}
+
+.c-h + .set-h {
+  margin-top: 16px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.set-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+// a setting with its words on one side and its control on the other
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.set-row:last-child {
+  border-bottom: 0;
+}
+
+.set-row p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.set-row .form-switch .form-check-input {
+  margin: 0;
+}
+
+.set-tiles {
+  margin-top: 12px;
+}
+
+// rows of devices, cards, members, keys and hooks
+.set-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.set-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.set-list li:last-child {
+  border-bottom: 0;
+}
+
+.set-lt {
+  flex: 1;
+  min-width: 0;
+}
+
+.set-lt b,
+.set-lt small {
+  display: block;
+}
+
+.set-lt b {
+  overflow-wrap: anywhere;
+}
+
+.set-lt small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.set-lt code {
+  font-size: max(11px, 0.95em);
+}
+
+.set-li {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.set-all-out,
+.set-add {
+  margin-top: 12px;
+}
+
+.set-table {
+  margin: 0;
+}
+
+// ---------- Notification grid ----------
+.set-matrix th[scope="row"] b,
+.set-matrix th[scope="row"] small {
+  display: block;
+}
+
+.set-matrix th[scope="row"] {
+  font-weight: 600;
+}
+
+.set-matrix th[scope="row"] small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 400;
+}
+
+.set-matrix :is(thead th, td):not(:first-child) {
+  width: 92px;
+  text-align: center;
+}
+
+.set-matrix td .form-check-input {
+  margin: 0;
+}
+
+.set-colall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.set-colall .form-check-input {
+  margin: 0;
+}
+
+// ---------- Scheme tiles: a little picture of each scheme ----------
+.set-schemes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.set-schemes legend {
+  grid-column: 1 / -1;
+}
+
+.set-scheme input {
+  position: absolute;
+  opacity: 0;
+}
+
+.set-scheme label {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  padding: 10px 10px 12px;
+  border-radius: var(--r-ctl);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+
+.set-scheme label:hover {
+  box-shadow: inset 0 0 0 1px var(--field-line);
+}
+
+.set-scheme input:checked + label {
+  box-shadow: inset 0 0 0 2px var(--pri);
+}
+
+.set-scheme input:focus-visible + label {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.set-scheme small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+// each swatch is a fixed sample of that scheme's menu, page and card, so it shows the scheme it picks
+.set-sw {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 64px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  border-radius: var(--r-row);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.set-sw i:first-child {
+  grid-row: 1 / -1;
+}
+
+.set-sw i:last-child {
+  margin: 6px;
+  border-radius: 4px;
+}
+
+// the fixed colours are each scheme's own menu, page and card values (tokens/_schemes.scss), so a tile
+// shows the scheme it picks whatever scheme is on now
+[data-scheme="slate"] .set-sw {
+  --sw-nav: #0f172a;
+  --sw-bg: #f4f6f9;
+  --sw-card: #fff;
+  --sw-line: #e2e8f0;
+}
+
+[data-scheme="white"] .set-sw {
+  --sw-nav: #fafafa;
+  --sw-bg: #fafafa;
+  --sw-card: #fff;
+  --sw-line: #e4e4e7;
+}
+
+[data-scheme="warm"] .set-sw {
+  --sw-nav: #fbf5ea;
+  --sw-bg: #fbf5ea;
+  --sw-card: #fffdf8;
+  --sw-line: #e9dbc6;
+}
+
+[data-scheme="crimson"] .set-sw {
+  --sw-nav: #840021;
+  --sw-bg: #f7f2f3;
+  --sw-card: #fff;
+  --sw-line: #ead9dd;
+}
+
+[data-scheme="dark"] .set-sw {
+  --sw-nav: #0a0a0a;
+  --sw-bg: #0a0a0a;
+  --sw-card: #141414;
+  --sw-line: #2a2a2a;
+}
+
+.set-sw i:nth-child(1) {
+  background: var(--sw-nav);
+  box-shadow: inset -1px 0 0 var(--sw-line);
+}
+
+.set-sw i:nth-child(2) {
+  background: var(--sw-bg);
+}
+
+.set-sw i:nth-child(3) {
+  background: var(--sw-card);
+  box-shadow: 0 0 0 1px var(--sw-line);
+}
+
+.set-sw {
+  background: var(--sw-bg);
+}
+
+@include phone {
+  .set-schemes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// ---------- Billing ----------
+.set-plan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px 32px;
+  margin-top: 16px;
+  padding: 20px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+}
+
+.set-plan-t h3 {
+  margin: 8px 0 2px;
+  font-size: calc(22px * var(--ts));
+  font-weight: 800;
+}
+
+.set-plan-t p {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+.set-plan-a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.set-usage {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+
+@include phone {
+  .set-plan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// a small card face; the colours are the card networks' own, shown as a picture of the card
+.set-card {
+  width: 44px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #1a1f71;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.set-card.is-mc {
+  background: #252525;
+  font-style: normal;
+}
+
+// ---------- Team ----------
+.set-invite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 8px;
+}
+
+.set-invite-f {
+  flex: 1 1 220px;
+}
+
+.set-invite .form-select {
+  width: auto;
+}
+
+.set-role {
+  width: auto;
+  min-width: 120px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+span.set-role {
+  min-width: 0;
+  padding-inline: 12px 44px;
+}
+
+.set-members li.is-pending .av {
+  background: var(--s1);
+  color: var(--muted);
+}
+
+@include phone {
+  .set-members li {
+    flex-wrap: wrap;
+  }
+
+  .set-members .set-lt {
+    flex-basis: calc(100% - 44px);
+  }
+
+  .set-members .set-role {
+    margin-inline-start: 44px;
+  }
+}
+
+// ---------- Connected apps ----------
+.set-apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.set-app {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--r-ctl);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.set-app .form-check-input {
+  margin: 0;
+}
+
+// ---------- Danger zone ----------
+.set-danger {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--err) 35%, transparent),
+    0 1px 2px #{shadow(0.06)};
+}
+
+.set-danger h2 {
+  color: var(--err);
+}
+
+@include phone {
+  .set-row {
+    flex-wrap: wrap;
+  }
+}
+
+[dir="rtl"] .set-sw i:nth-child(1) {
+  box-shadow: inset 1px 0 0 var(--sw-line);
+}
+
+.set-usage .progress {
+  background: var(--surface);
+}
+
+// ---------- Backup codes ----------
+.set-codes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 12px 0 0;
+  padding: 14px 16px 14px 36px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  font-size: calc(15px * var(--ts));
+}
+
+.set-codes li::marker {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}

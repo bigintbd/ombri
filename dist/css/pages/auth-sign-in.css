@@ -1,0 +1,33 @@
+.auth-show > .as-rev {
+  top: 6%;
+  inset-inline-start: 2%;
+  width: min(62%, 320px);
+  rotate: -3deg;
+}
+
+.auth-show > .as-ring {
+  top: 22%;
+  inset-inline-end: 2%;
+  width: min(46%, 236px);
+  rotate: 4deg;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.auth-show > .as-team {
+  bottom: 24%;
+  inset-inline-start: 12%;
+  width: min(58%, 290px);
+  rotate: 2deg;
+  animation-duration: 10s;
+  animation-delay: -5s;
+}
+
+.auth-show > .as-pill {
+  bottom: 2%;
+  inset-inline-end: 6%;
+  width: min(50%, 250px);
+  rotate: -2deg;
+  animation-duration: 7s;
+  animation-delay: -1s;
+}

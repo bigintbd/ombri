@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Languages and right to left · Ombri docs</title>
+<meta name="description" content="Ombri's interface comes in English, Spanish, French, German, Arabic and Bangla, turns right to left for Arabic, and takes new languages as one file of words.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Get started</p>
+        <h1>Languages and right to left</h1>
+        <p class="doc-lead">The shell speaks six languages: the sidebar, top bar, footer, customizer, command palette, toasts and every data table. Arabic turns the whole layout right to left. A new language is one file of words.</p>
+
+        <h2 id="choose">Choosing a language</h2>
+        <p>People pick a language from the <b>Language</b> menu in the top bar. The choice is saved with the other settings, so it follows them to every page and every open tab, and the words are fetched before the page draws its menus. From a script:</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-languages-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-languages-1" tabindex="0" role="group" aria-label="JavaScript code"><code>Ombri.i18n.use(<span class="tk-s">'ar'</span>);                 <span class="tk-c">// saves it, turns the page right to left, shows the words</span>
+Ombri.settings.set(<span class="tk-s">'lang'</span>, <span class="tk-s">'fr'</span>);     <span class="tk-c">// the same, from the settings API</span>
+Ombri.i18n.lang();                    <span class="tk-c">// 'fr'</span></code></pre></div></div>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Languages</caption>
+          <thead><tr><th scope="col">Code</th><th scope="col">Language</th><th scope="col">Direction</th></tr></thead>
+          <tbody>
+            <tr><td><code>en</code></td><td>English, built into <code>js/ombri.min.js</code></td><td>Left to right</td></tr>
+            <tr><td><code>es</code></td><td>Español</td><td>Left to right</td></tr>
+            <tr><td><code>fr</code></td><td>Français</td><td>Left to right</td></tr>
+            <tr><td><code>de</code></td><td>Deutsch</td><td>Left to right</td></tr>
+            <tr><td><code>ar</code></td><td>العربية</td><td>Right to left</td></tr>
+            <tr><td><code>bn</code></td><td>বাংলা</td><td>Left to right</td></tr>
+          </tbody>
+        </table></div>
+        <p>Choosing a language sets the direction that goes with it. The direction stays a setting of its own afterwards (Customize, Layout, Direction), so a page can stay right to left in English for testing.</p>
+
+        <h2 id="markup">Words in the markup</h2>
+        <p>The English stays in the HTML, so a page reads right before any script runs. Two attributes name the words to use in other languages:</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-languages-2" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-languages-2" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">span</span> <span class="tk-a">data-i18n</span>=<span class="tk-s">&quot;top.search&quot;</span>&gt;Search or jump to…&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">type</span>=<span class="tk-s">&quot;button&quot;</span> <span class="tk-a">aria-label</span>=<span class="tk-s">&quot;Messages&quot;</span> <span class="tk-a">data-i18n-attr</span>=<span class="tk-s">&quot;aria-label:top.messages;data-tip:top.messages&quot;</span>&gt;…&lt;/<span class="tk-t">button</span>&gt;</code></pre></div></div>
+        <p><code>data-i18n</code> replaces the element's text, so put it on a <code>span</code> beside an icon rather than on the button that holds both. <code>data-i18n-attr</code> takes <code>attribute:key</code> pairs, separated by semicolons. The sidebar's labels get their keys from <code>menu.json</code> when the pages are built: <code>nav.&lt;id&gt;</code> for an item and <code>nav.group.&lt;name&gt;</code> for a group heading.</p>
+
+        <h2 id="script">Words in scripts</h2>
+        <p>A script that writes text uses <code>t(key, vars)</code>, and draws again when the language changes:</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-languages-3" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-languages-3" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-k">const</span> { t, num } = Ombri.i18n;
+badge.textContent = t(<span class="tk-s">'dt.selected'</span>, { <span class="tk-p">n</span>: num(picked.length) });   <span class="tk-c">// &quot;3 selected&quot;, &quot;3 seleccionadas&quot;</span>
+document.addEventListener(<span class="tk-s">'ombri:lang'</span>, redraw);                    <span class="tk-c">// detail: { lang, dir }</span></code></pre></div></div>
+        <p><code>{name}</code> in a text is filled from <code>vars</code>. When <code>vars.n</code> is 1, the key with <code>.one</code> on the end is used if there is one, so <code>"{n} rows"</code> and <code>"{n} row"</code> both read right. <code>num(n)</code> writes a number with the language's separators and the digits 0 to 9. A key the language lacks shows in English, and a key English lacks shows as the key itself.</p>
+
+        <h2 id="files">The language files</h2>
+        <p>Each language is one flat file of keys and words in <code>src/i18n/</code>. The build writes every language but English to <code>js/i18n/&lt;code&gt;.min.js</code>, loaded only when someone picks it. It also checks every key written in the pages and scripts against <code>en.json</code>, and stops on one it can't find, and on a key in another language that English doesn't have.</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JSON</span><button type="button" class="dx-copy" data-copy="dx-languages-4" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-languages-4" tabindex="0" role="group" aria-label="JSON code"><code>{
+  &quot;top.search&quot;: &quot;Buscar o ir a…&quot;,
+  &quot;dt.selected&quot;: &quot;{n} seleccionadas&quot;,
+  &quot;dt.selected.one&quot;: &quot;{n} seleccionada&quot;
+}</code></pre></div></div>
+
+        <h2 id="add">Adding a language</h2>
+        <ol>
+          <li>Copy <code>src/i18n/en.json</code> to <code>src/i18n/&lt;code&gt;.json</code> and translate the words. Keep every <code>{name}</code> as it is.</li>
+          <li>Add the language to <code>LANGUAGES</code> in <code>src/js/core/i18n.js</code>, with its own name and its direction, and to the <code>lang</code> setting's values in <code>src/js/ombri-settings.js</code>.</li>
+          <li>Build. The language shows in the menu, and the build lists the keys still in English.</li>
+        </ol>
+        <p>A page can also add words at run time, for example from a server: <code>Ombri.i18n.add('it', words)</code>, then <code>Ombri.i18n.use('it')</code> once <code>it</code> is in <code>LANGUAGES</code>.</p>
+
+        <h2 id="content">What stays in the page's language</h2>
+        <p>The words translated are the template's own: the shell, the components and their messages. A page's content (its headings, the sample orders and people) is yours to translate the same way, with <code>data-i18n</code> in its markup and <code>t()</code> in its script. These docs stay in English: their pages carry <code>data-lang-fixed</code> on <code>&lt;html&gt;</code>, which keeps the saved language from reaching them.</p>
+
+        <h2 id="rtl">Right to left</h2>
+        <p>Every part of Ombri is laid out with logical properties (<code>margin-inline-start</code>, <code>inset-inline-end</code>), so the layout mirrors itself when <code>&lt;html dir="rtl"&gt;</code>. Icons that point (arrows, chevrons) turn round, charts keep their axes left to right as numbers read, and keyboard arrows in sliders, tabs and tables follow the reading direction. Use the same properties in your own styles, and the page follows.</p>
+        <p>Pointing icons turn round by name: an <code>&lt;svg&gt;</code> that uses one of the icons <code>arrow-left</code>, <code>arrow-right</code>, <code>chevron-left</code>, <code>chevron-right</code>, <code>chevrons-left</code>, <code>chevrons-right</code>, <code>reply</code>, <code>reply-all</code>, <code>forward</code>, <code>send</code>, <code>send-horizontal</code>, <code>undo</code>, <code>undo-2</code>, <code>redo</code>, <code>redo-2</code> or <code>panel-left</code> is mirrored with <code>scale</code>, so a rotation of your own still adds to it. Add <code>class="flip-rtl"</code> to turn any other icon or element round. Arrows that show a value going up or down (trend arrows) keep their way, and so do the earlier and later buttons on a chart, as the chart reads left to right.</p>
+        <h3 id="english-content">English text in a right-to-left page</h3>
+        <p>The demo pages' own text is English. In a right-to-left page an English sentence would show its full stop at the wrong end (<q>.Paid in full</q>) and a phone number would read backwards. <code>data-content-lang="en"</code> on <code>&lt;main&gt;</code> (on <code>&lt;body&gt;</code> in the blank layout) marks that content: when the page turns right to left, each element whose text starts in English gets <code>.bidi-ltr</code>, so its words read left to right while it still lines up the page's way, and a phone number gets <code>.bidi-num</code>. Text added later (table rows, messages) is marked as it arrives. The top bar and the footer are translated, so they are left alone, as are code, form fields, editors, anything with its own <code>dir</code>, and a label beside its own icon, so the icon keeps its side.</p>
+        <p>Take <code>data-content-lang</code> off once your pages' own text is in a right-to-left language. A single element that should read left to right can have <code>dir="ltr"</code> or be wrapped in <code>&lt;bdi&gt;</code>, as anywhere on the web.</p>
+        <p>Ombri's own typeface covers Latin letters. Arabic and Bangla use the reader's system fonts, which read well at the same sizes.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="colours.html"><small>Previous</small>Colours and helpers</a><a class="is-next" href="emails.html"><small>Next</small>Email templates</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#choose">Choosing a language</a></li><li><a href="#markup">Words in the markup</a></li><li><a href="#script">Words in scripts</a></li><li><a href="#files">The language files</a></li><li><a href="#add">Adding a language</a></li><li><a href="#content">What stays in the page's language</a></li><li><a href="#rtl">Right to left</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+
+</body>
+</html>

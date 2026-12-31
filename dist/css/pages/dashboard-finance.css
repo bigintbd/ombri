@@ -1,0 +1,74 @@
+.fd-run {
+  margin-top: 18px;
+}
+
+.fd-run-bar {
+  height: 14px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: var(--r-row);
+  background: color-mix(in srgb, var(--on-hero) 22%, transparent);
+}
+
+.fd-run-bar i {
+  display: block;
+  width: var(--run, 0%);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--on-hero);
+  transition: width 1s var(--spring);
+}
+
+.fd-up i {
+  background: var(--ok);
+}
+
+.fd-down i {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--bad);
+}
+
+.fd-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.fd-chg {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: calc(13px * var(--ts));
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.fd-chg svg {
+  width: 14px;
+  height: 14px;
+}
+
+.fd-chg.is-up {
+  color: var(--ok);
+}
+
+.fd-chg.is-down {
+  color: var(--err);
+}
+
+.fd-total {
+  font-weight: 800;
+}
+
+.fd-amt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-weight: 700;
+}
+
+.fd-amt small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 500;
+}

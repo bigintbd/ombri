@@ -1,0 +1,115 @@
+// Ombri's look for Bootstrap: Bootstrap's global CSS variables, set from Ombri's tokens.
+@use "../abstracts" as *;
+
+// Bootstrap's own stylesheet (css/bootstrap.min.css) loads first; these rules match the same element
+// and load later, so they win in every scheme and seed colour.
+
+:root,
+[data-bs-theme] {
+  // Text and surfaces
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--f);
+  --bs-body-font-size: calc(14px * var(--ts));
+  --bs-body-font-weight: 450;
+  --bs-body-line-height: 1.5;
+  --bs-font-sans-serif: var(--f);
+  --bs-font-monospace: var(--mono);
+  --bs-emphasis-color: var(--ink);
+  --bs-heading-color: var(--ink);
+  --bs-secondary-color: var(--muted);
+  --bs-secondary-bg: var(--s1);
+  --bs-tertiary-color: var(--muted);
+  --bs-tertiary-bg: var(--s1);
+  --bs-link-color: var(--pri);
+  --bs-link-hover-color: color-mix(in oklch, var(--pri) 78%, var(--ink));
+  --bs-code-color: var(--ter);
+  --bs-highlight-bg: var(--warn-c);
+  --bs-highlight-color: var(--on-warn-c);
+
+  // Lines, corners and shadows
+  --bs-border-color: var(--line);
+  --bs-border-color-translucent: var(--line);
+  --bs-border-radius: var(--r-ctl);
+  --bs-border-radius-sm: var(--r-row);
+  --bs-border-radius-lg: var(--r-card);
+  --bs-border-radius-xl: var(--r-card);
+  --bs-border-radius-xxl: var(--r-card);
+  --bs-border-radius-pill: 99px;
+  --bs-box-shadow-sm: 0 1px 2px #{shadow(0.08, "cool")};
+  --bs-box-shadow: 0 0 0 1px var(--line), 0 16px 40px -12px #{shadow(0.28)};
+  --bs-box-shadow-lg: 0 0 0 1px var(--line), 0 28px 64px -20px #{shadow(0.4)};
+  --bs-focus-ring-color: color-mix(in srgb, var(--pri) 40%, transparent);
+  --bs-focus-ring-width: 3px;
+
+  // Theme colours. The solid ones pair with --on-* for text; the subtle ones are Ombri's tonal containers.
+  --bs-primary: var(--pri);
+  --bs-secondary: var(--muted);
+  --bs-success: var(--ok);
+  --bs-info: var(--info);
+  --bs-warning: var(--warn);
+  --bs-danger: var(--err);
+  --bs-light: var(--s1);
+  --bs-dark: var(--ink);
+  --bs-primary-text-emphasis: var(--on-pri-c);
+  --bs-secondary-text-emphasis: var(--ink-2);
+  --bs-success-text-emphasis: var(--on-ok-c);
+  --bs-info-text-emphasis: var(--on-info-c);
+  --bs-warning-text-emphasis: var(--on-warn-c);
+  --bs-danger-text-emphasis: var(--on-err-c);
+  --bs-light-text-emphasis: var(--ink-2);
+  --bs-dark-text-emphasis: var(--ink);
+  --bs-primary-bg-subtle: var(--pri-c);
+  --bs-secondary-bg-subtle: var(--s1);
+  --bs-success-bg-subtle: var(--ok-c);
+  --bs-info-bg-subtle: var(--info-c);
+  --bs-warning-bg-subtle: var(--warn-c);
+  --bs-danger-bg-subtle: var(--err-c);
+  --bs-light-bg-subtle: var(--s1);
+  --bs-dark-bg-subtle: var(--s2);
+  --bs-primary-border-subtle: color-mix(in srgb, var(--pri) 35%, var(--surface));
+  --bs-secondary-border-subtle: var(--line);
+  --bs-success-border-subtle: color-mix(in srgb, var(--ok) 35%, var(--surface));
+  --bs-info-border-subtle: color-mix(in srgb, var(--info) 35%, var(--surface));
+  --bs-warning-border-subtle: color-mix(in srgb, var(--warn) 35%, var(--surface));
+  --bs-danger-border-subtle: color-mix(in srgb, var(--err) 35%, var(--surface));
+  --bs-light-border-subtle: var(--line);
+  --bs-dark-border-subtle: var(--field-line);
+
+  // Forms
+  --bs-form-valid-color: var(--ok);
+  --bs-form-valid-border-color: var(--ok);
+  --bs-form-invalid-color: var(--err);
+  --bs-form-invalid-border-color: var(--err);
+
+  // Text on the solid theme colours
+  --on-ok: #fff;
+  --on-info: #fff;
+  --on-warn: #fff;
+  --on-err: #fff;
+  --on-muted: #fff;
+}
+
+[data-bs-theme="dark"] {
+  --on-ok: oklch(0.22 0.06 150);
+  --on-info: oklch(0.22 0.06 240);
+  --on-warn: oklch(0.22 0.06 75);
+  --on-err: oklch(0.22 0.06 28);
+  --on-muted: var(--bg);
+}
+
+// Links inside running text. Ombri's shell links inherit their colour (base/_base.scss); a link in a
+// paragraph or a component's body text takes the link colour and an underline.
+$text-links: "p, td, dd, .alert, .form-text, .card-text, .modal-body, .offcanvas-body, .popover-body, .toast-body, .accordion-body";
+
+:is(#{$text-links}) a:not([class]) {
+  color: var(--bs-link-color);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+:is(#{$text-links}) a:not([class]):hover {
+  color: var(--bs-link-hover-color);
+  text-decoration-color: currentcolor;
+}

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Tables · Ombri docs</title>
+<meta name="description" content="Ombri's table classes for header styles, row heights, stacked rows on phones and sticky headers, and Ombri.table: a data table with search, filters, sorting, selection, editing, totals, resizing, reordering, row drag and infinite scrolling.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Data</p>
+        <h1>Tables</h1>
+        <p class="doc-lead">Two kinds. A plain <code>&lt;table class="table"&gt;</code> for rows you write in the page, with a few classes on top of Bootstrap's. And <code>Ombri.table</code>, a data table built from rows in a script, with no library.</p>
+
+        <h2 id="plain">Plain tables</h2>
+        <p>Bootstrap's <code>.table</code>, <code>.table-hover</code>, <code>.table-striped</code>, <code>.table-sm</code> and <code>.table-bordered</code> all work. Give each table a <code>&lt;caption&gt;</code> (visually hidden if the card's heading already names it) and <code>scope</code> on header cells; put figures in <code>.num</code> cells so they line up.</p>
+        <figure class="dx dx-wide" aria-labelledby="dx-tables-12-cap"><div class="dx-live">
+        <table class="table t-stack">
+          <caption class="visually-hidden">Recent returns</caption>
+          <thead><tr><th scope="col">Return</th><th scope="col">Customer</th><th scope="col">Status</th><th scope="col" class="text-end">Refund</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="Return">RT-208</th><td data-label="Customer">Priya Nair</td><td data-label="Status"><span class="badge rounded-pill badge-soft-positive">Refunded</span></td><td data-label="Refund" class="num">$58.00</td></tr>
+            <tr><th scope="row" data-label="Return">RT-207</th><td data-label="Customer">Tom Becker</td><td data-label="Status"><span class="badge rounded-pill badge-soft-caution">In transit</span></td><td data-label="Refund" class="num">$36.00</td></tr>
+            <tr><th scope="row" data-label="Return">RT-206</th><td data-label="Customer">Ana Lima</td><td data-label="Status"><span class="badge rounded-pill badge-soft-note">Received</span></td><td data-label="Refund" class="num">$189.00</td></tr>
+          </tbody>
+        </table>
+</div><p class="dx-cap" id="dx-tables-12-cap">Rows become cards on phones: narrow the window</p><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-tables-12" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-12" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">table</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;table t-stack&quot;</span>&gt;
+  &lt;<span class="tk-t">caption</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;visually-hidden&quot;</span>&gt;Recent returns&lt;/<span class="tk-t">caption</span>&gt;
+  &lt;<span class="tk-t">thead</span>&gt;&lt;<span class="tk-t">tr</span>&gt;&lt;<span class="tk-t">th</span> <span class="tk-a">scope</span>=<span class="tk-s">&quot;col&quot;</span>&gt;Return&lt;/<span class="tk-t">th</span>&gt;&lt;<span class="tk-t">th</span> <span class="tk-a">scope</span>=<span class="tk-s">&quot;col&quot;</span>&gt;Customer&lt;/<span class="tk-t">th</span>&gt;&lt;<span class="tk-t">th</span> <span class="tk-a">scope</span>=<span class="tk-s">&quot;col&quot;</span>&gt;Status&lt;/<span class="tk-t">th</span>&gt;&lt;<span class="tk-t">th</span> <span class="tk-a">scope</span>=<span class="tk-s">&quot;col&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;text-end&quot;</span>&gt;Refund&lt;/<span class="tk-t">th</span>&gt;&lt;/<span class="tk-t">tr</span>&gt;&lt;/<span class="tk-t">thead</span>&gt;
+  &lt;<span class="tk-t">tbody</span>&gt;
+    &lt;<span class="tk-t">tr</span>&gt;&lt;<span class="tk-t">th</span> <span class="tk-a">scope</span>=<span class="tk-s">&quot;row&quot;</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Return&quot;</span>&gt;RT-208&lt;/<span class="tk-t">th</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Customer&quot;</span>&gt;Priya Nair&lt;/<span class="tk-t">td</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Status&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge rounded-pill badge-soft-positive&quot;</span>&gt;Refunded&lt;/<span class="tk-t">span</span>&gt;&lt;/<span class="tk-t">td</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Refund&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;num&quot;</span>&gt;$58.00&lt;/<span class="tk-t">td</span>&gt;&lt;/<span class="tk-t">tr</span>&gt;
+    &lt;<span class="tk-t">tr</span>&gt;&lt;<span class="tk-t">th</span> <span class="tk-a">scope</span>=<span class="tk-s">&quot;row&quot;</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Return&quot;</span>&gt;RT-207&lt;/<span class="tk-t">th</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Customer&quot;</span>&gt;Tom Becker&lt;/<span class="tk-t">td</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Status&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge rounded-pill badge-soft-caution&quot;</span>&gt;In transit&lt;/<span class="tk-t">span</span>&gt;&lt;/<span class="tk-t">td</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Refund&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;num&quot;</span>&gt;$36.00&lt;/<span class="tk-t">td</span>&gt;&lt;/<span class="tk-t">tr</span>&gt;
+    &lt;<span class="tk-t">tr</span>&gt;&lt;<span class="tk-t">th</span> <span class="tk-a">scope</span>=<span class="tk-s">&quot;row&quot;</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Return&quot;</span>&gt;RT-206&lt;/<span class="tk-t">th</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Customer&quot;</span>&gt;Ana Lima&lt;/<span class="tk-t">td</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Status&quot;</span>&gt;&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;badge rounded-pill badge-soft-note&quot;</span>&gt;Received&lt;/<span class="tk-t">span</span>&gt;&lt;/<span class="tk-t">td</span>&gt;&lt;<span class="tk-t">td</span> <span class="tk-a">data-label</span>=<span class="tk-s">&quot;Refund&quot;</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;num&quot;</span>&gt;$189.00&lt;/<span class="tk-t">td</span>&gt;&lt;/<span class="tk-t">tr</span>&gt;
+  &lt;/<span class="tk-t">tbody</span>&gt;
+&lt;/<span class="tk-t">table</span>&gt;</code></pre></div></figure>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Ombri's table classes</caption>
+          <thead><tr><th scope="col">Class</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>.t-head-ink</code>, <code>.t-head-pri</code>, <code>.t-head-plain</code></td><td>The header as solid ink, an accent tint, or plain; a soft band is the default</td></tr>
+            <tr><td><code>.t-lg</code></td><td>Roomy rows; <code>.table-sm</code> is the compact one</td></tr>
+            <tr><td><code>.t-stack</code></td><td>Each row becomes a small card on phones, labelled by each cell's <code>data-label</code></td></tr>
+            <tr><td><code>.t-scroll</code> with <code>.t-sticky-head</code></td><td>The rows scroll in a box and the header stays put</td></tr>
+            <tr><td><code>.t-pick</code></td><td>Rows you can tick: a row shows as picked while the tick box in its <code>.t-check</code> cell is ticked</td></tr>
+            <tr><td><code>.t-wrap</code></td><td>Long text wraps instead of keeping to one line</td></tr>
+            <tr><td><code>.t-nested</code></td><td>A table inside a row</td></tr>
+            <tr><td><code>.table-positive</code> and the other roles</td><td>A row or a cell in a status colour; Bootstrap's <code>.table-success</code> still works</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="wide-tables">Tables wider than their box</h2>
+        <p>A table in <code>.table-responsive</code> (or an <code>Ombri.table</code>) scrolls sideways when its columns need more room, and fades out at the edge that has more columns behind it, so on a phone it is plain that the table goes on; the fade goes once that edge is reached. A row of chips or tabs that scrolls (<code>.app-chips</code>, <code>.app-tabs</code>) fades the same way, and a chip you pick scrolls clear of the fade. Any other box that scrolls sideways gets the fades with <code>data-scroll-hint</code>. A table whose first column stays put (<code>.t-sticky</code>, or <code>pin</code> in <code>Ombri.table</code>) keeps the fade at that column's edge, and on a phone a swipe stops with the next column against it. The fade takes the card's colour; set <code>--sh-bg</code> on a box that sits on another colour. In a table on a phone, an old price (<code>.was</code>) sits under the new one.</p>
+
+        <h2 id="data-table">Data tables</h2>
+        <p><code>Ombri.table(host, options)</code> fills an empty element with a table and its tools. It comes from <code>js/ombri-data.min.js</code>, which the build adds to every page whose script calls <code>table(</code>, <code>viz.</code> or <code>stats(</code>. These examples share a list of made-up orders:</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-1" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-k">const</span> people = [<span class="tk-s">'Mia Reyes'</span>, <span class="tk-s">'Leo Kim'</span>, <span class="tk-s">'Sara Patel'</span>, <span class="tk-s">'Jordan Lee'</span>, <span class="tk-s">'Noor Haddad'</span>, <span class="tk-s">'Tom Okafor'</span>, <span class="tk-s">'Ana Lima'</span>, <span class="tk-s">'Priya Nair'</span>];
+<span class="tk-k">const</span> states = [<span class="tk-s">'Paid'</span>, <span class="tk-s">'Pending'</span>, <span class="tk-s">'Refunded'</span>];
+<span class="tk-k">const</span> orders = Array.<span class="tk-k">from</span>({ <span class="tk-p">length</span>: <span class="tk-n">24</span> }, (_, i) =&gt; ({
+  <span class="tk-p">id</span>: <span class="tk-s">`NW-${1040 + i}`</span>,
+  <span class="tk-p">customer</span>: people[i % people.length],
+  <span class="tk-p">status</span>: states[(i * <span class="tk-n">7</span>) % <span class="tk-n">3</span>],
+  <span class="tk-p">total</span>: Math.round(((i * <span class="tk-n">37</span>) % <span class="tk-n">290</span>) + <span class="tk-n">24.5</span>),
+}));
+<span class="tk-k">const</span> money = (v) =&gt; <span class="tk-s">`$${v.toFixed(2)}`</span>;</code></pre></div></div>
+
+        <h3 id="basic">Search, filter, sort, select and row actions</h3>
+        <figure class="dx dx-wide" aria-label="Example: a data table"><div class="dx-live"><div id="dxBasic"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-2" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-2" tabindex="0" role="group" aria-label="JavaScript code"><code>table($(<span class="tk-s">'#dxBasic'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Orders'</span>,
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'id'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Order'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'customer'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Customer'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'status'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Status'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'total'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Total'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span>, <span class="tk-p">align</span>: <span class="tk-s">'end'</span>, <span class="tk-p">cell</span>: (r) =&gt; money(r.total) },
+  ],
+  <span class="tk-p">rows</span>: orders,
+  <span class="tk-p">pageSize</span>: <span class="tk-n">5</span>,
+  <span class="tk-p">search</span>: { <span class="tk-p">placeholder</span>: <span class="tk-s">'Search orders'</span>, <span class="tk-p">keys</span>: [<span class="tk-s">'id'</span>, <span class="tk-s">'customer'</span>] },
+  <span class="tk-p">filter</span>: { <span class="tk-p">key</span>: <span class="tk-s">'status'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Status'</span>, <span class="tk-p">options</span>: [<span class="tk-s">'All'</span>, ...states] },
+  <span class="tk-p">select</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">actions</span>: () =&gt; [
+    { <span class="tk-p">id</span>: <span class="tk-s">'open'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Open'</span>, <span class="tk-p">icon</span>: <span class="tk-s">'eye'</span> },
+    { <span class="tk-p">id</span>: <span class="tk-s">'refund'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Refund'</span>, <span class="tk-p">icon</span>: <span class="tk-s">'rotate-ccw'</span>, <span class="tk-p">danger</span>: <span class="tk-k">true</span> },
+  ],
+  <span class="tk-p">onAction</span>: (id, row) =&gt; toast(<span class="tk-s">`${id === 'open' ? 'Opening' : 'Refund for'} ${row.id}`</span>),
+});
+<span class="tk-c">// Icons used here: i-eye i-rotate-ccw</span></code></pre></div></div>
+        <p>A column takes <code>key</code>, <code>label</code>, <code>sort</code>, <code>align: 'end'</code>, <code>cell(row)</code> (text or a node), <code>sortValue(row)</code>, and <code>hide: 'sm'</code> or <code>'md'</code> to drop it on small screens. Name the icons a row's actions use in a comment, so the build adds them to the sprite.</p>
+
+        <h3 id="editing">Editing in place, with totals</h3>
+        <p>Give a column <code>edit: 'text'</code>, <code>'number'</code> or <code>'select'</code>, and press a value to change it: Enter or leaving the field saves, Escape cancels. <code>validate(value)</code> returns a message to keep the field open. A column's <code>total</code> (<code>'sum'</code>, <code>'avg'</code>, <code>'count'</code> or a function) adds a totals row.</p>
+        <figure class="dx dx-wide" aria-label="Example: editing and totals"><div class="dx-live"><div id="dxEdit"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-3" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-3" tabindex="0" role="group" aria-label="JavaScript code"><code>table($(<span class="tk-s">'#dxEdit'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Orders you can edit'</span>,
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'id'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Order'</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'customer'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Customer'</span>, <span class="tk-p">edit</span>: <span class="tk-s">'text'</span>, <span class="tk-p">validate</span>: (v) =&gt; (v.trim() ? <span class="tk-s">''</span> : <span class="tk-s">'Enter a name'</span>) },
+    { <span class="tk-p">key</span>: <span class="tk-s">'status'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Status'</span>, <span class="tk-p">edit</span>: <span class="tk-s">'select'</span>, <span class="tk-p">options</span>: states, <span class="tk-p">total</span>: <span class="tk-s">'count'</span> },
+    {
+      <span class="tk-p">key</span>: <span class="tk-s">'total'</span>,
+      <span class="tk-p">label</span>: <span class="tk-s">'Total'</span>,
+      <span class="tk-p">align</span>: <span class="tk-s">'end'</span>,
+      <span class="tk-p">edit</span>: <span class="tk-s">'number'</span>,
+      <span class="tk-p">cell</span>: (r) =&gt; money(r.total),
+      <span class="tk-p">total</span>: <span class="tk-s">'sum'</span>,
+      <span class="tk-p">totalFormat</span>: money,
+    },
+  ],
+  <span class="tk-p">rows</span>: orders.slice(<span class="tk-n">0</span>, <span class="tk-n">6</span>).map((r) =&gt; ({ ...r })),
+  <span class="tk-p">pageSize</span>: <span class="tk-n">6</span>,
+  <span class="tk-p">onEdit</span>: (row, key, value) =&gt; toast(<span class="tk-s">`${row.id}: ${key} is now ${value}`</span>),
+});</code></pre></div></div>
+
+        <h3 id="arrange">Resize, reorder and drag rows</h3>
+        <p><code>resizable</code> puts a handle on each heading's edge (or use the arrow keys on it; a double-click fits the column). <code>reorder</code> lets you drag a heading onto another, or press Alt with an arrow. <code>rowDrag</code> adds a grip to each row, with <code>onRowMove(rows)</code> getting the new order. <code>multiSort</code> adds a second sort on Shift-click, and <code>pin: 1</code> keeps the first column in view.</p>
+        <figure class="dx dx-wide" aria-label="Example: resize, reorder and drag rows"><div class="dx-live"><div id="dxArrange"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-4" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-4" tabindex="0" role="group" aria-label="JavaScript code"><code>table($(<span class="tk-s">'#dxArrange'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Packing order'</span>,
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'id'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Order'</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'customer'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Customer'</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'status'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Status'</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'total'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Total'</span>, <span class="tk-p">align</span>: <span class="tk-s">'end'</span>, <span class="tk-p">cell</span>: (r) =&gt; money(r.total) },
+  ],
+  <span class="tk-p">rows</span>: orders.slice(<span class="tk-n">0</span>, <span class="tk-n">6</span>),
+  <span class="tk-p">pageSize</span>: <span class="tk-n">6</span>,
+  <span class="tk-p">resizable</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">reorder</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">rowDrag</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">onRowMove</span>: (rows) =&gt; toast(<span class="tk-s">`${rows[0].id} is now first`</span>),
+});</code></pre></div></div>
+
+        <h3 id="infinite">Infinite scrolling</h3>
+        <p><code>infinite</code> loads rows a batch at a time as the box scrolls, in place of pages, asking <code>fetch(from, count)</code> for each batch until there are <code>total</code> rows. A Load more button does the same from the keyboard.</p>
+        <figure class="dx dx-wide" aria-label="Example: infinite scrolling"><div class="dx-live"><div id="dxInfinite"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-5" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-5" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-k">const</span> allRows = Array.<span class="tk-k">from</span>({ <span class="tk-p">length</span>: <span class="tk-n">120</span> }, (_, i) =&gt; ({ ...orders[i % orders.length], <span class="tk-p">id</span>: <span class="tk-s">`NW-${2000 + i}`</span> }));
+table($(<span class="tk-s">'#dxInfinite'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Every order'</span>,
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'id'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Order'</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'customer'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Customer'</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'total'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Total'</span>, <span class="tk-p">align</span>: <span class="tk-s">'end'</span>, <span class="tk-p">cell</span>: (r) =&gt; money(r.total) },
+  ],
+  <span class="tk-p">rows</span>: allRows.slice(<span class="tk-n">0</span>, <span class="tk-n">20</span>), <span class="tk-c">// the first batch; the rest come as the box scrolls</span>
+  <span class="tk-p">infinite</span>: {
+    <span class="tk-p">batch</span>: <span class="tk-n">20</span>,
+    <span class="tk-p">total</span>: allRows.length,
+    <span class="tk-c">// a server call in a real app; here the rows come from the list above</span>
+    <span class="tk-p">fetch</span>: (<span class="tk-k">from</span>, count) =&gt; Promise.resolve(allRows.slice(<span class="tk-k">from</span>, <span class="tk-k">from</span> + count)),
+  },
+});</code></pre></div></div>
+
+        <h3 id="tree">Rows in a tree</h3>
+        <p><code>tree: true</code> (or <code>{ children: 'children', open: [keys] }</code>) shows rows held in <code>row.children</code> under their row, indented, with a button that opens and closes each branch (and the right and left arrows on it). Sorting sorts each level; a search or filter keeps the matches and the branches that lead to them, opened. The handle's <code>openAll(open)</code> opens or closes every branch.</p>
+        <figure class="dx dx-wide" aria-label="Example: rows in a tree"><div class="dx-live"><div id="dxTree"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-6" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-6" tabindex="0" role="group" aria-label="JavaScript code"><code>table($(<span class="tk-s">'#dxTree'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Budget'</span>,
+  <span class="tk-p">tree</span>: { <span class="tk-p">open</span>: [<span class="tk-s">'mkt'</span>] },
+  <span class="tk-p">rows</span>: [
+    {
+      <span class="tk-p">id</span>: <span class="tk-s">'mkt'</span>,
+      <span class="tk-p">name</span>: <span class="tk-s">'Marketing'</span>,
+      <span class="tk-p">budget</span>: <span class="tk-n">60000</span>,
+      <span class="tk-p">children</span>: [
+        { <span class="tk-p">id</span>: <span class="tk-s">'ads'</span>, <span class="tk-p">name</span>: <span class="tk-s">'Search ads'</span>, <span class="tk-p">budget</span>: <span class="tk-n">42000</span> },
+        { <span class="tk-p">id</span>: <span class="tk-s">'shoot'</span>, <span class="tk-p">name</span>: <span class="tk-s">'Photo shoots'</span>, <span class="tk-p">budget</span>: <span class="tk-n">18000</span> },
+      ],
+    },
+    {
+      <span class="tk-p">id</span>: <span class="tk-s">'ops'</span>,
+      <span class="tk-p">name</span>: <span class="tk-s">'Operations'</span>,
+      <span class="tk-p">budget</span>: <span class="tk-n">97000</span>,
+      <span class="tk-p">children</span>: [
+        { <span class="tk-p">id</span>: <span class="tk-s">'ship'</span>, <span class="tk-p">name</span>: <span class="tk-s">'Carriers'</span>, <span class="tk-p">budget</span>: <span class="tk-n">88000</span> },
+        { <span class="tk-p">id</span>: <span class="tk-s">'ret'</span>, <span class="tk-p">name</span>: <span class="tk-s">'Returns'</span>, <span class="tk-p">budget</span>: <span class="tk-n">9000</span> },
+      ],
+    },
+  ],
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'name'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Team or line'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'budget'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Budget'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span>, <span class="tk-p">align</span>: <span class="tk-s">'end'</span>, <span class="tk-p">cell</span>: (r) =&gt; <span class="tk-s">`$${r.budget.toLocaleString('en-US')}`</span> },
+  ],
+});</code></pre></div></div>
+
+        <h3 id="virtual">Virtual scrolling</h3>
+        <p><code>virtual: true</code> draws only the rows in sight, and a few either side, in a scrolling box, so tens of thousands of rows stay quick to search, sort and scroll. Every row is the same height; the table tells screen readers the full row count and each row's place. Not with <code>groupBy</code>, <code>expand</code>, <code>rowDrag</code> or <code>infinite</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: 20,000 rows"><div class="dx-live"><div id="dxVirtual"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-7" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-7" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-k">const</span> many = Array.<span class="tk-k">from</span>({ <span class="tk-p">length</span>: <span class="tk-n">20000</span> }, (_, i) =&gt; ({ <span class="tk-p">id</span>: i + <span class="tk-n">1</span>, <span class="tk-p">sku</span>: <span class="tk-s">`SKU-${String(i + 1).padStart(5, '0')}`</span>, <span class="tk-p">stock</span>: (i * <span class="tk-n">37</span>) % <span class="tk-n">500</span> }));
+table($(<span class="tk-s">'#dxVirtual'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Stock by SKU'</span>,
+  <span class="tk-p">rows</span>: many,
+  <span class="tk-p">virtual</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">search</span>: { <span class="tk-p">placeholder</span>: <span class="tk-s">'Search 20,000 SKUs'</span>, <span class="tk-p">keys</span>: [<span class="tk-s">'sku'</span>] },
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'sku'</span>, <span class="tk-p">label</span>: <span class="tk-s">'SKU'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'stock'</span>, <span class="tk-p">label</span>: <span class="tk-s">'In stock'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span>, <span class="tk-p">align</span>: <span class="tk-s">'end'</span> },
+  ],
+});</code></pre></div></div>
+
+        <h3 id="cells">Cell keys and copying</h3>
+        <p><code>cells: true</code> makes the table a grid, as in a spreadsheet: one Tab stop for the whole table, the arrow keys move between cells (Home, End, Page Up and Page Down too, and Control with Home or End for the first and last cell), and Shift with any of them, a drag or a Shift-click picks a block. <kbd>Control</kbd> or <kbd>Command</kbd> with <kbd>C</kbd> copies the block as tab-separated text that pastes into a spreadsheet, and <kbd>Control</kbd> with <kbd>A</kbd> picks every row in view. Enter or F2 uses a cell (sorts by a heading, opens an editable cell's field, opens a menu), Escape comes back out, Space ticks a row's checkbox, and typing on an editable cell starts editing with what you typed. A column's <code>copy(row)</code> gives its copied text, else <code>csv(row)</code>, else the row's value. It works with virtual scrolling, so a block can run past the rows on screen.</p>
+        <figure class="dx dx-wide" aria-label="Example: cell keys and copying"><div class="dx-live"><div id="dxCells"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-8" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-8" tabindex="0" role="group" aria-label="JavaScript code"><code>table($(<span class="tk-s">'#dxCells'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Orders, as a grid'</span>,
+  <span class="tk-p">rows</span>: orders.slice(<span class="tk-n">0</span>, <span class="tk-n">8</span>),
+  <span class="tk-p">cells</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'id'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Order'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'customer'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Customer'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'status'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Status'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    <span class="tk-c">// copied as a plain number, shown as money</span>
+    { <span class="tk-p">key</span>: <span class="tk-s">'total'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Total'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span>, <span class="tk-p">align</span>: <span class="tk-s">'end'</span>, <span class="tk-p">cell</span>: (o) =&gt; money(o.total), <span class="tk-p">copy</span>: (o) =&gt; o.total.toFixed(<span class="tk-n">2</span>) },
+  ],
+});
+$(<span class="tk-s">'#dxCells'</span>).addEventListener(<span class="tk-s">'ombri:copy'</span>, (e) =&gt; toast(<span class="tk-s">`Copied ${e.detail.cells} cells`</span>));</code></pre></div></div>
+
+        <h3 id="server">Server paging</h3>
+        <p><code>server(query)</code> takes over from <code>rows</code>: each page, sort, search and filter is asked of it, so the browser only holds one page. It gets <code>{ page, size, sort, q, filter, filters, signal }</code> and returns a promise of <code>{ rows, total }</code>. <code>sort</code> lists <code>{ key, dir }</code>, <code>filters</code> holds the column filters by key, and <code>signal</code> aborts a request a newer one replaces, so a slow answer never shows over a newer one. While a page loads the last one stays, dimmed, with a thin bar along the top; a failed request shows its message with Try again. A new sort goes back to page 1, picks stay as the pages change, and <code>reload()</code> on the handle asks again. Give column filters their <code>options</code>, since one page can't list them. Not with <code>tree</code>, <code>virtual</code>, <code>infinite</code>, <code>groupBy</code> or <code>rowDrag</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: server paging"><div class="dx-live"><div id="dxServer"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-9" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-9" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-c">// stands in for your server: filter, sort, then send one page and the count</span>
+<span class="tk-k">const</span> everyone = Array.<span class="tk-k">from</span>({ <span class="tk-p">length</span>: <span class="tk-n">480</span> }, (_, i) =&gt; ({ <span class="tk-p">id</span>: i + <span class="tk-n">1</span>, <span class="tk-p">name</span>: <span class="tk-s">`Customer ${i + 1}`</span>, <span class="tk-p">orders</span>: (i * <span class="tk-n">13</span>) % <span class="tk-n">40</span> }));
+<span class="tk-k">function</span> fetchCustomers({ page, size, sort, q, signal }) {
+  <span class="tk-k">return</span> <span class="tk-k">new</span> Promise((resolve, reject) =&gt; {
+    <span class="tk-k">const</span> wait = setTimeout(() =&gt; {
+      <span class="tk-k">let</span> list = everyone.filter((c) =&gt; !q || c.name.toLowerCase().includes(q.toLowerCase()));
+      <span class="tk-k">const</span> s = sort[<span class="tk-n">0</span>];
+      <span class="tk-k">if</span> (s) list = [...list].sort((a, b) =&gt; (a[s.key] &gt; b[s.key] ? <span class="tk-n">1</span> : a[s.key] &lt; b[s.key] ? -<span class="tk-n">1</span> : <span class="tk-n">0</span>) * (s.dir === <span class="tk-s">'asc'</span> ? <span class="tk-n">1</span> : -<span class="tk-n">1</span>));
+      resolve({ <span class="tk-p">rows</span>: list.slice((page - <span class="tk-n">1</span>) * size, page * size), <span class="tk-p">total</span>: list.length });
+    }, <span class="tk-n">350</span>);
+    signal.addEventListener(<span class="tk-s">'abort'</span>, () =&gt; {
+      clearTimeout(wait);
+      reject(<span class="tk-k">new</span> DOMException(<span class="tk-s">'Replaced'</span>, <span class="tk-s">'AbortError'</span>));
+    });
+  });
+}
+table($(<span class="tk-s">'#dxServer'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Customers on the server'</span>,
+  <span class="tk-p">server</span>: fetchCustomers, <span class="tk-c">// in a real page: ({ page, size, sort, q, signal }) =&gt; fetch(url, { signal }).then((r) =&gt; r.json())</span>
+  <span class="tk-p">pageSizes</span>: [<span class="tk-n">8</span>, <span class="tk-n">16</span>],
+  <span class="tk-p">search</span>: { <span class="tk-p">placeholder</span>: <span class="tk-s">'Search 480 customers'</span> },
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'name'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Customer'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'orders'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Orders'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span>, <span class="tk-p">align</span>: <span class="tk-s">'end'</span> },
+  ],
+});</code></pre></div></div>
+
+        <h3 id="views">Saved views</h3>
+        <p><code>views: { key, presets }</code> adds a View menu that keeps how the table is set up under a name: the search, the filter and column filters, the sorts, the hidden columns and their order, the widths, the row height and rows per page. Presets come with the page; a person can save their own, rename and delete them, and the button says Edited once the table no longer matches the view in use. Views stay in the browser (<code>localStorage</code>, under <code>ombri.views.</code> and the key), and the last one in use opens again on the next visit. A preset's <code>state</code> needs only the parts it changes. The handle's <code>state()</code> and <code>setState(state)</code> read and set the same thing, to keep views on a server instead.</p>
+        <figure class="dx dx-wide" aria-label="Example: saved views"><div class="dx-live"><div id="dxViews"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-10" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-10" tabindex="0" role="group" aria-label="JavaScript code"><code>table($(<span class="tk-s">'#dxViews'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Orders with views'</span>,
+  <span class="tk-p">rows</span>: orders,
+  <span class="tk-p">pageSize</span>: <span class="tk-n">6</span>,
+  <span class="tk-p">search</span>: { <span class="tk-p">placeholder</span>: <span class="tk-s">'Search orders'</span>, <span class="tk-p">keys</span>: [<span class="tk-s">'id'</span>, <span class="tk-s">'customer'</span>] },
+  <span class="tk-p">filter</span>: { <span class="tk-p">key</span>: <span class="tk-s">'status'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Status'</span>, <span class="tk-p">options</span>: [<span class="tk-s">'Any status'</span>, ...states] },
+  <span class="tk-p">columnsMenu</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">views</span>: {
+    <span class="tk-p">key</span>: <span class="tk-s">'docs-orders'</span>,
+    <span class="tk-p">presets</span>: [
+      { <span class="tk-p">name</span>: <span class="tk-s">'Refunds, largest first'</span>, <span class="tk-p">state</span>: { <span class="tk-p">filter</span>: <span class="tk-s">'Refunded'</span>, <span class="tk-p">sorts</span>: [{ <span class="tk-p">key</span>: <span class="tk-s">'total'</span>, <span class="tk-p">dir</span>: <span class="tk-s">'desc'</span> }] } },
+      { <span class="tk-p">name</span>: <span class="tk-s">'Waiting to pay'</span>, <span class="tk-p">state</span>: { <span class="tk-p">filter</span>: <span class="tk-s">'Pending'</span>, <span class="tk-p">hidden</span>: [<span class="tk-s">'status'</span>] } },
+    ],
+  },
+  <span class="tk-p">columns</span>: [
+    { <span class="tk-p">key</span>: <span class="tk-s">'id'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Order'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span>, <span class="tk-p">toggle</span>: <span class="tk-k">false</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'customer'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Customer'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'status'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Status'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span> },
+    { <span class="tk-p">key</span>: <span class="tk-s">'total'</span>, <span class="tk-p">label</span>: <span class="tk-s">'Total'</span>, <span class="tk-p">sort</span>: <span class="tk-k">true</span>, <span class="tk-p">align</span>: <span class="tk-s">'end'</span>, <span class="tk-p">cell</span>: (o) =&gt; money(o.total) },
+  ],
+});</code></pre></div></div>
+
+        <h3 id="options">More options</h3>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Other data table options</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>pageSizes: [10, 25, 50]</code></td><td>A rows-per-page choice in the footer</td></tr>
+            <tr><td><code>columnsMenu: true</code></td><td>A menu to show and hide columns; <code>toggle: false</code> keeps a column, <code>hidden: true</code> starts it hidden</td></tr>
+            <tr><td><code>csv: 'orders.csv'</code></td><td>An Export button that downloads the rows in view as CSV</td></tr>
+            <tr><td><code>export: 'orders'</code></td><td>An Export menu: the rows in view as a CSV file, an Excel workbook, a PDF or a print view; see <a href="#export">Export</a></td></tr>
+            <tr><td><code>bulk</code>, <code>onBulk(id, rows)</code></td><td>Buttons that act on the selected rows</td></tr>
+            <tr><td><code>expand(row)</code></td><td>A detail row under each row</td></tr>
+            <tr><td><code>density: true</code></td><td>Compact, default and roomy rows. The row height, Columns and Export buttons keep together at the end of the table's bar, and in a narrow bar (a phone, or a table in a small card) Columns and Export show as icons</td></tr>
+            <tr><td><code>columnFilters: true</code></td><td>A filter under each heading: a column's <code>filter</code> is <code>'text'</code> or <code>'select'</code></td></tr>
+            <tr><td><code>groupBy</code>, <code>groupLabel</code>, <code>groupOrder</code></td><td>Rows in groups that fold away</td></tr>
+            <tr><td><code>empty: { title, text }</code></td><td>What the table says when nothing matches</td></tr>
+          </tbody>
+        </table></div>
+        <h3 id="export">Export</h3>
+        <p><code>export</code> puts an Export menu in the table's bar. Every format takes the rows in view, as the table shows them: the search, filters and sort applied, and hidden columns left out. A column's <code>csv(row)</code> gives its value, else the row's own value, so the files hold plain figures rather than formatted cells. It takes the place of <code>csv</code>.</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-tables-11" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-tables-11" tabindex="0" role="group" aria-label="JavaScript code"><code>Ombri.table(host, {
+  <span class="tk-p">label</span>: <span class="tk-s">'Orders'</span>,
+  rows,
+  columns,
+  <span class="tk-k">export</span>: { <span class="tk-p">file</span>: <span class="tk-s">'northwind-orders'</span>, <span class="tk-p">title</span>: <span class="tk-s">'Northwind orders'</span>, <span class="tk-p">formats</span>: [<span class="tk-s">'xlsx'</span>, <span class="tk-s">'pdf'</span>, <span class="tk-s">'print'</span>] },
+});</code></pre></div></div>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Export formats</caption>
+          <thead><tr><th scope="col">Format</th><th scope="col">What you get</th></tr></thead>
+          <tbody>
+            <tr><td><code>csv</code></td><td>UTF-8 with a byte-order mark, so spreadsheet apps read accented letters right</td></tr>
+            <tr><td><code>xlsx</code></td><td>An Excel workbook with a bold, frozen header row and a filter on it, numbers kept as numbers (sums work), and columns sized to their text. It opens in Excel, Numbers, LibreOffice and Google Sheets</td></tr>
+            <tr><td><code>pdf</code></td><td>An A4 page, turned sideways for more than five columns, with the title, the date, the header repeated on every page and <q>Page n of N</q> at the foot. It uses the PDF's built-in Helvetica, which covers Western European letters; other scripts print as <q>?</q>, so a table in Arabic, Bangla or Chinese is better printed</td></tr>
+            <tr><td><code>print</code></td><td>The table alone on paper, in any script and either direction, through the browser's print dialog (where <q>Save as PDF</q> is one choice)</td></tr>
+          </tbody>
+        </table></div>
+        <p>All four are written in the browser, with no library and no server. Each fires <code>ombri:export</code> on the table, with <code>{ rows, file, format }</code>, so a page can log it or count it. The menu's words follow the interface language.</p>
+
+        <p>The handle it returns has <code>setRows(rows)</code>, <code>refresh()</code>, <code>picked()</code>, <code>csv()</code>, <code>edit(rowKey, columnKey)</code> and, for a tree, <code>openAll(open)</code>. The template's Data tables page shows every option at work.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="inputs.html"><small>Previous</small>Advanced inputs</a><a class="is-next" href="charts.html"><small>Next</small>Charts</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#plain">Plain tables</a></li><li><a href="#wide-tables">Tables wider than their box</a></li><li><a href="#data-table">Data tables</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+<script src="../js/ombri-data.min.js"></script>
+<script src="../js/docs/tables.min.js"></script>
+</body>
+</html>

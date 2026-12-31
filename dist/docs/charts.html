@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate" data-lang-fixed>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<title>Charts · Ombri docs</title>
+<meta name="description" content="Ombri.viz: line, area, bar, round, bloom, gauge, radar, scatter, heatmap, calendar, treemap, funnel, candlestick, box plot, range, polar area, timeline and map charts, a zooming map with pins, drawn in SVG with no library, plus stat cards.">
+<script src="../js/ombri-settings.min.js"></script>
+<link rel="preload" href="../fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="../css/ombri.min.css">
+<link rel="stylesheet" href="../css/docs.min.css">
+
+</head>
+<body>
+<script src="../js/icons.min.js"></script>
+<a class="skip" href="#docBody">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Docs navigation">
+    <a class="brand" href="index.html"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b><span class="doc-tag">Docs</span></a>
+    <nav class="nav-scroll" aria-label="Main">
+      <div class="grp">Get started</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Introduction</span></a></li><li class="ni"><a href="install.html"><svg class="ico" aria-hidden="true"><use href="#i-terminal"/></svg><span class="lbl">Install and build</span></a></li><li class="ni"><a href="pages.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-panel-left"/></svg><span class="lbl">Layout and pages</span></a></li><li class="ni"><a href="every-page.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Every page</span></a></li><li class="ni"><a href="apps.html"><svg class="ico" aria-hidden="true"><use href="#i-briefcase-business"/></svg><span class="lbl">Apps</span></a></li><li class="ni"><a href="dashboards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl">Dashboards and widgets</span></a></li><li class="ni"><a href="public-pages.html"><svg class="ico" aria-hidden="true"><use href="#i-log-in"/></svg><span class="lbl">Sign-in and public pages</span></a></li><li class="ni"><a href="customize.html"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Customize</span></a></li><li class="ni"><a href="colours.html"><svg class="ico" aria-hidden="true"><use href="#i-swatch-book"/></svg><span class="lbl">Colours and helpers</span></a></li><li class="ni"><a href="languages.html"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg><span class="lbl">Languages and right to left</span></a></li><li class="ni"><a href="emails.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl">Email templates</span></a></li><li class="ni"><a href="integrations.html"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg><span class="lbl">Libraries you use</span></a></li><li class="ni"><a href="migrate-adminlte.html"><svg class="ico" aria-hidden="true"><use href="#i-arrow-right-left"/></svg><span class="lbl">Moving from AdminLTE</span></a></li></ul>
+      <div class="grp">Components</div>
+      <ul class="nl"><li class="ni"><a href="buttons.html"><svg class="ico" aria-hidden="true"><use href="#i-mouse-pointer-click"/></svg><span class="lbl">Buttons, badges, chips</span></a></li><li class="ni"><a href="avatars.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-user"/></svg><span class="lbl">Avatars, icons, drawings</span></a></li><li class="ni"><a href="feedback.html"><svg class="ico" aria-hidden="true"><use href="#i-bell-ring"/></svg><span class="lbl">Alerts and progress</span></a></li><li class="ni"><a href="cards.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="lbl">Cards and lists</span></a></li><li class="ni"><a href="navigation.html"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span class="lbl">Tabs and navigation</span></a></li><li class="ni"><a href="overlays.html"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl">Modals and menus</span></a></li></ul>
+      <div class="grp">Forms</div>
+      <ul class="nl"><li class="ni"><a href="forms.html"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl">Form controls</span></a></li><li class="ni"><a href="inputs.html"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><span class="lbl">Advanced inputs</span></a></li></ul>
+      <div class="grp">Data</div>
+      <ul class="nl"><li class="ni"><a href="tables.html"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl">Tables</span></a></li><li class="ni"><a href="charts.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-chart-column"/></svg><span class="lbl">Charts</span></a></li></ul>
+      <div class="grp">Reference</div>
+      <ul class="nl"><li class="ni"><a href="javascript.html"><svg class="ico" aria-hidden="true"><use href="#i-braces"/></svg><span class="lbl">JavaScript API</span></a></li><li class="ni"><a href="accessibility.html"><svg class="ico" aria-hidden="true"><use href="#i-accessibility"/></svg><span class="lbl">Accessibility</span></a></li><li class="ni"><a href="upgrading.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-arrow-up"/></svg><span class="lbl">Upgrading</span></a></li><li class="ni"><a href="changelog.html"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl">Changelog</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri docs home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span>Search the docs…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <a class="btn btn-sm btn-outline-neutral doc-demo" href="../index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span>Live demo</span></a>
+      <button type="button" class="ib cz-open" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-tip="Customize"><svg class="ico" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></button>
+      <button type="button" class="ib" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </header>
+
+    <div class="doc">
+      <article class="doc-body" id="docBody" tabindex="-1">
+        <p class="doc-kicker">Data</p>
+        <h1>Charts</h1>
+        <p class="doc-lead"><code>Ombri.viz</code> draws every chart the template uses, in SVG, with no chart library. Charts follow the scheme, the seed colour and dark mode with no redraw, redraw themselves when their box changes size, and every one has a text version for screen readers.</p>
+
+        <h2 id="setup">Setting up a chart</h2>
+        <p>A chart draws into a <code>div.vbox</code> (<code>.vbox-xs</code>, <code>-sm</code> or <code>-lg</code> for other heights, <code>.fill</code> to take a card's spare height). A legend goes in a <code>div.vlegend</code> that you pass as <code>legend</code>; its rows hide and show their series. The charts come from <code>js/ombri-data.min.js</code>, which the build adds to every page whose script uses <code>viz</code>.</p>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">HTML</span><button type="button" class="dx-copy" data-copy="dx-charts-1" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-1" tabindex="0" role="group" aria-label="HTML code"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;vlegend&quot;</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;dxXyLegend&quot;</span>&gt;&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">&quot;vbox&quot;</span> <span class="tk-a">id</span>=<span class="tk-s">&quot;dxXy&quot;</span>&gt;&lt;/<span class="tk-t">div</span>&gt;</code></pre></div></div>
+        <p>Colours are token names: <code>'--ch-1'</code> to <code>'--ch-6'</code> for categories, and <code>'--good'</code>, <code>'--warn'</code> and <code>'--bad'</code> for meaning. The six chart colours are the seed hue and five more at 60-degree steps, all at one lightness, so no series stands out by weight. Each chart also takes <code>label</code> (its name for screen readers) and <code>money</code>, <code>unit</code> or <code>pct</code> for its figures.</p>
+
+        <h2 id="xy">Lines, areas and bars</h2>
+        <p><code>viz.xy(el, options)</code> mixes lines, areas and bars on one category axis: grouped or stacked bars, stacked areas, dashed comparison lines and a second value axis (<code>axis: 'right'</code> with <code>rightFormat</code>). <code>viz.hbar</code> draws horizontal bars with the names on the left.</p>
+        <figure class="dx dx-wide" aria-label="Example: bars and a dashed line"><div class="dx-live"><div class="vlegend" id="dxXyLegend"></div><div class="vbox" id="dxXy"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-2" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-2" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.xy($(<span class="tk-s">'#dxXy'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Sales and conversion by month'</span>,
+  <span class="tk-p">labels</span>: [<span class="tk-s">'Jan'</span>, <span class="tk-s">'Feb'</span>, <span class="tk-s">'Mar'</span>, <span class="tk-s">'Apr'</span>, <span class="tk-s">'May'</span>, <span class="tk-s">'Jun'</span>],
+  <span class="tk-p">money</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">series</span>: [
+    { <span class="tk-p">name</span>: <span class="tk-s">'Sales'</span>, <span class="tk-p">values</span>: [<span class="tk-n">42</span>, <span class="tk-n">48</span>, <span class="tk-n">45</span>, <span class="tk-n">53</span>, <span class="tk-n">58</span>, <span class="tk-n">61</span>], <span class="tk-p">type</span>: <span class="tk-s">'bar'</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Last year'</span>, <span class="tk-p">values</span>: [<span class="tk-n">38</span>, <span class="tk-n">41</span>, <span class="tk-n">44</span>, <span class="tk-n">46</span>, <span class="tk-n">49</span>, <span class="tk-n">52</span>], <span class="tk-p">type</span>: <span class="tk-s">'line'</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-3'</span>, <span class="tk-p">dashed</span>: <span class="tk-k">true</span> },
+  ],
+  <span class="tk-p">legend</span>: $(<span class="tk-s">'#dxXyLegend'</span>),
+});</code></pre></div></div>
+
+        <h3 id="explore">Zoom and export</h3>
+        <p><code>viz.explore(el, options)</code> is an xy chart with a tool row: zoom in and out, move earlier and later, show all, and Export as a PNG picture, an SVG drawing or CSV data. Dragging across the chart zooms to that stretch. It takes xy's options, plus <code>file</code> (the download's name) and <code>minSpan</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: a chart to zoom and export"><div class="dx-live"><div class="vlegend" id="dxExploreLegend"></div><div class="vbox" id="dxExplore"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-3" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-3" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.explore($(<span class="tk-s">'#dxExplore'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Visitors by week'</span>,
+  <span class="tk-p">file</span>: <span class="tk-s">'visitors'</span>,
+  <span class="tk-p">labels</span>: Array.<span class="tk-k">from</span>({ <span class="tk-p">length</span>: <span class="tk-n">26</span> }, (_, i) =&gt; <span class="tk-s">`W${i + 1}`</span>),
+  <span class="tk-p">series</span>: [
+    {
+      <span class="tk-p">name</span>: <span class="tk-s">'Visitors'</span>,
+      <span class="tk-p">values</span>: Array.<span class="tk-k">from</span>({ <span class="tk-p">length</span>: <span class="tk-n">26</span> }, (_, i) =&gt; Math.round(<span class="tk-n">2400</span> + i * <span class="tk-n">60</span> + Math.sin(i / <span class="tk-n">2</span>) * <span class="tk-n">400</span>)),
+      <span class="tk-p">type</span>: <span class="tk-s">'area'</span>,
+      <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span>,
+    },
+  ],
+  <span class="tk-p">legend</span>: $(<span class="tk-s">'#dxExploreLegend'</span>),
+});</code></pre></div></div>
+
+        <h3 id="save">Saving a chart</h3>
+        <p>Every chart can be saved as a PNG picture (twice its size on screen, for sharp slides), a standalone SVG drawing with its colours written in, or its figures as CSV, which Excel opens as UTF-8. Each chart remembers its options, so the CSV comes from the data rather than the drawing; a zoomed-in <code>explore</code> chart and a <code>live</code> chart save what they show. From a script, <code>viz.download(el, 'png' | 'svg' | 'csv', { file })</code> saves one and <code>viz.table(el)</code> gives its rows, a header row first.</p>
+        <p>In a page, a button with <code>data-chart-save="png"</code>, <code>"svg"</code> or <code>"csv"</code> saves the chart named by <code>data-chart</code> (a selector), or the first chart in its card, as <code>data-file</code> or the box's id. The build's <code>chart-save</code> block draws the usual menu:</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="HTML code"><code>&lt;div class="end"&gt;&lt;!-- @include chart-save {"chart": "revenue", "name": "the revenue chart", "file": "revenue"} --&gt;&lt;/div&gt;</code></pre>
+
+        <h3 id="sync">Linked charts</h3>
+        <p>Give charts the same <code>sync</code> name and they follow one another: pointing at a category in one shows the hover line, band and dots at the same category in the others, while only the chart under the pointer shows its tooltip. Categories are matched by their label, so a zoomed-in <code>explore</code> chart, or a chart over fewer months, still lines up, and a chart without that label stays clear. <code>xy</code>, <code>explore</code>, <code>live</code>, <code>candle</code>, <code>boxplot</code> and <code>range</code> take it.</p>
+        <pre class="code dx-pre" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.xy(revenueBox, { sync: 'months', labels: MONTHS, series: [...] });
+viz.range(forecastBox, { sync: 'months', labels: MONTHS, low, high, mid });</code></pre>
+
+        <h3 id="live">Live data</h3>
+        <p><code>viz.live(el, options)</code> is an xy chart that takes a new reading at a steady beat and lets the oldest go: <code>points</code> readings show at once, one every <code>every</code> milliseconds, from <code>next(time)</code> (one value per series, or a promise of them). Leave <code>next</code> out and call <code>push(values, label)</code> from a WebSocket or server-sent events instead. A tool row gives Pause and Resume (moving content has to be stoppable), a Live dot and the latest figure of each series. It stops by itself while the page is in the background or the chart is out of sight. The latest figures are not read out as they change, which would talk over everything; pausing reads them once. Returns <code>{ redraw, push, pause, resume, running }</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: a live chart"><div class="dx-live"><div class="vlegend" id="dxLiveLegend"></div><div class="vbox" id="dxLive"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-4" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-4" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-k">let</span> level = <span class="tk-n">40</span>;
+viz.live($(<span class="tk-s">'#dxLive'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Visitors on the site, each second'</span>,
+  <span class="tk-p">labels</span>: [],
+  <span class="tk-p">points</span>: <span class="tk-n">40</span>,
+  <span class="tk-p">every</span>: <span class="tk-n">1000</span>,
+  <span class="tk-p">series</span>: [{ <span class="tk-p">name</span>: <span class="tk-s">'Visitors'</span>, <span class="tk-p">values</span>: [], <span class="tk-p">type</span>: <span class="tk-s">'area'</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-2'</span> }],
+  <span class="tk-p">legend</span>: $(<span class="tk-s">'#dxLiveLegend'</span>),
+  <span class="tk-c">// one reading a beat; from a server this would return fetch(...).then((r) =&gt; r.json())</span>
+  <span class="tk-p">next</span>: () =&gt; {
+    level = Math.max(<span class="tk-n">10</span>, Math.min(<span class="tk-n">90</span>, level + (Math.random() - <span class="tk-n">0.5</span>) * <span class="tk-n">12</span>));
+    <span class="tk-k">return</span> [Math.round(level)];
+  },
+});</code></pre></div></div>
+
+        <h2 id="round">Round charts</h2>
+        <p><code>viz.donut</code> (or a pie with <code>pie: true</code>), <code>viz.radialBars</code> for rings of progress, and <code>viz.gauge</code> for a half circle with coloured bands. Hovering a slice or its legend row lifts it. A round chart's legend is a <code>ul.vlist</code>, which lists each item's value and share.</p>
+        <figure class="dx dx-wide" aria-label="Example: a donut and a gauge"><div class="dx-live"><div class="row g-4 align-items-center"><div class="col-md-6"><div class="vbox" id="dxDonut"></div><ul class="vlist" id="dxDonutLegend"></ul></div><div class="col-md-6"><div class="vbox vbox-sm" id="dxGauge"></div></div></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-5" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-5" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.donut($(<span class="tk-s">'#dxDonut'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Orders by channel'</span>,
+  <span class="tk-p">items</span>: [
+    { <span class="tk-p">name</span>: <span class="tk-s">'Online store'</span>, <span class="tk-p">value</span>: <span class="tk-n">620</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Marketplace'</span>, <span class="tk-p">value</span>: <span class="tk-n">310</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-2'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Showroom'</span>, <span class="tk-p">value</span>: <span class="tk-n">140</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-3'</span> },
+  ],
+  <span class="tk-p">center</span>: { <span class="tk-p">value</span>: <span class="tk-s">'1,070'</span>, <span class="tk-p">label</span>: <span class="tk-s">'orders'</span> },
+  <span class="tk-p">legend</span>: $(<span class="tk-s">'#dxDonutLegend'</span>),
+});</code></pre></div></div>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-6" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-6" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.gauge($(<span class="tk-s">'#dxGauge'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Store health'</span>,
+  <span class="tk-p">value</span>: <span class="tk-n">82</span>,
+  <span class="tk-p">min</span>: <span class="tk-n">0</span>,
+  <span class="tk-p">max</span>: <span class="tk-n">100</span>,
+  <span class="tk-p">bands</span>: [
+    { <span class="tk-p">to</span>: <span class="tk-n">50</span>, <span class="tk-p">color</span>: <span class="tk-s">'--bad'</span> },
+    { <span class="tk-p">to</span>: <span class="tk-n">75</span>, <span class="tk-p">color</span>: <span class="tk-s">'--warn'</span> },
+    { <span class="tk-p">to</span>: <span class="tk-n">100</span>, <span class="tk-p">color</span>: <span class="tk-s">'--good'</span> },
+  ],
+  <span class="tk-p">unit</span>: <span class="tk-s">'%'</span>,
+  <span class="tk-p">caption</span>: <span class="tk-s">'Good'</span>,
+});</code></pre></div></div>
+
+        <h2 id="bloom">Bloom</h2>
+        <p>Ombri's own chart: a flower with one petal for each slot of a cycle (24 hours, 7 days or 12 months), so the busy times show as the big petals. Slots after <code>now</code> are a forecast, drawn as an outline. The box takes focus and the arrow keys step through the petals, each read out. Petals take the text colour of their box, so give it a colour class such as <code>.text-accent</code>; the current slot uses <code>--bloom-now</code>.</p>
+        <figure class="dx dx-wide" aria-label="Example: orders by hour as a bloom"><div class="dx-live"><div class="vbox vbox-lg text-accent" id="dxBloom"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-7" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-7" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-k">const</span> hours = Array.<span class="tk-k">from</span>({ <span class="tk-p">length</span>: <span class="tk-n">24</span> }, (_, h) =&gt; Math.round(<span class="tk-n">4</span> + <span class="tk-n">30</span> * Math.exp(-((h - <span class="tk-n">13</span>) ** <span class="tk-n">2</span>) / <span class="tk-n">18</span>)));
+viz.bloom($(<span class="tk-s">'#dxBloom'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Orders by hour today'</span>,
+  <span class="tk-p">values</span>: hours,
+  <span class="tk-p">labels</span>: hours.map((_, h) =&gt; <span class="tk-s">`${String(h).padStart(2, '0')}:00`</span>),
+  <span class="tk-p">now</span>: <span class="tk-n">15</span>,
+  <span class="tk-p">unit</span>: <span class="tk-s">'orders'</span>,
+  <span class="tk-p">slot</span>: <span class="tk-s">'Hour'</span>,
+  <span class="tk-p">measure</span>: <span class="tk-s">'Orders'</span>,
+});</code></pre></div></div>
+
+        <h2 id="finance">Finance and planning</h2>
+        <p>Five charts for money and plans. <code>viz.candle</code> draws open, high, low and close for each period, rising in <code>--ok</code> and falling in <code>--bad</code>, with optional volume bars under them. <code>viz.boxplot</code> shows a spread: the middle half as a box, the median as a line, whiskers to the lowest and highest value and dots for outliers. <code>viz.range</code> draws a band between a low and a high line with an optional line through it, such as a forecast. <code>viz.polarArea</code> gives each item an equal slice whose length shows its value. <code>viz.gantt</code> lays out rows of dated bars with the share done and a today line.</p>
+        <figure class="dx dx-wide" aria-label="Example: candlesticks and a box plot"><div class="dx-live"><div class="row g-4"><div class="col-lg-7"><div class="vbox" id="dxCandle"></div></div><div class="col-lg-5"><div class="vbox" id="dxBox"></div></div></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-8" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-8" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.candle($(<span class="tk-s">'#dxCandle'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Weekly cash position'</span>,
+  <span class="tk-p">labels</span>: [<span class="tk-s">'W1'</span>, <span class="tk-s">'W2'</span>, <span class="tk-s">'W3'</span>, <span class="tk-s">'W4'</span>, <span class="tk-s">'W5'</span>, <span class="tk-s">'W6'</span>],
+  <span class="tk-p">items</span>: [
+    { <span class="tk-p">o</span>: <span class="tk-n">380</span>, <span class="tk-p">h</span>: <span class="tk-n">396</span>, <span class="tk-p">l</span>: <span class="tk-n">372</span>, <span class="tk-p">c</span>: <span class="tk-n">391</span> },
+    { <span class="tk-p">o</span>: <span class="tk-n">391</span>, <span class="tk-p">h</span>: <span class="tk-n">402</span>, <span class="tk-p">l</span>: <span class="tk-n">380</span>, <span class="tk-p">c</span>: <span class="tk-n">384</span> },
+    { <span class="tk-p">o</span>: <span class="tk-n">384</span>, <span class="tk-p">h</span>: <span class="tk-n">410</span>, <span class="tk-p">l</span>: <span class="tk-n">381</span>, <span class="tk-p">c</span>: <span class="tk-n">406</span> },
+    { <span class="tk-p">o</span>: <span class="tk-n">406</span>, <span class="tk-p">h</span>: <span class="tk-n">418</span>, <span class="tk-p">l</span>: <span class="tk-n">398</span>, <span class="tk-p">c</span>: <span class="tk-n">415</span> },
+    { <span class="tk-p">o</span>: <span class="tk-n">415</span>, <span class="tk-p">h</span>: <span class="tk-n">421</span>, <span class="tk-p">l</span>: <span class="tk-n">395</span>, <span class="tk-p">c</span>: <span class="tk-n">399</span> },
+    { <span class="tk-p">o</span>: <span class="tk-n">399</span>, <span class="tk-p">h</span>: <span class="tk-n">426</span>, <span class="tk-p">l</span>: <span class="tk-n">396</span>, <span class="tk-p">c</span>: <span class="tk-n">422</span> },
+  ],
+  <span class="tk-p">volume</span>: [<span class="tk-n">80</span>, <span class="tk-n">64</span>, <span class="tk-n">120</span>, <span class="tk-n">96</span>, <span class="tk-n">140</span>, <span class="tk-n">110</span>],
+  <span class="tk-p">money</span>: <span class="tk-k">true</span>,
+});</code></pre></div></div>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-9" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-9" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.boxplot($(<span class="tk-s">'#dxBox'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Days to get paid by tier'</span>,
+  <span class="tk-p">labels</span>: [<span class="tk-s">'Gold'</span>, <span class="tk-s">'Silver'</span>, <span class="tk-s">'Bronze'</span>],
+  <span class="tk-p">unit</span>: <span class="tk-s">' days'</span>,
+  <span class="tk-p">items</span>: [
+    { <span class="tk-p">min</span>: <span class="tk-n">9</span>, <span class="tk-p">q1</span>: <span class="tk-n">18</span>, <span class="tk-p">median</span>: <span class="tk-n">24</span>, <span class="tk-p">q3</span>: <span class="tk-n">31</span>, <span class="tk-p">max</span>: <span class="tk-n">42</span>, <span class="tk-p">out</span>: [<span class="tk-n">58</span>], <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span> },
+    { <span class="tk-p">min</span>: <span class="tk-n">6</span>, <span class="tk-p">q1</span>: <span class="tk-n">12</span>, <span class="tk-p">median</span>: <span class="tk-n">17</span>, <span class="tk-p">q3</span>: <span class="tk-n">23</span>, <span class="tk-p">max</span>: <span class="tk-n">33</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-3'</span> },
+    { <span class="tk-p">min</span>: <span class="tk-n">2</span>, <span class="tk-p">q1</span>: <span class="tk-n">7</span>, <span class="tk-p">median</span>: <span class="tk-n">11</span>, <span class="tk-p">q3</span>: <span class="tk-n">16</span>, <span class="tk-p">max</span>: <span class="tk-n">24</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-5'</span> },
+  ],
+});</code></pre></div></div>
+        <figure class="dx dx-wide" aria-label="Example: a range area and a polar area"><div class="dx-live"><div class="row g-4 align-items-center"><div class="col-lg-7"><div class="vlegend" id="dxRangeLegend"></div><div class="vbox" id="dxRange"></div></div><div class="col-lg-5"><div class="vbox" id="dxPolar"></div><ul class="vlist" id="dxPolarLegend"></ul></div></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-10" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-10" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.range($(<span class="tk-s">'#dxRange'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Revenue with the likely range ahead'</span>,
+  <span class="tk-p">labels</span>: [<span class="tk-s">'Jul'</span>, <span class="tk-s">'Aug'</span>, <span class="tk-s">'Sep'</span>, <span class="tk-s">'Oct'</span>, <span class="tk-s">'Nov'</span>, <span class="tk-s">'Dec'</span>, <span class="tk-s">'Jan'</span>, <span class="tk-s">'Feb'</span>, <span class="tk-s">'Mar'</span>],
+  <span class="tk-p">low</span>: [<span class="tk-n">140</span>, <span class="tk-n">146</span>, <span class="tk-n">150</span>, <span class="tk-n">151</span>, <span class="tk-n">158</span>, <span class="tk-n">163</span>, <span class="tk-n">160</span>, <span class="tk-n">158</span>, <span class="tk-n">156</span>],
+  <span class="tk-p">high</span>: [<span class="tk-n">148</span>, <span class="tk-n">154</span>, <span class="tk-n">158</span>, <span class="tk-n">160</span>, <span class="tk-n">166</span>, <span class="tk-n">171</span>, <span class="tk-n">178</span>, <span class="tk-n">184</span>, <span class="tk-n">192</span>],
+  <span class="tk-p">mid</span>: [<span class="tk-n">144</span>, <span class="tk-n">150</span>, <span class="tk-n">154</span>, <span class="tk-n">156</span>, <span class="tk-n">162</span>, <span class="tk-n">167</span>, <span class="tk-n">169</span>, <span class="tk-n">171</span>, <span class="tk-n">174</span>],
+  <span class="tk-p">names</span>: { <span class="tk-p">band</span>: <span class="tk-s">'Likely range'</span>, <span class="tk-p">mid</span>: <span class="tk-s">'Revenue'</span> },
+  <span class="tk-p">legend</span>: $(<span class="tk-s">'#dxRangeLegend'</span>),
+  <span class="tk-p">money</span>: <span class="tk-k">true</span>,
+});</code></pre></div></div>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-11" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-11" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.polarArea($(<span class="tk-s">'#dxPolar'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Spending by category'</span>,
+  <span class="tk-p">money</span>: <span class="tk-k">true</span>,
+  <span class="tk-p">items</span>: [
+    { <span class="tk-p">name</span>: <span class="tk-s">'Stock'</span>, <span class="tk-p">value</span>: <span class="tk-n">68400</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Wages'</span>, <span class="tk-p">value</span>: <span class="tk-n">41200</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-2'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Delivery'</span>, <span class="tk-p">value</span>: <span class="tk-n">18900</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-3'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Rent'</span>, <span class="tk-p">value</span>: <span class="tk-n">12500</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-4'</span> },
+  ],
+  <span class="tk-p">legend</span>: $(<span class="tk-s">'#dxPolarLegend'</span>),
+});</code></pre></div></div>
+        <figure class="dx dx-wide" aria-label="Example: a timeline"><div class="dx-live"><div class="vbox" id="dxGantt"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-12" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-12" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.gantt($(<span class="tk-s">'#dxGantt'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Spring launch'</span>,
+  <span class="tk-k">from</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2026</span>, <span class="tk-n">11</span>, <span class="tk-n">1</span>),
+  <span class="tk-p">to</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2027</span>, <span class="tk-n">1</span>, <span class="tk-n">14</span>),
+  <span class="tk-p">today</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2026</span>, <span class="tk-n">11</span>, <span class="tk-n">20</span>),
+  <span class="tk-p">rows</span>: [
+    { <span class="tk-p">name</span>: <span class="tk-s">'Choose the range'</span>, <span class="tk-p">start</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2026</span>, <span class="tk-n">11</span>, <span class="tk-n">1</span>), <span class="tk-p">end</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2026</span>, <span class="tk-n">11</span>, <span class="tk-n">12</span>), <span class="tk-p">done</span>: <span class="tk-n">100</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Photo shoot'</span>, <span class="tk-p">start</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2027</span>, <span class="tk-n">0</span>, <span class="tk-n">14</span>), <span class="tk-p">end</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2027</span>, <span class="tk-n">0</span>, <span class="tk-n">15</span>), <span class="tk-p">done</span>: <span class="tk-n">0</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-2'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Product pages'</span>, <span class="tk-p">start</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2026</span>, <span class="tk-n">11</span>, <span class="tk-n">14</span>), <span class="tk-p">end</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2027</span>, <span class="tk-n">0</span>, <span class="tk-n">20</span>), <span class="tk-p">done</span>: <span class="tk-n">40</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-3'</span> },
+    { <span class="tk-p">name</span>: <span class="tk-s">'Launch email'</span>, <span class="tk-p">start</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2027</span>, <span class="tk-n">1</span>, <span class="tk-n">9</span>), <span class="tk-p">end</span>: <span class="tk-k">new</span> Date(<span class="tk-n">2027</span>, <span class="tk-n">1</span>, <span class="tk-n">10</span>), <span class="tk-p">done</span>: <span class="tk-n">0</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-4'</span> },
+  ],
+});</code></pre></div></div>
+
+        <h2 id="maps">Maps</h2>
+        <p>Two maps need no map service and no key. <code>viz.worldmap</code> puts a bubble on each country. <code>viz.pinmap</code> places pins by latitude and longitude, with routes between them, and zooms and pans: with its buttons, with Ctrl and the wheel, by dragging, and with the arrow keys and <kbd>+</kbd> and <kbd>-</kbd> while it has focus. Zoomed in to twice the whole world or closer, the land switches to a finer one-degree grid, so coasts and islands read as such, and <code>labels: true</code> shows each pin's name beside it, leaving out any name that would cover another, a pin or a cluster. Each pin is a button, so it is reached with Tab, and <code>onPick</code> hears which one was picked. It returns <code>{ focus(id), zoomTo(scale, [lon, lat]), reset(), redraw() }</code>. For street maps with roads and buildings, use Leaflet as the <a href="integrations.html#leaflet">integrations page</a> shows; <code>css/ombri-vendors.min.css</code> styles its controls.</p>
+        <figure class="dx dx-wide" aria-label="Example: a map with pins"><div class="dx-live"><div class="vbox vbox-lg" id="dxPins"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-13" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-13" tabindex="0" role="group" aria-label="JavaScript code"><code>viz.pinmap($(<span class="tk-s">'#dxPins'</span>), {
+  <span class="tk-p">label</span>: <span class="tk-s">'Warehouses and shops'</span>,
+  <span class="tk-p">center</span>: [<span class="tk-n">2</span>, <span class="tk-n">53</span>],
+  <span class="tk-p">scale</span>: <span class="tk-n">4</span>,
+  <span class="tk-p">pins</span>: [
+    { <span class="tk-p">id</span>: <span class="tk-s">'lds'</span>, <span class="tk-p">name</span>: <span class="tk-s">'Leeds warehouse'</span>, <span class="tk-p">lat</span>: <span class="tk-n">53.8</span>, <span class="tk-p">lon</span>: -<span class="tk-n">1.55</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-4'</span>, <span class="tk-p">size</span>: <span class="tk-n">3</span>, <span class="tk-p">note</span>: <span class="tk-s">'Ships to the UK'</span> },
+    { <span class="tk-p">id</span>: <span class="tk-s">'dub'</span>, <span class="tk-p">name</span>: <span class="tk-s">'Dublin shop'</span>, <span class="tk-p">lat</span>: <span class="tk-n">53.35</span>, <span class="tk-p">lon</span>: -<span class="tk-n">6.26</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span> },
+    { <span class="tk-p">id</span>: <span class="tk-s">'edi'</span>, <span class="tk-p">name</span>: <span class="tk-s">'Edinburgh shop'</span>, <span class="tk-p">lat</span>: <span class="tk-n">55.95</span>, <span class="tk-p">lon</span>: -<span class="tk-n">3.19</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span> },
+  ],
+  <span class="tk-p">routes</span>: [
+    { <span class="tk-k">from</span>: <span class="tk-s">'lds'</span>, <span class="tk-p">to</span>: <span class="tk-s">'dub'</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-4'</span> },
+    { <span class="tk-k">from</span>: <span class="tk-s">'lds'</span>, <span class="tk-p">to</span>: <span class="tk-s">'edi'</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-4'</span> },
+  ],
+  <span class="tk-p">onPick</span>: (pin) =&gt; toast(<span class="tk-s">`${pin.name}: ${pin.note || 'shop'}`</span>),
+});
+<span class="tk-c">// the call returns { focus(id), zoomTo(scale, [lon, lat]), reset(), redraw() }</span></code></pre></div></div>
+
+        <h2 id="stats">Stat cards</h2>
+        <p><code>Ombri.stats(host, items)</code> writes stat cards into a <code>.stats-row</code>: a label with an icon, the figure, its change and a sparkline. <code>good</code> says whether a change is welcome, so fewer refunds show as good news going down.</p>
+        <figure class="dx dx-wide" aria-label="Example: stat cards"><div class="dx-live"><div class="stats-row" id="dxStats"></div></div></figure>
+        <div class="dx dx-only"><div class="dx-code"><div class="dx-bar"><span class="dx-lang">JavaScript</span><button type="button" class="dx-copy" data-copy="dx-charts-14" data-copy-say="Code copied"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button></div><pre class="code dx-pre" id="dx-charts-14" tabindex="0" role="group" aria-label="JavaScript code"><code><span class="tk-k">const</span> wave = (k) =&gt; Array.<span class="tk-k">from</span>({ <span class="tk-p">length</span>: <span class="tk-n">12</span> }, (_, i) =&gt; <span class="tk-n">10</span> + Math.round(<span class="tk-n">6</span> * Math.sin(i / <span class="tk-n">2</span> + k) + i));
+stats($(<span class="tk-s">'#dxStats'</span>), [
+  { <span class="tk-p">label</span>: <span class="tk-s">'Revenue'</span>, <span class="tk-p">value</span>: <span class="tk-s">'$84.2k'</span>, <span class="tk-p">change</span>: <span class="tk-s">'+12.4%'</span>, <span class="tk-p">icon</span>: <span class="tk-s">'banknote'</span>, <span class="tk-p">spark</span>: wave(<span class="tk-n">1</span>), <span class="tk-p">sparkType</span>: <span class="tk-s">'area'</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-1'</span> },
+  { <span class="tk-p">label</span>: <span class="tk-s">'Orders'</span>, <span class="tk-p">value</span>: <span class="tk-s">'1,284'</span>, <span class="tk-p">change</span>: <span class="tk-s">'+6.1%'</span>, <span class="tk-p">icon</span>: <span class="tk-s">'shopping-bag'</span>, <span class="tk-p">spark</span>: wave(<span class="tk-n">2</span>), <span class="tk-p">sparkType</span>: <span class="tk-s">'bar'</span>, <span class="tk-p">color</span>: <span class="tk-s">'--ch-2'</span> },
+  { <span class="tk-p">label</span>: <span class="tk-s">'Refunds'</span>, <span class="tk-p">value</span>: <span class="tk-s">'$2.1k'</span>, <span class="tk-p">change</span>: <span class="tk-s">'−18%'</span>, <span class="tk-p">trend</span>: <span class="tk-s">'down'</span>, <span class="tk-p">good</span>: <span class="tk-k">true</span>, <span class="tk-p">icon</span>: <span class="tk-s">'rotate-ccw'</span>, <span class="tk-p">spark</span>: wave(<span class="tk-n">3</span>), <span class="tk-p">color</span>: <span class="tk-s">'--ch-3'</span> },
+]);
+<span class="tk-c">// Icons used here: i-banknote i-shopping-bag i-rotate-ccw</span></code></pre></div></div>
+
+        <h2 id="all">Every chart</h2>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">The charts in Ombri.viz</caption>
+          <thead><tr><th scope="col">Call</th><th scope="col">What it draws, and its main options</th></tr></thead>
+          <tbody>
+            <tr><td><code>xy(el, o)</code></td><td>Lines, areas and bars: <code>labels</code>, <code>series: [{ name, values, color, type, dashed, axis }]</code>, <code>stacked</code></td></tr>
+            <tr><td><code>hbar(el, o)</code></td><td>Horizontal bars: <code>labels</code>, <code>series</code>, <code>stacked</code>, <code>max</code>, <code>total: false</code></td></tr>
+            <tr><td><code>donut(el, o)</code></td><td>Donut or pie: <code>items: [{ name, value, color }]</code>, <code>center</code>, <code>pie</code></td></tr>
+            <tr><td><code>radialBars(el, o)</code></td><td>Rings of progress: <code>items</code> with values from 0 to 100</td></tr>
+            <tr><td><code>gauge(el, o)</code></td><td>Half-circle gauge: <code>value</code>, <code>min</code>, <code>max</code>, <code>bands: [{ to, color }]</code></td></tr>
+            <tr><td><code>bloom(el, o)</code></td><td>One petal a slot: <code>values</code>, <code>labels</code>, <code>now</code>, <code>ticks</code>, <code>onPick(i)</code></td></tr>
+            <tr><td><code>radar(el, o)</code></td><td>Radar: <code>axes</code>, <code>series: [{ name, values, color }]</code>, <code>max</code></td></tr>
+            <tr><td><code>scatter(el, o)</code></td><td>Scatter or bubble: <code>series: [{ name, color, points: [{ x, y, r }] }]</code>, <code>bubble</code></td></tr>
+            <tr><td><code>heatmap(el, o)</code></td><td>A grid of rows by columns: <code>rows</code>, <code>cols</code>, <code>values</code>, <code>scale</code></td></tr>
+            <tr><td><code>calendar(el, o)</code></td><td>One square a day in week columns: <code>start</code> (a Monday), <code>values</code></td></tr>
+            <tr><td><code>treemap(el, o)</code></td><td>Rectangles sized by value: <code>items: [{ name, value, color }]</code></td></tr>
+            <tr><td><code>funnel(el, o)</code></td><td>Steps with the drop between them: <code>steps: [{ name, value }]</code></td></tr>
+            <tr><td><code>worldmap(el, o)</code></td><td>A dotted world map with a bubble on each country: <code>items: [{ code, value }]</code></td></tr>
+            <tr><td><code>pinmap(el, o)</code></td><td>Pins by latitude and longitude, with routes, zoom and pan: <code>pins: [{ id, name, lat, lon, color, size, note }]</code>, <code>routes: [{ from, to, color }]</code>, <code>center</code>, <code>scale</code>, <code>labels</code>, <code>onPick(pin)</code></td></tr>
+            <tr><td><code>candle(el, o)</code></td><td>Candlesticks: <code>labels</code>, <code>items: [{ o, h, l, c }]</code>, <code>volume</code>, <code>up</code>, <code>down</code></td></tr>
+            <tr><td><code>boxplot(el, o)</code></td><td>Box plots: <code>labels</code>, <code>items: [{ min, q1, median, q3, max, out, color }]</code></td></tr>
+            <tr><td><code>range(el, o)</code></td><td>A band from low to high with a line through it: <code>labels</code>, <code>low</code>, <code>high</code>, <code>mid</code>, <code>names</code></td></tr>
+            <tr><td><code>polarArea(el, o)</code></td><td>Equal slices sized by value: <code>items: [{ name, value, color }]</code></td></tr>
+            <tr><td><code>gantt(el, o)</code></td><td>Dated bars on a timeline: <code>rows: [{ name, start, end, done, color }]</code>, <code>from</code>, <code>to</code>, <code>today</code></td></tr>
+            <tr><td><code>spark(el, values, o)</code></td><td>A sparkline sized to its box: <code>type: 'line' | 'area' | 'bar'</code></td></tr>
+            <tr><td><code>inline(values, o)</code></td><td>A small sparkline as an SVG node, for a table cell</td></tr>
+          </tbody>
+        </table></div>
+        <p>Each call returns a function that redraws the chart. The template's Charts page has a playground that builds an <code>xy</code> chart from your choices and shows its code. The world map's land comes from Natural Earth's 1:110m land polygons, which are public domain.</p>
+<nav class="doc-pager" aria-label="Previous and next page"><a href="tables.html"><small>Previous</small>Tables</a><a class="is-next" href="javascript.html"><small>Next</small>JavaScript API</a></nav>
+      </article>
+      <nav class="doc-toc" aria-labelledby="tocTitle"><h2 class="doc-toc-h" id="tocTitle">On this page</h2><ol><li><a href="#setup">Setting up a chart</a></li><li><a href="#xy">Lines, areas and bars</a></li><li><a href="#round">Round charts</a></li><li><a href="#bloom">Bloom</a></li><li><a href="#finance">Finance and planning</a></li><li><a href="#maps">Maps</a></li><li><a href="#stats">Stat cards</a></li><li><a href="#all">Every chart</a></li></ol></nav>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t">© 2026 Big Integer. Free and open source under the MIT licence.</span>
+      <nav aria-label="Footer"><a href="../index.html">Live demo</a><a href="changelog.html">Changelog</a><a href="../legal.html">Terms</a><a href="https://github.com/bigintbd/ombri">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t">Customize</span></button>
+<script src="../js/ombri.min.js"></script>
+<script src="../js/docs.min.js"></script>
+<script src="../js/ombri-data.min.js"></script>
+<script src="../js/docs/charts.min.js"></script>
+</body>
+</html>

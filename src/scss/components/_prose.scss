@@ -1,0 +1,103 @@
+// Long-form text: .prose sets the rhythm for an article, a help page or a policy written as plain HTML
+// (headings, paragraphs, lists, quotes, pictures, code and tables), at a line length that reads well.
+@use "../abstracts" as *;
+
+.prose {
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: calc(15px * var(--ts));
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child {
+  margin-bottom: 0;
+}
+
+.prose :is(p, ul, ol, blockquote, pre, figure, table) {
+  margin: 0 0 1em;
+}
+
+.prose :is(h2, h3, h4) {
+  margin: 1.6em 0 0.5em;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.prose h2 {
+  font-size: calc(24px * var(--ts));
+  font-variation-settings:
+    "wdth" 76,
+    "opsz" 48;
+}
+
+.prose h3 {
+  font-size: calc(20px * var(--ts));
+  font-variation-settings:
+    "wdth" 88,
+    "opsz" 32;
+}
+
+.prose h4 {
+  font-size: calc(17px * var(--ts));
+}
+
+.prose :is(strong, b) {
+  color: var(--ink);
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+
+.prose li + li {
+  margin-top: 0.35em;
+}
+
+.prose li::marker {
+  color: var(--muted);
+}
+
+.prose ol > li::marker {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--pri) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.prose blockquote {
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--pri);
+  border-radius: 0 var(--r-row) var(--r-row) 0;
+  background: var(--s1);
+  color: var(--ink);
+}
+
+[dir="rtl"] .prose blockquote {
+  border-radius: var(--r-row) 0 0 var(--r-row);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-ctl);
+}
+
+.prose hr {
+  margin: 2em 0;
+}

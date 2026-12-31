@@ -1,0 +1,606 @@
+// Sidebar: groups, items, children, the icon rail, flyouts and the hover rail.
+@use "../abstracts" as *;
+
+:root {
+  // the sidebar's open and close: one duration and one curve for the slide (layout/sidebar.js), the rows and
+  // the words. The curve slows into place and never overshoots, so the rail never dips below its width or past
+  // the full one
+  --sb-t: 0.24s;
+  --sb-ease: cubic-bezier(0.2, 0, 0, 1);
+  --sb-wait: 0.08s;
+  --sb-shift: 184px; // how far the column changes between the full sidebar and the rail, in every layout
+  --nav-bg: transparent;
+  --nav-panel: var(--bg);
+  --nav-strong: var(--ink);
+  --nav-ink: var(--ink-2);
+  --nav-muted: var(--muted);
+  --nav-icon: var(--muted);
+  --nav-line: var(--line);
+  --nav-hover: var(--s2);
+  --nav-hover-ink: var(--ink);
+  --nav-hover-icon: var(--pri);
+  --nav-on: var(--sec-c);
+  --nav-on-ink: var(--on-sec-c);
+  --nav-on-icon: currentColor;
+  --nav-on-lift: none;
+  --nav-ind: var(--pri);
+  --nav-sub-on: transparent;
+  --nav-sub-on-ink: var(--ink);
+  --nav-dot: var(--pri);
+  --nav-edge: transparent;
+  --nav-glow: radial-gradient(120% 34% at var(--glow-x, 0%) 0%, color-mix(in oklch, var(--pri) 8%, transparent), transparent 70%);
+}
+
+[data-bs-theme="dark"] {
+  --nav-glow: radial-gradient(120% 34% at var(--glow-x, 0%) 0%, color-mix(in oklch, var(--pri) 10%, transparent), transparent 70%);
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  overflow: hidden;
+  background-color: var(--nav-bg);
+  background-image: var(--nav-glow);
+  background-repeat: no-repeat;
+  color: var(--nav-strong);
+  box-shadow: inset -1px 0 0 var(--nav-edge);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 6px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--pri);
+  color: var(--on-pri);
+  transition:
+    clip-path 0.7s var(--spring),
+    background 0.6s;
+}
+
+.logo-mark svg {
+  width: 16px;
+  height: 16px;
+}
+
+// on the dark sidebar shades the logo takes the shade's own accent
+.side .brand .logo-mark {
+  background: var(--nav-logo, var(--pri));
+  color: var(--nav-logo-ink, var(--on-pri));
+}
+
+.brand b {
+  font-size: calc(18px * var(--ts));
+  font-weight: 800;
+  font-variation-settings:
+    "wdth" 112,
+    "opsz" 24;
+  letter-spacing: -0.02em;
+}
+
+.nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin: 0 -12px;
+  padding: 4px 12px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  mask-image: linear-gradient(to bottom, transparent, $black 8px, $black calc(100% - 16px), transparent);
+}
+
+.nav-scroll:hover {
+  scrollbar-color: var(--nav-line) transparent;
+}
+
+.grp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  margin-top: 12px;
+  padding: 0 10px;
+  color: var(--nav-muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.grp::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--nav-line);
+}
+
+.nl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.ni > a,
+.ni > button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: var(--row);
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--r-row);
+  background: none;
+  color: var(--nav-ink);
+  font-size: calc(14px * var(--ts));
+  font-weight: 550;
+  white-space: nowrap;
+  text-align: start;
+  isolation: isolate;
+  transition: color 0.15s;
+}
+
+.ni > a::before,
+.ni > button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--nav-hover);
+  opacity: 0;
+  transition:
+    opacity 0.15s,
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.ni > a:hover,
+.ni > button:hover {
+  color: var(--nav-hover-ink);
+}
+
+.ni > a:hover::before,
+.ni > button:hover::before {
+  opacity: 1;
+}
+
+.ni .ico {
+  width: 18px;
+  height: 18px;
+  color: var(--nav-icon);
+  transition: color 0.15s;
+}
+
+.ni > a:hover .ico,
+.ni > button:hover .ico {
+  color: var(--nav-hover-icon);
+}
+
+.ni .lbl {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ni > a.on,
+.ni > a.on:hover {
+  color: var(--nav-on-ink);
+}
+
+.ni > a.on::before {
+  opacity: 1;
+  background: var(--nav-on);
+  box-shadow: var(--nav-on-lift);
+}
+
+.ni > a.on .ico {
+  color: var(--nav-on-icon);
+}
+
+.nl > .ni > a.on::after,
+.nl > .ni.has-cur > button::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-start-end-radius: 3px;
+  border-end-end-radius: 3px;
+  background: var(--nav-ind);
+  animation: navInd 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes navInd {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.ni.open > button,
+.ni.has-cur > button {
+  color: var(--nav-strong);
+}
+
+.ni.has-cur > button .ico {
+  color: var(--nav-on-icon);
+}
+
+.ni .cnt,
+.ni .new {
+  flex: none;
+  height: 20px;
+  border-radius: var(--r-tag);
+  display: inline-flex;
+  align-items: center;
+  font-size: calc(12px * var(--ts));
+}
+
+.ni .cnt {
+  min-width: 22px;
+  justify-content: center;
+  padding: 0 6px;
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: color-mix(in oklch, var(--nav-ink) 14%, transparent);
+  color: var(--nav-strong);
+}
+
+.ni .new {
+  gap: 4px;
+  padding: 0 6px;
+  font-weight: 700;
+  color: var(--nav-strong);
+  box-shadow: inset 0 0 0 1px var(--nav-line);
+}
+
+.ni .new::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spark);
+}
+
+.ni .car {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--nav-muted);
+  transition: transform 0.24s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ni.open > button .car {
+  transform: rotate(180deg);
+}
+
+.sub {
+  height: 0;
+  overflow: hidden;
+}
+
+.ni.open > .sub {
+  height: auto;
+}
+
+.sub > ul {
+  list-style: none;
+  display: grid;
+  gap: 2px;
+  margin-block: 2px 4px;
+  margin-inline: 19px 0;
+  padding: 0;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--nav-line);
+}
+
+.sub .sub > ul {
+  margin-inline-start: 10px;
+}
+
+.sub .ni > a,
+.sub .ni > button {
+  height: var(--row-sub);
+}
+
+.sub .ni > a.cur,
+.sub .ni > a.cur:hover {
+  color: var(--nav-sub-on-ink);
+}
+
+.sub .ni > a.cur::before {
+  opacity: 1;
+  background: var(--nav-sub-on);
+}
+
+.sub .ni > a.cur::after,
+.sub .ni > a:hover::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -10px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--nav-dot);
+}
+
+.sub .ni > a:not(.cur):hover::after {
+  top: 11px;
+  bottom: 11px;
+  background: var(--nav-muted);
+}
+
+// ---------- The icon rail (collapsed, or the hover rail at rest) ----------
+// The rail is the full sidebar with its words faded out and its rows narrowed to squares, never a second
+// layout swapped in: every change below is a transition that runs with the column's own width, so the icons
+// stay where they are while the sidebar opens or closes, and nothing jumps. Words fade out fast on the way
+// in and fade in late on the way out, once there is room for them. Open submenus fold away in step
+// (layout/sidebar.js animates their heights). The names stay readable to screen readers throughout.
+@include up(lg) {
+  .side :is(.brand b, .ni .lbl, .ni .cnt, .ni .new) {
+    transition: opacity 0.14s var(--sb-ease) 0.1s;
+  }
+
+  .side .ni .car {
+    transition:
+      transform 0.24s cubic-bezier(0.2, 0, 0, 1),
+      opacity 0.14s var(--sb-ease) 0.1s;
+  }
+
+  .side .grp {
+    transition:
+      height var(--sb-t) var(--sb-ease),
+      margin var(--sb-t) var(--sb-ease),
+      padding var(--sb-t) var(--sb-ease),
+      font-size var(--sb-t) var(--sb-ease),
+      color 0.14s var(--sb-ease) 0.1s;
+  }
+
+  .side .brand {
+    transition: padding var(--sb-t) var(--sb-ease);
+  }
+
+  .side .nl > .ni > :is(a, button) {
+    transition:
+      color 0.15s,
+      width var(--sb-t) var(--sb-ease),
+      height var(--sb-t) var(--sb-ease),
+      padding var(--sb-t) var(--sb-ease),
+      margin var(--sb-t) var(--sb-ease);
+  }
+
+  // the floating rails (glass, detached) are 68px across inside their margin, so the squares move in 2px
+  :is([data-nav="glass"], [data-layout="detached"]) .side {
+    --rail-in: 2px;
+  }
+
+  // The rail: the collapsed sidebar, and the hover rail while it is closed. Written as a plain selector
+  // list (not wrapped in :is()), so a change of data-sb restyles the sidebar alone and not the whole page.
+  [data-sb="collapsed"] .side,
+  [data-sb="hover"] .side:not(:hover, :focus-within, .peek) {
+    .brand b,
+    .lbl,
+    .cnt,
+    .new {
+      opacity: 0;
+      transition-duration: 0.1s;
+      transition-delay: 0s;
+    }
+
+    .car {
+      opacity: 0;
+      transition:
+        transform 0.24s cubic-bezier(0.2, 0, 0, 1),
+        opacity 0.1s;
+    }
+
+    .grp {
+      height: 17px;
+      margin-top: 8px;
+      padding: 0 8px;
+      color: transparent;
+      font-size: 0;
+      transition-delay: 0s;
+    }
+
+    // a 40px square round the icon, which sits where it sat in the full row (the row's start padding grows
+    // by the pixel that centres the 18px icon in 40px); --rail-in centres the square in a wider rail
+    .nl > .ni > a,
+    .nl > .ni > button {
+      width: 40px;
+      height: 40px;
+      padding-inline: 11px 0;
+      margin-inline-start: var(--rail-in, 0);
+    }
+
+    .brand {
+      padding-inline-start: calc(6px + var(--rail-in, 0px));
+    }
+
+    // open submenus fold away (sidebar.js animates the height); the rail shows their children in a flyout
+    .ni.open > .sub {
+      height: 0;
+    }
+
+    .nl > .ni.has-cur > button {
+      color: var(--nav-on-ink);
+    }
+
+    .nl > .ni.has-cur > button::before {
+      opacity: 1;
+      background: var(--nav-on);
+      box-shadow: var(--nav-on-lift);
+    }
+
+    .nl > .ni.fly-on:not(.has-cur) > a:not(.on)::before,
+    .nl > .ni.fly-on:not(.has-cur) > button:not(.on)::before {
+      opacity: 1;
+    }
+  }
+}
+
+.fly {
+  --fx: -6px;
+
+  position: fixed;
+  z-index: 70;
+  min-width: 220px;
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: 6px;
+  border-radius: var(--r-ctl);
+  background: var(--nav-panel);
+  color: var(--nav-strong);
+  box-shadow:
+    0 0 0 1px var(--nav-line),
+    0 16px 40px -12px shadow(0.4);
+  opacity: 0;
+  transform: translateX(var(--fx));
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.16s,
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s 0.16s;
+}
+
+.fly.show {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 0.16s,
+    transform 0.16s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s;
+}
+
+.fly-h {
+  padding: 6px 10px;
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  color: var(--nav-muted);
+  white-space: nowrap;
+}
+
+.fly > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.fly .ni > a,
+.fly .ni > button {
+  height: var(--row-sub);
+}
+
+.fly .sub > ul {
+  margin-inline-start: 10px;
+}
+
+.fly.tip {
+  min-width: 0;
+  padding: 6px 10px;
+  pointer-events: none;
+}
+
+.fly.tip .fly-h {
+  padding: 0;
+  font-size: calc(13px * var(--ts));
+  font-weight: 550;
+  color: var(--nav-strong);
+}
+
+[dir="rtl"] .side {
+  box-shadow: inset 1px 0 0 var(--nav-edge);
+}
+
+[dir="rtl"] .fly {
+  --fx: 6px;
+}
+
+@include up(lg) {
+  [data-sb="hover"] .side {
+    width: 64px;
+    z-index: 45;
+    transition:
+      width var(--sb-t) var(--sb-ease),
+      box-shadow 0.2s;
+  }
+
+  [data-sb="hover"] .side:is(:hover, :focus-within),
+  [data-sb="hover"] .side.peek {
+    width: 248px;
+    transition-delay: var(--sb-wait), 0s;
+    background-color: var(--nav-panel);
+    box-shadow:
+      0 0 0 1px var(--nav-line),
+      24px 0 48px -24px shadow(0.4);
+  }
+
+  :is([data-scheme="slate"], [data-scheme="crimson"])[data-sb="hover"] .side:is(:hover, :focus-within) {
+    background-color: var(--nav-bg);
+  }
+
+  [dir="rtl"][data-sb="hover"] .side:is(:hover, :focus-within) {
+    box-shadow:
+      0 0 0 1px var(--nav-line),
+      -24px 0 48px -24px shadow(0.4);
+  }
+}
+
+@include down(lg) {
+  .side {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 280px;
+    z-index: 50;
+    background-color: var(--nav-panel);
+    transform: translateX(-102%);
+    transition: transform 0.55s var(--spring);
+    border-radius: 0 var(--r-card) var(--r-card) 0;
+  }
+
+  [dir="rtl"] .side {
+    transform: translateX(102%);
+    border-radius: var(--r-card) 0 0 var(--r-card);
+  }
+
+  .menu-open .side,
+  [dir="rtl"] .menu-open .side {
+    transform: none;
+  }
+}
+
+.nl a[data-soon] .lbl {
+  opacity: 0.92;
+}
+
+// The sidebar stays still while the page changes (base/_motion.scss, motion between views). The name is set
+// only during a change of page, because a named element paints as its own layer and its menus could fall behind the page
+:active-view-transition .side {
+  view-transition-name: ombri-side;
+}

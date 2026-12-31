@@ -1,0 +1,74 @@
+<!--page {"file": "activity.html", "title": "Activity feed · Ombri", "description": "Ombri admin template: a team social feed with a composer (audience, photos, a poll and a character count), posts with likes, comments and shares, a poll you can vote in, filters and topics, people to follow, and what is coming up.", "current": "pg-activity", "crumbs": [["Northwind", "index.html"], ["Pages", "profile.html"], ["Activity feed", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Activity feed</h1><p>What the Northwind team is sharing this week</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="timeline.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-history"/></svg><span class="lbl-md">Store timeline</span></a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-8 rv">
+        <article class="card" aria-labelledby="afNewH">
+          <h2 class="visually-hidden" id="afNewH">Write a post</h2>
+          <form class="af-new" id="afForm" novalidate>
+            <span class="af-me" id="afMe"></span>
+            <div class="af-new-b">
+              <label class="visually-hidden" for="afText">What would you like to share?</label>
+              <textarea class="form-control" id="afText" rows="2" maxlength="500" placeholder="Share an update with the team" aria-describedby="afLeft"></textarea>
+              <div class="af-poll" id="afPoll" hidden>
+                <label class="visually-hidden" for="afOpt1">First choice</label><input type="text" class="form-control" id="afOpt1" placeholder="First choice" maxlength="60">
+                <label class="visually-hidden" for="afOpt2">Second choice</label><input type="text" class="form-control" id="afOpt2" placeholder="Second choice" maxlength="60">
+              </div>
+              <ul class="af-files list-unstyled" id="afFiles"></ul>
+              <div class="af-new-f">
+                <div class="af-tools">
+                  <button type="button" class="btn btn-icon btn-ghost" id="afPhoto" aria-label="Add a photo" data-tip="Add a photo"><svg class="ico-sm" aria-hidden="true"><use href="#i-image"/></svg></button>
+                  <button type="button" class="btn btn-icon btn-ghost" id="afPollBtn" aria-label="Add a poll" aria-pressed="false" data-tip="Add a poll"><svg class="ico-sm" aria-hidden="true"><use href="#i-chart-bar"/></svg></button>
+                  <label class="visually-hidden" for="afWho">Who sees it</label>
+                  <select class="form-select form-select-sm" id="afWho">
+                    <option value="Everyone">Everyone</option>
+                    <option value="Store">Store team</option>
+                    <option value="Warehouse">Warehouse team</option>
+                    <option value="Support">Support team</option>
+                  </select>
+                </div>
+                <span class="af-left" id="afLeft" aria-live="polite">500 left</span>
+                <button type="submit" class="btn btn-accent btn-sm"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Post</button>
+              </div>
+            </div>
+          </form>
+        </article>
+
+        <div class="af-bar">
+          <div class="seg seg-sm" role="radiogroup" aria-label="Show">
+            <input type="radio" name="afShow" id="afShowAll" value="all" checked><label for="afShowAll">Everything</label>
+            <input type="radio" name="afShow" id="afShowFol" value="following"><label for="afShowFol">Following</label>
+            <input type="radio" name="afShow" id="afShowNews" value="news"><label for="afShowNews">Announcements</label>
+            <input type="radio" name="afShow" id="afShowPics" value="photos"><label for="afShowPics">Photos</label>
+          </div>
+          <p class="af-topic" id="afTopic" hidden></p>
+        </div>
+
+        <h2 class="visually-hidden">Posts</h2>
+        <div class="af-feed" id="afFeed" aria-live="polite"></div>
+      </div>
+
+      <div class="col-12 col-xl-4 rv af-side">
+        <div class="card af-who" role="region" aria-labelledby="afMeH">
+          <div class="af-cover" aria-hidden="true"></div>
+          <div class="af-who-b" id="afMeCard"></div>
+        </div>
+        <article class="card" aria-labelledby="afTopicsH">
+          <div class="c-h"><div><h2 id="afTopicsH">Topics</h2><p>Most talked about this week</p></div></div>
+          <ul class="af-tags list-unstyled mb-0 mt-3" id="afTags"></ul>
+        </article>
+        <article class="card" aria-labelledby="afFollowH">
+          <div class="c-h"><div><h2 id="afFollowH">People to follow</h2><p>From teams you work with</p></div></div>
+          <ul class="list-unstyled mb-0 mt-3 af-people" id="afPeople"></ul>
+        </article>
+        <article class="card" aria-labelledby="afSoonH">
+          <div class="c-h"><div><h2 id="afSoonH">Coming up</h2><p>Team dates this week</p></div></div>
+          <ol class="dated" id="afSoon"></ol>
+        </article>
+      </div>
+    </div>

@@ -1,0 +1,30 @@
+{
+  "root": true,
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "rules": {
+    "no-inline-style": "off",
+    "no-implicit-button-type": "error",
+    "void-style": [
+      "error",
+      {
+        "style": "omit"
+      }
+    ],
+    "no-trailing-whitespace": "off",
+    "long-title": "off",
+    "prefer-native-element": [
+      "error",
+      {
+        "exclude": [
+          "progressbar",
+          "region"
+        ]
+      }
+    ],
+    "no-deprecated-attr": "off",
+    "presentation-role-style": "off",
+    "prefer-tbody": "off"
+  }
+}

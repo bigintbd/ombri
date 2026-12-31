@@ -1,0 +1,58 @@
+/*
+ * Ombri email styles. The build copies each rule onto the matching tags (tools/lib/inline-css.mjs), because
+ * many mail apps drop <style>. Selectors here are a tag, one or more classes, or a tag with classes, and
+ * nothing else: no descendants, no states. Rules inside @media stay in a <style> for the apps that read it.
+ * Colours are plain hex: mail apps don't know CSS variables or oklch.
+ */
+body { margin: 0; padding: 0; background: #eef1f4; color: #18202b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.55; }
+table { border-collapse: collapse; }
+td { vertical-align: top; }
+img { border: 0; display: block; }
+a { color: #0b7a50; font-weight: 600; text-decoration: underline; }
+p { margin: 0 0 14px; }
+h1 { margin: 0 0 10px; color: #18202b; font-size: 24px; line-height: 1.25; font-weight: 700; }
+h2 { margin: 0 0 8px; color: #18202b; font-size: 17px; line-height: 1.3; font-weight: 700; }
+.wrap { width: 100%; background: #eef1f4; }
+.pre { display: none; max-height: 0; overflow: hidden; color: #eef1f4; font-size: 1px; line-height: 1px; }
+.shell { width: 600px; max-width: 600px; margin: 0 auto; }
+.brand { padding: 28px 32px 18px; }
+.logo { color: #18202b; font-size: 19px; font-weight: 800; text-decoration: none; letter-spacing: -0.01em; }
+.mark { display: inline-block; width: 26px; height: 26px; margin-right: 8px; border-radius: 9px; background: #0b7a50; vertical-align: -7px; }
+.card { background: #ffffff; border-radius: 16px; padding: 32px; }
+.muted { color: #5d6673; font-size: 13px; }
+.small { font-size: 13px; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #0b7a50; color: #ffffff; font-size: 15px; font-weight: 700; text-decoration: none; }
+.btn.ghost { background: #e3f3ec; color: #0b5c3c; }
+.code { display: inline-block; padding: 12px 18px; border-radius: 12px; background: #e3f3ec; color: #0b5c3c; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 28px; font-weight: 700; letter-spacing: 6px; }
+.note { padding: 14px 16px; border-radius: 12px; background: #f6f7f9; color: #5d6673; font-size: 13px; }
+.warn { padding: 14px 16px; border-radius: 12px; background: #fff4e0; color: #6b4a00; font-size: 13px; }
+.rule { height: 1px; background: #e3e6ea; line-height: 1px; font-size: 1px; }
+.items { width: 100%; }
+.item { padding: 12px 0; border-bottom: 1px solid #e3e6ea; }
+.thumb { width: 48px; height: 48px; border-radius: 10px; background: #e3f3ec; }
+.qty { color: #5d6673; font-size: 13px; }
+.end { text-align: right; white-space: nowrap; }
+.sum { padding: 6px 0; font-size: 14px; }
+.total { padding: 12px 0 0; border-top: 1px solid #e3e6ea; font-size: 17px; font-weight: 700; }
+.step { padding: 10px 0; }
+.dot { width: 22px; height: 22px; border-radius: 999px; background: #0b7a50; color: #ffffff; font-size: 12px; font-weight: 700; text-align: center; line-height: 22px; }
+.dot.off { background: #e3e6ea; color: #5d6673; }
+.kpi { width: 33%; padding: 14px; border-radius: 12px; background: #f6f7f9; }
+.kpi-v { margin: 0; color: #18202b; font-size: 22px; font-weight: 700; }
+.kpi-l { margin: 0; color: #5d6673; font-size: 12px; }
+.up { color: #0b7a50; font-size: 12px; font-weight: 700; }
+.down { color: #b42318; font-size: 12px; font-weight: 700; }
+.gap { margin-top: 22px; }
+.foot { padding: 22px 32px 36px; color: #5d6673; font-size: 12px; text-align: center; }
+.foot-link { color: #5d6673; font-weight: 400; }
+@media (max-width: 620px) {
+  .shell { width: 100% !important; }
+  .card { padding: 24px 20px !important; border-radius: 0 !important; }
+  .brand { padding: 20px !important; }
+  .kpi { display: block !important; width: auto !important; margin-bottom: 8px !important; }
+}
+@media (prefers-color-scheme: dark) {
+  .wrap { background: #101418 !important; }
+  .card { background: #1a1f25 !important; color: #e6e9ed !important; }
+  h1, h2, .logo, .kpi-v { color: #f1f3f5 !important; }
+}

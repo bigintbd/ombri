@@ -1,0 +1,36 @@
+<!--page {"file": "gallery.html", "title": "Gallery · Ombri", "description": "Ombri admin template: a picture gallery with albums, filters by collection, sorting, favourites, a grid or mosaic layout and a full-screen viewer with zoom and swipe.", "current": "pg-gallery", "crumbs": [["Northwind", "index.html"], ["Pages", "profile.html"], ["Gallery", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Gallery</h1><p>Product pictures for the spring catalogue</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-accent btn-sm" data-toast="Uploading is a sample: connect it to your own storage"><svg class="ico-sm" aria-hidden="true"><use href="#i-upload"/></svg><span class="lbl-md">Upload pictures</span></button>
+      </div>
+    </section>
+
+    <section class="gl-albums rv" aria-labelledby="glAlbH">
+      <h2 class="visually-hidden" id="glAlbH">Albums</h2>
+      <ul class="gl-alb-list" id="glAlbums"></ul>
+    </section>
+
+    <section class="card gl rv" aria-labelledby="glH">
+      <div class="c-h gl-bar">
+        <div><h2 id="glH">All pictures</h2><p id="glSum" aria-live="polite"></p></div>
+        <div class="gl-tools">
+          <label class="gl-sel"><span class="visually-hidden">Collection</span><select class="form-select form-select-sm" id="glCat"></select></label>
+          <label class="gl-sel"><span class="visually-hidden">Sort</span><select class="form-select form-select-sm" id="glSort">
+            <option value="new">Newest first</option>
+            <option value="name">Name, A to Z</option>
+            <option value="fav">Favourites first</option>
+          </select></label>
+          <div class="seg seg-sm" role="radiogroup" aria-label="Layout">
+            <input type="radio" name="glLayout" id="glGrid" value="grid" checked><label for="glGrid"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="visually-hidden">Grid</span></label>
+            <input type="radio" name="glLayout" id="glMosaic" value="mosaic"><label for="glMosaic"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="visually-hidden">Mosaic</span></label>
+          </div>
+        </div>
+      </div>
+      <ul class="gl-grid" id="glGridList"></ul>
+      <div class="empty" id="glNone" hidden>
+        <span class="empty-pic" data-scene="box"></span>
+        <b>No pictures here yet</b>
+        <p>Pick another collection, or upload the first pictures for this one.</p>
+      </div>
+    </section>

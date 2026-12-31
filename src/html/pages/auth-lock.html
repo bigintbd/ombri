@@ -1,0 +1,31 @@
+<!--page {"file": "auth-lock.html", "layout": "blank", "title": "Locked · Ombri", "description": "Your Ombri session is locked. Enter your password to carry on.", "about": "A locked session: the person’s name and picture with a password to carry on"} -->
+<div class="lock">
+  <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true"></svg>
+  <header class="lock-bar">
+    <a class="auth-brand" href="index.html"><!-- @include logo --><b>Ombri</b></a>
+    <span class="grow"></span>
+    <!-- @include cz-btn -->
+    <!-- @include theme-btn -->
+  </header>
+  <main class="lock-main" id="main" tabindex="-1">
+    <div class="lock-clock">
+      <p class="lock-time" data-clock="time">09:41</p>
+      <p class="lock-date" data-clock="date">Tuesday 22 December</p>
+    </div>
+    <div class="card lock-card rv">
+      <span class="lock-av" data-shape="cookie" aria-hidden="true">AM</span>
+      <h1>Alex Morgan</h1>
+      <p class="auth-sub">Locked after 15 minutes away. Enter your password to carry on where you left off.</p>
+      <form class="lock-form" novalidate data-validate data-next="index.html" data-busy="Unlocking…">
+        <label class="visually-hidden" for="password">Password</label>
+        <div class="pw">
+          <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required minlength="8" value="ombri-demo" placeholder="Password" aria-describedby="passwordErr">
+          <button type="button" class="pw-eye" data-pw-toggle="password" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          <div class="invalid-feedback" id="passwordErr">Enter your password: 8 characters or more.</div>
+        </div>
+        <button class="btn btn-accent btn-lg auth-go" type="submit"><svg class="ico-sm" aria-hidden="true"><use href="#i-lock-keyhole-open"/></svg><span>Unlock</span></button>
+      </form>
+      <p class="auth-alt">Not Alex? <a href="auth-sign-in.html">Sign in as someone else</a></p>
+    </div>
+  </main>
+</div>

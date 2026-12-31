@@ -1,0 +1,27 @@
+<!--page {"file": "error-500.html", "layout": "blank", "title": "Server error · Ombri", "description": "Something went wrong on our side.", "about": "500: something went wrong on the server"} -->
+<div class="err-page">
+  <!-- @include blank-bar -->
+  <main class="err" id="main" tabindex="-1">
+    <div class="err-code rv" aria-hidden="true"><span>5</span><span class="err-o err-o-bad"><span class="err-bloom" data-shape="flower" data-hover="clover"></span><span class="err-pic" data-scene="plug"></span></span><span>0</span></div>
+    <p class="err-eyebrow">Error 500 · Server error</p>
+    <h1>Something broke on our side</h1>
+    <p class="err-sub">It isn’t you. We’ve logged the problem and someone is on it. Trying again in a minute usually works.</p>
+    <div class="err-acts">
+      <button type="button" class="btn btn-accent" data-reload><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg>Try again</button>
+      <a class="btn btn-outline-neutral" href="index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-house"/></svg>Back to dashboard</a>
+    </div>
+    <section class="card err-card err-health" aria-labelledby="healthTitle">
+      <h2 id="healthTitle">Service status</h2>
+      <ul class="err-svc">
+        <li><span class="err-dot is-ok"></span><b>Dashboards</b><span>Working</span></li>
+        <li><span class="err-dot is-slow"></span><b>Reports</b><span>Slower than usual</span></li>
+        <li><span class="err-dot is-down"></span><b>Exports</b><span>Not working</span></li>
+      </ul>
+      <div class="err-ref">
+        <span>Reference <code class="tn" id="errRef">ERR-500-7F3A</code></span>
+        <button type="button" class="btn btn-sm btn-outline-neutral" data-copy="errRef"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy</button>
+      </div>
+    </section>
+  </main>
+  <!-- @include blank-foot -->
+</div>

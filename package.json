@@ -1,0 +1,115 @@
+{
+  "name": "ombri",
+  "version": "1.0.0",
+  "description": "Ombri: a free, open-source admin dashboard template on Bootstrap 5.3, with one seed colour, four colour schemes and a live customizer.",
+  "license": "MIT",
+  "author": {
+    "name": "Big Integer",
+    "email": "info@bigintbd.com",
+    "url": "https://bigintbd.com"
+  },
+  "homepage": "https://preview.bigintbd.com/ombri/",
+  "documentation": "https://documentation.bigintbd.com/ombri/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bigintbd/ombri.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bigintbd/ombri/issues"
+  },
+  "private": false,
+  "type": "module",
+  "main": "dist/js/ombri.min.js",
+  "style": "dist/css/ombri.min.css",
+  "sass": "src/scss/ombri.scss",
+  "jsdelivr": "dist/js/ombri.min.js",
+  "unpkg": "dist/js/ombri.min.js",
+  "types": "dist/types/ombri.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/ombri.d.ts",
+      "default": "./dist/js/ombri.min.js"
+    },
+    "./css/*": "./dist/css/*",
+    "./js/*": "./dist/js/*",
+    "./scss/*": "./src/scss/*",
+    "./fonts/*": "./dist/fonts/*",
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": true,
+  "keywords": [
+    "bootstrap",
+    "bootstrap5",
+    "admin",
+    "dashboard",
+    "template",
+    "sass"
+  ],
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "clean": "node tools/build.mjs --clean",
+    "release": "node tools/release.mjs",
+    "screenshots": "node tools/screenshots.mjs",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:classes && npm run lint:html && npm run lint:emails",
+    "lint:js": "eslint src/js tools",
+    "lint:css": "stylelint \"src/scss/**/*.scss\"",
+    "lint:classes": "node tools/classes.mjs",
+    "lint:html": "html-validate \"dist/*.html\" \"dist/docs/*.html\"",
+    "lint:emails": "html-validate --config .htmlvalidate-emails.json \"dist/emails/*.html\"",
+    "format": "prettier --write \"src/**/*.{js,scss}\" \"tools/**/*.{mjs,cjs}\" eslint.config.js",
+    "test": "npm run build && npm run lint && npm run format:check",
+    "format:check": "prettier --check \"src/**/*.{js,scss}\" \"tools/**/*.{mjs,cjs}\" eslint.config.js",
+    "test:responsive": "node tools/responsive.mjs",
+    "test:responsive:quick": "node tools/responsive.mjs --quick",
+    "test:visual": "node tools/visual.mjs",
+    "test:browsers": "node tools/browsers.mjs",
+    "test:pages": "node tools/checks.mjs",
+    "test:engines": "node tools/browsers.mjs && node tools/checks.mjs --browser=firefox --skip=a11y,contrast && node tools/checks.mjs --browser=webkit --skip=a11y,contrast",
+    "test:a11y": "node tools/checks.mjs --only=a11y",
+    "test:contrast": "node tools/checks.mjs --only=contrast",
+    "test:visual:update": "node tools/visual.mjs --update",
+    "check": "npm test && npm run lint:classes && npm run lint:html && npm run test:visual && npm run test:pages"
+  },
+  "dependencies": {
+    "@popperjs/core": "^2.11.8",
+    "bootstrap": "5.3.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "axe-core": "^4.14.1",
+    "autoprefixer": "^10.7.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "html-validate": "^11.29.0",
+    "lucide-static": "1.84.0",
+    "playwright": "^1.66.1",
+    "postcss": "^8.5.35",
+    "postcss-selector-parser": "^7.2.1",
+    "prettier": "^3.10.3",
+    "sass": "1.109.0",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Edge versions",
+    "last 2 Firefox versions",
+    "Firefox ESR",
+    "Safari >= 16.4",
+    "iOS >= 16.4"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "src",
+    "skills",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "AGENTS.md"
+  ]
+}

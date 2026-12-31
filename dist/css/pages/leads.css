@@ -1,0 +1,34 @@
+.ld-mail {
+  color: var(--ink-2);
+}
+
+.ld-wait li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ld-wait li:last-child {
+  border-bottom: 0;
+}
+
+.ld-wait .rec {
+  flex: 1 1 220px;
+}
+
+.ld-none {
+  color: var(--muted);
+}
+
+.ld-who {
+  margin-bottom: 8px;
+}
+
+.ld-say {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}

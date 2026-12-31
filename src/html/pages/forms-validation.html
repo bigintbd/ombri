@@ -1,0 +1,114 @@
+<!--page {"file": "forms-validation.html", "title": "Validation · Ombri", "description": "Ombri admin template: form checks for every kind of field, valid and invalid states, tooltip messages, common rules, a live availability check and errors sent back by a server.", "current": "ui-form-validation", "crumbs": [["Northwind", "index.html"], ["UI", "components.html"], ["Forms", "forms-elements.html"], ["Validation", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Validation</h1><p>Clear, specific messages for every field, checked by the browser’s own rules</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#every">Every field</a><a href="#states">States</a><a href="#tooltips">Tooltip messages</a><a href="#rules">Rules</a><a href="#live">Live check</a><a href="#server">Server errors</a>
+    </nav>
+
+    <div class="row bento">
+      <!-- Every field -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="every" aria-labelledby="h-every">
+        <div class="c-h"><div><h2 id="h-every">Every kind of field</h2><p>Press Check form with nothing filled in to see each message</p></div></div>
+        <form class="row g-3 cp-form" action="#" novalidate data-validate data-summary="vaSum" data-done-toast="Everything checks out. Nothing was sent from this sample page.">
+          <div class="col-12 form-sum" id="vaSum" tabindex="-1" role="alert" hidden><p class="form-sum-t"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-alert"/></svg><span class="form-sum-t-text"></span></p><ul></ul></div>
+          <div class="col-md-6"><label class="form-label" for="vaName">Name</label><input type="text" class="form-control" id="vaName" required aria-describedby="vaNameErr"><div class="invalid-feedback" id="vaNameErr">Enter your name.</div></div>
+          <div class="col-md-6"><label class="form-label" for="vaMail">Email</label><input type="email" class="form-control" id="vaMail" required aria-describedby="vaMailErr"><div class="invalid-feedback" id="vaMailErr">Enter an email like name@company.com.</div></div>
+          <div class="col-md-6"><label class="form-label" for="vaCountry">Country</label><select class="form-select" id="vaCountry" required aria-describedby="vaCountryErr"><option value="">Choose one</option><option>United Kingdom</option><option>Netherlands</option></select><div class="invalid-feedback" id="vaCountryErr">Choose a country.</div></div>
+          <div class="col-md-6"><label class="form-label" for="vaSite">Website</label><div class="input-group has-validation"><span class="input-group-text">https://</span><input type="text" class="form-control" id="vaSite" required pattern="[a-z0-9\-]+(\.[a-z0-9\-]+)+" aria-describedby="vaSiteErr"><div class="invalid-feedback" id="vaSiteErr">Enter a web address like northwind.co.</div></div></div>
+          <div class="col-12"><label class="form-label" for="vaAbout">About the store</label><textarea class="form-control" id="vaAbout" rows="2" required minlength="20" aria-describedby="vaAboutErr"></textarea><div class="invalid-feedback" id="vaAboutErr">Write at least 20 characters.</div></div>
+          <div class="col-md-6"><div class="form-floating"><input type="text" class="form-control" id="vaCode" placeholder="Code" required pattern="[A-Z]{3}-[0-9]{3}" aria-describedby="vaCodeErr"><label for="vaCode">Partner code</label><div class="invalid-feedback" id="vaCodeErr">Three capitals, a dash and three digits, like ABC-123.</div></div></div>
+          <div class="col-md-6"><label class="form-label" for="vaDoc">Licence document</label><input type="file" class="form-control" id="vaDoc" required accept="application/pdf" aria-describedby="vaDocErr"><div class="invalid-feedback" id="vaDocErr">Attach your licence as a PDF.</div></div>
+          <div class="col-md-6">
+            <fieldset>
+              <legend class="form-label">Store type</legend>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="vaType" id="vaType1" required><label class="form-check-label" for="vaType1">Online</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="vaType" id="vaType2" required><label class="form-check-label" for="vaType2">Shop</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="vaType" id="vaType3" required><label class="form-check-label" for="vaType3">Both</label><div class="invalid-feedback">Choose one type.</div></div>
+            </fieldset>
+          </div>
+          <div class="col-md-6">
+            <span class="form-label d-block">Agreements</span>
+            <div class="form-check"><input class="form-check-input" type="checkbox" id="vaTerms" required><label class="form-check-label" for="vaTerms">I accept the seller terms</label><div class="invalid-feedback">You need to accept the terms to carry on.</div></div>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="vaAge" required><label class="form-check-label" for="vaAge">I’m 18 or over</label><div class="invalid-feedback">Sellers need to be 18 or over.</div></div>
+          </div>
+          <div class="col-12 d-flex gap-2"><button type="submit" class="btn btn-accent">Check form</button><button type="reset" class="btn btn-outline-neutral">Clear</button></div>
+        </form>
+      </article></div>
+
+      <!-- States -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="states" aria-labelledby="h-states">
+        <div class="c-h"><div><h2 id="h-states">Valid and invalid, side by side</h2><p>How each control looks once it has been checked</p></div></div>
+        <div class="row g-3 cp-form">
+          <div class="col-6"><label class="form-label" for="stV1">Text</label><input type="text" class="form-control is-valid" id="stV1" value="Northwind" aria-describedby="stV1m"><div class="valid-feedback" id="stV1m">Looks good.</div></div>
+          <div class="col-6"><label class="form-label" for="stI1">Text</label><input type="text" class="form-control is-invalid" id="stI1" value="N" aria-describedby="stI1m"><div class="invalid-feedback" id="stI1m">At least 2 letters.</div></div>
+          <div class="col-6"><label class="form-label" for="stV2">Select</label><select class="form-select is-valid" id="stV2"><option>Rotterdam</option></select></div>
+          <div class="col-6"><label class="form-label" for="stI2">Select</label><select class="form-select is-invalid" id="stI2" aria-describedby="stI2m"><option>Choose one</option></select><div class="invalid-feedback" id="stI2m">Choose a warehouse.</div></div>
+          <div class="col-6"><label class="form-label" for="stV3">Group</label><div class="input-group"><span class="input-group-text">$</span><input type="text" class="form-control is-valid" id="stV3" value="49.00"></div></div>
+          <div class="col-6"><label class="form-label" for="stI3">Group</label><div class="input-group has-validation"><span class="input-group-text">$</span><input type="text" class="form-control is-invalid" id="stI3" value="-4" aria-describedby="stI3m"><div class="invalid-feedback" id="stI3m">Prices can’t be below zero.</div></div></div>
+          <div class="col-6"><div class="form-check"><input class="form-check-input is-valid" type="checkbox" id="stV4" checked><label class="form-check-label" for="stV4">Checkbox</label></div><div class="form-check form-switch"><input class="form-check-input is-valid" type="checkbox" role="switch" id="stV5" checked><label class="form-check-label" for="stV5">Switch</label></div></div>
+          <div class="col-6"><div class="form-check"><input class="form-check-input is-invalid" type="checkbox" id="stI4"><label class="form-check-label" for="stI4">Checkbox</label></div><div class="form-check form-switch"><input class="form-check-input is-invalid" type="checkbox" role="switch" id="stI5"><label class="form-check-label" for="stI5">Switch</label></div></div>
+          <div class="col-6"><label class="form-label" for="stV6">Note</label><textarea class="form-control is-valid" id="stV6" rows="2">Fragile, handle with care.</textarea></div>
+          <div class="col-6"><label class="form-label" for="stI6">Note</label><textarea class="form-control is-invalid" id="stI6" rows="2" aria-describedby="stI6m"></textarea><div class="invalid-feedback" id="stI6m">Add a note for the courier.</div></div>
+        </div>
+      </article></div>
+
+      <!-- Tooltip messages -->
+      <div class="col-12 col-xl-5 rv"><article class="card" id="tooltips" aria-labelledby="h-tooltips">
+        <div class="c-h"><div><h2 id="h-tooltips">Tooltip messages</h2><p>Messages float under the field, so the layout doesn’t move</p></div></div>
+        <form class="row g-4 cp-form va-tips" action="#" novalidate data-validate data-done-toast="Address saved on this sample page only">
+          <div class="col-md-6 position-relative"><label class="form-label" for="ttStreet">Street</label><input type="text" class="form-control" id="ttStreet" required autocomplete="address-line1"><div class="invalid-tooltip">Enter the street.</div></div>
+          <div class="col-md-6 position-relative"><label class="form-label" for="ttCity">City</label><input type="text" class="form-control" id="ttCity" required autocomplete="address-level2"><div class="invalid-tooltip">Enter the city.</div></div>
+          <div class="col-md-6 position-relative"><label class="form-label" for="ttPost">Postcode</label><input type="text" class="form-control" id="ttPost" required pattern="[A-Za-z0-9 ]{3,10}" autocomplete="postal-code"><div class="invalid-tooltip">3 to 10 letters or numbers.</div><div class="valid-tooltip">Postcode found.</div></div>
+          <div class="col-md-6 position-relative"><label class="form-label" for="ttCountry">Country</label><select class="form-select" id="ttCountry" required autocomplete="country-name"><option value="">Choose one</option><option>United Kingdom</option><option>Netherlands</option></select><div class="invalid-tooltip">Choose a country.</div></div>
+          <div class="col-12 pt-2"><button type="submit" class="btn btn-accent">Save address</button></div>
+        </form>
+      </article></div>
+
+      <!-- Rules -->
+      <div class="col-12 col-xl-7 rv"><article class="card" id="rules" aria-labelledby="h-rules">
+        <div class="c-h"><div><h2 id="h-rules">Common rules</h2><p>Each field shows its rule as a hint, and checks it as you leave the field</p></div></div>
+        <form class="row g-3 cp-form" action="#" novalidate data-validate data-live data-done-toast="All rules pass on this sample page">
+          <div class="col-md-6"><label class="form-label" for="ruLen">Between 4 and 12 characters</label><input type="text" class="form-control" id="ruLen" minlength="4" maxlength="12" required aria-describedby="ruLenH ruLenE"><div class="form-text" id="ruLenH">Letters and numbers.</div><div class="invalid-feedback" id="ruLenE">Use 4 to 12 characters.</div></div>
+          <div class="col-md-6"><label class="form-label" for="ruNum">A number from 1 to 100, in steps of 5</label><input type="number" class="form-control" id="ruNum" min="1" max="100" step="5" value="7" aria-describedby="ruNumE"><div class="invalid-feedback" id="ruNumE">Use 5, 10, 15 and so on, up to 100.</div></div>
+          <div class="col-md-6"><label class="form-label" for="ruUrl">A full web address</label><input type="url" class="form-control" id="ruUrl" placeholder="https://" required aria-describedby="ruUrlE"><div class="invalid-feedback" id="ruUrlE">Start with https:// and include the domain.</div></div>
+          <div class="col-md-6"><label class="form-label" for="ruDate">A date from today on</label><input type="date" class="form-control" id="ruDate" min="2026-12-23" value="2026-12-20" aria-describedby="ruDateE"><div class="invalid-feedback" id="ruDateE">Pick today or a later day.</div></div>
+          <div class="col-md-6">
+            <label class="form-label" for="ruPw">New password</label>
+            <div class="pw"><input class="form-control" type="password" id="ruPw" autocomplete="new-password" required minlength="8" pattern="(?=.*\d)(?=.*[A-Za-z]).{8,}" aria-describedby="ruPwE"><button type="button" class="pw-eye" data-pw-toggle="ruPw" aria-pressed="false" aria-label="Show password"><svg class="ico-sm" aria-hidden="true"><use href="#i-eye"/></svg></button><div class="invalid-feedback" id="ruPwE">8 or more characters with a letter and a number.</div></div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label" for="ruPw2">Type it again</label>
+            <input class="form-control" type="password" id="ruPw2" autocomplete="new-password" required data-match="ruPw" aria-describedby="ruPw2E"><div class="invalid-feedback" id="ruPw2E">The two passwords don’t match.</div>
+          </div>
+          <div class="col-12"><button type="submit" class="btn btn-accent">Check rules</button></div>
+        </form>
+      </article></div>
+
+      <!-- Live check -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="live" aria-labelledby="h-live">
+        <div class="c-h"><div><h2 id="h-live">Live availability check</h2><p>Checks the name a moment after you stop typing</p></div></div>
+        <form class="cp-form" action="#" novalidate data-validate data-done-toast="Store address claimed on this sample page only">
+          <label class="form-label" for="lvSlug">Store address</label>
+          <div class="input-group has-validation">
+            <span class="input-group-text">ombri.store/</span>
+            <input type="text" class="form-control" id="lvSlug" required pattern="[a-z0-9\-]{3,30}" autocomplete="off" spellcheck="false" aria-describedby="lvMsg lvErr">
+            <div class="invalid-feedback" id="lvErr">That address is taken, or uses letters other than a to z, numbers and dashes.</div>
+          </div>
+          <p class="lv-msg" id="lvMsg" aria-live="polite">Try northwind (taken) or a name of your own.</p>
+          <button type="submit" class="btn btn-accent">Claim address</button>
+        </form>
+      </article></div>
+
+      <!-- Server errors -->
+      <div class="col-12 col-xl-6 rv"><article class="card" id="server" aria-labelledby="h-server">
+        <div class="c-h"><div><h2 id="h-server">Errors sent back by a server</h2><p>The form passes the browser’s rules, then the server says what’s wrong</p></div></div>
+        <form class="row g-3 cp-form" id="svForm" action="#" novalidate>
+          <div class="col-12 form-sum" id="svSum" tabindex="-1" role="alert" hidden><p class="form-sum-t"><svg class="ico-sm" aria-hidden="true"><use href="#i-server-crash"/></svg><span class="form-sum-t-text">The server couldn’t save this. Fix the fields below.</span></p><ul></ul></div>
+          <div class="col-md-6"><label class="form-label" for="svMail">Email</label><input type="email" class="form-control" id="svMail" value="alex@northwind.co" required aria-describedby="svMailE"><div class="invalid-feedback" id="svMailE"></div></div>
+          <div class="col-md-6"><label class="form-label" for="svCoupon">Coupon</label><input type="text" class="form-control" id="svCoupon" value="SUMMER24" aria-describedby="svCouponE"><div class="invalid-feedback" id="svCouponE"></div></div>
+          <div class="col-12 d-flex gap-2 align-items-center"><button type="submit" class="btn btn-accent" data-busy="Saving…">Save</button><span class="form-text m-0">Try it as is, then change both fields.</span></div>
+        </form>
+      </article></div>
+    </div>

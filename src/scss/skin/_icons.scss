@@ -1,0 +1,12 @@
+// Shapes for components whose icon Bootstrap draws in CSS: close, chevrons. Drawn as masks over
+// currentcolor, so they take the component's colour in every scheme.
+@function ombri-mask($path) {
+  @return url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e#{$path}%3c/svg%3e");
+}
+
+:root {
+  --mask-x: #{ombri-mask("%3cpath d='M18 6 6 18M6 6l12 12'/%3e")};
+  --mask-down: #{ombri-mask("%3cpath d='m6 9 6 6 6-6'/%3e")};
+  --mask-left: #{ombri-mask("%3cpath d='m15 18-6-6 6-6'/%3e")};
+  --mask-right: #{ombri-mask("%3cpath d='m9 18 6-6-6-6'/%3e")};
+}

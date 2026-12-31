@@ -1,0 +1,671 @@
+// Kanban: the board summary and filters, columns that scroll sideways, cards, the list view and the card editor.
+@use "../abstracts" as *;
+
+.kb-boards {
+  width: auto;
+}
+
+// ---------- Summary and filters ----------
+.kb-top {
+  gap: 16px;
+  margin-bottom: var(--gap);
+}
+
+.kb-sum {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+.kb-sum-i {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 90px;
+}
+
+.kb-sum-i small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.kb-sum-i b {
+  font-size: calc(22px * var(--ts));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.kb-sum-i .meter {
+  width: 100px;
+}
+
+.kb-sum-i.is-bad b {
+  color: var(--bad);
+}
+
+.kb-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.kb-tools .app-search {
+  flex: 0 1 240px;
+}
+
+.kb-tools .form-select {
+  width: auto;
+}
+
+.kb-tools .grow {
+  flex: 1;
+}
+
+.kb-people {
+  display: flex;
+  padding-inline-start: 4px;
+}
+
+.kb-pp {
+  margin-inline-start: -4px;
+  padding: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.kb-pp .av {
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.kb-pp[aria-pressed="true"] .av {
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--pri);
+}
+
+.kb-pp:hover {
+  position: relative;
+  z-index: 1;
+}
+
+// ---------- Board ----------
+.kb {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+
+.kb[data-view="list"] {
+  display: block;
+  overflow: visible;
+}
+
+.kb-col {
+  display: flex;
+  flex: 0 0 300px;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100dvh - 160px);
+  padding: 12px;
+  border-radius: var(--r);
+  background: var(--s1);
+  scroll-snap-align: start;
+}
+
+.kb-col.is-over-limit {
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--warn) 70%, transparent);
+}
+
+.kb-ch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding-inline-start: 4px;
+}
+
+.kb-ch h3 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: calc(14px * var(--ts));
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kb-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kb-count.is-over {
+  background: color-mix(in oklab, var(--warn) 22%, var(--surface));
+}
+
+.kb-warn {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--warn) 16%, transparent);
+  color: var(--ink);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.kb-limit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.kb-limit label {
+  flex-basis: 100%;
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.kb-limit input {
+  flex: 1;
+}
+
+.kb-rename {
+  font-weight: 700;
+}
+
+.kb-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 48px;
+  margin: 0;
+  padding: 2px;
+  overflow-y: auto;
+  border-radius: 12px;
+  list-style: none;
+}
+
+.kb-cards.is-target {
+  background: color-mix(in oklab, var(--pri) 8%, transparent);
+}
+
+.kb-empty {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.kb-ghost {
+  height: 56px;
+  border: 2px dashed color-mix(in oklab, var(--pri) 55%, transparent);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--pri) 6%, transparent);
+}
+
+// ---------- Cards ----------
+.kb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 2px 4px -2px shadow(0.12);
+  cursor: grab;
+}
+
+.kb-card:hover {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--pri) 40%, var(--line)),
+    0 8px 18px -10px shadow(0.35);
+}
+
+.kb-card.is-urgent {
+  box-shadow:
+    inset 3px 0 0 var(--bad),
+    0 0 0 1px var(--line);
+}
+
+.kb-card.is-drag {
+  opacity: 0.35;
+}
+
+.kb-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.kb-open:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.kb-labs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kb-labs .mail-lab {
+  height: 20px;
+  font-size: calc(11px * var(--ts));
+}
+
+.kb-t {
+  font-size: calc(14px * var(--ts));
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+// its text sets its own direction (dir="auto"): in an Arabic page an English line reads left to right, and
+// the "…" where it is cut stays in view (with the page's direction it fell outside the box)
+.kb-d {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.kb-prog {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--s2);
+}
+
+.kb-prog i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pri);
+}
+
+.kb-prog.is-done i {
+  background: var(--good);
+}
+
+.kb-f {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.kb-f svg {
+  width: 14px;
+  height: 14px;
+}
+
+.kb-f .avs {
+  margin-inline-start: auto;
+}
+
+.kb-n,
+.kb-due,
+.kb-pri {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kb-due {
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.kb-due.is-late {
+  background: color-mix(in oklab, var(--bad) 16%, transparent);
+  color: color-mix(in oklab, var(--bad) 70%, var(--ink));
+}
+
+.kb-due.is-soon {
+  background: color-mix(in oklab, var(--warn) 20%, transparent);
+  color: var(--ink);
+}
+
+.kb-pri.high {
+  color: var(--warn);
+}
+
+.kb-pri.urgent {
+  color: var(--bad);
+}
+
+.kb-add {
+  display: grid;
+  gap: 6px;
+}
+
+.kb-add[hidden] {
+  display: none;
+}
+
+.kb-add span {
+  display: flex;
+  gap: 6px;
+}
+
+.kb-addb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.kb-addb:hover {
+  background: color-mix(in oklab, var(--ink) 6%, transparent);
+}
+
+.kb-addb[hidden] {
+  display: none;
+}
+
+.kb-addb svg,
+.kb-newcol svg {
+  width: 16px;
+  height: 16px;
+}
+
+.kb-newcol {
+  display: flex;
+  flex: 0 0 240px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.kb-newcol:hover {
+  border-color: var(--pri);
+  color: var(--pri);
+}
+
+// a folded column becomes a narrow strip with its name running down
+.kb-col.is-folded {
+  flex-basis: 56px;
+  align-items: center;
+}
+
+.kb-col.is-folded .kb-ch {
+  flex-direction: column-reverse;
+  padding: 0;
+}
+
+.kb-col.is-folded h3 {
+  writing-mode: vertical-rl;
+}
+
+.kb-col.is-folded .kb-cards,
+.kb-col.is-folded .kb-addb,
+.kb-col.is-folded .kb-add,
+.kb-col.is-folded .kb-warn {
+  display: none;
+}
+
+.kb-help {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.kb-help[hidden] {
+  display: none;
+}
+
+// ---------- List ----------
+.kb-lt {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: start;
+}
+
+.kb-lt:hover {
+  color: var(--pri);
+  text-decoration: underline;
+}
+
+// ---------- Card editor ----------
+.kb-title-in.form-control {
+  padding-inline: 8px;
+  border-color: transparent;
+  background: transparent;
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+}
+
+.kb-title-in.form-control:hover,
+.kb-title-in.form-control:focus {
+  border-color: var(--line);
+}
+
+.kb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kb-side fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.kb-side legend {
+  float: none;
+}
+
+.kb-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px 0 4px;
+  border-radius: 999px;
+  background: var(--s1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kb-chip .mail-dot {
+  margin-inline-start: 6px;
+}
+
+.btn-check:checked + .kb-chip {
+  background: var(--pri-c);
+  box-shadow: inset 0 0 0 1.5px var(--pri);
+  color: var(--on-pri-c);
+}
+
+.btn-check:focus-visible + .kb-chip {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+.kb-sh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.kb-sh .side-h {
+  margin: 0 0 6px;
+}
+
+.kb-sh small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.kb-check {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kb-check li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.kb-check .form-check {
+  margin: 0;
+}
+
+.kb-check input:checked + label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.kb-comments {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.kb-comments li {
+  display: flex;
+  gap: 10px;
+}
+
+.kb-comments p {
+  margin: 0;
+}
+
+.kb-comments p:first-child {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: calc(13px * var(--ts));
+}
+
+.kb-comments small,
+.kb-none {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.kb-comment-new {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+}
+
+@media (width < 576px) {
+  .kb-col {
+    flex-basis: 84vw;
+  }
+
+  .kb-tools .app-search {
+    flex-basis: 100%;
+  }
+}
+
+// ---------- New board: templates as cards to pick ----------
+.kb-tpls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kb-tpls input {
+  position: absolute;
+  opacity: 0;
+}
+
+.kb-tpls label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctl);
+  cursor: pointer;
+}
+
+.kb-tpls small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.kb-tpls input:checked + label {
+  border-color: color-mix(in oklch, var(--pri) 60%, transparent);
+  background: color-mix(in oklch, var(--pri) 8%, var(--surface));
+}
+
+.kb-tpls input:focus-visible + label {
+  outline: 2px solid var(--pri);
+  outline-offset: 1px;
+}
+
+@media (width < 480px) {
+  .kb-tpls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

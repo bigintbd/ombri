@@ -1,0 +1,155 @@
+// Cards, card headers and the card styles from the customizer.
+@use "../abstracts" as *;
+
+// The bento is a Bootstrap .row: its gutters follow the density setting, and every column
+// stretches its card (or KPI grid) to the row's height.
+.bento {
+  --bs-gutter-x: var(--gap);
+  --bs-gutter-y: var(--gap);
+}
+
+.bento > * {
+  display: flex;
+  flex-direction: column;
+}
+
+.bento > * > * {
+  flex: 1 1 auto;
+}
+
+.card {
+  border: 0;
+
+  --bs-card-border-width: 0;
+
+  background: var(--surface);
+  border-radius: var(--r);
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.c-h {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.c-h h2 {
+  margin: 0;
+  font-size: calc(16px * var(--ts));
+  font-weight: 700;
+  font-variation-settings:
+    "wdth" 100,
+    "opsz" 18;
+}
+
+.c-h p {
+  margin: 0;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.c-h .end {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 8px;
+}
+
+// tools holding a colour key are never narrower than the key, so the header wraps them under the title
+.c-h > .end:has(> .vscale) {
+  min-width: min-content;
+}
+
+[data-cards="outlined"] :is(.card:not(.hero), .kpi) {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+[data-cards="raised"] .card:not(.hero) {
+  box-shadow:
+    0 1px 2px shadow(0.06, "cool"),
+    0 12px 32px -16px shadow(0.18, "cool");
+}
+
+[data-cards="raised"][data-bs-theme="dark"] .card:not(.hero) {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 16px 40px -16px shadow(0.7);
+}
+
+@include phone {
+  .card {
+    padding: 16px;
+  }
+}
+
+.card:not(.hero) {
+  box-shadow: var(--card-ring);
+}
+
+// ---------- Card actions (components/cards.js): fold, refresh, full screen and remove ----------
+// the buttons stay on the title's row, and the title's text wraps beside them
+.c-h:has(> .c-acts) > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.c-h .c-acts {
+  align-self: flex-start;
+  gap: 2px;
+}
+
+.c-act {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-row);
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.c-act:hover {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.c-act[data-card="collapse"] .ico-sm {
+  transition: rotate 0.25s var(--spring);
+}
+
+.c-act[aria-expanded="false"] .ico-sm {
+  rotate: -90deg;
+}
+
+[dir="rtl"] .c-act[aria-expanded="false"] .ico-sm {
+  rotate: 90deg;
+}
+
+.c-act[aria-busy="true"] .ico-sm {
+  animation: spin 0.9s linear infinite;
+}
+
+.card-fold {
+  padding-top: 12px;
+}
+
+// full screen: the card over the page, with the page dimmed behind it
+.card.card-full {
+  position: fixed;
+  inset: 16px;
+  z-index: 1060;
+  overflow: auto;
+  box-shadow:
+    0 0 0 100vmax shadow(0.45),
+    0 30px 60px -20px shadow(0.4);
+  animation: 0.32s var(--spring) backwards view-in;
+}
+
+.has-full-card {
+  overflow: hidden;
+}

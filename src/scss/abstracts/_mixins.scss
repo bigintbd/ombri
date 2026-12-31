@@ -1,0 +1,67 @@
+// Breakpoint mixins on the same map as Bootstrap's grid, so Ombri and Bootstrap switch at the same widths.
+@use "sass:map";
+@use "config" as *;
+
+@function bp($name) {
+  @return map.get($grid-breakpoints, $name);
+}
+
+// up(lg): lg and wider
+@mixin up($name) {
+  @media (min-width: bp($name)) {
+    @content;
+  }
+}
+
+// down(lg): narrower than lg
+@mixin down($name) {
+  @media (max-width: bp($name) - 0.02px) {
+    @content;
+  }
+}
+
+// phone: up to 640px
+@mixin phone {
+  @media (max-width: $phone-max) {
+    @content;
+  }
+}
+
+// above-phone: wider than 640px
+@mixin above-phone {
+  @media (min-width: $phone-max + 1px) {
+    @content;
+  }
+}
+
+// tablet: wider than a phone and narrower than xl
+@mixin tablet {
+  @media (min-width: $phone-max + 1px) and (max-width: bp(xl) - 0.02px) {
+    @content;
+  }
+}
+
+// Hide visually but keep for screen readers (same rules as Bootstrap's .visually-hidden)
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Soft colour in two corners of a page section, so a blank page isn't a flat sheet (put on ::before)
+@mixin corner-tint {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 50% at 100% 0%, color-mix(in oklch, var(--pri-c) 70%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 0% 100%, color-mix(in oklch, var(--ter-c) 60%, transparent), transparent 70%);
+  pointer-events: none;
+}

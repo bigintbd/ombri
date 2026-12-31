@@ -1,0 +1,26 @@
+{
+  "extends": [
+    "html-validate:recommended"
+  ],
+  "rules": {
+    "no-inline-style": "error",
+    "no-implicit-button-type": "error",
+    "void-style": [
+      "error",
+      {
+        "style": "omit"
+      }
+    ],
+    "no-trailing-whitespace": "off",
+    "long-title": "off",
+    "prefer-native-element": [
+      "error",
+      {
+        "exclude": [
+          "progressbar",
+          "region"
+        ]
+      }
+    ]
+  }
+}

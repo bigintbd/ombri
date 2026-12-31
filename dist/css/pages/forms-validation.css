@@ -1,0 +1,14 @@
+.lv-msg {
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.lv-msg.is-ok {
+  color: color-mix(in oklch, var(--ok) 80%, var(--ink));
+}
+
+.lv-msg.is-bad {
+  color: color-mix(in oklch, var(--err) 80%, var(--ink));
+}

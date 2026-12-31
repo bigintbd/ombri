@@ -1,0 +1,130 @@
+<!--page {"file": "pages.html", "title": "Layout and pages · Ombri docs", "description": "How an Ombri page is put together: the shell, the sidebar menu, front matter, shared blocks, the blank layout and adding a page of your own.", "current": "doc-pages"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Layout and pages</h1>
+        <p class="doc-lead">Each page is written once as content. The build puts it in a layout, writes the sidebar into it as plain HTML and links the page's own styles and script when they exist.</p>
+
+        <h2 id="shell">The shell</h2>
+        <p>The dashboards, apps and UI pages share <code>src/html/layout.html</code>: a sidebar, a top bar with search and menus, the page, a footer and the customizer tab on the end edge. The page's content goes where the layout says <code>&lt;!-- @content --&gt;</code>.</p>
+        <!-- @code {"lang": "html"} -->
+        <a class="skip" href="#content">Skip to content</a>
+        <div class="app">
+          <aside class="side" aria-label="Main navigation">…brand, then the sidebar written from menu.json…</aside>
+          <main class="main" id="main">
+            <header class="top">…menu button, search, theme, messages, notifications, account…</header>
+            <div class="skip-to" id="content" tabindex="-1"></div>
+            …your page…
+            <footer class="foot">…</footer>
+          </main>
+        </div>
+        <!-- /@code -->
+        <p>The skip link is the first stop for the keyboard and shows only while it has focus; it jumps past the sidebar and the top bar to <code>#content</code>. Sign-in and error pages point it at their own <code>&lt;main id="main" tabindex="-1"&gt;</code>, so give a new page on the blank layout the same.</p>
+        <p>A page usually starts with a heading section and then a Bootstrap row of cards. <code>.rv</code> fades each block in as the page opens.</p>
+        <!-- @code {"lang": "html"} -->
+        <section class="head rv">
+          <div><!-- @crumbs --><h1>Orders</h1><p>Everything placed this month</p></div>
+          <div class="head-acts"><button type="button" class="btn btn-accent btn-sm">New order</button></div>
+        </section>
+
+        <div class="row bento">
+          <div class="col-12 col-xl-8 rv"><article class="card" aria-labelledby="h-sales">
+            <div class="c-h"><div><h2 id="h-sales">Sales</h2><p>Last 30 days</p></div></div>
+            …
+          </article></div>
+        </div>
+        <!-- /@code -->
+
+        <h2 id="front-matter">Front matter</h2>
+        <p>Each file in <code>src/html/pages/</code> starts with a comment that holds JSON:</p>
+        <!-- @code {"lang": "html"} -->
+        <!--page {"file": "orders.html", "title": "Orders · Ombri", "description": "…", "current": "app-orders",
+                  "crumbs": [["Northwind", "index.html"], ["E-commerce", "products.html"], ["Orders", ""]]} -->
+        <!-- /@code -->
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>file</code></td><td>The name the page is written to in <code>dist/</code>.</td></tr>
+            <tr><td><code>title</code>, <code>description</code></td><td>The page's <code>&lt;title&gt;</code> and meta description.</td></tr>
+            <tr><td><code>current</code></td><td>The id of the page's item in <code>menu.json</code>: it is marked as the current page and its parent opens.</td></tr>
+            <tr><td><code>crumbs</code></td><td>The breadcrumb trail, written where the page says <code>&lt;!-- @crumbs --&gt;</code>. An empty link marks the current page.</td></tr>
+            <tr><td><code>fixed</code></td><td>Settings this page keeps whatever the user saved, such as <code>{"layout": "horizontal"}</code>; see <a href="customize.html#fixed">Settings a page keeps</a>.</td></tr>
+            <tr><td><code>layout</code></td><td><code>"blank"</code> puts the page in <code>layout-blank.html</code>: no sidebar or top bar, for sign-in and error pages.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 id="layouts">Layouts</h2>
+        <p>The same pages and the same menu show in three layouts, set by the <code>layout</code> setting, with the sidebar, width and top bar settings on top. Pages &gt; Layouts in the template shows each one.</p>
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Layout</th><th scope="col">What changes</th></tr></thead>
+          <tbody>
+            <tr><td><code>vertical</code></td><td>The sidebar down the side: full, an icon rail (<code>sidebar: 'rail'</code>) or a rail that opens on hover (<code>sidebar: 'hover'</code>).</td></tr>
+            <tr><td><code>horizontal</code></td><td>The sidebar's groups become a menu bar under the top bar. Each group opens a panel of its pages, in two columns when it has many; the group that holds the current page is marked. Arrow keys move along the bar, Down opens a panel, Escape closes it. The script builds the bar from the sidebar's own markup, so <code>menu.json</code> stays the one place the menu is defined.</td></tr>
+            <tr><td><code>detached</code></td><td>The sidebar and the top bar float as rounded panels with a gap round them. Works with the icon rail and the sticky top bar.</td></tr>
+          </tbody>
+        </table></div>
+        <p>From 992px down every layout uses the same drawer, so the menu is always in reach. <code>width: 'boxed'</code>, <code>header: 'sticky'</code> and <code>dir: 'rtl'</code> combine with any of them.</p>
+
+        <h2 id="menu">The sidebar menu</h2>
+        <p>The sidebar is defined once, in <code>src/html/menu.json</code>, and written into every page as HTML, so it is right before any script runs. It has groups and items; an item's children open under it, and a child can hold its own children, three levels at most, as the sign-in pages do for their two designs. A child of a child is a version of its parent, so give it a short label ("Cover", "Centred") and name a shared translation key with <code>"i18n"</code>.</p>
+        <!-- @code {"lang": "json"} -->
+        {
+          "groups": [
+            {
+              "label": "Apps",
+              "items": [
+                { "id": "app-email", "label": "Email", "icon": "mail", "href": "email.html", "count": 12 },
+                { "id": "dash-crm", "label": "CRM", "icon": "handshake", "href": "crm.html", "tag": "New" },
+                {
+                  "id": "app-shop", "label": "E-commerce", "icon": "store",
+                  "children": [
+                    { "id": "app-products", "label": "Products", "href": "products.html" },
+                    { "id": "app-orders", "label": "Orders", "href": "orders.html" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+        <!-- /@code -->
+        <ul>
+          <li><code>icon</code> is any <a href="avatars.html#icons">Lucide icon</a> name; only top-level items show one.</li>
+          <li><code>count</code> adds a number, <code>tag</code> a short word in the second accent.</li>
+          <li>An item without <code>href</code> becomes a placeholder that says it is coming in a later release.</li>
+          <li>Opening a parent closes the others. With the sidebar folded to icons, a parent's children open in a flyout.</li>
+          <li>The command palette (<kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>⌘</kbd> <kbd>K</kbd>) lists every page in the sidebar by itself.</li>
+        </ul>
+
+        <h2 id="partials">Shared blocks</h2>
+        <p>A page or a layout pulls in a block from <code>src/html/partials/</code> with an include comment. Each <code>{{key}}</code> in the block is replaced by its value, escaped:</p>
+        <!-- @code {"lang": "html"} -->
+        <!-- @include auth-stage {"title": "Welcome back", "sub": "Sign in to your store"} -->
+        <!-- /@code -->
+
+        <h2 id="add-page">Add a page</h2>
+        <ol>
+          <li>Copy <code>src/html/pages/starter.html</code> to <code>src/html/pages/reports.html</code> and change its front matter.</li>
+          <li>Add its item to <code>menu.json</code>, with the same id as <code>current</code>.</li>
+          <li>Only if the page needs them, add <code>src/scss/pages/reports.scss</code> and <code>src/js/pages/reports.js</code>. The build links them by name.</li>
+          <li>Run <code>npm run build</code>.</li>
+        </ol>
+        <p>A page script starts from the shared API:</p>
+        <!-- @code {"lang": "js"} -->
+        const { dom, toast } = window.Ombri;
+        const { $, html, render } = dom;
+
+        $('#refresh').addEventListener('click', () => {
+          render($('#list'), html`<li>Updated just now</li>`);
+          toast('Report refreshed');
+        });
+        <!-- /@code -->
+        <div class="doc-note"><p>Keep styles out of the markup: no <code>style</code> attributes and no <code>&lt;style&gt;</code> or inline <code>&lt;script&gt;</code> blocks. A value a script works out goes in a CSS custom property, which the page's stylesheet reads.</p></div>
+
+        <h2 id="blank">The blank layout</h2>
+        <p>Sign-in, error and status pages use <code>"layout": "blank"</code>: the same stylesheet, settings and customizer, with no sidebar, top bar or command palette. Shared parts such as the logo, the theme button and the sign-in showcase come from partials.</p>
+
+        <h2 id="docs-pages">These docs</h2>
+        <p>Docs pages live in <code>src/html/docs/</code> with the same front matter, the menu in <code>docs-menu.json</code> and the layout in <code>layout-docs.html</code>. An example is written once and shown twice, working and as code:</p>
+        <!-- @code {"lang": "html"} -->
+        <!-- @example {"title": "Buttons"} -->
+        <button type="button" class="btn btn-accent">Save</button>
+        <!-- /@example -->
+        <!-- /@code -->

@@ -1,0 +1,32 @@
+// Right-click menus (components/context.js): a menu that opens where it was asked for.
+.ctx-menu {
+  position: fixed;
+  top: var(--my, 0);
+  left: var(--mx, 0);
+  z-index: 1080;
+  min-width: 220px;
+  padding: 6px;
+}
+
+.ctx-menu[hidden] {
+  display: none;
+}
+
+.ctx-for {
+  overflow: hidden;
+  padding: 6px 10px 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ctx-menu kbd {
+  margin-inline-start: auto;
+  padding: 0 4px;
+  border-radius: var(--r-tag);
+  background: var(--s2);
+  color: var(--muted);
+  font: 600 calc(11px * var(--ts)) var(--mono);
+}

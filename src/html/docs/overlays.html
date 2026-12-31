@@ -1,0 +1,102 @@
+<!--page {"file": "overlays.html", "title": "Modals and menus · Ombri docs", "description": "Ombri's dialogs, side sheets, menus, right-click menus, popovers and tooltips, on Bootstrap's markup and scripts.", "current": "doc-overlays"} -->
+        <p class="doc-kicker">Components</p>
+        <h1>Modals and menus</h1>
+        <p class="doc-lead">Everything that opens over the page. The markup is Bootstrap's; Ombri draws it and adds a right-click menu. A page that uses dialogs, side sheets or toasts gets Bootstrap's scripts for them by itself.</p>
+
+        <h2 id="dialogs">Dialogs</h2>
+        <p>A <code>.modal</code> with <code>role="dialog"</code> and <code>aria-labelledby</code> on its title. Sizes are <code>.modal-sm</code>, default (500px), <code>.modal-lg</code>, <code>.modal-xl</code> and <code>.modal-fullscreen</code>. For a question that must be answered, use <code>role="alertdialog"</code> and point <code>aria-describedby</code> at the text.</p>
+        <!-- @example {"title": "A dialog and a confirm dialog"} -->
+        <button type="button" class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#dxModal">Invite a teammate</button>
+        <button type="button" class="btn btn-soft-critical" data-bs-toggle="modal" data-bs-target="#dxConfirm"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete product</button>
+        <div class="modal fade" id="dxModal" tabindex="-1" role="dialog" aria-labelledby="dxModalT">
+          <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+            <div class="modal-header"><h2 class="modal-title" id="dxModalT">Invite a teammate</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            <div class="modal-body"><label class="form-label" for="dxMail">Email</label><input type="email" class="form-control" id="dxMail" placeholder="name@company.com"></div>
+            <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-accent" data-bs-dismiss="modal">Send invite</button></div>
+          </div></div>
+        </div>
+        <div class="modal fade" id="dxConfirm" tabindex="-1" role="alertdialog" aria-labelledby="dxConfirmT" aria-describedby="dxConfirmD">
+          <div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content text-center">
+            <div class="modal-body"><h2 class="modal-title" id="dxConfirmT">Delete Arc floor lamp?</h2><p class="mt-2 mb-0" id="dxConfirmD">It disappears from your store. This can't be undone.</p></div>
+            <div class="modal-footer justify-content-center"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep it</button><button type="button" class="btn btn-critical" data-bs-dismiss="modal">Delete</button></div>
+          </div></div>
+        </div>
+        <!-- /@example -->
+        <p>Add <code>data-bs-backdrop="static"</code> and <code>data-bs-keyboard="false"</code> for a dialog that only closes with its buttons. From a script, use Bootstrap's own API: <code>bootstrap.Modal.getOrCreateInstance(el).show()</code>.</p>
+
+        <h2 id="sheets">Side sheets</h2>
+        <p><code>.offcanvas-end</code>, <code>-start</code>, <code>-top</code> or <code>-bottom</code>. In a right-to-left page, start and end swap sides by themselves.</p>
+        <!-- @example {"title": "A side sheet of filters"} -->
+        <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#dxSheet" aria-controls="dxSheet"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg>Filters</button>
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="dxSheet" role="dialog" aria-labelledby="dxSheetT">
+          <div class="offcanvas-header"><h2 class="offcanvas-title" id="dxSheetT">Filters</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+          <div class="offcanvas-body"><label class="form-label" for="dxStatus">Status</label><select class="form-select" id="dxStatus"><option>Any status</option><option>Paid</option><option>Refunded</option></select><button type="button" class="btn btn-accent w-100 mt-4" data-bs-dismiss="offcanvas">Show results</button></div>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="menus">Menus</h2>
+        <p>Bootstrap's dropdowns, with headers, icons and dividers. <code>data-bs-auto-close="outside"</code> keeps a menu of checks open while you tick.</p>
+        <!-- @example {"title": "A menu, and a menu of checks"} -->
+        <div class="dropdown">
+          <button class="btn btn-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Sort by</button>
+          <ul class="dropdown-menu">
+            <li><h3 class="dropdown-header">Order</h3></li>
+            <li><button class="dropdown-item active" type="button" aria-current="true">Newest first</button></li>
+            <li><button class="dropdown-item" type="button">Oldest first</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button></li>
+          </ul>
+        </div>
+        <div class="dropdown">
+          <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-columns-3"/></svg>Columns</button>
+          <div class="dropdown-menu">
+            <label class="dropdown-item"><input type="checkbox" class="form-check-input me-2" checked>Order</label>
+            <label class="dropdown-item"><input type="checkbox" class="form-check-input me-2" checked>Customer</label>
+            <label class="dropdown-item"><input type="checkbox" class="form-check-input me-2">Channel</label>
+          </div>
+        </div>
+        <!-- /@example -->
+
+        <h3 id="context">Right-click menus</h3>
+        <p>Point an area at a menu with <code>data-context-menu="menuId"</code>, and mark the things in it with <code>data-context-item</code>. A right-click, a long press, or Shift+F10 and the menu key on something focused opens the menu there, headed by the item's <code>data-context-name</code>. A pick fires <code>ombri:context</code> on the area with <code>detail { action, item }</code>.</p>
+        <!-- @example {"title": "Right-click a file, or focus it and press Shift+F10"} -->
+        <div class="list-group w-100" id="dxFiles" data-context-menu="dxFileMenu" role="group" aria-label="Files">
+          <button type="button" class="list-group-item list-group-item-action" data-context-item data-context-name="Lookbook winter.pdf"><svg class="ico-sm" aria-hidden="true"><use href="#i-file-text"/></svg> Lookbook winter.pdf</button>
+          <button type="button" class="list-group-item list-group-item-action" data-context-item data-context-name="Price list 2027.xlsx"><svg class="ico-sm" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg> Price list 2027.xlsx</button>
+        </div>
+        <div class="dropdown-menu ctx-menu" id="dxFileMenu" role="menu" aria-label="File actions" hidden>
+          <div class="ctx-for" aria-hidden="true"></div>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="rename"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Rename<kbd>F2</kbd></button>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="download"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
+        </div>
+        <!-- /@example -->
+        <!-- @code {"lang": "js", "from": "docs/overlays.js", "region": "context"} -->
+        <!-- /@code -->
+
+        <h2 id="lightbox">Picture viewer</h2>
+        <p>Give links to large pictures, or buttons that hold a picture, the same <code>data-lightbox</code> name, and each opens in a viewer that steps through the set: arrows, the arrow keys, Home and End, a swipe, thumbnails, zoom by double click or <kbd>+</kbd> and <kbd>−</kbd>, and drag while zoomed. A link's <code>href</code> is shown large; a button shows a copy of what it holds. <code>data-caption</code>, else the picture's <code>alt</code>, names it.</p>
+        <!-- @example {"title": "Three pictures in one set"} -->
+        <ul class="lbx-demo m-0">
+          <li><button type="button" class="lbx-pic" data-lightbox="docs" data-caption="Shop window, sample picture" aria-label="Open the shop window large"><img src="../img/sample-shop.svg" alt="" width="1200" height="800"></button></li>
+          <li><a class="lbx-pic" href="../img/sample-shop.svg" data-lightbox="docs" data-caption="The same picture, opened from a link"><img src="../img/sample-shop.svg" alt="Shop window" width="1200" height="800"></a></li>
+          <li><button type="button" class="lbx-pic" data-lightbox="docs" data-caption="A drawing, copied into the viewer" aria-label="Open the drawing large"><span class="empty-pic" data-scene="box"></span></button></li>
+        </ul>
+        <!-- /@example -->
+
+        <h2 id="tour">Guided tour</h2>
+        <p>Mark the parts of a page with <code>data-tour</code> (the tour's name), <code>data-tour-step</code>, <code>data-tour-title</code> and <code>data-tour-text</code>, and give a button <code>data-tour-start</code>. Each step lights its part, dims the rest and puts a card beside it with Back, Next and End tour; Escape ends it and focus goes back to the button. <code>Ombri.tour(name)</code> starts it from a script. The Analytics dashboard has one.</p>
+        <!-- @example {"title": "A two-step tour", "wide": true} -->
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <button type="button" class="btn btn-accent" data-tour-start="docs">Take the tour</button>
+          <span class="badge rounded-pill badge-soft-accent" data-tour="docs" data-tour-step="1" data-tour-title="Your plan" data-tour-text="This shows the plan you're on.">Pro plan</span>
+          <button type="button" class="btn btn-neutral" data-tour="docs" data-tour-step="2" data-tour-title="Invite people" data-tour-text="Add teammates here; each gets their own sign-in.">Invite a teammate</button>
+        </div>
+        <!-- /@example -->
+
+        <h2 id="popovers">Popovers and tooltips</h2>
+        <p>Ombri switches on every <code>data-bs-toggle="tooltip"</code> and <code>"popover"</code> for you, including in markup a script adds later. <code>data-tip="Archive"</code> is a short way to give an icon button a tip. A tip repeats a name; it never holds the only copy of it, so icon buttons keep their <code>aria-label</code>. Tips show for a mouse and the keyboard, not for a tap on a touch screen, where a tip would open on the tap and stay.</p>
+        <!-- @example {"title": "A popover, tooltips and a short tip"} -->
+        <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="Store hours" data-bs-content="Open 9 to 6, Monday to Saturday.">Store hours</button>
+        <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Saved 2 minutes ago">Saved</button>
+        <button type="button" class="btn btn-light btn-icon" data-tip="Archive" aria-label="Archive"><svg class="ico-sm" aria-hidden="true"><use href="#i-archive"/></svg></button>
+        <!-- /@example -->

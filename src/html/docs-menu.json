@@ -1,0 +1,192 @@
+{
+  "_about": "The docs site's sidebar. tools/build.mjs writes it into each page of dist/docs/ and marks the page's own item, as menu.json does for the template.",
+  "groups": [
+    {
+      "label": "Get started",
+      "items": [
+        {
+          "id": "doc-intro",
+          "label": "Introduction",
+          "icon": "book-open",
+          "href": "index.html"
+        },
+        {
+          "id": "doc-install",
+          "label": "Install and build",
+          "icon": "terminal",
+          "href": "install.html"
+        },
+        {
+          "id": "doc-pages",
+          "label": "Layout and pages",
+          "icon": "layout-panel-left",
+          "href": "pages.html"
+        },
+        {
+          "id": "doc-every",
+          "label": "Every page",
+          "icon": "layout-grid",
+          "href": "every-page.html"
+        },
+        {
+          "id": "doc-apps",
+          "label": "Apps",
+          "icon": "briefcase-business",
+          "href": "apps.html"
+        },
+        {
+          "id": "doc-dashboards",
+          "label": "Dashboards and widgets",
+          "icon": "layout-dashboard",
+          "href": "dashboards.html"
+        },
+        {
+          "id": "doc-public",
+          "label": "Sign-in and public pages",
+          "icon": "log-in",
+          "href": "public-pages.html"
+        },
+        {
+          "id": "doc-customize",
+          "label": "Customize",
+          "icon": "palette",
+          "href": "customize.html"
+        },
+        {
+          "id": "doc-colours",
+          "label": "Colours and helpers",
+          "icon": "swatch-book",
+          "href": "colours.html"
+        },
+        {
+          "id": "doc-languages",
+          "label": "Languages and right to left",
+          "icon": "languages",
+          "href": "languages.html"
+        },
+        {
+          "id": "doc-emails",
+          "label": "Email templates",
+          "icon": "mail",
+          "href": "emails.html"
+        },
+        {
+          "id": "doc-integrations",
+          "label": "Libraries you use",
+          "icon": "puzzle",
+          "href": "integrations.html"
+        },
+        {
+          "id": "doc-migrate",
+          "label": "Moving from AdminLTE",
+          "icon": "arrow-right-left",
+          "href": "migrate-adminlte.html"
+        }
+      ]
+    },
+    {
+      "label": "Components",
+      "items": [
+        {
+          "id": "doc-buttons",
+          "label": "Buttons, badges, chips",
+          "icon": "mouse-pointer-click",
+          "href": "buttons.html"
+        },
+        {
+          "id": "doc-avatars",
+          "label": "Avatars, icons, drawings",
+          "icon": "circle-user",
+          "href": "avatars.html"
+        },
+        {
+          "id": "doc-feedback",
+          "label": "Alerts and progress",
+          "icon": "bell-ring",
+          "href": "feedback.html"
+        },
+        {
+          "id": "doc-cards",
+          "label": "Cards and lists",
+          "icon": "layout-grid",
+          "href": "cards.html"
+        },
+        {
+          "id": "doc-navigation",
+          "label": "Tabs and navigation",
+          "icon": "menu",
+          "href": "navigation.html"
+        },
+        {
+          "id": "doc-overlays",
+          "label": "Modals and menus",
+          "icon": "panels-top-left",
+          "href": "overlays.html"
+        }
+      ]
+    },
+    {
+      "label": "Forms",
+      "items": [
+        {
+          "id": "doc-forms",
+          "label": "Form controls",
+          "icon": "text-cursor-input",
+          "href": "forms.html"
+        },
+        {
+          "id": "doc-inputs",
+          "label": "Advanced inputs",
+          "icon": "sliders-horizontal",
+          "href": "inputs.html"
+        }
+      ]
+    },
+    {
+      "label": "Data",
+      "items": [
+        {
+          "id": "doc-tables",
+          "label": "Tables",
+          "icon": "table",
+          "href": "tables.html"
+        },
+        {
+          "id": "doc-charts",
+          "label": "Charts",
+          "icon": "chart-column",
+          "href": "charts.html"
+        }
+      ]
+    },
+    {
+      "label": "Reference",
+      "items": [
+        {
+          "id": "doc-javascript",
+          "label": "JavaScript API",
+          "icon": "braces",
+          "href": "javascript.html"
+        },
+        {
+          "id": "doc-accessibility",
+          "label": "Accessibility",
+          "icon": "accessibility",
+          "href": "accessibility.html"
+        },
+        {
+          "id": "doc-upgrading",
+          "label": "Upgrading",
+          "icon": "circle-arrow-up",
+          "href": "upgrading.html"
+        },
+        {
+          "id": "doc-changelog",
+          "label": "Changelog",
+          "icon": "history",
+          "href": "changelog.html"
+        }
+      ]
+    }
+  ]
+}

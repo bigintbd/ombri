@@ -1,0 +1,263 @@
+// Command palette.
+@use "../abstracts" as *;
+
+.cmd {
+  --cmd-y: -8px;
+
+  position: fixed;
+  inset: 12vh 0 auto;
+  width: min(640px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(560px, 76vh);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 40px 100px -24px shadow(0.5);
+  overflow: hidden;
+}
+
+.cmd[open] {
+  display: flex;
+  animation: cmdIn 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cmd.closing {
+  animation: cmdIn 0.14s cubic-bezier(0.4, 0, 1, 1) reverse forwards;
+}
+
+.cmd::backdrop {
+  background: rgba(8, 12, 24, 0.28);
+  backdrop-filter: blur(2px);
+  animation: czFade 0.2s ease;
+}
+
+[data-bs-theme="dark"] .cmd::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+@keyframes cmdIn {
+  from {
+    opacity: 0;
+    transform: translateY(var(--cmd-y)) scale(0.985);
+  }
+}
+
+.cmd-in {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.cmd-q {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.cmd-q .ico-sm {
+  width: 18px;
+  height: 18px;
+}
+
+.cmd-q input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: calc(16px * var(--ts));
+  outline: none;
+}
+
+.cmd-q input::placeholder {
+  color: var(--muted);
+}
+
+.cmd kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: var(--r-tag);
+  background: var(--s1);
+  color: var(--ink-2);
+  box-shadow: inset 0 -1px 0 var(--line);
+  font: 600 calc(11px * var(--ts)) var(--mono);
+}
+
+.cmd kbd .ico-sm {
+  width: 12px;
+  height: 12px;
+}
+
+.cmd-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px 8px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.cmd-g {
+  padding: 10px 10px 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.cmd-o {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: var(--r-ctl);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.cmd-o[aria-selected="true"] {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.cmd-i {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-row);
+  background: var(--s1);
+  color: var(--ink-2);
+}
+
+.cmd-o[aria-selected="true"] .cmd-i {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.cmd-sw {
+  background: oklch(0.62 0.15 var(--sw));
+  width: 20px;
+  height: 20px;
+  margin: 4px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 3px var(--line);
+}
+
+.cmd-t {
+  font-size: calc(14px * var(--ts));
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-t mark {
+  padding: 0;
+  background: none;
+  color: var(--pri);
+  font-weight: 700;
+}
+
+.cmd-h {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-go {
+  flex: none;
+  color: var(--muted);
+  opacity: 0;
+}
+
+.cmd-o[aria-selected="true"] .cmd-go {
+  opacity: 1;
+}
+
+.cmd-h + .cmd-go {
+  margin-inline-start: 0;
+}
+
+.cmd-t + .cmd-go {
+  margin-inline-start: auto;
+}
+
+.cmd-empty {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.cmd-empty b {
+  color: var(--ink);
+  font-size: calc(15px * var(--ts));
+}
+
+.cmd-empty-i {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  background: var(--s2);
+  color: var(--ink-2);
+}
+
+.cmd-f {
+  display: flex;
+  gap: 16px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.cmd-f span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cmd-f span:last-child {
+  margin-inline-start: auto;
+}
+
+@include phone {
+  .cmd {
+    inset: 8px 0 auto;
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .cmd-f {
+    display: none;
+  }
+}

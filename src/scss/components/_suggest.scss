@@ -1,0 +1,137 @@
+// Suggestion list for fields with a <datalist> (components/suggest.js), and the select list where the browser
+// can't style its own (components/selectlist.js): an Ombri list in place of the browser's.
+@use "../abstracts" as *;
+
+.sg-pop {
+  --sg-w: 200px;
+
+  position: fixed;
+  z-index: 1090;
+  min-width: var(--sg-w);
+  max-width: calc(100vw - 24px);
+  max-height: min(296px, 50dvh);
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 40px -12px shadow(0.28);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  animation: pop 0.14s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sg-o {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--r-row);
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+  cursor: pointer;
+}
+
+.sg-o b {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.sg-o small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.sg-o:hover {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.sg-o[aria-selected="true"] {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.sg-o[aria-selected="true"] b,
+.sg-o[aria-selected="true"] small {
+  color: inherit;
+}
+
+// The select list (components/selectlist.js), for browsers that can't style their own: the same panel, with the
+// chosen row ticked as in Chrome's styled list (skin/_select-panel.scss), the row under the keys or the pointer
+// lit, group names and rules between groups
+.sel-pop {
+  max-height: min(360px, 60dvh);
+}
+
+.sel-pop:focus {
+  outline: 0;
+}
+
+// rows tall enough for a finger on a touch screen
+@media (pointer: coarse) {
+  .sel-pop .sg-o {
+    min-height: 44px;
+  }
+}
+
+.sel-pop ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sel-pop .sg-o.is-active:not([aria-selected="true"]) {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.sel-pop:focus-visible .sg-o.is-active {
+  box-shadow: inset 0 0 0 2px var(--pri);
+}
+
+.sel-pop .sg-o[aria-selected="true"] {
+  font-weight: 700;
+}
+
+.sel-pop .sg-o[aria-selected="true"]::after {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: auto;
+  background: currentcolor;
+  mask: var(--mark-on) center / 18px no-repeat;
+}
+
+.sel-pop .sg-o[aria-disabled="true"] {
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sg-g {
+  display: block;
+  padding: 8px 10px 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.sg-hr {
+  margin: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-pop {
+    animation: none;
+  }
+}

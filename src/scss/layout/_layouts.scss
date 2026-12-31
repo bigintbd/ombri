@@ -1,0 +1,288 @@
+// The layout setting (customizer: Layout): the sidebar (vertical, the default), a menu bar under the top bar
+// (horizontal, layout/topnav.js builds it) and floating panels (detached). Below lg every layout uses the
+// sidebar drawer, so all of this applies from lg up.
+@use "../abstracts" as *;
+
+.hnav {
+  display: none;
+}
+
+@include up(lg) {
+  // ---------- Horizontal: no sidebar column; the menu bar is the top bar's second row ----------
+  [data-layout="horizontal"] .app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-layout="horizontal"] .side,
+  [data-layout="horizontal"] #sbToggle,
+  [data-layout="horizontal"] .head .crumbs {
+    display: none;
+  }
+
+  [data-layout="horizontal"] .top-brand {
+    display: inline-flex;
+  }
+
+  html[data-layout="horizontal"] .main > .top {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 6px;
+  }
+
+  [data-layout="horizontal"] .hnav {
+    display: block;
+    flex: 1 0 100%;
+    order: 99;
+  }
+
+  [data-layout="horizontal"][data-nav="glass"] .top {
+    padding: 4px 8px 6px;
+    border-radius: var(--r-card);
+  }
+
+  // ---------- Detached: the sidebar and the top bar float as panels with a gap round them ----------
+  html[data-layout="detached"]:not([data-nav="glass"]) .app {
+    grid-template-columns: 264px minmax(0, 1fr);
+  }
+
+  html[data-layout="detached"]:not([data-nav="glass"]):is([data-sb="collapsed"], [data-sb="hover"]) .app {
+    grid-template-columns: 80px minmax(0, 1fr);
+  }
+
+  [data-layout="detached"]:not([data-nav="glass"]) .side {
+    top: 12px;
+    height: calc(100dvh - 24px);
+    margin-block: 12px;
+    margin-inline: 12px 0;
+    border-radius: var(--r-card);
+    box-shadow:
+      inset 0 0 0 1px var(--nav-edge),
+      0 18px 40px -22px shadow(0.45);
+  }
+
+  html[data-layout="detached"]:not([data-nav="glass"]) .main > .top {
+    height: 56px;
+    margin-block: 0;
+    padding: 0 8px;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    box-shadow:
+      inset 0 0 0 1px var(--line),
+      0 10px 30px -20px shadow(0.3);
+  }
+
+  // a sticky detached bar keeps its own panel and drops the full-width band
+  html[data-layout="detached"]:not([data-nav="glass"])[data-header="sticky"] .top {
+    top: 12px;
+    margin-block: 0;
+  }
+
+  // the detached bar is its own panel, so it has no full-width band
+  html[data-layout="detached"]:not([data-nav="glass"]) .main > .top::before {
+    display: none;
+  }
+}
+
+// ---------- The menu bar ----------
+.hn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hn-i {
+  position: relative;
+}
+
+.hn-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-ctl);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+  font-weight: 600;
+}
+
+.hn-b .ico-sm {
+  opacity: 0.6;
+  transition: transform 0.2s var(--spring);
+}
+
+.hn-b:hover,
+.hn-b[aria-expanded="true"] {
+  background: var(--s2);
+  color: var(--ink);
+}
+
+.hn-b[aria-expanded="true"] .ico-sm {
+  transform: rotate(180deg);
+}
+
+// the group that holds the page you are on
+.hn-i.is-cur > .hn-b {
+  color: var(--pri);
+  box-shadow: inset 0 -2px 0 var(--pri);
+}
+
+.hn-p {
+  --hn-shift: 0px;
+
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  inset-inline-start: calc(var(--hn-shift) * -1);
+  width: 260px;
+  max-height: calc(100dvh - 140px);
+  overflow-y: auto;
+  padding: 6px;
+
+  // the same panel as the top bar's other menus (language, messages, notifications, account)
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 16px 40px -12px shadow(0.28);
+  animation: pop 0.18s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hn-p[hidden] {
+  display: none;
+}
+
+// a long group (Pages, UI) lays its pages out in columns
+.hn-p.is-wide {
+  width: min(640px, calc(100vw - 32px));
+}
+
+.hn-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hn-p.is-wide .hn-list {
+  columns: 2 200px;
+  column-gap: 12px;
+}
+
+.hn-list li {
+  break-inside: avoid;
+}
+
+.hn-list ul {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.hn-l,
+.hn-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--r-row);
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+  text-decoration: none;
+}
+
+.hn-l:hover,
+.hn-l:focus-visible {
+  background: var(--s1);
+  color: var(--ink);
+}
+
+.hn-l[aria-current="page"] {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+  font-weight: 650;
+}
+
+.hn-h {
+  min-height: 32px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+// children sit under their parent's name, a step in
+.hn-sec ul .hn-l {
+  padding-inline-start: 38px;
+}
+
+// a child in two versions (Sign in: Cover, Centred) takes one row, its versions as small links after its name
+.hn-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  padding-inline: 38px 6px;
+}
+
+.hn-pn {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-block: 6px;
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+}
+
+.hn-sec ul .hn-l.hn-alt {
+  flex: none;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: var(--r-tag);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: calc(13px * var(--ts));
+}
+
+.hn-l .ico,
+.hn-h .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.hn-l .lbl {
+  flex: 1;
+}
+
+// a count or a New tag, in the page's colours (the sidebar draws them in its own)
+.hn-l :is(.cnt, .new) {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--r-tag);
+  font-size: calc(12px * var(--ts));
+  font-weight: 650;
+}
+
+.hn-l .cnt {
+  background: var(--s2);
+  color: var(--ink);
+  font-family: var(--mono);
+}
+
+.hn-l .new {
+  gap: 4px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.hn-l .new::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spark);
+}

@@ -1,0 +1,57 @@
+// Segmented tabs with a sliding indicator.
+@use "../abstracts" as *;
+
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 99px;
+  background: var(--s1);
+  position: relative;
+}
+
+.tabs button {
+  position: relative;
+  z-index: 1;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  border-radius: 99px;
+  font-size: calc(13px * var(--ts));
+  font-weight: 550;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+
+.tabs button.on {
+  color: var(--on-sec-c);
+  font-weight: 700;
+}
+
+.tabs .ind {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  height: 32px;
+  border-radius: 99px;
+  background: var(--sec-c);
+  transition:
+    left 0.55s var(--spring),
+    width 0.55s var(--spring);
+}
+
+@include phone {
+  .c-h .end:has(.tabs) {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+
+  .tabs {
+    width: 100%;
+  }
+
+  .tabs button {
+    flex: 1;
+  }
+}

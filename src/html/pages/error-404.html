@@ -1,0 +1,22 @@
+<!--page {"file": "error-404.html", "layout": "blank", "title": "Page not found · Ombri", "description": "The page you asked for isn’t here.", "about": "404: the page isn’t here, with links to find the way"} -->
+<div class="err-page">
+  <!-- @include blank-bar -->
+  <main class="err" id="main" tabindex="-1">
+    <div class="err-code rv" aria-hidden="true"><span>4</span><span class="err-o"><span class="err-bloom" data-shape="cookie" data-hover="flower"></span><span class="err-pic" data-scene="map"></span></span><span>4</span></div>
+    <p class="err-eyebrow">Error 404 · Page not found</p>
+    <h1>This page wandered off</h1>
+    <p class="err-sub">The link may be old, or the page has moved. Search for it, or head back to a dashboard.</p>
+    <form class="err-search" role="search" novalidate data-validate data-done-toast="Search is a sample: wire it to your own routes">
+      <label class="visually-hidden" for="q">Search pages</label>
+      <svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg>
+      <input class="form-control" type="search" id="q" name="q" placeholder="Search pages" required>
+      <button class="btn btn-soft-accent" type="submit">Search</button>
+    </form>
+    <div class="err-acts">
+      <a class="btn btn-accent" href="index.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-house"/></svg>Back to dashboard</a>
+      <button type="button" class="btn btn-outline-neutral" data-history-back><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Go back</button>
+    </div>
+    <!-- @include err-links -->
+  </main>
+  <!-- @include blank-foot -->
+</div>

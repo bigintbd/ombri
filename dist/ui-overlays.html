@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Modals and menus · Ombri</title>
+<meta name="description" content="Ombri admin template: dialogs in five sizes, centred, scrolling, confirm and locked dialogs, side sheets from every edge, dropdown menus with icons, checks and forms, popovers and tooltips.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/ui-overlays.min.css">
+</head>
+<body>
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#content" data-i18n="shell.skip">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Main navigation" data-i18n-attr="aria-label:shell.sideLabel">
+    <div class="brand"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></div>
+    <nav class="nav-scroll" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <div class="grp" data-i18n="nav.group.dashboards">Dashboards</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span class="lbl" data-i18n="nav.dash-ecommerce">E-commerce</span></a></li><li class="ni"><a href="analytics.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-line"/></svg><span class="lbl" data-i18n="nav.dash-analytics">Analytics</span></a></li><li class="ni"><a href="crm.html"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg><span class="lbl" data-i18n="nav.dash-crm">CRM</span></a></li><li class="ni"><a href="dashboard-projects.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.dash-projects">Projects</span></a></li><li class="ni"><a href="dashboard-finance.html"><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span class="lbl" data-i18n="nav.dash-finance">Finance</span><span class="new" data-i18n="nav.tag.new">New</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.apps">Apps</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span class="lbl" data-i18n="nav.app-shop">E-commerce</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="products.html"><span class="lbl" data-i18n="nav.app-products">Products</span></a></li><li class="ni"><a href="orders.html"><span class="lbl" data-i18n="nav.app-orders">Orders</span></a></li><li class="ni"><a href="customers.html"><span class="lbl" data-i18n="nav.app-customers">Customers</span></a></li><li class="ni"><a href="categories.html"><span class="lbl" data-i18n="nav.app-categories">Categories</span></a></li><li class="ni"><a href="cart.html"><span class="lbl" data-i18n="nav.app-cart">Shopping cart</span></a></li></ul></div></li><li class="ni"><a href="invoices.html"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span class="lbl" data-i18n="nav.app-invoices">Invoices</span></a></li><li class="ni"><a href="subscriptions.html"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span class="lbl" data-i18n="nav.app-subscriptions">Subscriptions</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.app-projects">Projects</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="projects.html"><span class="lbl" data-i18n="nav.app-project-list">Projects</span></a></li><li class="ni"><a href="tasks.html"><span class="lbl" data-i18n="nav.app-tasks">Tasks</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-contact"/></svg><span class="lbl" data-i18n="nav.app-crm">CRM</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="contacts.html"><span class="lbl" data-i18n="nav.app-contacts">Contacts</span></a></li><li class="ni"><a href="companies.html"><span class="lbl" data-i18n="nav.app-companies">Companies</span></a></li><li class="ni"><a href="deals.html"><span class="lbl" data-i18n="nav.app-deals">Deals</span></a></li><li class="ni"><a href="leads.html"><span class="lbl" data-i18n="nav.app-leads">Leads</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg><span class="lbl" data-i18n="nav.app-support">Support</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tickets.html"><span class="lbl" data-i18n="nav.app-tickets">Tickets</span></a></li></ul></div></li><li class="ni"><a href="email.html"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl" data-i18n="nav.app-email">Email</span><span class="cnt">12</span></a></li><li class="ni"><a href="chat.html"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg><span class="lbl" data-i18n="nav.app-chat">Chat</span></a></li><li class="ni"><a href="calendar.html"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="lbl" data-i18n="nav.app-calendar">Calendar</span></a></li><li class="ni"><a href="kanban.html"><svg class="ico" aria-hidden="true"><use href="#i-square-kanban"/></svg><span class="lbl" data-i18n="nav.app-kanban">Kanban</span></a></li><li class="ni"><a href="file-manager.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="lbl" data-i18n="nav.app-files">File manager</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span class="lbl" data-i18n="nav.app-users">Users</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="users.html"><span class="lbl" data-i18n="nav.app-user-list">User list</span></a></li><li class="ni"><a href="user.html"><span class="lbl" data-i18n="nav.app-user">User details</span></a></li><li class="ni"><a href="roles.html"><span class="lbl" data-i18n="nav.app-roles">Roles and permissions</span></a></li></ul></div></li></ul>
+      <div class="grp" data-i18n="nav.group.pages">Pages</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="lbl" data-i18n="nav.pg-auth">Auth</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signin">Sign in</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-sign-in.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-sign-in-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-register">Register</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-register.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-register-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-register-steps.html"><span class="lbl" data-i18n="nav.pg-signup-steps">Sign up in steps</span></a></li><li class="ni"><a href="onboarding.html"><span class="lbl" data-i18n="nav.pg-onboarding">Welcome steps</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-verify">Verify email</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-verify.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-verify-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-forgot">Forgot password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-forgot.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-forgot-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-reset">Reset password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-reset.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-reset-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-2fa">Two-step check</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-two-step.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-two-step-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-lock.html"><span class="lbl" data-i18n="nav.pg-lock">Lock screen</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signed-out">Signed out</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-signed-out.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-signed-out-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span class="lbl" data-i18n="nav.pg-errors">Errors</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="error-400.html"><span class="lbl" data-i18n="nav.pg-400">400 Bad request</span></a></li><li class="ni"><a href="error-401.html"><span class="lbl" data-i18n="nav.pg-401">401 Sign in needed</span></a></li><li class="ni"><a href="error-404.html"><span class="lbl" data-i18n="nav.pg-404">404 Not found</span></a></li><li class="ni"><a href="error-403.html"><span class="lbl" data-i18n="nav.pg-403">403 No access</span></a></li><li class="ni"><a href="error-500.html"><span class="lbl" data-i18n="nav.pg-500">500 Server error</span></a></li><li class="ni"><a href="maintenance.html"><span class="lbl" data-i18n="nav.pg-maint">Maintenance</span></a></li><li class="ni"><a href="coming-soon.html"><span class="lbl" data-i18n="nav.pg-soon">Coming soon</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-layout-template"/></svg><span class="lbl" data-i18n="nav.pg-layouts">Layouts</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="layout-sidebar.html"><span class="lbl" data-i18n="nav.pg-layout-sidebar">Sidebar</span></a></li><li class="ni"><a href="layout-top.html"><span class="lbl" data-i18n="nav.pg-layout-top">Top menu</span></a></li><li class="ni"><a href="layout-detached.html"><span class="lbl" data-i18n="nav.pg-layout-detached">Detached</span></a></li><li class="ni"><a href="layout-rail.html"><span class="lbl" data-i18n="nav.pg-layout-rail">Icon rail</span></a></li><li class="ni"><a href="layout-hover.html"><span class="lbl" data-i18n="nav.pg-layout-hover">Opens on hover</span></a></li><li class="ni"><a href="layout-boxed.html"><span class="lbl" data-i18n="nav.pg-layout-boxed">Boxed</span></a></li><li class="ni"><a href="layout-sticky.html"><span class="lbl" data-i18n="nav.pg-layout-sticky">Sticky top bar</span></a></li><li class="ni"><a href="layout-rtl.html"><span class="lbl" data-i18n="nav.pg-layout-rtl">Right to left</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl" data-i18n="nav.pg-front">Front pages</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="landing.html"><span class="lbl" data-i18n="nav.pg-landing">Landing page</span></a></li><li class="ni"><a href="checkout.html"><span class="lbl" data-i18n="nav.pg-checkout">Checkout</span></a></li><li class="ni"><a href="help.html"><span class="lbl" data-i18n="nav.pg-help">Help centre</span></a></li></ul></div></li><li class="ni"><a href="profile.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="lbl" data-i18n="nav.pg-profile">Profile</span></a></li><li class="ni"><a href="settings.html"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span class="lbl" data-i18n="nav.pg-settings">Settings</span></a></li><li class="ni"><a href="search.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl" data-i18n="nav.pg-search">Search results</span></a></li><li class="ni"><a href="notifications.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="lbl" data-i18n="nav.pg-notifications">Notifications</span></a></li><li class="ni"><a href="timeline.html"><svg class="ico" aria-hidden="true"><use href="#i-git-commit-vertical"/></svg><span class="lbl" data-i18n="nav.pg-timeline">Timeline</span></a></li><li class="ni"><a href="activity.html"><svg class="ico" aria-hidden="true"><use href="#i-rss"/></svg><span class="lbl" data-i18n="nav.pg-activity">Activity feed</span></a></li><li class="ni"><a href="gallery.html"><svg class="ico" aria-hidden="true"><use href="#i-images"/></svg><span class="lbl" data-i18n="nav.pg-gallery">Gallery</span></a></li><li class="ni"><a href="pricing.html"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span class="lbl" data-i18n="nav.pg-pricing">Pricing</span></a></li><li class="ni"><a href="faq.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-help"/></svg><span class="lbl" data-i18n="nav.pg-faq">FAQ</span></a></li><li class="ni"><a href="legal.html"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span class="lbl" data-i18n="nav.pg-legal">Terms and privacy</span></a></li><li class="ni"><a href="starter.html"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="lbl" data-i18n="nav.pg-starter">Starter page</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.ui">UI</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl" data-i18n="nav.ui-foundations">Foundations</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="ui-typography.html"><span class="lbl" data-i18n="nav.ui-typography">Typography</span></a></li><li class="ni"><a href="ui-colours.html"><span class="lbl" data-i18n="nav.ui-colours">Colours</span></a></li></ul></div></li><li class="ni open has-cur"><button type="button" aria-expanded="true"><svg class="ico" aria-hidden="true"><use href="#i-component"/></svg><span class="lbl" data-i18n="nav.ui-kit">Components</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="components.html"><span class="lbl" data-i18n="nav.ui-components">Overview</span></a></li><li class="ni"><a href="ui-buttons.html"><span class="lbl" data-i18n="nav.ui-buttons">Buttons</span></a></li><li class="ni"><a href="ui-badges.html"><span class="lbl" data-i18n="nav.ui-badges">Badges and avatars</span></a></li><li class="ni"><a href="ui-alerts.html"><span class="lbl" data-i18n="nav.ui-alerts">Alerts and toasts</span></a></li><li class="ni"><a href="ui-cards.html"><span class="lbl" data-i18n="nav.ui-cards">Cards</span></a></li><li class="ni"><a href="ui-carousel.html"><span class="lbl" data-i18n="nav.ui-carousel">Carousel</span></a></li><li class="ni"><a href="ui-navs.html"><span class="lbl" data-i18n="nav.ui-navs">Tabs and navigation</span></a></li><li class="ni"><a href="ui-overlays.html" class="cur" aria-current="page"><span class="lbl" data-i18n="nav.ui-overlays">Modals and menus</span></a></li><li class="ni"><a href="ui-lists.html"><span class="lbl" data-i18n="nav.ui-lists">Lists and accordions</span></a></li><li class="ni"><a href="ui-progress.html"><span class="lbl" data-i18n="nav.ui-progress">Progress and loading</span></a></li><li class="ni"><a href="ui-media.html"><span class="lbl" data-i18n="nav.ui-media">Images and video</span></a></li></ul></div></li><li class="ni"><a href="widgets.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl" data-i18n="nav.ui-widgets">Widgets</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl" data-i18n="nav.ui-forms">Forms</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="forms-elements.html"><span class="lbl" data-i18n="nav.ui-form-elements">Form elements</span></a></li><li class="ni"><a href="forms-advanced.html"><span class="lbl" data-i18n="nav.ui-form-advanced">Advanced inputs</span></a></li><li class="ni"><a href="forms-layouts.html"><span class="lbl" data-i18n="nav.ui-form-layouts">Form layouts</span></a></li><li class="ni"><a href="forms-validation.html"><span class="lbl" data-i18n="nav.ui-form-validation">Validation</span></a></li><li class="ni"><a href="forms-wizard.html"><span class="lbl" data-i18n="nav.ui-form-wizard">Wizard</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl" data-i18n="nav.ui-tables">Tables</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tables-basic.html"><span class="lbl" data-i18n="nav.ui-table-basic">Basic tables</span></a></li><li class="ni"><a href="tables-data.html"><span class="lbl" data-i18n="nav.ui-table-data">Advance Table</span></a></li></ul></div></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-pie"/></svg><span class="lbl" data-i18n="nav.ui-charts">Charts</span></a></li><li class="ni"><a href="maps.html"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="lbl" data-i18n="nav.ui-maps">Maps</span></a></li><li class="ni"><a href="icons.html"><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg><span class="lbl" data-i18n="nav.ui-icons">Icons</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main" data-content-lang="en">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu" data-i18n-attr="aria-label:top.menu;data-tip:top.menuTip"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri home" data-i18n-attr="aria-label:top.home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="top.search">Search or jump to…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <button type="button" class="ib top-opt" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <div class="dropdown top-lang">
+        <button type="button" class="ib" id="langBtn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language" data-tip="Language" data-i18n-attr="aria-label:top.language;data-tip:top.language"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg></button>
+        <div class="dropdown-menu dropdown-menu-end pop pop-lang" role="menu" aria-labelledby="langBtn" id="langMenu"></div>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="msgBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Messages" data-tip="Messages" data-i18n-attr="aria-label:top.messages;data-tip:top.messages"><svg class="ico" aria-hidden="true"><use href="#i-message-square"/></svg><span class="dot" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="msgTitle">
+          <div class="pop-h"><h2 id="msgTitle" class="pop-title" data-i18n="top.messages">Messages</h2><span class="pop-c" id="msgCount"></span><button type="button" class="pop-ib" aria-label="New message" title="New message" data-i18n-attr="aria-label:top.newMessage;title:top.newMessage"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-pen"/></svg></button></div>
+          <div class="pop-list" id="msgList"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="chat.html"><span data-i18n="top.openChat">Open chat</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="noteBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications" data-tip="Notifications" data-i18n-attr="data-tip:top.notifications"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="pip" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="noteTitle">
+          <div class="pop-h"><h2 id="noteTitle" class="pop-title" data-i18n="top.notifications">Notifications</h2><span class="pop-c" id="noteCount"></span><button type="button" class="pop-link" id="noteAll"><svg class="ico-sm" aria-hidden="true"><use href="#i-check-check"/></svg><span data-i18n="top.markAllRead">Mark all read</span></button></div>
+          <div class="pop-seg" role="group" aria-label="Show" data-i18n-attr="aria-label:top.show"><button type="button" aria-pressed="true" data-f="all" data-i18n="top.all">All</button><button type="button" aria-pressed="false" data-f="unread" data-i18n="top.unread">Unread</button></div>
+          <div class="pop-list" id="noteList" aria-live="polite"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="settings.html#notifications"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings-2"/></svg><span data-i18n="top.notificationSettings">Notification settings</span></a><a class="dropdown-item pop-more" href="notifications.html"><span data-i18n="top.viewAll">View all</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown top-me">
+        <button type="button" class="me-chip" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden" data-i18n="top.accountMenu">Account menu:</span><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="me-chip-t"><b>Alex Morgan</b><small data-i18n="top.owner">Owner</small></span><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="dropdown-menu pop pop-me dropdown-menu-end">
+        <div class="pop-h pop-who"><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="pop-who-t"><b class="pop-title">Alex Morgan</b><small>alex@northwind.example</small></span><span class="pop-c" data-i18n="top.owner">Owner</span></div>
+        <div class="pop-list">
+          <a class="dropdown-item pop-i" href="profile.html"><span class="fi tone-1" data-shape="cookie"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg></span><span class="txt"><b data-i18n="top.profile">Profile</b><small data-i18n="top.profileText">Your details and activity</small></span></a>
+          <a class="dropdown-item pop-i" href="settings.html"><span class="fi tone-2" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="txt"><b data-i18n="top.accountSettings">Account settings</b><small data-i18n="top.accountSettingsText">Password, sign-in and alerts</small></span></a>
+          <button type="button" class="dropdown-item pop-i" data-customizer-open><span class="fi tone-3" data-shape="clover"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="txt"><b data-i18n="top.customize">Customize</b><small data-i18n="top.customizeText">Colours, layout and type</small></span></button>
+          <button type="button" class="dropdown-item pop-i" data-theme-toggle><span class="fi tone-4" data-shape="soft"><svg class="ico-sm" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="txt"><b data-theme-label>Dark mode</b><small data-i18n="top.themeText">Switch between light and dark</small></span></button>
+          <a class="dropdown-item pop-i" href="faq.html"><span class="fi tone-5" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-help"/></svg></span><span class="txt"><b data-i18n="top.help">Help and docs</b><small data-i18n="top.helpText">Guides, answers and contact</small></span></a>
+        </div>
+        <div class="pop-f"><a class="dropdown-item pop-more pop-danger" href="auth-signed-out.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-log-out"/></svg><span data-i18n="top.signOut">Sign out</span></a></div>
+      </div>
+      </div>
+    </header>
+
+    <div class="skip-to" id="content" tabindex="-1"></div>
+    <section class="head rv">
+      <div><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Northwind</a></li><li><a href="components.html">UI</a></li><li><a href="components.html">Components</a></li><li><span aria-current="page">Modals and menus</span></li></ol></nav><h1>Modals and menus</h1><p>Dialogs, side sheets, menus and hints that sit above the page</p></div>
+    </section>
+
+    <nav class="cp-index rv" aria-label="Sections on this page">
+      <a href="#sizes">Dialog sizes</a><a href="#kinds">Kinds of dialog</a><a href="#sheets">Side sheets</a><a href="#menus">Menus</a><a href="#rich-menus">Rich menus</a><a href="#popovers">Popovers</a><a href="#tooltips">Tooltips</a><a href="#context">Right-click menu</a>
+    </nav>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-6 rv"><article class="card" id="sizes" aria-labelledby="h-sizes">
+        <div class="c-h"><div><h2 id="h-sizes">Dialog sizes</h2><p><code>.modal-sm</code>, default, <code>.modal-lg</code>, <code>.modal-xl</code> and full screen</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdSm">Small</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdMd">Default</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdLg">Large</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdXl">Extra large</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdFull">Full screen</button>
+        </div>
+        <div class="kit-prev" aria-hidden="true">
+          <div class="modal-preview kit-prev-dialog"><div class="modal-content"><div class="modal-header"><span class="modal-title">Discard changes?</span><span class="btn-close"></span></div><div class="modal-body"><p class="m-0">You have 3 unsaved edits on Arc floor lamp.</p></div><div class="modal-footer"><span class="btn btn-outline-neutral btn-sm">Keep editing</span><span class="btn btn-critical btn-sm">Discard</span></div></div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="kinds" aria-labelledby="h-kinds">
+        <div class="c-h"><div><h2 id="h-kinds">Kinds of dialog</h2><p>Confirm, a form, a long read, and one that only closes with its buttons</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-soft-critical" data-bs-toggle="modal" data-bs-target="#mdConfirm"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete product</button>
+          <button type="button" class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#mdForm">Invite a teammate</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdScroll">Terms (scrolls)</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="modal" data-bs-target="#mdStatic">Locked backdrop</button>
+        </div>
+        <div class="kit-prev" aria-hidden="true">
+          <div class="modal-preview kit-prev-dialog"><div class="modal-content text-center"><div class="modal-body"><span class="empty-i kit-danger mx-auto" data-shape="cookie"><svg class="ico"><use href="#i-trash-2"/></svg></span><b class="d-block mt-2">Delete Arc floor lamp?</b><p class="mt-1 mb-0">This can’t be undone.</p></div><div class="modal-footer justify-content-center"><span class="btn btn-outline-neutral btn-sm">Keep it</span><span class="btn btn-critical btn-sm">Delete</span></div></div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-5 rv"><article class="card" id="sheets" aria-labelledby="h-sheets">
+        <div class="c-h"><div><h2 id="h-sheets">Side sheets</h2><p><code>.offcanvas</code> from each edge of the screen</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#ocEnd" aria-controls="ocEnd">From the end</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#ocStart" aria-controls="ocStart">From the start</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#ocTop" aria-controls="ocTop">From the top</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="offcanvas" data-bs-target="#ocBottom" aria-controls="ocBottom">From the bottom</button>
+        </div>
+        <div class="kit-prev kit-prev-screen" aria-hidden="true">
+          <span class="kit-prev-page"><i></i><i></i><i></i><i></i></span>
+          <span class="kit-prev-sheet"><b>Filters</b><span class="form-select form-select-sm">Any status</span><span class="kit-prev-sw"><span class="form-check form-switch m-0"><span class="form-check-input d-block"></span></span>Gift orders only</span><span class="btn btn-accent btn-sm w-100">Show 214 orders</span></span>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-7 rv"><article class="card" id="menus" aria-labelledby="h-menus">
+        <div class="c-h"><div><h2 id="h-menus">Menus</h2><p>Headers, dividers, icons, a locked item and directions</p></div></div>
+        <div class="cp-row">
+          <div class="dropdown">
+            <button class="btn btn-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Sort by</button>
+            <ul class="dropdown-menu">
+              <li><h3 class="dropdown-header">Order</h3></li>
+              <li><button class="dropdown-item active" type="button" aria-current="true">Newest first</button></li>
+              <li><button class="dropdown-item" type="button">Oldest first</button></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item" type="button">Highest value</button></li>
+              <li><button class="dropdown-item" type="button" disabled>By margin (soon)</button></li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">With icons</button>
+            <ul class="dropdown-menu">
+              <li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Edit</button></li>
+              <li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Duplicate</button></li>
+              <li><button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-archive"/></svg>Archive</button></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item danger" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete</button></li>
+            </ul>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">With shortcuts</button>
+            <ul class="dropdown-menu">
+              <li><button class="dropdown-item kit-kbd" type="button">New order<kbd>N</kbd></button></li>
+              <li><button class="dropdown-item kit-kbd" type="button">Search<kbd>/</kbd></button></li>
+              <li><button class="dropdown-item kit-kbd" type="button">Command palette<kbd>Ctrl K</kbd></button></li>
+            </ul>
+          </div>
+          <div class="btn-group dropup">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Up</button>
+            <ul class="dropdown-menu"><li><button class="dropdown-item" type="button">First</button></li><li><button class="dropdown-item" type="button">Second</button></li></ul>
+          </div>
+          <div class="btn-group dropstart">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Start side</button>
+            <ul class="dropdown-menu"><li><button class="dropdown-item" type="button">First</button></li><li><button class="dropdown-item" type="button">Second</button></li></ul>
+          </div>
+        </div>
+        <div class="kit-prev" aria-hidden="true">
+          <div class="dropdown-menu show kit-prev-menu"><span class="dropdown-header">Order NW-1042</span><span class="dropdown-item"><svg class="ico-sm"><use href="#i-pencil"/></svg>Edit</span><span class="dropdown-item active"><svg class="ico-sm"><use href="#i-printer"/></svg>Print packing slip</span><span class="dropdown-item"><svg class="ico-sm"><use href="#i-copy"/></svg>Duplicate</span><hr class="dropdown-divider"><span class="dropdown-item danger"><svg class="ico-sm"><use href="#i-trash-2"/></svg>Delete</span></div>
+          <div class="popover bs-popover-top kit-prev-pop"><div class="popover-header">Store hours</div><div class="popover-body">Open 9 to 6, Monday to Saturday.</div></div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="rich-menus" aria-labelledby="h-rich-menus">
+        <div class="c-h"><div><h2 id="h-rich-menus">Rich menus</h2><p>Menus with checks, a small form and a profile header</p></div></div>
+        <div class="cp-row">
+          <div class="dropdown">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-columns-3"/></svg>Columns</button>
+            <div class="dropdown-menu kit-menu-checks">
+              <label class="dropdown-item"><input type="checkbox" class="form-check-input" checked>Order</label>
+              <label class="dropdown-item"><input type="checkbox" class="form-check-input" checked>Customer</label>
+              <label class="dropdown-item"><input type="checkbox" class="form-check-input">Channel</label>
+              <label class="dropdown-item"><input type="checkbox" class="form-check-input" checked>Total</label>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-outline-neutral dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Quick note</button>
+            <form class="dropdown-menu p-3 kit-menu-form" action="#" data-validate novalidate data-done-toast="Note saved on this sample page only">
+              <label class="form-label" for="mnNote">Note</label>
+              <textarea class="form-control" id="mnNote" rows="2" required></textarea>
+              <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="mnPin"><label class="form-check-label" for="mnPin">Pin to the top</label></div>
+              <button type="submit" class="btn btn-accent btn-sm mt-2">Save note</button>
+            </form>
+          </div>
+          <div class="dropdown">
+            <button class="btn btn-light dropdown-toggle d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false"><span class="av av-xs tone-4 is-round" aria-hidden="true">AM</span>Alex</button>
+            <div class="dropdown-menu kit-menu-who">
+              <div class="kit-menu-head"><span class="av av-lg tone-4 is-round" aria-hidden="true">AM</span><span><b>Alex Morgan</b><small>alex@northwind.co</small></span></div>
+              <hr class="dropdown-divider">
+              <button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg>Profile</button>
+              <button class="dropdown-item" type="button"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings"/></svg>Settings</button>
+              <hr class="dropdown-divider">
+              <a class="dropdown-item" href="auth-sign-in.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-log-out"/></svg>Sign out</a>
+            </div>
+          </div>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" id="popovers" aria-labelledby="h-popovers">
+        <div class="c-h"><div><h2 id="h-popovers">Popovers</h2><p>A short title and text on each side; the last one closes when you click elsewhere</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="Store hours" data-bs-content="Open 9 to 6, Monday to Saturday.">Top</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="right" data-bs-title="Delivery" data-bs-content="Free over $60 in the UK.">End</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-title="Returns" data-bs-content="30 days, free in store.">Bottom</button>
+          <button type="button" class="btn btn-outline-neutral" data-bs-toggle="popover" data-bs-placement="left" data-bs-title="Support" data-bs-content="We reply within one working day.">Start</button>
+          <button type="button" class="btn btn-soft-accent" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-title="Closes by itself" data-bs-content="Click anywhere else, or press Tab, to close it.">Closes on click away</button>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="tooltips" aria-labelledby="h-tooltips">
+        <div class="c-h"><div><h2 id="h-tooltips">Tooltips</h2><p>On each side, on icon buttons and on a link</p></div></div>
+        <div class="cp-row">
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="On top">Top</button>
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="On the right">Right</button>
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Below">Bottom</button>
+          <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="On the left">Left</button>
+          <button type="button" class="btn btn-light btn-icon" aria-label="Download" data-bs-toggle="tooltip" data-bs-title="Download"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon" aria-label="Share" data-bs-toggle="tooltip" data-bs-title="Share"><svg class="ico-sm" aria-hidden="true"><use href="#i-share-2"/></svg></button>
+          <span>Prices include <a href="#tooltips" data-bs-toggle="tooltip" data-bs-title="20% in the UK, 21% in the Netherlands">VAT</a>.</span>
+        </div>
+      </article></div>
+      <div class="col-12 rv"><article class="card" id="context" aria-labelledby="h-context">
+        <div class="c-h"><div><h2 id="h-context">Right-click menu</h2><p>Right-click a file, or focus it and press Shift+F10 or the menu key</p></div></div>
+        <ul class="kit-files mt-3" data-context-menu="fileMenu" aria-label="Files"><li><button type="button" class="kit-file" data-context-item data-context-name="Lookbook winter.pdf"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span>Lookbook winter.pdf</span><small>4.2 MB</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Product shots"><svg class="ico" aria-hidden="true"><use href="#i-folder"/></svg><span>Product shots</span><small>38 files</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Price list 2027.xlsx"><svg class="ico" aria-hidden="true"><use href="#i-file-spreadsheet"/></svg><span>Price list 2027.xlsx</span><small>86 KB</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Logo.svg"><svg class="ico" aria-hidden="true"><use href="#i-file-image"/></svg><span>Logo.svg</span><small>12 KB</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Returns policy.docx"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span>Returns policy.docx</span><small>31 KB</small></button></li><li><button type="button" class="kit-file" data-context-item data-context-name="Showroom tour.mp4"><svg class="ico" aria-hidden="true"><use href="#i-file-video"/></svg><span>Showroom tour.mp4</span><small>1.2 GB</small></button></li></ul>
+        <div class="dropdown-menu ctx-menu" id="fileMenu" role="menu" aria-label="File actions" hidden>
+          <div class="ctx-for" aria-hidden="true"></div>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="open"><svg class="ico-sm" aria-hidden="true"><use href="#i-external-link"/></svg>Open<kbd>Enter</kbd></button>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="rename"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Rename<kbd>F2</kbd></button>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="copy"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Duplicate</button>
+          <button type="button" class="dropdown-item" role="menuitem" data-ctx="download"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
+          <div class="dropdown-divider" role="separator"></div>
+          <button type="button" class="dropdown-item danger" role="menuitem" data-ctx="trash"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Move to trash<kbd>Del</kbd></button>
+        </div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" id="lightbox" aria-labelledby="h-lightbox">
+        <div class="c-h"><div><h2 id="h-lightbox">Picture viewer</h2><p>Open a picture large: step through the set with the arrows, the arrow keys or a swipe, zoom with a double click or + and −, and drag while zoomed</p></div></div>
+        <ul class="lbx-demo mt-3" id="ovGallery" aria-label="Spring collection pictures"></ul>
+      </article></div>
+    </div>
+
+    <!-- Dialogs -->
+    <div class="modal fade" id="mdSm" tabindex="-1" role="dialog" aria-labelledby="mdSmT"><div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdSmT">Small dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p class="m-0">For a short question.</p></div><div class="modal-footer"><button type="button" class="btn btn-accent" data-bs-dismiss="modal">OK</button></div></div></div></div>
+    <div class="modal fade" id="mdMd" tabindex="-1" role="dialog" aria-labelledby="mdMdT"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdMdT">Default dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p class="m-0">500px wide, for most forms and messages.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Close</button></div></div></div></div>
+    <div class="modal fade" id="mdLg" tabindex="-1" role="dialog" aria-labelledby="mdLgT"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdLgT">Large dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p class="m-0">800px wide, for a preview or a longer form.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Close</button></div></div></div></div>
+    <div class="modal fade" id="mdXl" tabindex="-1" role="dialog" aria-labelledby="mdXlT"><div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdXlT">Extra large dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p class="m-0">1140px wide, for a table or a side-by-side compare.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Close</button></div></div></div></div>
+    <div class="modal fade" id="mdFull" tabindex="-1" role="dialog" aria-labelledby="mdFullT"><div class="modal-dialog modal-fullscreen"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdFullT">Full-screen dialog</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>Takes the whole screen; good for an editor on a phone.</p></div><div class="modal-footer"><button type="button" class="btn btn-accent" data-bs-dismiss="modal">Done</button></div></div></div></div>
+    <div class="modal fade" id="mdConfirm" tabindex="-1" role="alertdialog" aria-labelledby="mdConfirmT" aria-describedby="mdConfirmD"><div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content text-center"><div class="modal-body pt-4"><span class="empty-i kit-danger mx-auto" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-trash-2"/></svg></span><h2 class="modal-title mt-3" id="mdConfirmT">Delete Arc floor lamp?</h2><p class="mt-2 mb-0" id="mdConfirmD">It disappears from your store and from past orders’ pages. This can’t be undone.</p></div><div class="modal-footer justify-content-center"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep it</button><button type="button" class="btn btn-critical" data-bs-dismiss="modal" data-toast="Nothing was deleted on this sample page">Delete</button></div></div></div></div>
+    <div class="modal fade" id="mdForm" tabindex="-1" role="dialog" aria-labelledby="mdFormT"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" action="#" novalidate data-validate data-done-toast="Invite sent"><div class="modal-header"><h2 class="modal-title" id="mdFormT">Invite a teammate</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><p>They get an email with a link to join Northwind.</p><label class="form-label" for="mdMail">Email</label><input type="email" class="form-control" id="mdMail" required placeholder="name@company.com"><div class="invalid-feedback">Enter an email like name@company.com.</div><label class="form-label mt-3" for="mdRole">Role</label><select class="form-select" id="mdRole"><option>Manager</option><option>Support</option></select></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Send invite</button></div></form></div></div>
+    <div class="modal fade" id="mdScroll" tabindex="-1" role="dialog" aria-labelledby="mdScrollT"><div class="modal-dialog modal-dialog-scrollable modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdScrollT">Seller terms</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><h3 class="kit-h">1. Your store</h3><p>You’re responsible for what you sell and the prices you set. Keep product details accurate and up to date.</p><h3 class="kit-h">2. Payments</h3><p>Payouts reach your bank 7 days after an order is delivered. We hold back refunds for 14 days.</p><h3 class="kit-h">3. Returns</h3><p>Customers can return most items within 30 days. You choose whether returns are free.</p><h3 class="kit-h">4. Fees</h3><p>Each plan has a monthly price and a card fee per order. We tell you 30 days before any change.</p><h3 class="kit-h">5. Leaving</h3><p>You can close your store at any time. We keep your records for 7 years, as the law asks.</p><h3 class="kit-h">6. Support</h3><p>We reply within one working day. Urgent payment problems are answered within 4 hours.</p></div><div class="modal-footer"><button type="button" class="btn btn-accent" data-bs-dismiss="modal">I’ve read them</button></div></div></div></div>
+    <div class="modal fade" id="mdStatic" tabindex="-1" role="dialog" aria-labelledby="mdStaticT" data-bs-backdrop="static" data-bs-keyboard="false"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="mdStaticT">Finish setting up</h2></div><div class="modal-body"><p class="m-0">Clicking outside or pressing Escape won’t close this. Choose one of the buttons.</p></div><div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Later</button><button type="button" class="btn btn-accent" data-bs-dismiss="modal">Continue</button></div></div></div></div>
+
+    <!-- Side sheets -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="ocEnd" role="dialog" aria-labelledby="ocEndT"><div class="offcanvas-header"><h2 class="offcanvas-title" id="ocEndT">Filters</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><label class="form-label" for="ocStatus">Status</label><select class="form-select" id="ocStatus"><option>Any status</option><option>Paid</option><option>Refunded</option></select><div class="form-check form-switch mt-3"><input class="form-check-input" type="checkbox" role="switch" id="ocGift"><label class="form-check-label" for="ocGift">Gift orders only</label></div><button type="button" class="btn btn-accent w-100 mt-4" data-bs-dismiss="offcanvas">Show 214 orders</button></div></div>
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="ocStart" role="dialog" aria-labelledby="ocStartT"><div class="offcanvas-header"><h2 class="offcanvas-title" id="ocStartT">Folders</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><div class="list-group"><a href="#sheets" class="list-group-item list-group-item-action active" aria-current="true">Inbox</a><a href="#sheets" class="list-group-item list-group-item-action">Sent</a><a href="#sheets" class="list-group-item list-group-item-action">Archive</a></div></div></div>
+    <div class="offcanvas offcanvas-top" tabindex="-1" id="ocTop" role="dialog" aria-labelledby="ocTopT"><div class="offcanvas-header"><h2 class="offcanvas-title" id="ocTopT">Announcement</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><p class="m-0">Holiday shipping deadlines: order by December 20 for delivery before Christmas.</p></div></div>
+    <div class="offcanvas offcanvas-bottom" tabindex="-1" id="ocBottom" role="dialog" aria-labelledby="ocBottomT"><div class="offcanvas-header"><h2 class="offcanvas-title" id="ocBottomT">Cookies</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div><div class="offcanvas-body"><p>This sample page keeps your settings in your browser only.</p><button type="button" class="btn btn-accent" data-bs-dismiss="offcanvas">Got it</button></div></div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t" data-i18n="foot.text">© 2026 Big Integer. Free and open source under the MIT licence. All figures are sample data.</span>
+      <nav aria-label="Footer" data-i18n-attr="aria-label:foot.label"><a href="https://documentation.bigintbd.com/ombri/" data-i18n="foot.docs">Docs</a><a href="faq.html" data-i18n="foot.help">Help</a><a href="legal.html" data-i18n="foot.terms">Terms</a><a href="legal.html#privacy" data-i18n="foot.privacy">Privacy</a><a href="https://github.com/bigintbd/ombri" data-i18n="foot.github">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-i18n-attr="aria-label:cz.tabLabel"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t" data-i18n="cz.tab">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+<script src="js/ombri-bs.min.js"></script>
+<script src="js/pages/ui-overlays.min.js"></script>
+</body>
+</html>

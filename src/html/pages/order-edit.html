@@ -1,0 +1,122 @@
+<!--page {"file": "order-edit.html", "title": "Create order · Ombri", "description": "Ombri admin template: create an order by hand with a product search, variant and quantity per line, custom items, a customer picker, postage choices, discount codes, payment options and live totals.", "current": "app-orders", "crumbs": [["Northwind", "index.html"], ["Orders", "orders.html"], ["Create order", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Create order</h1><p id="oeSub">For a phone order, a wholesale buyer or a replacement parcel</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="orders.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All orders</span></a>
+      </div>
+    </section>
+
+    <form id="oeForm" novalidate>
+      <div class="row bento">
+        <div class="col-12 col-xl-8 oe-main">
+          <!-- Products -->
+          <article class="card" aria-labelledby="oeProdH">
+            <div class="c-h"><div><h2 id="oeProdH">Products</h2><p>Search by name, then set the variant and quantity</p></div><div class="end"><button type="button" class="btn btn-light btn-sm" data-bs-toggle="modal" data-bs-target="#oeCustom"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Custom item</button></div></div>
+            <div class="oe-find mt-3" id="oeFind"></div>
+            <ul class="oe-lines" id="oeLines" aria-live="polite"></ul>
+            <div class="oe-none" id="oeNone">
+              <span class="empty-pic" data-scene="box"></span>
+              <b>No products yet</b>
+              <p>Search above, or pick a bestseller:</p>
+              <div class="oe-quick" id="oeQuick"></div>
+            </div>
+          </article>
+
+          <!-- Postage -->
+          <article class="card" aria-labelledby="oePostH">
+            <div class="c-h"><div><h2 id="oePostH">Postage</h2><p>Standard postage is free over $120</p></div></div>
+            <div class="tiles oe-post mt-3" role="radiogroup" aria-labelledby="oePostH">
+              <div class="tile"><input class="form-check-input" type="radio" name="post" id="oePostStd" value="Standard" checked><label for="oePostStd"><span class="tile-i tone-2" data-shape="cookie" aria-hidden="true"><svg class="ico-sm"><use href="#i-package"/></svg></span><span class="tile-t"><b>Standard</b><small>2 to 4 working days</small></span><span class="tile-price" id="oeStdPrice">$4.95</span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="post" id="oePostExp" value="Express"><label for="oePostExp"><span class="tile-i tone-4" data-shape="flower" aria-hidden="true"><svg class="ico-sm"><use href="#i-truck"/></svg></span><span class="tile-t"><b>Express</b><small>Next working day</small></span><span class="tile-price">$9.95</span></label></div>
+              <div class="tile"><input class="form-check-input" type="radio" name="post" id="oePostPick" value="Collect in store"><label for="oePostPick"><span class="tile-i tone-3" data-shape="clover" aria-hidden="true"><svg class="ico-sm"><use href="#i-store"/></svg></span><span class="tile-t"><b>Collect in store</b><small>Leeds, ready in a day</small></span><span class="tile-price">Free</span></label></div>
+            </div>
+          </article>
+
+          <!-- Payment -->
+          <article class="card" aria-labelledby="oePayH">
+            <div class="c-h"><div><h2 id="oePayH">Payment</h2><p>Totals update as you go</p></div></div>
+            <div class="row g-4 mt-0">
+              <div class="col-lg-6">
+                <label class="form-label" for="oeCode">Discount code</label>
+                <div class="input-group">
+                  <input type="text" class="form-control mono" id="oeCode" autocomplete="off" placeholder="WINTER10" aria-describedby="oeCodeSay">
+                  <button type="button" class="btn btn-outline-neutral" id="oeCodeGo">Apply</button>
+                </div>
+                <p class="form-text" id="oeCodeSay" aria-live="polite">Try WINTER10 or FREEPOST.</p>
+                <fieldset class="mt-3">
+                  <legend class="form-label">How it gets paid</legend>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="pay" id="oePayNow" value="paid" checked><label class="form-check-label" for="oePayNow">Already paid, by card on the phone</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="pay" id="oePayLink" value="invoice"><label class="form-check-label" for="oePayLink">Email an invoice with a payment link</label></div>
+                  <div class="form-check"><input class="form-check-input" type="radio" name="pay" id="oePayLater" value="terms"><label class="form-check-label" for="oePayLater">Pay within 30 days (trade customers)</label></div>
+                </fieldset>
+              </div>
+              <div class="col-lg-6">
+                <dl class="sums oe-sums" id="oeSums" aria-live="polite"></dl>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-xl-4 oe-side">
+          <!-- Customer -->
+          <article class="card" aria-labelledby="oeCustH">
+            <div class="c-h"><div><h2 id="oeCustH">Customer</h2></div><div class="end"><a class="btn btn-link btn-sm p-0" href="customer-edit.html">New customer</a></div></div>
+            <div class="mt-3" id="oeWho"></div>
+            <div id="oeCustBox" hidden>
+              <div class="oe-cust" id="oeCust"></div>
+              <h3 class="side-h">Ships to</h3>
+              <address class="addr" id="oeAddr"></address>
+              <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="oeBillSame" checked><label class="form-check-label" for="oeBillSame">Bill to the same address</label></div>
+              <div class="form-check"><input class="form-check-input" type="checkbox" id="oeMailOk" checked><label class="form-check-label" for="oeMailOk">Email the order confirmation</label></div>
+            </div>
+            <p class="oe-err" id="oeCustErr" role="alert" hidden>Choose who the order is for.</p>
+          </article>
+
+          <article class="card" aria-labelledby="oeMoreH">
+            <div class="c-h"><div><h2 id="oeMoreH">Details</h2></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-12">
+                <label class="form-label" for="oeChannel">Channel</label>
+                <select class="form-select" id="oeChannel"><option>Phone</option><option>In person</option><option>Wholesale</option><option>Replacement</option></select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="oeNote">Note for the team</label>
+                <textarea class="form-control" id="oeNote" rows="2" data-autosize placeholder="For example, gift wrap and no receipt"></textarea>
+              </div>
+            </div>
+          </article>
+
+          <article class="card oe-sticky" aria-labelledby="oeSumH">
+            <div class="c-h"><div><h2 id="oeSumH">Summary</h2></div></div>
+            <dl class="ent-figs oe-figs">
+              <div><dt>Items</dt><dd id="oeN">0</dd></div>
+              <div><dt>Total</dt><dd id="oeTot">$0.00</dd></div>
+            </dl>
+            <ul class="oe-checks" id="oeChecks"></ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="app-bar" id="oeBar">
+        <span class="app-bar-note" id="oeBarNote" aria-live="polite">Add products and a customer</span>
+        <button type="submit" class="btn btn-neutral" name="as" value="draft">Save as draft</button>
+        <button type="submit" class="btn btn-accent" name="as" value="create">Create order</button>
+      </div>
+    </form>
+
+    <!-- Custom item -->
+    <div class="modal fade" id="oeCustom" tabindex="-1" aria-labelledby="oeCustomH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="oeCustomForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="oeCustomH">Add a custom item</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="oeCiName">Item</label><input type="text" class="form-control" id="oeCiName" required placeholder="For example, gift wrapping" aria-describedby="oeCiNameErr"><div class="invalid-feedback" id="oeCiNameErr">Name the item.</div></div>
+              <div class="col-7"><label class="form-label" for="oeCiPrice">Price</label><div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="oeCiPrice" required min="0" step="0.01" aria-describedby="oeCiPriceErr"><div class="invalid-feedback" id="oeCiPriceErr">Enter a price.</div></div></div>
+              <div class="col-5"><label class="form-label" for="oeCiQty">Quantity</label><input type="number" class="form-control" id="oeCiQty" value="1" min="1" max="99" required></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Add item</button></div>
+        </form>
+      </div>
+    </div>

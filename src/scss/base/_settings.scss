@@ -1,0 +1,71 @@
+// Customizer settings written to <html>: text size, density, corners, figures, direction.
+:root {
+  --ts: 1;
+  --gap: 12px;
+  --pad: 20px;
+  --row: 36px;
+  --row-sub: 32px;
+  --main-gap: 12px;
+  --r-tag: 6px;
+  --r-row: 8px;
+  --r-ctl: 12px;
+  --r-card: 20px;
+  --r-btn: 99px;
+}
+
+[data-text="small"] {
+  --ts: 0.93;
+}
+
+[data-text="large"] {
+  --ts: 1.08;
+}
+
+[data-density="compact"] {
+  --gap: 8px;
+  --pad: 16px;
+  --row: 32px;
+  --row-sub: 28px;
+  --main-gap: 8px;
+}
+
+[data-density="comfortable"] {
+  --gap: 16px;
+  --pad: 24px;
+  --row: 40px;
+  --row-sub: 36px;
+  --main-gap: 16px;
+}
+
+[data-radius="sharp"] {
+  --r-tag: 3px;
+  --r-row: 4px;
+  --r-ctl: 6px;
+  --r-card: 10px;
+  --r-btn: 6px;
+}
+
+[data-radius="round"] {
+  --r-tag: 8px;
+  --r-row: 12px;
+  --r-ctl: 16px;
+  --r-card: 28px;
+}
+
+[data-figures="sans"] {
+  --mono: var(--f);
+}
+
+[data-figures="sans"] .tn {
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  font-size-adjust: none;
+}
+
+[data-figures="sans"] .sep {
+  margin-inline: 0;
+}
+
+[dir="rtl"] {
+  --glow-x: 100%;
+}

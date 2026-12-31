@@ -1,0 +1,218 @@
+// Notifications centre (notifications.html): the grouped inbox and the delivery settings.
+@use "../abstracts" as *;
+
+.nt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+
+.nt-side {
+  display: grid;
+  gap: 16px;
+}
+
+@include down(xl) {
+  .nt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.nt-bar {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nt-kinds {
+  flex-wrap: wrap;
+}
+
+.nt-kinds label {
+  gap: 6px;
+}
+
+.nt-n {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: var(--r-tag);
+  background: color-mix(in oklch, var(--ink) 8%, transparent);
+  font-size: calc(11px * var(--ts));
+  line-height: 18px;
+  text-align: center;
+}
+
+.nt-g + .nt-g {
+  margin-top: 8px;
+}
+
+.nt-gh {
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nt-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.nt-i {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: start;
+  padding: 12px 10px;
+  border-radius: var(--r-row);
+  transition: background 0.15s;
+}
+
+.nt-i:hover {
+  background: color-mix(in oklch, var(--ink) 4%, transparent);
+}
+
+.nt-i.is-unread {
+  background: color-mix(in oklch, var(--pri) 6%, transparent);
+}
+
+.nt-ic {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+}
+
+.nt-t {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.is-unread .nt-t {
+  font-weight: 700;
+}
+
+.nt-t:hover {
+  text-decoration: underline;
+}
+
+.nt-m {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+  overflow-wrap: anywhere;
+}
+
+.nt-time {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.nt-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 50%;
+}
+
+.is-unread .nt-dot {
+  background: var(--pri);
+}
+
+.nt-acts {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.nt-i:hover .nt-acts,
+.nt-i:focus-within .nt-acts {
+  opacity: 1;
+}
+
+// touch screens have no hover, so the buttons always show there
+@media (hover: none) {
+  .nt-acts {
+    opacity: 1;
+  }
+}
+
+.nt-a {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--r-row);
+  background: none;
+  color: var(--muted);
+}
+
+.nt-a:hover {
+  background: color-mix(in oklch, var(--ink) 8%, transparent);
+  color: var(--ink);
+}
+
+.nt-grid {
+  margin: 8px 0 0;
+  font-size: calc(13px * var(--ts));
+}
+
+.nt-grid th,
+.nt-grid td {
+  vertical-align: middle;
+}
+
+.nt-grid thead th {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  text-align: center;
+}
+
+.nt-grid thead th:first-child,
+.nt-grid tbody th {
+  text-align: start;
+}
+
+.nt-grid tbody th {
+  font-weight: 600;
+}
+
+.nt-grid tbody th small {
+  display: block;
+  color: var(--muted);
+  font-size: calc(11px * var(--ts));
+  font-weight: 400;
+}
+
+.nt-grid td .form-switch {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+.nt-grid td .form-check-input {
+  margin: 0;
+  float: none;
+}
+
+.nt-quiet {
+  margin-top: 16px;
+}
+
+.nt-dig {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: calc(13px * var(--ts));
+}

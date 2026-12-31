@@ -1,0 +1,87 @@
+// Signature field (components/signature.js): a pad on a ruled line, with typing as the other way in.
+.sig {
+  --sig-ink: var(--ink);
+
+  display: grid;
+  gap: 8px;
+}
+
+.sig-surface {
+  position: relative;
+  height: 160px;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--field-line, var(--line));
+}
+
+.sig-pad {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.sig-pad:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+}
+
+// the line to sign on, and the hint while it is empty
+.sig-surface::after {
+  content: "";
+  position: absolute;
+  inset-inline: 24px;
+  bottom: 38px;
+  border-bottom: 1px dashed var(--field-line, var(--line));
+  pointer-events: none;
+}
+
+.sig-hint {
+  position: absolute;
+  inset-inline-start: 24px;
+  bottom: 14px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  pointer-events: none;
+}
+
+.sig:not(.is-empty) .sig-hint {
+  visibility: hidden;
+}
+
+// typing in place of drawing: the name shows on the line in a handwriting style
+.sig-typed {
+  position: absolute;
+  inset-inline: 24px;
+  bottom: 40px;
+  display: none;
+  overflow: hidden;
+  color: var(--sig-ink);
+  font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
+  font-size: calc(32px * var(--ts));
+  white-space: nowrap;
+}
+
+.sig.is-typing .sig-typed {
+  display: block;
+}
+
+.sig.is-typing .sig-pad {
+  visibility: hidden;
+}
+
+.sig-type {
+  display: none;
+}
+
+.sig.is-typing .sig-type {
+  display: block;
+}
+
+.sig-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

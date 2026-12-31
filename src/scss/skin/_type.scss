@@ -1,0 +1,217 @@
+// Ombri's type for Bootstrap's text elements and classes: headings and .h1 to .h6, display headings, the lead,
+// highlights, keys, code blocks, quotes, abbreviations and rules. Roboto Flex carries the voice: big headings
+// narrow (wdth) and tuned for their size (opsz), small ones at normal width. The heading scale is .h1 to .h6
+// (and the headings of .prose, components/_prose.scss): every Ombri component sets its own heading sizes, so the
+// scale leaves bare <h1> to <h6> elements to them.
+@use "../abstracts" as *;
+
+// ---------- Headings: weight for all six; the big three also get Ombri's narrow width and tight lines. Margins,
+// colour and line height otherwise stay Bootstrap's, so a dialog title that takes .h5 keeps its own ----------
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-weight: 700;
+}
+
+.h1,
+.h2,
+.h3 {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.h1 {
+  font-size: calc(32px * var(--ts));
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-variation-settings:
+    "wdth" 60,
+    "opsz" 96;
+}
+
+.h2 {
+  font-size: calc(26px * var(--ts));
+  line-height: 1.15;
+  font-variation-settings:
+    "wdth" 72,
+    "opsz" 64;
+}
+
+.h3 {
+  font-size: calc(21px * var(--ts));
+  line-height: 1.2;
+  font-variation-settings:
+    "wdth" 86,
+    "opsz" 36;
+}
+
+.h4 {
+  font-size: calc(18px * var(--ts));
+}
+
+.h5 {
+  font-size: calc(16px * var(--ts));
+}
+
+.h6 {
+  font-size: calc(14px * var(--ts));
+}
+
+// ---------- Display headings: for a landing hero or one big number; they shrink smoothly on phones ----------
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6 {
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-variation-settings:
+    "wdth" 72,
+    "opsz" 144;
+}
+
+.display-1 {
+  font-size: calc(clamp(48px, 7vw, 88px) * var(--ts));
+}
+
+.display-2 {
+  font-size: calc(clamp(44px, 6.2vw, 76px) * var(--ts));
+}
+
+.display-3 {
+  font-size: calc(clamp(40px, 5.4vw, 64px) * var(--ts));
+}
+
+.display-4 {
+  font-size: calc(clamp(36px, 4.6vw, 54px) * var(--ts));
+}
+
+.display-5 {
+  font-size: calc(clamp(32px, 3.8vw, 44px) * var(--ts));
+}
+
+.display-6 {
+  font-size: calc(clamp(28px, 3vw, 36px) * var(--ts));
+}
+
+// ---------- Body text ----------
+.lead {
+  color: var(--ink-2);
+  font-size: calc(17px * var(--ts));
+  font-weight: 400;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+// sub and sup never drop below 11px, the smallest text Ombri draws anywhere
+sub,
+sup {
+  font-size: max(0.75em, calc(11px * var(--ts)));
+}
+
+mark,
+.mark {
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  background: var(--bs-highlight-bg);
+  color: var(--bs-highlight-color);
+  box-decoration-break: clone;
+}
+
+// a key on the keyboard, raised a little from the line
+kbd {
+  display: inline-block;
+  min-width: 1.8em;
+  padding: 0.12em 0.45em;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: max(11px, 0.82em); // never under Ombri's 11px floor, also in 13px text
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 -2px 0 var(--line);
+}
+
+kbd kbd {
+  padding: 0;
+  box-shadow: none;
+}
+
+pre:not([class]) {
+  padding: 14px 16px;
+  border-radius: var(--r-ctl);
+  background: var(--s1);
+  color: var(--ink);
+  font-size: calc(13px * var(--ts));
+  line-height: 1.6;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+pre code {
+  color: inherit;
+}
+
+abbr[title],
+.initialism {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+.initialism {
+  font-size: 0.86em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+hr {
+  border-top-color: var(--line);
+  opacity: 1;
+}
+
+// ---------- Quotes: a seed-coloured rule at the start, the source under it ----------
+.blockquote {
+  margin-bottom: 1rem;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--pri);
+  color: var(--ink);
+  font-size: calc(17px * var(--ts));
+  line-height: 1.55;
+}
+
+.blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.blockquote-footer {
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
+  padding-inline-start: 21px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.blockquote-footer::before {
+  content: "";
+}
+
+.blockquote-footer cite {
+  color: var(--ink-2);
+  font-style: normal;
+  font-weight: 600;
+}
+
+// ---------- Lists ----------
+.list-inline-item:not(:last-child) {
+  margin-inline: 0 12px;
+}

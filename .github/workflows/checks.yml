@@ -1,0 +1,52 @@
+# Ombri checks on GitHub: every push to main and every pull request is built, linted and clicked through in
+# Chromium, Firefox and WebKit (Safari's engine). The reports are kept with each run, under Artifacts.
+# On your own computer the same runs are: npm test, npm run test:engines
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - run: npm run lint:classes
+      - run: npm run lint:html
+
+  engines:
+    name: Pages in ${{ matrix.browser }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+      - name: Every page, the schemes and the newer browser features
+        run: node tools/browsers.mjs --browsers=${{ matrix.browser }} --out=reports/browsers-${{ matrix.browser }}.md
+      - name: Click-through checks
+        run: node tools/checks.mjs --browser=${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports-${{ matrix.browser }}
+          path: reports/

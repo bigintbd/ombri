@@ -1,0 +1,150 @@
+// Base elements, icons and figures.
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--f);
+  font-size: calc(14px * var(--ts));
+  font-weight: 450;
+  line-height: 1.5;
+  font-variation-settings: "opsz" 14;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background 0.6s,
+    color 0.6s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+// Bootstrap's reboot clears only dd's left margin, so a right-to-left page kept the browser's 40px on the right
+dd {
+  margin-inline-start: 0;
+}
+
+.ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.ico-sm {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+// Icons are drawn as lines. An icon can be filled with the colour of its lines through --ico-fill, which reaches
+// the sprite's shapes (.ig, tools/build.mjs): .ico-fill does it for any icon, and a pressed favourite, star or
+// bookmark button fills its icon, so a liked heart reads as liked by shape as well as by colour.
+.ig {
+  fill: var(--ico-fill, none);
+}
+
+.ico-fill,
+[aria-pressed="true"] > svg:has(> use:is([href="#i-heart"], [href="#i-star"], [href="#i-bookmark"])) {
+  --ico-fill: currentcolor;
+}
+
+// Icons that point the reading way turn round in right-to-left languages: back and next, the chevrons of
+// pagers, trees, menus and date pickers, reply, forward, send, undo, redo and the sidebar toggle. Arrows for a
+// trend (up and to the right) keep their sense, like the charts, which run left to right in every language, and
+// so do a chart's earlier and later buttons. `scale`, not `transform`, so an icon that also turns (an open tree
+// row, a menu caret) keeps its own rotation. .flip-rtl does the same for any other icon.
+[dir="rtl"]
+  svg:has(
+    > use:is(
+        [href="#i-arrow-left"],
+        [href="#i-arrow-right"],
+        [href="#i-chevron-left"],
+        [href="#i-chevron-right"],
+        [href="#i-chevrons-left"],
+        [href="#i-chevrons-right"],
+        [href="#i-reply"],
+        [href="#i-reply-all"],
+        [href="#i-forward"],
+        [href="#i-send"],
+        [href="#i-send-horizontal"],
+        [href="#i-undo"],
+        [href="#i-undo-2"],
+        [href="#i-redo"],
+        [href="#i-redo-2"],
+        [href="#i-panel-left"]
+      )
+  ):not(.vx-dir svg),
+[dir="rtl"] .flip-rtl {
+  scale: -1 1;
+}
+
+// The demo pages' own text is English, also when the interface is in Arabic: core/bidi.js marks each English
+// element in a right-to-left page, so its words read left to right (an English sentence keeps its full stop at
+// its end), and one that lined up at the start keeps lining up the page's way
+[dir="rtl"] .bidi-ltr {
+  unicode-bidi: plaintext;
+}
+
+[dir="rtl"] .bidi-num {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .bidi-start {
+  text-align: right;
+}
+
+// a sentence with a button or a pill in it, laid out left to right so its punctuation stays put (core/bidi.js)
+[dir="rtl"] .bidi-run {
+  direction: ltr;
+}
+
+// In a right-to-left page, what someone types reads in its own direction: an English sentence keeps its full
+// stop at its end ("lamps.", not ".lamps"), Arabic stays right to left, each line of a text area on its own.
+// An empty field keeps the page's direction, so its placeholder and caret sit where the label leads.
+[dir="rtl"] :where(textarea, input:is(:not([type]), [type="text"], [type="search"])) {
+  unicode-bidi: plaintext;
+}
+
+.tn {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: normal;
+  letter-spacing: -0.03em;
+}
+
+.sep {
+  font-style: normal;
+  margin-inline: -0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pri);
+  outline-offset: 2px;
+  border-radius: var(--r-row);
+}
+
+// Holder for shared SVG filters (the glass lens): takes no space and is never read out
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+// Line weight of every sprite icon: the symbols carry none, so they take it from the <use> that draws them.
+// Set --ico-sw on any element to change the icons inside it.
+use {
+  stroke-width: var(--ico-sw, 1.75);
+}

@@ -1,0 +1,242 @@
+// Close button, modals, offcanvas, toasts, tooltips and popovers in Ombri's shape.
+@use "../abstracts" as *;
+
+// ---------- Close: a round button with an X drawn in the text colour ----------
+.btn-close {
+  --bs-btn-close-opacity: 1;
+  --bs-btn-close-hover-opacity: 1;
+  --bs-btn-close-focus-opacity: 1;
+  --bs-btn-close-focus-shadow: 0 0 0 2px var(--pri);
+  --bs-btn-close-bg: none;
+
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--ink-2);
+  background: transparent;
+  position: relative;
+}
+
+.btn-close::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+  mask: var(--mask-x) center / 18px no-repeat;
+}
+
+.btn-close:hover {
+  background: color-mix(in srgb, currentcolor 12%, transparent);
+  color: var(--ink);
+}
+
+.btn-close-white,
+[data-bs-theme="dark"] .btn-close {
+  filter: none;
+}
+
+// ---------- Modal: a lifted sheet with room to breathe, over a blurred page ----------
+// .modal-preview shows a dialog in place, in the page (docs, empty states); it carries the same values
+.modal,
+.modal-preview {
+  --bs-modal-padding: 24px;
+  --bs-modal-margin: 16px;
+  --bs-modal-color: var(--ink);
+  --bs-modal-bg: var(--surface);
+  --bs-modal-border-width: 0;
+  --bs-modal-border-radius: var(--r-card);
+  --bs-modal-inner-border-radius: var(--r-card);
+  --bs-modal-box-shadow: 0 32px 80px -24px #{shadow(0.45)};
+  --bs-modal-header-padding: 20px 24px 0;
+  --bs-modal-header-border-width: 0;
+  --bs-modal-footer-border-width: 0;
+  --bs-modal-footer-gap: 8px;
+  --bs-modal-title-line-height: 1.3;
+}
+
+.modal-content {
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--bs-modal-box-shadow);
+}
+
+.modal-title {
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+}
+
+.modal-body {
+  color: var(--ink-2);
+}
+
+.modal-footer {
+  padding: 0 24px 20px;
+}
+
+.modal-backdrop {
+  --bs-backdrop-bg: color-mix(in srgb, var(--bg) 40%, #{$black});
+  --bs-backdrop-opacity: 0.55;
+}
+
+.modal-backdrop.show {
+  backdrop-filter: blur(6px);
+}
+
+.modal.fade .modal-dialog {
+  transform: translateY(12px) scale(0.97);
+  transition: transform 0.4s var(--spring);
+}
+
+.modal.show .modal-dialog {
+  transform: none;
+}
+
+.modal-fullscreen .modal-content {
+  border-radius: 0;
+}
+
+// ---------- Offcanvas: a sheet from the edge, rounded on its inner side ----------
+.offcanvas,
+.offcanvas-xxl,
+.offcanvas-xl,
+.offcanvas-lg,
+.offcanvas-md,
+.offcanvas-sm {
+  --bs-offcanvas-width: min(400px, 100vw - 48px);
+  --bs-offcanvas-height: min(40vh, 360px);
+  --bs-offcanvas-padding-x: 24px;
+  --bs-offcanvas-padding-y: 20px;
+  --bs-offcanvas-color: var(--ink);
+  --bs-offcanvas-bg: var(--surface);
+  --bs-offcanvas-border-width: 0;
+  --bs-offcanvas-box-shadow: 0 0 60px -12px #{shadow(0.4)};
+}
+
+.offcanvas.offcanvas-end {
+  border-start-start-radius: var(--r-card);
+  border-end-start-radius: var(--r-card);
+}
+
+.offcanvas.offcanvas-start {
+  border-start-end-radius: var(--r-card);
+  border-end-end-radius: var(--r-card);
+}
+
+.offcanvas.offcanvas-top {
+  border-end-start-radius: var(--r-card);
+  border-end-end-radius: var(--r-card);
+}
+
+.offcanvas.offcanvas-bottom {
+  border-start-start-radius: var(--r-card);
+  border-start-end-radius: var(--r-card);
+}
+
+.offcanvas-title {
+  font-size: calc(18px * var(--ts));
+  font-weight: 700;
+}
+
+.offcanvas-body {
+  color: var(--ink-2);
+}
+
+.offcanvas-backdrop.show {
+  backdrop-filter: blur(4px);
+}
+
+// ---------- Overlays placed in page content ----------
+// The shell caps every child of .main at the content width; fixed overlays span the screen instead
+.main > :is(.modal, .offcanvas, .toast-container) {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.main > .toast-container {
+  width: max-content;
+  max-width: 100%;
+}
+
+// ---------- Toasts ----------
+.toast {
+  --bs-toast-padding-x: 16px;
+  --bs-toast-padding-y: 12px;
+  --bs-toast-max-width: 360px;
+  --bs-toast-font-size: calc(14px * var(--ts));
+  --bs-toast-color: var(--ink);
+  --bs-toast-bg: var(--surface);
+  --bs-toast-border-width: 0;
+  --bs-toast-border-radius: var(--r-ctl);
+  --bs-toast-box-shadow: 0 0 0 1px var(--line), 0 16px 40px -12px #{shadow(0.3)};
+  --bs-toast-header-color: var(--ink);
+  --bs-toast-header-bg: transparent;
+  --bs-toast-header-border-color: transparent;
+}
+
+.toast-header {
+  padding-bottom: 0;
+  font-weight: 700;
+}
+
+.toast-header .btn-close {
+  width: 28px;
+  height: 28px;
+  margin-inline-end: -6px;
+}
+
+.toast-body {
+  color: var(--ink-2);
+}
+
+// ---------- Tooltip: a small ink chip ----------
+.tooltip {
+  --bs-tooltip-max-width: 240px;
+  --bs-tooltip-padding-x: 10px;
+  --bs-tooltip-padding-y: 6px;
+  --bs-tooltip-font-size: calc(12px * var(--ts));
+  --bs-tooltip-color: var(--surface);
+  --bs-tooltip-bg: var(--ink);
+  --bs-tooltip-border-radius: var(--r-row);
+  --bs-tooltip-opacity: 1;
+  --bs-tooltip-arrow-width: 10px;
+  --bs-tooltip-arrow-height: 5px;
+
+  font-family: var(--f);
+  font-weight: 600;
+}
+
+// ---------- Popover: a small card with a ring and a soft shadow ----------
+.popover {
+  --bs-popover-max-width: 300px;
+  --bs-popover-font-size: calc(13px * var(--ts));
+  --bs-popover-bg: var(--surface);
+  --bs-popover-border-width: 1px;
+  --bs-popover-border-color: var(--line);
+  --bs-popover-border-radius: var(--r-ctl);
+  --bs-popover-inner-border-radius: calc(var(--r-ctl) - 1px);
+  --bs-popover-box-shadow: 0 16px 40px -12px #{shadow(0.28)};
+  --bs-popover-header-padding-x: 14px;
+  --bs-popover-header-padding-y: 12px;
+  --bs-popover-header-font-size: calc(14px * var(--ts));
+  --bs-popover-header-color: var(--ink);
+  --bs-popover-header-bg: transparent;
+  --bs-popover-body-padding-x: 14px;
+  --bs-popover-body-padding-y: 12px;
+  --bs-popover-body-color: var(--ink-2);
+
+  font-family: var(--f);
+  box-shadow: var(--bs-popover-box-shadow);
+}
+
+.popover-header {
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+@include phone {
+  .modal {
+    --bs-modal-padding: 20px;
+  }
+}

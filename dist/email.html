@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-bs-theme="light" data-scheme="slate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Email · Ombri</title>
+<meta name="description" content="Ombri admin template: a shared store inbox with folders, labels, search and filters, bulk actions with Undo, a reading pane with whole conversations and attachments, quick replies, a compose window with scheduling, and keyboard shortcuts.">
+<script src="js/ombri-settings.min.js"></script>
+<link rel="preload" href="fonts/roboto-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/bootstrap-slim.min.css">
+<link rel="stylesheet" href="css/ombri.min.css">
+<link rel="stylesheet" href="css/pages/email.min.css">
+</head>
+<body>
+<script src="js/icons.min.js"></script>
+<a class="skip" href="#content" data-i18n="shell.skip">Skip to content</a>
+<div class="field" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="lensf" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feImage result="mx" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='x'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.12' stop-color='%23800'/%3E%3Cstop offset='.88' stop-color='%23800'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23x)'/%3E%3C/svg%3E"/>
+    <feImage result="my" preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='y' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='.18' stop-color='%23080'/%3E%3Cstop offset='.82' stop-color='%23080'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23y)'/%3E%3C/svg%3E"/>
+    <feBlend in="mx" in2="my" mode="screen" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="app">
+  <aside class="side" aria-label="Main navigation" data-i18n-attr="aria-label:shell.sideLabel">
+    <div class="brand"><span class="logo-mark" data-shape="cookie" data-hover="flower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span><b>Ombri</b></div>
+    <nav class="nav-scroll" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <div class="grp" data-i18n="nav.group.dashboards">Dashboards</div>
+      <ul class="nl"><li class="ni"><a href="index.html"><svg class="ico" aria-hidden="true"><use href="#i-shopping-bag"/></svg><span class="lbl" data-i18n="nav.dash-ecommerce">E-commerce</span></a></li><li class="ni"><a href="analytics.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-line"/></svg><span class="lbl" data-i18n="nav.dash-analytics">Analytics</span></a></li><li class="ni"><a href="crm.html"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg><span class="lbl" data-i18n="nav.dash-crm">CRM</span></a></li><li class="ni"><a href="dashboard-projects.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.dash-projects">Projects</span></a></li><li class="ni"><a href="dashboard-finance.html"><svg class="ico" aria-hidden="true"><use href="#i-landmark"/></svg><span class="lbl" data-i18n="nav.dash-finance">Finance</span><span class="new" data-i18n="nav.tag.new">New</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.apps">Apps</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><span class="lbl" data-i18n="nav.app-shop">E-commerce</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="products.html"><span class="lbl" data-i18n="nav.app-products">Products</span></a></li><li class="ni"><a href="orders.html"><span class="lbl" data-i18n="nav.app-orders">Orders</span></a></li><li class="ni"><a href="customers.html"><span class="lbl" data-i18n="nav.app-customers">Customers</span></a></li><li class="ni"><a href="categories.html"><span class="lbl" data-i18n="nav.app-categories">Categories</span></a></li><li class="ni"><a href="cart.html"><span class="lbl" data-i18n="nav.app-cart">Shopping cart</span></a></li></ul></div></li><li class="ni"><a href="invoices.html"><svg class="ico" aria-hidden="true"><use href="#i-file-text"/></svg><span class="lbl" data-i18n="nav.app-invoices">Invoices</span></a></li><li class="ni"><a href="subscriptions.html"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg><span class="lbl" data-i18n="nav.app-subscriptions">Subscriptions</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-folder-kanban"/></svg><span class="lbl" data-i18n="nav.app-projects">Projects</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="projects.html"><span class="lbl" data-i18n="nav.app-project-list">Projects</span></a></li><li class="ni"><a href="tasks.html"><span class="lbl" data-i18n="nav.app-tasks">Tasks</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-contact"/></svg><span class="lbl" data-i18n="nav.app-crm">CRM</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="contacts.html"><span class="lbl" data-i18n="nav.app-contacts">Contacts</span></a></li><li class="ni"><a href="companies.html"><span class="lbl" data-i18n="nav.app-companies">Companies</span></a></li><li class="ni"><a href="deals.html"><span class="lbl" data-i18n="nav.app-deals">Deals</span></a></li><li class="ni"><a href="leads.html"><span class="lbl" data-i18n="nav.app-leads">Leads</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-life-buoy"/></svg><span class="lbl" data-i18n="nav.app-support">Support</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tickets.html"><span class="lbl" data-i18n="nav.app-tickets">Tickets</span></a></li></ul></div></li><li class="ni"><a href="email.html" class="on" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span class="lbl" data-i18n="nav.app-email">Email</span><span class="cnt">12</span></a></li><li class="ni"><a href="chat.html"><svg class="ico" aria-hidden="true"><use href="#i-message-circle"/></svg><span class="lbl" data-i18n="nav.app-chat">Chat</span></a></li><li class="ni"><a href="calendar.html"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span class="lbl" data-i18n="nav.app-calendar">Calendar</span></a></li><li class="ni"><a href="kanban.html"><svg class="ico" aria-hidden="true"><use href="#i-square-kanban"/></svg><span class="lbl" data-i18n="nav.app-kanban">Kanban</span></a></li><li class="ni"><a href="file-manager.html"><svg class="ico" aria-hidden="true"><use href="#i-folder-open"/></svg><span class="lbl" data-i18n="nav.app-files">File manager</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg><span class="lbl" data-i18n="nav.app-users">Users</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="users.html"><span class="lbl" data-i18n="nav.app-user-list">User list</span></a></li><li class="ni"><a href="user.html"><span class="lbl" data-i18n="nav.app-user">User details</span></a></li><li class="ni"><a href="roles.html"><span class="lbl" data-i18n="nav.app-roles">Roles and permissions</span></a></li></ul></div></li></ul>
+      <div class="grp" data-i18n="nav.group.pages">Pages</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="lbl" data-i18n="nav.pg-auth">Auth</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signin">Sign in</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-sign-in.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-sign-in-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-register">Register</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-register.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-register-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-register-steps.html"><span class="lbl" data-i18n="nav.pg-signup-steps">Sign up in steps</span></a></li><li class="ni"><a href="onboarding.html"><span class="lbl" data-i18n="nav.pg-onboarding">Welcome steps</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-verify">Verify email</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-verify.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-verify-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-forgot">Forgot password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-forgot.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-forgot-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-reset">Reset password</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-reset.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-reset-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-2fa">Two-step check</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-two-step.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-two-step-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li><li class="ni"><a href="auth-lock.html"><span class="lbl" data-i18n="nav.pg-lock">Lock screen</span></a></li><li class="ni"><button type="button" aria-expanded="false"><span class="lbl" data-i18n="nav.pg-signed-out">Signed out</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="auth-signed-out.html"><span class="lbl" data-i18n="nav.v-cover">Cover</span></a></li><li class="ni"><a href="auth-signed-out-card.html"><span class="lbl" data-i18n="nav.v-centred">Centred</span></a></li></ul></div></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span class="lbl" data-i18n="nav.pg-errors">Errors</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="error-400.html"><span class="lbl" data-i18n="nav.pg-400">400 Bad request</span></a></li><li class="ni"><a href="error-401.html"><span class="lbl" data-i18n="nav.pg-401">401 Sign in needed</span></a></li><li class="ni"><a href="error-404.html"><span class="lbl" data-i18n="nav.pg-404">404 Not found</span></a></li><li class="ni"><a href="error-403.html"><span class="lbl" data-i18n="nav.pg-403">403 No access</span></a></li><li class="ni"><a href="error-500.html"><span class="lbl" data-i18n="nav.pg-500">500 Server error</span></a></li><li class="ni"><a href="maintenance.html"><span class="lbl" data-i18n="nav.pg-maint">Maintenance</span></a></li><li class="ni"><a href="coming-soon.html"><span class="lbl" data-i18n="nav.pg-soon">Coming soon</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-layout-template"/></svg><span class="lbl" data-i18n="nav.pg-layouts">Layouts</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="layout-sidebar.html"><span class="lbl" data-i18n="nav.pg-layout-sidebar">Sidebar</span></a></li><li class="ni"><a href="layout-top.html"><span class="lbl" data-i18n="nav.pg-layout-top">Top menu</span></a></li><li class="ni"><a href="layout-detached.html"><span class="lbl" data-i18n="nav.pg-layout-detached">Detached</span></a></li><li class="ni"><a href="layout-rail.html"><span class="lbl" data-i18n="nav.pg-layout-rail">Icon rail</span></a></li><li class="ni"><a href="layout-hover.html"><span class="lbl" data-i18n="nav.pg-layout-hover">Opens on hover</span></a></li><li class="ni"><a href="layout-boxed.html"><span class="lbl" data-i18n="nav.pg-layout-boxed">Boxed</span></a></li><li class="ni"><a href="layout-sticky.html"><span class="lbl" data-i18n="nav.pg-layout-sticky">Sticky top bar</span></a></li><li class="ni"><a href="layout-rtl.html"><span class="lbl" data-i18n="nav.pg-layout-rtl">Right to left</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-panels-top-left"/></svg><span class="lbl" data-i18n="nav.pg-front">Front pages</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="landing.html"><span class="lbl" data-i18n="nav.pg-landing">Landing page</span></a></li><li class="ni"><a href="checkout.html"><span class="lbl" data-i18n="nav.pg-checkout">Checkout</span></a></li><li class="ni"><a href="help.html"><span class="lbl" data-i18n="nav.pg-help">Help centre</span></a></li></ul></div></li><li class="ni"><a href="profile.html"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span class="lbl" data-i18n="nav.pg-profile">Profile</span></a></li><li class="ni"><a href="settings.html"><svg class="ico" aria-hidden="true"><use href="#i-settings"/></svg><span class="lbl" data-i18n="nav.pg-settings">Settings</span></a></li><li class="ni"><a href="search.html"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl" data-i18n="nav.pg-search">Search results</span></a></li><li class="ni"><a href="notifications.html"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="lbl" data-i18n="nav.pg-notifications">Notifications</span></a></li><li class="ni"><a href="timeline.html"><svg class="ico" aria-hidden="true"><use href="#i-git-commit-vertical"/></svg><span class="lbl" data-i18n="nav.pg-timeline">Timeline</span></a></li><li class="ni"><a href="activity.html"><svg class="ico" aria-hidden="true"><use href="#i-rss"/></svg><span class="lbl" data-i18n="nav.pg-activity">Activity feed</span></a></li><li class="ni"><a href="gallery.html"><svg class="ico" aria-hidden="true"><use href="#i-images"/></svg><span class="lbl" data-i18n="nav.pg-gallery">Gallery</span></a></li><li class="ni"><a href="pricing.html"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg><span class="lbl" data-i18n="nav.pg-pricing">Pricing</span></a></li><li class="ni"><a href="faq.html"><svg class="ico" aria-hidden="true"><use href="#i-circle-help"/></svg><span class="lbl" data-i18n="nav.pg-faq">FAQ</span></a></li><li class="ni"><a href="legal.html"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span class="lbl" data-i18n="nav.pg-legal">Terms and privacy</span></a></li><li class="ni"><a href="starter.html"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span class="lbl" data-i18n="nav.pg-starter">Starter page</span></a></li></ul>
+      <div class="grp" data-i18n="nav.group.ui">UI</div>
+      <ul class="nl"><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl" data-i18n="nav.ui-foundations">Foundations</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="ui-typography.html"><span class="lbl" data-i18n="nav.ui-typography">Typography</span></a></li><li class="ni"><a href="ui-colours.html"><span class="lbl" data-i18n="nav.ui-colours">Colours</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-component"/></svg><span class="lbl" data-i18n="nav.ui-kit">Components</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="components.html"><span class="lbl" data-i18n="nav.ui-components">Overview</span></a></li><li class="ni"><a href="ui-buttons.html"><span class="lbl" data-i18n="nav.ui-buttons">Buttons</span></a></li><li class="ni"><a href="ui-badges.html"><span class="lbl" data-i18n="nav.ui-badges">Badges and avatars</span></a></li><li class="ni"><a href="ui-alerts.html"><span class="lbl" data-i18n="nav.ui-alerts">Alerts and toasts</span></a></li><li class="ni"><a href="ui-cards.html"><span class="lbl" data-i18n="nav.ui-cards">Cards</span></a></li><li class="ni"><a href="ui-carousel.html"><span class="lbl" data-i18n="nav.ui-carousel">Carousel</span></a></li><li class="ni"><a href="ui-navs.html"><span class="lbl" data-i18n="nav.ui-navs">Tabs and navigation</span></a></li><li class="ni"><a href="ui-overlays.html"><span class="lbl" data-i18n="nav.ui-overlays">Modals and menus</span></a></li><li class="ni"><a href="ui-lists.html"><span class="lbl" data-i18n="nav.ui-lists">Lists and accordions</span></a></li><li class="ni"><a href="ui-progress.html"><span class="lbl" data-i18n="nav.ui-progress">Progress and loading</span></a></li><li class="ni"><a href="ui-media.html"><span class="lbl" data-i18n="nav.ui-media">Images and video</span></a></li></ul></div></li><li class="ni"><a href="widgets.html"><svg class="ico" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="lbl" data-i18n="nav.ui-widgets">Widgets</span></a></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-text-cursor-input"/></svg><span class="lbl" data-i18n="nav.ui-forms">Forms</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="forms-elements.html"><span class="lbl" data-i18n="nav.ui-form-elements">Form elements</span></a></li><li class="ni"><a href="forms-advanced.html"><span class="lbl" data-i18n="nav.ui-form-advanced">Advanced inputs</span></a></li><li class="ni"><a href="forms-layouts.html"><span class="lbl" data-i18n="nav.ui-form-layouts">Form layouts</span></a></li><li class="ni"><a href="forms-validation.html"><span class="lbl" data-i18n="nav.ui-form-validation">Validation</span></a></li><li class="ni"><a href="forms-wizard.html"><span class="lbl" data-i18n="nav.ui-form-wizard">Wizard</span></a></li></ul></div></li><li class="ni"><button type="button" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="lbl" data-i18n="nav.ui-tables">Tables</span><svg class="car" aria-hidden="true"><use href="#i-chevron-down"/></svg></button><div class="sub"><ul><li class="ni"><a href="tables-basic.html"><span class="lbl" data-i18n="nav.ui-table-basic">Basic tables</span></a></li><li class="ni"><a href="tables-data.html"><span class="lbl" data-i18n="nav.ui-table-data">Advance Table</span></a></li></ul></div></li><li class="ni"><a href="charts.html"><svg class="ico" aria-hidden="true"><use href="#i-chart-pie"/></svg><span class="lbl" data-i18n="nav.ui-charts">Charts</span></a></li><li class="ni"><a href="maps.html"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg><span class="lbl" data-i18n="nav.ui-maps">Maps</span></a></li><li class="ni"><a href="icons.html"><svg class="ico" aria-hidden="true"><use href="#i-shapes"/></svg><span class="lbl" data-i18n="nav.ui-icons">Icons</span></a></li></ul>
+    </nav>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="main" id="main" data-content-lang="en">
+    <header class="top">
+      <button type="button" class="ib" id="sbToggle" aria-label="Toggle sidebar" data-tip="Menu" data-i18n-attr="aria-label:top.menu;data-tip:top.menuTip"><svg class="ico" aria-hidden="true"><use href="#i-panel-left"/></svg></button>
+      <a class="top-brand" href="index.html" aria-label="Ombri home" data-i18n-attr="aria-label:top.home"><span class="logo-mark" data-shape="cookie" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 18a8 8 0 0 1 16 0"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/></svg></span></a>
+      <button type="button" class="search" data-command-open aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span data-i18n="top.search">Search or jump to…</span><kbd class="kbd-mod" aria-hidden="true">⌘</kbd><kbd aria-hidden="true">K</kbd></button>
+      <span class="grow"></span>
+      <button type="button" class="ib top-opt" id="themeBtn" aria-label="Switch theme" data-tip="Dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <div class="dropdown top-lang">
+        <button type="button" class="ib" id="langBtn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Language" data-tip="Language" data-i18n-attr="aria-label:top.language;data-tip:top.language"><svg class="ico" aria-hidden="true"><use href="#i-languages"/></svg></button>
+        <div class="dropdown-menu dropdown-menu-end pop pop-lang" role="menu" aria-labelledby="langBtn" id="langMenu"></div>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="msgBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Messages" data-tip="Messages" data-i18n-attr="aria-label:top.messages;data-tip:top.messages"><svg class="ico" aria-hidden="true"><use href="#i-message-square"/></svg><span class="dot" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="msgTitle">
+          <div class="pop-h"><h2 id="msgTitle" class="pop-title" data-i18n="top.messages">Messages</h2><span class="pop-c" id="msgCount"></span><button type="button" class="pop-ib" aria-label="New message" title="New message" data-i18n-attr="aria-label:top.newMessage;title:top.newMessage"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-pen"/></svg></button></div>
+          <div class="pop-list" id="msgList"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="chat.html"><span data-i18n="top.openChat">Open chat</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown">
+        <button type="button" class="ib" id="noteBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications" data-tip="Notifications" data-i18n-attr="data-tip:top.notifications"><svg class="ico" aria-hidden="true"><use href="#i-bell"/></svg><span class="pip" aria-hidden="true"></span></button>
+        <section class="dropdown-menu dropdown-menu-end pop pop-wide" aria-labelledby="noteTitle">
+          <div class="pop-h"><h2 id="noteTitle" class="pop-title" data-i18n="top.notifications">Notifications</h2><span class="pop-c" id="noteCount"></span><button type="button" class="pop-link" id="noteAll"><svg class="ico-sm" aria-hidden="true"><use href="#i-check-check"/></svg><span data-i18n="top.markAllRead">Mark all read</span></button></div>
+          <div class="pop-seg" role="group" aria-label="Show" data-i18n-attr="aria-label:top.show"><button type="button" aria-pressed="true" data-f="all" data-i18n="top.all">All</button><button type="button" aria-pressed="false" data-f="unread" data-i18n="top.unread">Unread</button></div>
+          <div class="pop-list" id="noteList" aria-live="polite"></div>
+          <div class="pop-f"><a class="dropdown-item pop-more" href="settings.html#notifications"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings-2"/></svg><span data-i18n="top.notificationSettings">Notification settings</span></a><a class="dropdown-item pop-more" href="notifications.html"><span data-i18n="top.viewAll">View all</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
+        </section>
+      </div>
+      <div class="dropdown top-me">
+        <button type="button" class="me-chip" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden" data-i18n="top.accountMenu">Account menu:</span><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="me-chip-t"><b>Alex Morgan</b><small data-i18n="top.owner">Owner</small></span><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        <div class="dropdown-menu pop pop-me dropdown-menu-end">
+        <div class="pop-h pop-who"><span class="av" data-shape="clover" aria-hidden="true">AM</span><span class="pop-who-t"><b class="pop-title">Alex Morgan</b><small>alex@northwind.example</small></span><span class="pop-c" data-i18n="top.owner">Owner</span></div>
+        <div class="pop-list">
+          <a class="dropdown-item pop-i" href="profile.html"><span class="fi tone-1" data-shape="cookie"><svg class="ico-sm" aria-hidden="true"><use href="#i-user"/></svg></span><span class="txt"><b data-i18n="top.profile">Profile</b><small data-i18n="top.profileText">Your details and activity</small></span></a>
+          <a class="dropdown-item pop-i" href="settings.html"><span class="fi tone-2" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="txt"><b data-i18n="top.accountSettings">Account settings</b><small data-i18n="top.accountSettingsText">Password, sign-in and alerts</small></span></a>
+          <button type="button" class="dropdown-item pop-i" data-customizer-open><span class="fi tone-3" data-shape="clover"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="txt"><b data-i18n="top.customize">Customize</b><small data-i18n="top.customizeText">Colours, layout and type</small></span></button>
+          <button type="button" class="dropdown-item pop-i" data-theme-toggle><span class="fi tone-4" data-shape="soft"><svg class="ico-sm" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="txt"><b data-theme-label>Dark mode</b><small data-i18n="top.themeText">Switch between light and dark</small></span></button>
+          <a class="dropdown-item pop-i" href="faq.html"><span class="fi tone-5" data-shape="flower"><svg class="ico-sm" aria-hidden="true"><use href="#i-circle-help"/></svg></span><span class="txt"><b data-i18n="top.help">Help and docs</b><small data-i18n="top.helpText">Guides, answers and contact</small></span></a>
+        </div>
+        <div class="pop-f"><a class="dropdown-item pop-more pop-danger" href="auth-signed-out.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-log-out"/></svg><span data-i18n="top.signOut">Sign out</span></a></div>
+      </div>
+      </div>
+    </header>
+
+    <div class="skip-to" id="content" tabindex="-1"></div>
+    <section class="head rv">
+      <div><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="index.html">Northwind</a></li><li><span aria-current="page">Email</span></li></ol></nav><h1>Email</h1><p>The shared inbox for orders@northwind.store</p></div>
+      <div class="head-acts">
+        <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="modal" data-bs-target="#mSet"><svg class="ico-sm" aria-hidden="true"><use href="#i-settings-2"/></svg><span class="lbl-md">Mail settings</span></button>
+        <button type="button" class="btn btn-neutral btn-sm" data-bs-toggle="modal" data-bs-target="#mKeys"><svg class="ico-sm" aria-hidden="true"><use href="#i-keyboard"/></svg><span class="lbl-md">Shortcuts</span></button>
+        <button type="button" class="btn btn-accent btn-sm" data-compose><svg class="ico-sm" aria-hidden="true"><use href="#i-square-pen"/></svg>Compose</button>
+      </div>
+    </section>
+
+    <div class="app-split mail rv" id="mail" data-view="list">
+      <nav class="mail-nav offcanvas-xl offcanvas-start" id="mNav" tabindex="-1" aria-label="Mail folders">
+        <div class="offcanvas-header"><h2 class="offcanvas-title">Folders</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#mNav" aria-label="Close"></button></div>
+        <div class="offcanvas-body">
+          <button type="button" class="btn btn-accent w-100" data-compose><svg class="ico-sm" aria-hidden="true"><use href="#i-square-pen"/></svg>New message</button>
+          <ul class="mail-folders" id="mFolders"></ul>
+          <div class="mail-sh"><h2 class="side-h">Labels</h2><button type="button" class="btn btn-light btn-icon btn-sm" data-bs-toggle="modal" data-bs-target="#mLabelNew" aria-label="Add a label"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+          <ul class="mail-folders" id="mLabels"></ul>
+          <div class="mail-store">
+            <div class="d-flex justify-content-between"><small>Storage</small><small><b>3.2 GB</b> of 15 GB</small></div>
+            <div class="meter sm" data-var-p="21%" data-var-c="var(--pri)" role="progressbar" aria-label="Storage used" aria-valuenow="21" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+        </div>
+      </nav>
+
+      <section class="app-pane mail-list" data-pane="list" aria-labelledby="mListH">
+        <div class="mail-lh">
+          <button type="button" class="btn btn-light btn-icon btn-sm d-xl-none" data-bs-toggle="offcanvas" data-bs-target="#mNav" aria-controls="mNav" aria-label="Show folders"><svg class="ico-sm" aria-hidden="true"><use href="#i-menu"/></svg></button>
+          <div class="mail-lh-t"><h2 id="mListH">Inbox</h2><small id="mListN" aria-live="polite"></small></div>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="mRefresh" aria-label="Check for new mail" data-tip="Check for new mail"><svg class="ico-sm" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button>
+        </div>
+        <div class="mail-away" id="mAway" hidden><svg class="ico-sm" aria-hidden="true"><use href="#i-plane"/></svg><span id="mAwayT"></span><button type="button" class="btn btn-link btn-sm" id="mAwayOff">Turn off</button></div>
+        <div class="mail-find" role="search" aria-label="Search this folder">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search this folder</span><input class="form-control" type="search" id="mQ" placeholder="Search mail" autocomplete="off" aria-keyshortcuts="/"></label>
+        </div>
+        <div class="app-chips mail-chips" id="mChips" role="group" aria-label="Show"></div>
+        <div class="mail-bulk" id="mBulk">
+          <div class="form-check m-0"><input class="form-check-input" type="checkbox" id="mAll"><label class="form-check-label visually-hidden" for="mAll">Select every message on this page</label></div>
+          <span class="mail-bulk-n" id="mPicked"></span>
+          <span class="mail-bulk-acts" id="mBulkActs">
+            <button type="button" class="btn btn-light btn-icon btn-sm" data-bulk="archive" aria-label="Archive selected" data-tip="Archive"><svg class="ico-sm" aria-hidden="true"><use href="#i-archive"/></svg></button>
+            <button type="button" class="btn btn-light btn-icon btn-sm" data-bulk="trash" aria-label="Delete selected" data-tip="Delete"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+            <button type="button" class="btn btn-light btn-icon btn-sm" data-bulk="read" aria-label="Mark selected as read" data-tip="Mark as read"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail-open"/></svg></button>
+            <button type="button" class="btn btn-light btn-icon btn-sm" data-bulk="unread" aria-label="Mark selected as unread" data-tip="Mark as unread"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg></button>
+            <span class="dropdown">
+              <button type="button" class="btn btn-light btn-icon btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Label selected" data-tip="Label"><svg class="ico-sm" aria-hidden="true"><use href="#i-tag"/></svg></button>
+              <span class="dropdown-menu" id="mBulkLabels"></span>
+            </span>
+            <button type="button" class="btn btn-light btn-icon btn-sm" data-bulk="spam" aria-label="Report selected as spam" data-tip="Report spam"><svg class="ico-sm" aria-hidden="true"><use href="#i-shield-alert"/></svg></button>
+          </span>
+          <label class="visually-hidden" for="mSort">Order</label>
+          <select class="form-select form-select-sm" id="mSort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="unread">Unread first</option></select>
+        </div>
+        <ul class="app-scroll mail-rows v-list" id="mRows" aria-labelledby="mListH"></ul>
+        <div class="mail-page">
+          <small id="mRange"></small>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="mPrev" aria-label="Newer messages"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="mNext" aria-label="Older messages"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+        </div>
+      </section>
+
+      <section class="app-pane mail-read" data-pane="main" id="mRead" aria-label="Message">
+        <div class="mail-rh" id="mReadBar" hidden>
+          <button type="button" class="btn btn-light btn-icon btn-sm app-back" id="mBack" aria-label="Back to the list"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" data-one="archive" aria-label="Archive" data-tip="Archive (E)"><svg class="ico-sm" aria-hidden="true"><use href="#i-archive"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" data-one="trash" aria-label="Delete" data-tip="Delete (#)"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" data-one="unread" aria-label="Mark as unread" data-tip="Mark as unread (U)"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail"/></svg></button>
+          <span class="dropdown">
+            <button type="button" class="btn btn-light btn-icon btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Labels" data-tip="Labels"><svg class="ico-sm" aria-hidden="true"><use href="#i-tag"/></svg></button>
+            <span class="dropdown-menu" id="mOneLabels"></span>
+          </span>
+          <span class="grow"></span>
+          <small class="mail-pos" id="mPos"></small>
+          <button type="button" class="btn btn-light btn-icon btn-sm" data-step="-1" aria-label="Newer message" data-tip="Newer (K)"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+          <button type="button" class="btn btn-light btn-icon btn-sm" data-step="1" aria-label="Older message" data-tip="Older (J)"><svg class="ico-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+          <span class="dropdown">
+            <button type="button" class="btn btn-light btn-icon btn-sm" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+            <span class="dropdown-menu dropdown-menu-end">
+              <button type="button" class="dropdown-item" data-one="forward"><svg class="ico-sm" aria-hidden="true"><use href="#i-forward"/></svg>Forward</button>
+              <button type="button" class="dropdown-item" data-one="spam"><svg class="ico-sm" aria-hidden="true"><use href="#i-shield-alert"/></svg>Report spam</button>
+              <button type="button" class="dropdown-item" data-one="print"><svg class="ico-sm" aria-hidden="true"><use href="#i-printer"/></svg>Print</button>
+              <button type="button" class="dropdown-item" data-one="task"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-kanban"/></svg>Add to the board</button>
+            </span>
+          </span>
+        </div>
+        <div class="mail-none empty" id="mNone">
+          <span class="empty-pic" data-scene="box"></span>
+          <h2>Pick a message to read</h2>
+          <p>Use J and K to move through the list.</p>
+        </div>
+        <article class="app-scroll mail-open" id="mOpen" aria-labelledby="mSubj" hidden>
+          <header class="mail-oh">
+            <h2 id="mSubj">Message</h2>
+            <button type="button" class="mail-star" id="mOneStar" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-star"/></svg><span class="visually-hidden">Starred</span></button>
+            <div class="mail-tags" id="mOneTags"></div>
+          </header>
+          <ol class="mail-thread" id="mThread"></ol>
+          <form class="mail-reply" id="mReply" novalidate>
+            <div class="mail-smart" id="mSmart" role="group" aria-label="Quick replies"></div>
+            <div class="mail-rto">
+              <label class="visually-hidden" for="mMode">Reply type</label>
+              <select class="form-select form-select-sm" id="mMode"><option value="reply">Reply</option><option value="all">Reply all</option></select>
+              <span id="mRto"></span>
+            </div>
+            <div class="ed" data-editor>
+              <div class="ed-bar" role="toolbar" aria-label="Formatting" aria-controls="mReplyText">
+                <button type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold"><svg class="ico-sm" aria-hidden="true"><use href="#i-bold"/></svg></button>
+                <button type="button" data-cmd="italic" aria-pressed="false" aria-label="Italic"><svg class="ico-sm" aria-hidden="true"><use href="#i-italic"/></svg></button>
+                <button type="button" data-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg></button>
+                <span class="ed-sep" aria-hidden="true"></span>
+                <button type="button" data-cmd="link" aria-label="Add a link"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg></button>
+                <button type="button" data-cmd="undo" aria-label="Undo"><svg class="ico-sm" aria-hidden="true"><use href="#i-undo-2"/></svg></button>
+              </div>
+              <div class="ed-link" hidden><input type="url" class="form-control form-control-sm" aria-label="Link address"><button type="button" class="btn btn-accent btn-sm ed-link-ok">Add link</button><button type="button" class="btn btn-outline-neutral btn-sm ed-link-no">Cancel</button></div>
+              <!-- [html-validate-disable-next prefer-native-element: formatted text needs an editable region, not a textarea] -->
+              <div class="ed-area" id="mReplyText" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your reply" data-placeholder="Write a reply…"></div>
+            </div>
+            <div class="mail-rf">
+              <button type="submit" class="btn btn-accent btn-sm"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Send</button>
+              <button type="button" class="btn btn-light btn-sm" data-one="forward"><svg class="ico-sm" aria-hidden="true"><use href="#i-forward"/></svg>Forward</button>
+              <span class="grow"></span>
+              <small class="text-body-secondary">Ctrl + Enter sends</small>
+            </div>
+          </form>
+        </article>
+      </section>
+    </div>
+
+    <!-- Compose -->
+    <section class="mail-compose" id="mCompose" role="dialog" aria-labelledby="mcH" hidden>
+      <header class="mc-h">
+        <h2 id="mcH">New message</h2>
+        <button type="button" class="btn btn-light btn-icon btn-sm" id="mcMin" aria-label="Minimise" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-minus"/></svg></button>
+        <button type="button" class="btn btn-light btn-icon btn-sm" id="mcBig" aria-label="Full size" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
+        <button type="button" class="btn btn-light btn-icon btn-sm" id="mcClose" aria-label="Close and keep as a draft"><svg class="ico-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <form class="mc-b" id="mcForm" novalidate>
+        <div class="mc-row">
+          <label class="mc-l" for="mcTo">To</label>
+          <div class="tags mc-tags" data-tags data-required data-placeholder="Name or email, then Enter">
+            <ul class="tag-list"></ul>
+            <input class="tag-in" id="mcTo" type="text" list="mcPeople" autocomplete="off" aria-describedby="mcToErr">
+            <input type="hidden" name="to" id="mcToV" value="">
+            <span class="tag-live visually-hidden" aria-live="polite"></span>
+          </div>
+          <span class="mc-more"><button type="button" class="btn btn-link btn-sm" id="mcCcOn" aria-expanded="false" aria-controls="mcCcRow">Cc</button></span>
+        </div>
+        <p class="mc-err" id="mcToErr" hidden>Add at least one person to send to.</p>
+        <div class="mc-row" id="mcCcRow" hidden>
+          <label class="mc-l" for="mcCc">Cc</label>
+          <div class="tags mc-tags" data-tags data-placeholder="Copy someone in">
+            <ul class="tag-list"></ul>
+            <input class="tag-in" id="mcCc" type="text" list="mcPeople" autocomplete="off">
+            <input type="hidden" name="cc" id="mcCcV" value="">
+            <span class="tag-live visually-hidden" aria-live="polite"></span>
+          </div>
+        </div>
+        <datalist id="mcPeople"></datalist>
+        <div class="mc-row"><label class="mc-l" for="mcSubj">Subject</label><input class="form-control mc-in" id="mcSubj" name="subject" type="text" autocomplete="off"></div>
+        <div class="ed mc-ed" data-editor>
+          <div class="ed-bar" role="toolbar" aria-label="Formatting" aria-controls="mcText">
+            <button type="button" data-cmd="bold" aria-pressed="false" aria-label="Bold"><svg class="ico-sm" aria-hidden="true"><use href="#i-bold"/></svg></button>
+            <button type="button" data-cmd="italic" aria-pressed="false" aria-label="Italic"><svg class="ico-sm" aria-hidden="true"><use href="#i-italic"/></svg></button>
+            <button type="button" data-cmd="underline" aria-pressed="false" aria-label="Underline"><svg class="ico-sm" aria-hidden="true"><use href="#i-underline"/></svg></button>
+            <span class="ed-sep" aria-hidden="true"></span>
+            <button type="button" data-cmd="insertUnorderedList" aria-pressed="false" aria-label="Bulleted list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg></button>
+            <button type="button" data-cmd="insertOrderedList" aria-pressed="false" aria-label="Numbered list"><svg class="ico-sm" aria-hidden="true"><use href="#i-list-ordered"/></svg></button>
+            <span class="ed-sep" aria-hidden="true"></span>
+            <button type="button" data-cmd="link" aria-label="Add a link"><svg class="ico-sm" aria-hidden="true"><use href="#i-link"/></svg></button>
+            <button type="button" data-cmd="removeFormat" aria-label="Clear formatting"><svg class="ico-sm" aria-hidden="true"><use href="#i-remove-formatting"/></svg></button>
+          </div>
+          <div class="ed-link" hidden><input type="url" class="form-control form-control-sm" aria-label="Link address"><button type="button" class="btn btn-accent btn-sm ed-link-ok">Add link</button><button type="button" class="btn btn-outline-neutral btn-sm ed-link-no">Cancel</button></div>
+          <!-- [html-validate-disable-next prefer-native-element: formatted text needs an editable region, not a textarea] -->
+          <div class="ed-area" id="mcText" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Message" data-placeholder="Write your message…"></div>
+        </div>
+        <ul class="mail-files mc-files" id="mcFiles"></ul>
+        <footer class="mc-f">
+          <div class="btn-group">
+            <button type="submit" class="btn btn-accent btn-sm"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Send</button>
+            <button type="button" class="btn btn-accent btn-sm dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false"><span class="visually-hidden">Send later</span></button>
+            <span class="dropdown-menu">
+              <span class="dropdown-header">Send later</span>
+              <button type="button" class="dropdown-item" data-later="tomorrow-8">Tomorrow at 08:00</button>
+              <button type="button" class="dropdown-item" data-later="tomorrow-13">Tomorrow at 13:00</button>
+              <button type="button" class="dropdown-item" data-later="monday-9">Monday at 09:00</button>
+            </span>
+          </div>
+          <label class="btn btn-light btn-icon btn-sm mc-attach" for="mcFile" data-tip="Attach files"><svg class="ico-sm" aria-hidden="true"><use href="#i-paperclip"/></svg><span class="visually-hidden">Attach files</span></label>
+          <input type="file" id="mcFile" class="visually-hidden" multiple>
+          <span class="dropdown">
+            <button type="button" class="btn btn-light btn-sm" data-bs-toggle="dropdown" aria-expanded="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-file-text"/></svg><span class="lbl-md">Templates</span></button>
+            <span class="dropdown-menu" id="mcTemplates"></span>
+          </span>
+          <span class="grow"></span>
+          <button type="button" class="btn btn-light btn-icon btn-sm" id="mcDiscard" aria-label="Discard this message" data-tip="Discard"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg></button>
+        </footer>
+      </form>
+    </section>
+
+    <!-- Mail settings -->
+    <div class="modal fade" id="mSet" tabindex="-1" aria-labelledby="mSetH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable"><form class="modal-content" id="mSetForm" novalidate>
+        <div class="modal-header"><h2 class="modal-title h5" id="mSetH">Mail settings</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body mail-set">
+          <section aria-labelledby="msSigH">
+            <h3 class="side-h" id="msSigH">Signature</h3>
+            <label class="form-label" for="msSig">Added under new messages and replies</label>
+            <textarea class="form-control" id="msSig" rows="3" maxlength="300" data-count></textarea>
+            <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" role="switch" id="msSigOn"><label class="form-check-label" for="msSigOn">Add my signature to new messages</label></div>
+          </section>
+          <section aria-labelledby="msAwayH">
+            <h3 class="side-h" id="msAwayH">Away reply</h3>
+            <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="msAwayOn" aria-controls="msAwayBox"><label class="form-check-label" for="msAwayOn">Reply to new mail while I am away</label></div>
+            <div class="mail-set-away" id="msAwayBox">
+              <div class="row g-2">
+                <div class="col-sm-6"><label class="form-label" for="msFrom">First day</label><input class="form-control" type="date" id="msFrom"></div>
+                <div class="col-sm-6"><label class="form-label" for="msTo">Last day</label><input class="form-control" type="date" id="msTo" aria-describedby="msToErr"><div class="invalid-feedback" id="msToErr">The last day is before the first day.</div></div>
+              </div>
+              <label class="form-label mt-2" for="msAwayMsg">Message</label>
+              <textarea class="form-control" id="msAwayMsg" rows="3" maxlength="500"></textarea>
+              <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="msAwayTeam"><label class="form-check-label" for="msAwayTeam">Only reply to people outside Northwind</label></div>
+            </div>
+          </section>
+          <section aria-labelledby="msSendH">
+            <h3 class="side-h" id="msSendH">Sending</h3>
+            <div class="row g-2">
+              <div class="col-sm-6"><label class="form-label" for="msUndo">Time to undo a send</label><select class="form-select" id="msUndo"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option></select></div>
+              <div class="col-sm-6"><label class="form-label" for="msFromAddr">Send from</label><select class="form-select" id="msFromAddr"><option>orders@northwind.store</option><option>alex@northwind.store</option><option>hello@northwind.store</option></select></div>
+            </div>
+            <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" role="switch" id="msReplyAll"><label class="form-check-label" for="msReplyAll">Reply to everyone on a thread by default</label></div>
+          </section>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light me-auto" id="msReset">Back to defaults</button><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Save settings</button></div>
+      </form></div>
+    </div>
+
+    <!-- Attachment preview -->
+    <div class="modal fade" id="mFileBox" tabindex="-1" aria-labelledby="mfName" role="dialog"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h6" id="mfName">File</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"></div>
+      <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Close</button><button type="button" class="btn btn-accent" data-file-save><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>Download</button></div>
+    </div></div></div>
+
+    <!-- Keyboard shortcuts -->
+    <div class="modal fade" id="mKeys" tabindex="-1" aria-labelledby="mKeysH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title" id="mKeysH">Keyboard shortcuts</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <dl class="mail-keys">
+              <div><dt><kbd>J</kbd> <kbd>K</kbd></dt><dd>Older and newer message</dd></div>
+              <div><dt><kbd>Enter</kbd></dt><dd>Open the highlighted message</dd></div>
+              <div><dt><kbd>C</kbd></dt><dd>Write a new message</dd></div>
+              <div><dt><kbd>R</kbd></dt><dd>Reply</dd></div>
+              <div><dt><kbd>F</kbd></dt><dd>Forward</dd></div>
+              <div><dt><kbd>S</kbd></dt><dd>Star or unstar</dd></div>
+              <div><dt><kbd>E</kbd></dt><dd>Archive</dd></div>
+              <div><dt><kbd>#</kbd></dt><dd>Delete</dd></div>
+              <div><dt><kbd>U</kbd></dt><dd>Mark as unread</dd></div>
+              <div><dt><kbd>/</kbd></dt><dd>Search this folder</dd></div>
+              <div><dt><kbd>Esc</kbd></dt><dd>Back to the list</dd></div>
+              <div><dt><kbd>Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Send what you are writing</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New label -->
+    <div class="modal fade" id="mLabelNew" tabindex="-1" aria-labelledby="mLabelNewH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered modal-sm">
+        <form class="modal-content" id="mLabelForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="mLabelNewH">New label</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <label class="form-label" for="mLabelName">Name</label>
+            <input class="form-control" type="text" id="mLabelName" required maxlength="24" autocomplete="off" aria-describedby="mLabelErr">
+            <div class="invalid-feedback" id="mLabelErr">Give the label a name.</div>
+            <fieldset class="mt-3">
+              <legend class="form-label">Colour</legend>
+              <div class="swatches">
+                <div class="swatch"><input type="radio" name="lc" id="mLc1" value="1" checked><label for="mLc1" class="lab-1"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Colour 1</span></label></div>
+                <div class="swatch"><input type="radio" name="lc" id="mLc2" value="2"><label for="mLc2" class="lab-2"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Colour 2</span></label></div>
+                <div class="swatch"><input type="radio" name="lc" id="mLc3" value="3"><label for="mLc3" class="lab-3"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Colour 3</span></label></div>
+                <div class="swatch"><input type="radio" name="lc" id="mLc4" value="4"><label for="mLc4" class="lab-4"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Colour 4</span></label></div>
+                <div class="swatch"><input type="radio" name="lc" id="mLc5" value="5"><label for="mLc5" class="lab-5"><svg class="ico-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="visually-hidden">Colour 5</span></label></div>
+              </div>
+            </fieldset>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Add label</button></div>
+        </form>
+      </div>
+    </div>
+    <footer class="foot">
+      <span class="foot-b"><span class="logo-mark" data-shape="cookie" aria-hidden="true"></span><b>Ombri</b><span class="ver">v1.0</span></span>
+      <span class="foot-t" data-i18n="foot.text">© 2026 Big Integer. Free and open source under the MIT licence. All figures are sample data.</span>
+      <nav aria-label="Footer" data-i18n-attr="aria-label:foot.label"><a href="https://documentation.bigintbd.com/ombri/" data-i18n="foot.docs">Docs</a><a href="faq.html" data-i18n="foot.help">Help</a><a href="legal.html" data-i18n="foot.terms">Terms</a><a href="legal.html#privacy" data-i18n="foot.privacy">Privacy</a><a href="https://github.com/bigintbd/ombri" data-i18n="foot.github">GitHub</a></nav>
+    </footer>
+  </main>
+</div>
+
+<button type="button" class="cz-tab" data-customizer-open aria-haspopup="dialog" aria-controls="cust" aria-expanded="false" aria-label="Customize theme" data-i18n-attr="aria-label:cz.tabLabel"><span class="cz-tab-i" aria-hidden="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg></span><span class="cz-tab-t" data-i18n="cz.tab">Customize</span></button>
+<script src="js/ombri.min.js"></script>
+<script src="js/ombri-bs.min.js"></script>
+<script src="js/pages/email.min.js"></script>
+</body>
+</html>

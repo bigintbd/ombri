@@ -1,0 +1,167 @@
+// Project page: the overview's gauge and figures, the task cards' title buttons, the team list and budget.
+@use "../abstracts" as *;
+
+.pjv-top {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 8px;
+}
+
+.pjv-gauge {
+  margin-top: 0;
+}
+
+.pjv-figs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@include phone {
+  .pjv-top {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.dated > li.is-done .rec b {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.pjv-none {
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+// a task's title is a button that opens the side sheet, drawn as a link
+.pjv-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: start;
+}
+
+.pjv-open:hover {
+  color: var(--pri);
+  text-decoration: underline;
+}
+
+.pjv-id {
+  font-family: var(--mono);
+  font-size: calc(11px * var(--ts));
+}
+
+.pjv-late {
+  color: var(--err);
+  font-weight: 600;
+}
+
+.pjv-dot-todo {
+  background: var(--muted);
+}
+
+.pjv-dot-doing {
+  background: var(--pri);
+}
+
+.pjv-dot-review {
+  background: var(--info);
+}
+
+.pjv-dot-done {
+  background: var(--ok);
+}
+
+.pjv-noicon {
+  display: inline-block;
+  width: 16px;
+}
+
+.pjv-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+// the side cards keep their own height; the last one takes what the row has left
+.pjv-side > * {
+  flex: none;
+}
+
+.pjv-side > :last-child {
+  flex: 1 1 auto;
+}
+
+.pjv-about {
+  margin: 8px 0 12px;
+  color: var(--ink-2);
+}
+
+.pjv-dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: calc(13px * var(--ts));
+}
+
+.pjv-dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pjv-dl dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.pjv-dl dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: end;
+}
+
+.pjv-team {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pjv-team li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.pjv-open-n {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+}
+
+.pjv-money {
+  margin: 8px 0;
+  color: var(--muted);
+}
+
+.pjv-money b {
+  color: var(--ink);
+  font-size: calc(22px * var(--ts));
+}
+
+.pjv-left {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.pjv-files {
+  margin-top: 8px;
+}

@@ -1,0 +1,132 @@
+<!--page {"file": "users.html", "title": "Users · Ombri", "description": "Ombri admin template: the team as a table or cards, with status chips, search, role and team filters, role changes in place, invitations, suspending and removing people, seats, roles and an audit log.", "current": "app-user-list", "crumbs": [["Northwind", "index.html"], ["Users", "users.html"], ["User list", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Users</h1><p>Everyone who can sign in to Northwind, and what they can do</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="roles.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-shield"/></svg><span class="lbl-md">Roles</span></a>
+        <button type="button" class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#usInvite"><svg class="ico-sm" aria-hidden="true"><use href="#i-user-plus"/></svg>Invite people</button>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">The team at a glance</h2>
+        <div class="stats-row" id="usStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="usH">
+        <div class="c-h">
+          <div><h2 id="usH">Team</h2><p class="app-count" id="usCount" aria-live="polite">14 people</p></div>
+          <div class="end">
+            <div class="view-sw" role="group" aria-label="View">
+              <button type="button" data-view="table" aria-pressed="true" aria-label="Table" data-bs-toggle="tooltip" data-bs-title="Table"><svg class="ico-sm" aria-hidden="true"><use href="#i-table-2"/></svg></button>
+              <button type="button" data-view="cards" aria-pressed="false" aria-label="Cards" data-bs-toggle="tooltip" data-bs-title="Cards"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="app-chips" id="usChips" role="group" aria-label="Status"></div>
+        <div class="app-tools" id="usTools" role="search" aria-label="Find people">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search people</span><input class="form-control" type="search" id="usQ" placeholder="Name or email" autocomplete="off"></label>
+          <label class="visually-hidden" for="usRole">Role</label>
+          <select class="form-select" id="usRole"><option value="">Every role</option></select>
+          <label class="visually-hidden" for="usTeam">Team</label>
+          <select class="form-select" id="usTeam"><option value="">Every team</option></select>
+        </div>
+        <div id="usTable" class="mt-3"></div>
+        <ul class="us-cards v-list list-unstyled mb-0" id="usCards" hidden></ul>
+      </article></div>
+
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="usSeatH">
+        <div class="c-h"><div><h2 id="usSeatH">Seats</h2><p>Growth plan, 15 seats</p></div><div class="end"><a class="btn btn-light btn-sm" href="pricing.html">Add seats</a></div></div>
+        <div class="us-seat" id="usSeat"></div>
+        <ul class="mini" id="usRoles"></ul>
+      </article></div>
+      <div class="col-12 col-md-6 col-xl-4 rv"><article class="card" aria-labelledby="usSecH">
+        <div class="c-h"><div><h2 id="usSecH">Sign-in safety</h2><p>Across the whole team</p></div></div>
+        <div class="vbox vbox-sm" id="usSafe"></div>
+        <ul class="vlist" id="usSafeL"></ul>
+      </article></div>
+      <div class="col-12 col-xl-4 rv"><article class="card" aria-labelledby="usLogH">
+        <div class="c-h"><div><h2 id="usLogH">Audit log</h2><p>Who changed what, newest first</p></div><div class="end"><button type="button" class="btn btn-light btn-sm" id="usLogCsv"><svg class="ico-sm" aria-hidden="true"><use href="#i-download"/></svg>CSV</button></div></div>
+        <ol class="tl" id="usLog"></ol>
+      </article></div>
+    </div>
+
+    <!-- Invite -->
+    <div class="modal fade" id="usInvite" tabindex="-1" aria-labelledby="usInviteH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <form class="modal-content" id="usInviteForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="usInviteH">Invite people</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <label class="form-label" for="usInvIn">Email addresses</label>
+            <div class="tags" data-tags data-required data-max="10" data-placeholder="name@northwind.store, then Enter">
+              <ul class="tag-list"></ul>
+              <input class="tag-in" id="usInvIn" type="text" autocomplete="off" aria-describedby="usInvHelp usInvErr">
+              <input type="hidden" name="emails" value="">
+              <span class="tag-live visually-hidden" aria-live="polite"></span>
+            </div>
+            <div class="invalid-feedback" id="usInvErr">Add at least one email address.</div>
+            <div class="form-text" id="usInvHelp">Up to 10 at a time. Each one uses a seat once they accept.</div>
+            <fieldset class="mt-3">
+              <legend class="form-label">Role</legend>
+              <div class="tiles us-roles" id="usInvRoles"></div>
+            </fieldset>
+            <label class="form-label mt-3" for="usInvMsg">A note with the invitation <span class="text-body-secondary fw-normal">(optional)</span></label>
+            <textarea class="form-control" id="usInvMsg" rows="2" data-autosize>Welcome to the Northwind team! Your first week’s plan is in the shared drive.</textarea>
+          </div>
+          <div class="modal-footer"><span class="me-auto app-count" id="usInvSeats"></span><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Send invitations</button></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Remove -->
+    <div class="offcanvas offcanvas-end us-side" id="usPerson" tabindex="-1" role="dialog" aria-labelledby="upName">
+      <div class="offcanvas-header">
+        <div class="us-side-h" id="upHead"><span id="upFace"></span><div><h2 class="offcanvas-title h5" id="upName">Person</h2><small id="upSub"></small></div></div>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="us-side-acts">
+          <a class="btn btn-neutral btn-sm" id="upMail" href="email.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-mail-plus"/></svg>Email</a>
+          <a class="btn btn-neutral btn-sm" id="upChat" href="chat.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg>Message</a>
+          <a class="btn btn-neutral btn-sm" id="upPage" href="user.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-maximize-2"/></svg>Full page</a>
+        </div>
+        <form id="upForm" class="us-side-sec" novalidate aria-labelledby="upFormH">
+          <h3 class="side-h" id="upFormH">Details</h3>
+          <label class="form-label" for="upRole">Role</label>
+          <select class="form-select form-select-sm" id="upRole" aria-describedby="upRoleNote"></select>
+          <small class="form-text" id="upRoleNote"></small>
+          <label class="form-label mt-2" for="upTeam">Team</label>
+          <select class="form-select form-select-sm" id="upTeam"></select>
+          <label class="form-label mt-2" for="upPlace">Works from</label>
+          <input type="text" class="form-control form-control-sm" id="upPlace" maxlength="40" autocomplete="off">
+          <div class="us-side-save"><button type="submit" class="btn btn-accent btn-sm">Save changes</button></div>
+        </form>
+        <section class="us-side-sec" aria-labelledby="upSafeH">
+          <h3 class="side-h" id="upSafeH">Sign-in and safety</h3>
+          <ul class="us-safe" id="upSafe"></ul>
+        </section>
+        <section class="us-side-sec" aria-labelledby="upDevH">
+          <h3 class="side-h" id="upDevH">Signed in on</h3>
+          <ul class="us-devs" id="upDevs"></ul>
+        </section>
+        <section class="us-side-sec" aria-labelledby="upLogH">
+          <h3 class="side-h" id="upLogH">Recent activity</h3>
+          <ol class="tl us-side-log" id="upLog"></ol>
+        </section>
+        <div class="us-side-danger" id="upDanger"></div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="usRemove" tabindex="-1" aria-labelledby="usRemoveH" role="alertdialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title" id="usRemoveH">Remove from the team?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <p id="usRemoveSay">They lose access straight away. Their orders, notes and changes stay, with their name on them.</p>
+            <label class="form-label" for="usHandTo">Give their open tasks to</label>
+            <select class="form-select" id="usHandTo"></select>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Keep them</button><button type="button" class="btn btn-critical" id="usRemoveGo">Remove</button></div>
+        </div>
+      </div>
+    </div>

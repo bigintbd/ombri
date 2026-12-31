@@ -1,0 +1,121 @@
+// Transfer list: two lists of checkboxes with move buttons between them.
+@use "../abstracts" as *;
+
+.xfer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.xfer-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: var(--r-ctl);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+
+.xfer-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 6px;
+}
+
+.xfer-h b {
+  font-size: calc(14px * var(--ts));
+}
+
+.xfer-n {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.xfer-pane > .form-control {
+  width: auto;
+  margin: 0 12px 8px;
+}
+
+.xfer-list {
+  height: 220px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.xfer-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: var(--r-row);
+  cursor: pointer;
+  user-select: none;
+}
+
+.xfer-item label:hover {
+  background: var(--s1);
+}
+
+.xfer-item:has(input:checked) label {
+  background: color-mix(in oklch, var(--pri-c) 55%, transparent);
+}
+
+.xfer-item .form-check-input {
+  flex: none;
+  margin: 0;
+}
+
+.xfer-item small {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.xfer-empty {
+  padding: 24px 12px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  text-align: center;
+}
+
+.xfer-ctl {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.xfer-ctl .btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+@include phone {
+  .xfer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .xfer-ctl {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .xfer-ctl .ico-sm {
+    transform: rotate(90deg);
+  }
+
+  .xfer-list {
+    height: 180px;
+  }
+}

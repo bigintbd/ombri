@@ -1,0 +1,101 @@
+// Guided tour (components/tour.js): the lit part with the page dimmed round it, and the card beside it.
+@use "../abstracts" as *;
+
+.tour {
+  position: fixed;
+  z-index: 1080;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tour[hidden] {
+  display: none;
+}
+
+.tour-hole {
+  position: fixed;
+  top: var(--y, 0);
+  left: var(--x, 0);
+  width: var(--w, 0);
+  height: var(--hh, 0);
+  border-radius: var(--r);
+  box-shadow:
+    0 0 0 3px var(--pri),
+    0 0 0 9999px oklch(0.15 0.01 var(--h) / 0.55);
+  transition:
+    top 0.25s ease,
+    left 0.25s ease,
+    width 0.25s ease,
+    height 0.25s ease;
+}
+
+.tour-pop {
+  position: fixed;
+  top: var(--py, 0);
+  left: var(--px, 0);
+  width: min(340px, calc(100vw - 16px));
+  padding: 16px 18px 14px;
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 48px -16px shadow(0.45);
+  pointer-events: auto;
+}
+
+.tour-n {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+}
+
+.tour-h {
+  margin: 4px 0 0;
+  font-size: calc(16px * var(--ts));
+}
+
+.tour-t {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+  line-height: 1.5;
+}
+
+.tour-dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.tour-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--s2);
+}
+
+.tour-dots i.on {
+  width: 18px;
+  border-radius: 3px;
+  background: var(--pri);
+}
+
+.tour-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.tour-acts .grow {
+  flex: 1;
+}
+
+.tour-acts .btn[hidden] {
+  display: none;
+}
+
+[data-motion="reduced"] .tour-hole {
+  transition: none;
+}

@@ -1,0 +1,104 @@
+<!--page {"file": "install.html", "title": "Install and build · Ombri docs", "description": "Open the built Ombri template, or install its tools, build it from source, and run its linters and checks.", "current": "doc-install"} -->
+        <p class="doc-kicker">Get started</p>
+        <h1>Install and build</h1>
+        <p class="doc-lead">Use the built files as they are, or change the source and build again. The build is one Node script with no framework.</p>
+
+        <h2 id="use-built">Use the built template</h2>
+        <p>Everything the template needs is in <code>dist/</code>: HTML pages, <code>css/</code>, <code>js/</code>, <code>fonts/</code> and <code>img/</code>. Open any page straight from the file system, or put the folder on any static host. Nothing loads from the network. Safari is the exception for pages opened from the disk: it won't load the font file for a page opened as a file, so it shows a fallback font. To see the template as built in Safari, serve the folder, for example with <code>npx serve dist</code>, and open the address it prints.</p>
+        <p>Every page loads the same four files, then its own:</p>
+        <!-- @code {"lang": "html"} -->
+        <script src="js/ombri-settings.min.js"></script>        <!-- in <head>: applies saved settings before paint -->
+        <link rel="stylesheet" href="css/bootstrap-slim.min.css">
+        <link rel="stylesheet" href="css/ombri.min.css">
+        <link rel="stylesheet" href="css/pages/orders.min.css">  <!-- only when the page has its own styles -->
+        <link rel="icon" href="img/favicon.svg" type="image/svg+xml">  <!-- the Ombri mark in the tab, with a PNG and a home screen icon beside it -->
+
+        <script src="js/icons.min.js"></script>                 <!-- first in <body>: the icon sprite -->
+        <script src="js/ombri.min.js"></script>                 <!-- last in <body>: the shared script -->
+        <script src="js/pages/orders.min.js"></script>          <!-- only when the page has its own script -->
+        <!-- /@code -->
+        <p>Pages that draw charts, stat cards or data tables also load <code>js/ombri-data.min.js</code>, and pages that use Bootstrap's modals, side sheets, tabs, toasts, carousels or scrollspy load <code>js/ombri-bs.min.js</code>. The build adds both only where they are needed.</p>
+
+        <h2 id="get">Get Ombri</h2>
+        <p>Three ways, all with the same files:</p>
+        <div class="doc-ref"><table>
+          <caption class="visually-hidden">Ways to get Ombri</caption>
+          <thead><tr><th scope="col">Way</th><th scope="col">What you get</th></tr></thead>
+          <tbody>
+            <tr><td>The release file</td><td><code>ombri-&lt;version&gt;.zip</code>: the built template, the licence and the changelog. Unzip it and open any page</td></tr>
+            <tr><td>npm</td><td><code>npm install ombri</code>, then use <code>ombri/dist/…</code> in your own build, or <code>ombri/scss/…</code> to compile the styles with your own changes</td></tr>
+            <tr><td>A CDN</td><td>jsDelivr or unpkg serve the npm package as it is, so the four shared files can come from there</td></tr>
+          </tbody>
+        </table></div>
+        <!-- @code {"lang": "html"} -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ombri@1/dist/css/ombri.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/ombri@1/dist/js/ombri.min.js"></script>
+        <!-- /@code -->
+        <p>jsDelivr also serves any tagged GitHub release, with no npm step: <code>https://cdn.jsdelivr.net/gh/bigintbd/ombri@v1.0.0/dist/css/ombri.min.css</code>.</p>
+        <p>The npm package and the npm CDN addresses work once Ombri is published there. <code>npm run release</code> builds, checks the package (its name, version, licence, entry files and that every page's files exist) and writes the zip to <code>releases/</code>.</p>
+        <p>The package also carries help for AI coding tools: <code>AGENTS.md</code> and <code>skills/ombri/SKILL.md</code> say how to build pages the Ombri way, <code>dist/llms.txt</code> indexes these docs, and <code>dist/types/ombri.d.ts</code> types <code>window.Ombri</code> for editors.</p>
+
+        <h2 id="build">Build from source</h2>
+        <p>You need Node 20 or newer. Install the tools once, then build:</p>
+        <!-- @code {"lang": "sh"} -->
+        npm install
+        npm run build
+        <!-- /@code -->
+        <div class="doc-ref"><table>
+          <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>npm run build</code></td><td>Writes the template to <code>dist/</code> and these docs to <code>dist/docs/</code>.</td></tr>
+            <tr><td><code>npm run clean</code></td><td>Empties <code>dist/</code> first, then builds.</td></tr>
+            <tr><td><code>npm run lint</code></td><td>ESLint, Stylelint, the class check and html-validate.</td></tr>
+            <tr><td><code>npm run format</code></td><td>Formats the scripts and styles with Prettier.</td></tr>
+            <tr><td><code>npm test</code></td><td>Build, every linter and the formatting check.</td></tr>
+            <tr><td><code>npm run test:visual</code></td><td>Compares screenshots of every page with the approved set in <code>tests/visual/baseline/</code>.</td></tr>
+            <tr><td><code>npm run test:visual:update</code></td><td>Approves new screenshots after a change you meant.</td></tr>
+            <tr><td><code>npm run test:responsive</code></td><td>Opens every page at 30 device sizes and reports layout problems.</td></tr>
+            <tr><td><code>npm run test:pages</code></td><td>Clicks through the pages and checks what happens: the sidebar frame by frame, tables, forms, the apps, the docs, accessibility rules in every scheme, text contrast, every page under a strict Content Security Policy, and every overlay opening on top of the page. One file per area in <code>tools/checks/</code>; <code>--only=sidebar,tables</code> runs some of them.</td></tr>
+            <tr><td><code>npm run test:engines</code></td><td>The cross-browser check, then the page checks in Firefox and WebKit (Safari's engine). Install them once with <code>npx playwright install firefox webkit</code>.</td></tr>
+            <tr><td><code>npm run check</code></td><td>Everything above that a change should pass before it ships.</td></tr>
+          </tbody>
+        </table></div>
+        <p>The screenshot, responsive and page checks need Playwright's Chromium: <code>npx playwright install chromium</code>. On GitHub, <code>.github/workflows/checks.yml</code> runs the build, the linters, the cross-browser check and the page checks in Chromium, Firefox and WebKit on every push to main and every pull request.</p>
+
+        <h2 id="folders">Folders</h2>
+        <!-- @code {"lang": "text"} -->
+        src/
+          html/
+            layout.html          the shell the dashboards share: sidebar, top bar, footer, customizer tab
+            layout-blank.html    sign-in and error pages: no sidebar or top bar
+            layout-docs.html     these docs
+            partials/            shared blocks pulled into pages
+            menu.json            the template's sidebar menu
+            docs-menu.json       the docs' sidebar menu
+            pages/               one file per template page
+            docs/                one file per docs page
+          scss/
+            abstracts/           Sass settings, breakpoints and mixins (no CSS output)
+            tokens/              CSS custom properties: base tokens, the four schemes, sidebar shades
+            base/                fonts, element defaults, settings-driven rules, motion
+            layout/              app frame, sidebar, top bar, footer, print, blank layout
+            skin/                Bootstrap's components in Ombri's look
+            components/          Ombri's own components
+            pages/               styles only one page uses
+            ombri.scss           the shared stylesheet
+          js/
+            ombri-settings.js    the settings script for <head>
+            ombri.js             the shared script
+            ombri-data.js        charts, stat cards and data tables
+            ombri-bs.js          Bootstrap's modals, tabs, toasts and the rest
+            core/  components/  layout/  viz/  apps/  pages/
+          fonts/                 Roboto Flex and Geist Mono
+        tools/                   the build, the docs build and the checks
+        dist/                    the built template
+        <!-- /@code -->
+
+        <h2 id="rules">Rules the code follows</h2>
+        <ul>
+          <li>No inline styles, <code>&lt;style&gt;</code> blocks or inline scripts. A value a script works out, such as a bar's width, is set as a CSS custom property and the stylesheet reads it.</li>
+          <li>Shared styles and scripts live in the shared files; what one page uses lives in that page's own file.</li>
+          <li>Scripts build markup with the <code>html</code> and <code>svg</code> tagged templates, which escape every value.</li>
+          <li>Colours come from tokens: no colour is written into a component.</li>
+          <li>Each class is defined in one Sass file only. <code>npm run lint:classes</code> reports any class defined twice.</li>
+        </ul>

@@ -1,0 +1,957 @@
+.wg-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wg-sec {
+  margin-top: 28px;
+  scroll-margin-top: 80px;
+}
+
+.wg-h {
+  margin: 0 0 12px;
+  font-size: calc(18px * var(--ts));
+  scroll-margin-top: 80px;
+}
+
+.wg-h small {
+  margin-inline-start: 6px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+  font-weight: 500;
+}
+
+.wg-grid {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+
+.wg-g4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wg-g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wg-grid:empty {
+  min-height: 600px;
+}
+
+@media (max-width: 1279.98px) {
+  .wg-g4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wg-grid:empty {
+    min-height: 1100px;
+  }
+  .wg-g3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767.98px) {
+  .wg-g4,
+  .wg-g3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wg-grid:empty {
+    min-height: 1500px;
+  }
+}
+.wg {
+  height: 100%;
+}
+
+.wg-wide {
+  grid-column: 1/-1;
+}
+
+.wg-g3 > .wg-w2 {
+  grid-column: span 2;
+}
+
+@media (max-width: 767.98px) {
+  .wg-g3 > .wg-w2 {
+    grid-column: auto;
+  }
+}
+.wg-rows .tn,
+.wg-amt {
+  white-space: nowrap;
+}
+
+.wg .c-h h3 {
+  margin: 0;
+  font-size: calc(15px * var(--ts));
+  font-weight: 700;
+}
+
+.wg-stat .stat {
+  padding: 0;
+}
+
+.wg-more {
+  margin: -6px -6px 0 0;
+}
+
+.wg-link {
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wg-corner {
+  font-size: calc(18px * var(--ts));
+}
+
+.wg-ic {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.wg-big {
+  margin: 8px 0 10px;
+  font-size: calc(30px * var(--ts));
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.wg-big small {
+  color: var(--muted);
+  font-size: 0.55em;
+  font-weight: 600;
+}
+
+.wg-txt {
+  margin: 4px 0 14px;
+  color: var(--ink-2);
+  font-size: calc(14px * var(--ts));
+}
+
+.wg-foot {
+  margin: 10px 0 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.wg-bar {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: color-mix(in oklch, var(--ink) 8%, transparent);
+  overflow: hidden;
+}
+
+.wg-bar span {
+  display: block;
+  width: var(--w);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pri);
+}
+
+.wg-bar.is-ok span {
+  background: var(--ok);
+}
+
+.wg-bar.is-warn span {
+  background: var(--warn);
+}
+
+.wg-rt .wg-bar {
+  margin-top: 6px;
+  height: 6px;
+}
+
+.wg-split {
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+
+.wg-split span {
+  display: grid;
+}
+
+.wg-split b {
+  font-size: calc(17px * var(--ts));
+}
+
+.wg-split small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+.wg-ch {
+  min-height: 180px;
+}
+
+.wg-ch-tall {
+  min-height: 230px;
+}
+
+.wg-ch-map {
+  min-height: 320px;
+}
+
+.wg-dn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.wg-dn .wg-lgd {
+  margin: 0;
+  min-width: 150px;
+}
+
+/* ---------- Rings drawn with a conic gradient ---------- */
+.wg-ringrow {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.wg-ring {
+  --p: 0;
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--pri) calc(var(--p) * 1%), color-mix(in oklch, var(--ink) 9%, transparent) 0);
+}
+
+.wg-ring.is-alt {
+  background: conic-gradient(var(--ch-4) calc(var(--p) * 1%), color-mix(in oklch, var(--ink) 9%, transparent) 0);
+}
+
+.wg-ring::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.wg-ring b {
+  position: relative;
+  font-size: calc(17px * var(--ts));
+}
+
+.wg-keys {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  flex: 1 1 auto;
+  font-size: calc(13px * var(--ts));
+}
+
+.wg-keys li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wg-keys b {
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.wg-keys i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.wg-keys .k1 {
+  background: var(--pri);
+}
+
+.wg-keys .k2 {
+  background: var(--ch-2);
+}
+
+.wg-keys .k3 {
+  background: var(--ch-3);
+}
+
+/* ---------- Checklists, steps, countdown ---------- */
+.wg-check {
+  margin: 8px 0 12px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: calc(14px * var(--ts));
+}
+
+.wg-check li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wg-check .ico-sm {
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  color: transparent;
+}
+
+.wg-check .is-done .ico-sm {
+  background: var(--pri);
+  box-shadow: none;
+  color: var(--on-pri);
+}
+
+.wg-check .is-done {
+  color: var(--ink-2);
+}
+
+.wg-check-sm {
+  font-size: calc(13px * var(--ts));
+}
+
+.wg-steps {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wg-step {
+  padding: 6px 8px;
+  border-radius: var(--r-row);
+  background: color-mix(in oklch, var(--ink) 5%, transparent);
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  text-align: center;
+}
+
+.wg-step.is-done {
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.wg-step.is-now {
+  box-shadow: inset 0 0 0 2px var(--pri);
+  color: var(--ink);
+}
+
+.wg-count {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wg-count span {
+  display: grid;
+  justify-items: center;
+  padding: 10px 4px;
+  border-radius: var(--r-row);
+  background: color-mix(in oklch, var(--ink) 5%, transparent);
+}
+
+.wg-count b {
+  font-size: calc(24px * var(--ts));
+}
+
+.wg-count small {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+}
+
+/* ---------- Rows: picture, text, figure ---------- */
+.wg-rows {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wg-rows > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.wg-rows > li:first-child {
+  border-top: 0;
+}
+
+.wg-rows .av {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  font-size: 12px;
+}
+
+.wg-rank {
+  width: 18px;
+  flex: none;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+  text-align: center;
+}
+
+.wg-rt {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: calc(14px * var(--ts));
+}
+
+.wg-rt a,
+.wg-rt b {
+  overflow: hidden;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wg-rt a:hover {
+  text-decoration: underline;
+}
+
+.wg-rt small {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wg-re {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.wg-av {
+  position: relative;
+  flex: none;
+}
+
+.wg-st {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.wg-st.is-on {
+  background: var(--ok);
+}
+
+.wg-st.is-away {
+  background: var(--warn);
+}
+
+.wg-st.is-off {
+  background: var(--muted);
+}
+
+.wg-stt,
+.wg-ago {
+  color: var(--muted);
+  font-size: calc(12px * var(--ts));
+  white-space: nowrap;
+}
+
+.wg-msgs .is-unread .wg-rt small {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.wg-date {
+  width: 44px;
+  flex: none;
+  display: grid;
+  justify-items: center;
+  padding: 4px 0;
+  border-radius: var(--r-row);
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.wg-date small {
+  font-size: calc(11px * var(--ts));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.wg-date b {
+  font-size: calc(16px * var(--ts));
+  line-height: 1.1;
+}
+
+.wg-cc {
+  width: 34px;
+  height: 24px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: color-mix(in oklch, var(--ink) 7%, transparent);
+  font-family: var(--mono);
+  font-size: calc(12px * var(--ts));
+  font-weight: 700;
+}
+
+.wg-tl {
+  margin-top: 8px;
+}
+
+/* ---------- To-do list ---------- */
+.wg-todo {
+  margin: 4px 0 10px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+}
+
+.wg-todo li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: calc(14px * var(--ts));
+}
+
+.wg-todo .form-check-input {
+  margin: 0;
+  flex: none;
+}
+
+.wg-todo input:checked + label {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.wg-add {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- People ---------- */
+.wg-prof-card {
+  padding-top: 0;
+  overflow: hidden;
+}
+
+.wg-prof-card .c-h {
+  display: none;
+}
+
+.wg-prof {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.wg-cover {
+  width: calc(100% + 2 * var(--card-px, 20px));
+  height: 72px;
+  margin-inline: calc(-1 * var(--card-px, 20px));
+  background: linear-gradient(120deg, var(--pri), var(--ch-3));
+}
+
+.wg-face {
+  width: 76px;
+  height: 76px;
+  margin-top: -38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pri-c);
+  box-shadow: 0 0 0 4px var(--surface);
+  overflow: hidden;
+}
+
+.wg-face svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wg-name {
+  margin-top: 8px;
+  font-size: calc(17px * var(--ts));
+}
+
+.wg-prof > small {
+  color: var(--muted);
+}
+
+.wg-contact {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wg-kv {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: calc(13px * var(--ts));
+}
+
+.wg-kv li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.wg-kv .ico-sm {
+  flex: none;
+  color: var(--muted);
+}
+
+.wg-avs {
+  margin-top: 8px;
+}
+
+.wg-avs .av {
+  width: 38px;
+  height: 38px;
+}
+
+.wg-plus {
+  background: color-mix(in oklch, var(--ink) 10%, var(--surface));
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.wg-quote {
+  margin: 0;
+}
+
+.wg-qi {
+  color: var(--pri);
+}
+
+.wg-quote blockquote {
+  margin: 6px 0 14px;
+  font-size: calc(15px * var(--ts));
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.wg-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wg-tinted {
+  background: color-mix(in oklch, var(--pri) 9%, var(--surface));
+}
+
+.wg-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.wg-copy code {
+  flex: 1 1 auto;
+  padding: 6px 10px;
+  border-radius: var(--r-row);
+  background: var(--surface);
+  font-size: calc(13px * var(--ts));
+}
+
+/* ---------- Money ---------- */
+.wg-bank {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  aspect-ratio: 1.6;
+  max-width: 280px;
+  padding: 16px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 85% 15%, color-mix(in oklch, var(--ch-3) 70%, transparent), transparent 55%), linear-gradient(135deg, oklch(0.3 0.06 var(--h)), oklch(0.2 0.04 var(--h)));
+  color: oklch(0.97 0.01 var(--h));
+}
+
+.wg-chip {
+  width: 36px;
+  height: 26px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, oklch(86% 0.09 85deg), oklch(72% 0.1 75deg));
+}
+
+.wg-num {
+  grid-column: 1/-1;
+  align-self: center;
+  font-size: calc(17px * var(--ts));
+  letter-spacing: 0.08em;
+}
+
+.wg-cn,
+.wg-exp {
+  font-size: calc(12px * var(--ts));
+  opacity: 0.85;
+}
+
+.wg-io {
+  width: 32px;
+  height: 32px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.wg-io.is-in {
+  background: var(--ok-c);
+  color: var(--ok);
+}
+
+.wg-io.is-out {
+  background: color-mix(in oklch, var(--ink) 7%, transparent);
+  color: var(--ink-2);
+}
+
+.wg-amt.is-in {
+  color: var(--ok);
+}
+
+.wg-budget {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.wg-bl {
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: calc(13px * var(--ts));
+}
+
+.wg-bl small {
+  color: var(--muted);
+}
+
+.wg-due {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: calc(13px * var(--ts));
+}
+
+.wg-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.wg-btns.wg-col {
+  flex-direction: column;
+}
+
+.wg-fx {
+  display: grid;
+  gap: 4px;
+}
+
+.wg-fx .form-label {
+  margin: 6px 0 0;
+}
+
+.wg-fx-out {
+  margin-top: 10px;
+  font-size: calc(24px * var(--ts));
+  font-weight: 700;
+}
+
+.wg-plan {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Actions and notices ---------- */
+.wg-hero {
+  background: linear-gradient(135deg, var(--pri), color-mix(in oklch, var(--pri) 75%, var(--ch-3)));
+  color: var(--on-pri);
+}
+
+.wg-hero .c-h h3 {
+  color: var(--on-pri);
+}
+
+.wg-hero .c-h p,
+.wg-hero .wg-txt {
+  color: var(--on-pri);
+}
+
+.wg-warn {
+  background: color-mix(in oklch, var(--warn) 12%, var(--surface));
+}
+
+.wg-warn .wg-ic {
+  background: color-mix(in oklch, var(--warn) 24%, transparent);
+  color: var(--ink);
+}
+
+.wg-empty {
+  padding: 4px 0 0;
+}
+
+.wg-nps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(26px * var(--ts)), 1fr));
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.wg-nps button {
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wg-nps button[aria-checked=true] {
+  border-color: var(--pri);
+  background: var(--pri);
+  color: var(--on-pri);
+}
+
+.wg-thanks {
+  margin: 8px 0 0;
+  color: var(--pri);
+  font-size: calc(13px * var(--ts));
+  font-weight: 600;
+}
+
+.wg-thanks:empty {
+  display: none;
+}
+
+.wg-app {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.wg-phone {
+  width: 64px;
+  height: 92px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--pri-c);
+  color: var(--on-pri-c);
+}
+
+.wg-phone .ico {
+  width: 32px;
+  height: 32px;
+}
+
+.wg-rate {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.wg-rate button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+}
+
+.wg-rate button:hover,
+.wg-rate button.is-lit {
+  color: var(--warn);
+}
+
+.wg-rate button.is-lit .ico-sm {
+  fill: currentcolor;
+}
+
+.wg-rate .ico-sm {
+  width: 24px;
+  height: 24px;
+}
+
+.wg-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wg-q {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-row);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: calc(12px * var(--ts));
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.wg-q:hover {
+  border-color: var(--pri);
+}

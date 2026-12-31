@@ -1,0 +1,51 @@
+<!--page {"file": "invoice.html", "title": "Invoice · Ombri", "description": "Ombri admin template: an invoice as a printable page, with the balance, sending and reminders, recording payments, the payment history, the client and a timeline.", "current": "app-invoices", "crumbs": [["Northwind", "index.html"], ["Invoices", "invoices.html"], ["Invoice", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="inTitle">Invoice</h1><p id="inSub">For a trade client</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="invoices.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="lbl-md">All invoices</span></a>
+        <button type="button" class="btn btn-neutral btn-sm" id="inPrint"><svg class="ico-sm" aria-hidden="true"><use href="#i-printer"/></svg><span class="lbl-md">Print or save as PDF</span></button>
+        <a class="btn btn-neutral btn-sm" id="inCopy" href="invoice-edit.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg><span class="lbl-md">Duplicate</span></a>
+        <a class="btn btn-neutral btn-sm" id="inEdit" href="invoice-edit.html" hidden><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg><span class="lbl-md">Edit</span></a>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 col-xl-8 rv" id="inPaper"></div>
+      <div class="col-12 col-xl-4 in-side">
+        <article class="card rv" aria-labelledby="inDueH">
+          <h2 class="visually-hidden" id="inDueH">Balance</h2>
+          <div class="in-due" id="inDue"></div>
+          <div class="in-acts" id="inActs"></div>
+        </article>
+        <article class="card rv" aria-labelledby="inPaysH">
+          <div class="c-h"><div><h2 id="inPaysH">Payments</h2></div></div>
+          <ul class="mini" id="inPays"></ul>
+        </article>
+        <article class="card rv" aria-labelledby="inClientH">
+          <div class="c-h"><div><h2 id="inClientH">Client</h2></div></div>
+          <div class="in-client mt-3" id="inClient"></div>
+          <ul class="contact-list mt-3" id="inContact"></ul>
+        </article>
+        <article class="card rv" aria-labelledby="inTlH">
+          <div class="c-h"><div><h2 id="inTlH">History</h2></div></div>
+          <ol class="tl" id="inTl"></ol>
+        </article>
+      </div>
+    </div>
+
+    <!-- Record payment -->
+    <div class="modal fade" id="inPay" tabindex="-1" aria-labelledby="inPayH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="inPayForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="inPayH">Record a payment</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-sm-6"><label class="form-label" for="inPayAmt">Amount</label><div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="inPayAmt" required min="0.01" step="any" aria-describedby="inPayErr"><div class="invalid-feedback" id="inPayErr">Enter an amount up to the balance.</div></div></div>
+              <div class="col-sm-6"><label class="form-label" for="inPayDate">Received on</label><input type="date" class="form-control" id="inPayDate" required value="2026-12-20"></div>
+              <div class="col-12"><label class="form-label" for="inPayHow">How</label><select class="form-select" id="inPayHow"><option>Bank transfer</option><option>Card</option><option>Cheque</option><option>Cash</option></select></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent">Record payment</button></div>
+        </form>
+      </div>
+    </div>

@@ -1,0 +1,78 @@
+<!--page {"file": "projects.html", "title": "Projects · Ombri", "description": "Ombri admin template: every project as cards or a table, with health, progress, team, budget and due date, filters by health and kind, a new project form, the deadlines ahead and each person's open tasks.", "current": "app-project-list", "crumbs": [["Northwind", "index.html"], ["Projects", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1>Projects</h1><p>What the team is building, and whether it will land on time</p></div>
+      <div class="head-acts">
+        <a class="btn btn-neutral btn-sm" href="tasks.html"><svg class="ico-sm" aria-hidden="true"><use href="#i-list-checks"/></svg><span class="lbl-md">Tasks</span></a>
+        <button type="button" class="btn btn-accent btn-sm" data-bs-toggle="modal" data-bs-target="#pjNew"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New project</button>
+      </div>
+    </section>
+
+    <div class="row bento">
+      <div class="col-12 rv"><article class="card">
+        <h2 class="visually-hidden">Projects at a glance</h2>
+        <div class="stats-row" id="pjStats"></div>
+      </article></div>
+
+      <div class="col-12 rv"><article class="card" aria-labelledby="pjH">
+        <div class="c-h">
+          <div><h2 id="pjH">All projects</h2><p class="app-count" id="pjCount" aria-live="polite">10 projects</p></div>
+          <div class="end">
+            <div class="view-sw" role="group" aria-label="View">
+              <button type="button" data-view="cards" aria-pressed="true" aria-label="Cards" data-bs-toggle="tooltip" data-bs-title="Cards"><svg class="ico-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg></button>
+              <button type="button" data-view="table" aria-pressed="false" aria-label="Table" data-bs-toggle="tooltip" data-bs-title="Table"><svg class="ico-sm" aria-hidden="true"><use href="#i-table-2"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="app-chips" id="pjChips" role="group" aria-label="Health"></div>
+        <div class="app-tools" role="search" aria-label="Find projects">
+          <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search projects</span><input class="form-control" type="search" id="pjQ" placeholder="Name, lead or kind" autocomplete="off"></label>
+          <label class="visually-hidden" for="pjKind">Kind</label>
+          <select class="form-select" id="pjKind"><option value="">Every kind</option></select>
+          <label class="visually-hidden" for="pjSort">Sort by</label>
+          <select class="form-select" id="pjSort">
+            <option value="due">Due soonest</option>
+            <option value="progress">Least done first</option>
+            <option value="budget">Most budget used</option>
+            <option value="name">Name, A to Z</option>
+          </select>
+          <div class="end">
+            <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" role="switch" id="pjMine"><label class="form-check-label" for="pjMine">Only mine</label></div>
+          </div>
+        </div>
+        <ul class="rcards list-unstyled mb-0 mt-3" id="pjCards"></ul>
+        <div id="pjTable" class="mt-3" hidden></div>
+        <div class="empty" id="pjNone" hidden>
+          <span class="empty-pic" data-scene="search"></span><b>No projects match</b>
+          <p>Try another name, health or kind.</p>
+        </div>
+      </article></div>
+
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="pjMilesH">
+        <div class="c-h"><div><h2 id="pjMilesH">Coming up</h2><p>Milestones in the next 30 days</p></div></div>
+        <ol class="dated" id="pjMiles"></ol>
+      </article></div>
+      <div class="col-12 col-xl-6 rv"><article class="card" aria-labelledby="pjLoadH">
+        <div class="c-h"><div><h2 id="pjLoadH">Who has what</h2><p>Open tasks per person, by priority</p></div></div>
+        <div class="vbox" id="pjLoad"></div>
+        <div class="vlegend" id="pjLoadL"></div>
+      </article></div>
+    </div>
+
+    <div class="modal fade" id="pjNew" tabindex="-1" aria-labelledby="pjNewH" role="dialog">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="pjNewForm" data-validate data-done-event novalidate>
+          <div class="modal-header"><h2 class="modal-title" id="pjNewH">New project</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label" for="pjNewName">Name</label><input type="text" class="form-control" id="pjNewName" required maxlength="60" aria-describedby="pjNewNameErr"><div class="invalid-feedback" id="pjNewNameErr">Give the project a name.</div></div>
+              <div class="col-12"><label class="form-label" for="pjNewAbout">What it is for</label><textarea class="form-control" id="pjNewAbout" rows="2" data-autosize maxlength="160"></textarea></div>
+              <div class="col-sm-6"><label class="form-label" for="pjNewKind">Kind</label><select class="form-select" id="pjNewKind" required aria-describedby="pjNewKindErr"><option value="">Choose a kind</option></select><div class="invalid-feedback" id="pjNewKindErr">Choose what kind of project it is.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="pjNewLead">Lead</label><select class="form-select" id="pjNewLead" required><option value="">Choose a lead</option></select></div>
+              <div class="col-sm-6"><label class="form-label" for="pjNewDue">Due</label><input type="date" class="form-control" id="pjNewDue" required aria-describedby="pjNewDueErr"><div class="invalid-feedback" id="pjNewDueErr">Pick a date after today.</div></div>
+              <div class="col-sm-6"><label class="form-label" for="pjNewBudget">Budget</label><div class="input-group"><span class="input-group-text">$</span><input type="number" class="form-control" id="pjNewBudget" min="0" step="500" value="10000" inputmode="numeric"></div></div>
+            </div>
+          </div>
+          <div class="modal-footer"><button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>Create project</button></div>
+        </form>
+      </div>
+    </div>

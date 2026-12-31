@@ -1,0 +1,11 @@
+// Wizard page only: the card's width on large screens and the plan step's message.
+@use "../abstracts" as *;
+
+.wz-card {
+  padding: calc(var(--pad) + 8px);
+}
+
+// the plan's message sits after the tiles, so it shows once the step has been checked with none picked
+.was-validated .wz-plans:has(input:invalid) + .wz-plan-err {
+  display: block;
+}

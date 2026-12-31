@@ -1,0 +1,22 @@
+<div class="auth-box rv" data-step="ask">
+  <span class="auth-mark" data-shape="flower" aria-hidden="true"><svg class="ico"><use href="#i-key-round"/></svg></span>
+  <h1>Forgot your password?</h1>
+  <p class="auth-sub">Enter the email you sign in with and we’ll send you a reset link.</p>
+  <form class="auth-form" novalidate data-validate data-done="forgotDone" data-busy="Sending the link…">
+    <div>
+      <label class="form-label" for="email">Email</label>
+      <input class="form-control" type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailErr">
+      <div class="invalid-feedback" id="emailErr">Enter an email address like name@company.com.</div>
+    </div>
+    <button class="btn btn-accent btn-lg auth-go" type="submit"><span>Send reset link</span><svg class="ico-sm" aria-hidden="true"><use href="#i-send"/></svg></button>
+  </form>
+  <p class="auth-alt"><a href="auth-sign-in{{v}}.html" class="auth-back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to sign in</a></p>
+</div>
+<div class="auth-box auth-done" id="forgotDone" hidden>
+  <span class="auth-mark auth-mark-ok" data-shape="cookie" aria-hidden="true"><svg class="ico"><use href="#i-mail-check"/></svg></span>
+  <h1 tabindex="-1">Check your email</h1>
+  <p class="auth-sub">If an account uses <b data-echo="email">that address</b>, a reset link is on its way. It works once and expires in 30 minutes.</p>
+  <a class="btn btn-accent btn-lg auth-go" href="auth-reset{{v}}.html"><span>Open the reset page</span><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  <p class="auth-alt">No email after a minute? <button type="button" class="auth-link" data-resend="30" data-resend-say="A new link is on its way">Send it again</button></p>
+  <p class="auth-alt"><a href="auth-sign-in{{v}}.html" class="auth-back"><svg class="ico-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Back to sign in</a></p>
+</div>

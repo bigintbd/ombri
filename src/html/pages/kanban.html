@@ -1,0 +1,117 @@
+<!--page {"file": "kanban.html", "title": "Kanban · Ombri", "description": "Ombri admin template: a kanban board with columns and limits, cards with labels, people, due dates, checklists and comments, drag and drop with keyboard moves, filters by person, label and due date, a list view and a card editor.", "current": "app-kanban", "crumbs": [["Northwind", "index.html"], ["Kanban", ""]]} -->
+    <section class="head rv">
+      <div><!-- @crumbs --><h1 id="bTitle">January sale</h1><p id="bAbout">Everything that has to happen before the sale starts on 4 January</p></div>
+      <div class="head-acts">
+        <label class="visually-hidden" for="bBoard">Board</label>
+        <select class="form-select form-select-sm kb-boards" id="bBoard"><option value="sale">January sale</option><option value="spring">Spring collection</option><option value="ops">Warehouse</option></select>
+        <div class="dropdown">
+          <button type="button" class="btn btn-neutral btn-sm btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Board actions"><svg class="ico-sm" aria-hidden="true"><use href="#i-ellipsis"/></svg></button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button" id="bNewOn"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New board</button></li>
+            <li><button class="dropdown-item" type="button" id="bEditOn"><svg class="ico-sm" aria-hidden="true"><use href="#i-pencil"/></svg>Rename board</button></li>
+            <li><button class="dropdown-item" type="button" id="bCopyOn"><svg class="ico-sm" aria-hidden="true"><use href="#i-copy"/></svg>Copy board</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item pop-danger" type="button" id="bDelOn"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete board</button></li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" data-add-card="todo"><svg class="ico-sm" aria-hidden="true"><use href="#i-plus"/></svg>New card</button>
+      </div>
+    </section>
+
+    <div class="card kb-top rv">
+      <h2 class="visually-hidden">Board summary and filters</h2>
+      <div class="kb-sum" id="bSum"></div>
+      <div class="kb-tools" role="search" aria-label="Filter cards">
+        <label class="app-search"><svg class="ico-sm" aria-hidden="true"><use href="#i-search"/></svg><span class="visually-hidden">Search cards</span><input class="form-control form-control-sm" type="search" id="bQ" placeholder="Search cards" autocomplete="off"></label>
+        <div class="kb-people" id="bPeople" role="group" aria-label="Show cards for"></div>
+        <label class="visually-hidden" for="bLabel">Label</label>
+        <select class="form-select form-select-sm" id="bLabel"><option value="">Any label</option></select>
+        <label class="visually-hidden" for="bDue">Due</label>
+        <select class="form-select form-select-sm" id="bDue"><option value="">Any due date</option><option value="late">Late</option><option value="week">Due this week</option><option value="none">No due date</option></select>
+        <button type="button" class="btn btn-link btn-sm" id="bClear" hidden>Clear filters</button>
+        <span class="grow"></span>
+        <div class="nav-seg" role="group" aria-label="View" id="bViews">
+          <button type="button" class="nav-link active" data-view="board" aria-pressed="true"><svg class="ico-sm" aria-hidden="true"><use href="#i-square-kanban"/></svg>Board</button>
+          <button type="button" class="nav-link" data-view="list" aria-pressed="false"><svg class="ico-sm" aria-hidden="true"><use href="#i-list"/></svg>List</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kb rv" id="board" aria-describedby="bHelp"></div>
+    <p class="kb-help" id="bHelp">Drag cards between columns, or focus a card and press Alt with an arrow key to move it.</p>
+    <p class="visually-hidden" id="bLive" aria-live="assertive"></p>
+
+    <!-- One card -->
+    <div class="modal fade" id="bBoardBox" tabindex="-1" aria-labelledby="bbH" role="dialog"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="bbForm" novalidate>
+      <div class="modal-header"><h2 class="modal-title h5" id="bbH">New board</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <label class="form-label" for="bbName">Name</label>
+        <input type="text" class="form-control" id="bbName" maxlength="40" required aria-describedby="bbNameErr" autocomplete="off">
+        <div class="invalid-feedback" id="bbNameErr">Give the board a name.</div>
+        <label class="form-label mt-3" for="bbAbout">What it is for <span class="text-muted">(optional)</span></label>
+        <input type="text" class="form-control" id="bbAbout" maxlength="90" autocomplete="off">
+        <fieldset class="mt-3" id="bbKinds">
+          <legend class="form-label">Start from</legend>
+          <div class="kb-tpls">
+            <input type="radio" name="tpl" id="bbT1" value="blank" checked><label for="bbT1"><b>Simple</b><small>To do, Doing, Done</small></label>
+            <input type="radio" name="tpl" id="bbT2" value="sprint"><label for="bbT2"><b>Sprint</b><small>Backlog, To do, In progress, Review, Done</small></label>
+            <input type="radio" name="tpl" id="bbT3" value="content"><label for="bbT3"><b>Content</b><small>Ideas, Writing, Editing, Scheduled, Published</small></label>
+            <input type="radio" name="tpl" id="bbT4" value="hiring"><label for="bbT4"><b>Hiring</b><small>Applied, Phone call, Interview, Offer, Hired</small></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-accent" id="bbGo">Make the board</button></div>
+    </form></div></div>
+
+    <div class="modal fade" id="bDel" tabindex="-1" aria-labelledby="bDelH" role="dialog"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="bDelH">Delete this board?</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><p id="bDelSay" class="m-0"></p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-neutral" data-bs-dismiss="modal">Keep it</button><button type="button" class="btn btn-critical" id="bDelGo">Delete board</button></div>
+    </div></div></div>
+
+    <div class="modal fade" id="bCard" tabindex="-1" aria-label="Card" role="dialog">
+      <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <form class="modal-content" id="bcForm" novalidate>
+          <div class="modal-header">
+            <label class="visually-hidden" for="bcTitle">Title</label>
+            <input class="form-control kb-title-in" type="text" id="bcTitle" required maxlength="90" autocomplete="off">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <div class="col-lg-8">
+                <label class="form-label" for="bcDesc">Description</label>
+                <textarea class="form-control" id="bcDesc" rows="3" data-autosize placeholder="Add more detail"></textarea>
+                <div class="kb-sh mt-4"><h3 class="side-h" id="bcCheckH">Checklist</h3><small id="bcCheckN"></small></div>
+                <div class="progress progress-sm mb-2" role="progressbar" aria-labelledby="bcCheckH" id="bcBar" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar w-var"></div></div>
+                <ul class="kb-check" id="bcCheck"></ul>
+                <div class="input-group input-group-sm mt-2">
+                  <label class="visually-hidden" for="bcItem">New checklist item</label>
+                  <input class="form-control" type="text" id="bcItem" placeholder="Add an item" autocomplete="off">
+                  <button type="button" class="btn btn-outline-neutral" id="bcItemAdd">Add</button>
+                </div>
+                <h3 class="side-h mt-4">Comments</h3>
+                <ol class="kb-comments" id="bcComments"></ol>
+                <div class="kb-comment-new">
+                  <label class="visually-hidden" for="bcComment">Write a comment</label>
+                  <textarea class="form-control" id="bcComment" rows="2" data-autosize placeholder="Write a comment"></textarea>
+                  <button type="button" class="btn btn-neutral btn-sm" id="bcCommentAdd">Comment</button>
+                </div>
+              </div>
+              <div class="col-lg-4 kb-side">
+                <div><label class="form-label" for="bcCol">Column</label><select class="form-select form-select-sm" id="bcCol"></select></div>
+                <div><label class="form-label" for="bcPri">Priority</label><select class="form-select form-select-sm" id="bcPri"><option value="low">Low</option><option value="mid">Normal</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+                <div><label class="form-label" for="bcDue">Due</label><input type="date" class="form-control form-control-sm" id="bcDue"></div>
+                <fieldset><legend class="form-label">People</legend><div class="kb-pick" id="bcWho"></div></fieldset>
+                <fieldset><legend class="form-label">Labels</legend><div class="kb-pick" id="bcLabels"></div></fieldset>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-critical me-auto" id="bcDelete"><svg class="ico-sm" aria-hidden="true"><use href="#i-trash-2"/></svg>Delete card</button>
+            <button type="button" class="btn btn-outline-neutral" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-accent">Save card</button>
+          </div>
+        </form>
+      </div>
+    </div>

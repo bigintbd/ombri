@@ -1,0 +1,54 @@
+// Maintenance page (maintenance.html): upgrade progress with its steps.
+@use "../abstracts" as *;
+
+.mt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.mt-head b {
+  font-variant-numeric: tabular-nums;
+  font-size: calc(20px * var(--ts));
+}
+
+.mt-bar {
+  width: 68%;
+}
+
+.mt-steps {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  font-size: calc(14px * var(--ts));
+}
+
+.mt-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.mt-steps li.is-done {
+  color: var(--ink);
+}
+
+.mt-steps li.is-done .ico-sm {
+  color: var(--ok);
+}
+
+.mt-steps li.is-now {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.mt-steps .spinner-border-sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  color: var(--pri);
+}

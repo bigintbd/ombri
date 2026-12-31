@@ -1,0 +1,148 @@
+// Optional liquid glass navigation (customizer: Navigation, Glass).
+@use "../abstracts" as *;
+
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+  overflow: hidden;
+}
+
+.field i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+}
+
+.field i:nth-child(1) {
+  width: 48vw;
+  height: 48vw;
+  left: -10vw;
+  top: -14vw;
+  background: var(--pri-c);
+}
+
+.field i:nth-child(2) {
+  width: 40vw;
+  height: 40vw;
+  right: -8vw;
+  top: 8vh;
+  background: var(--ter-c);
+}
+
+.field i:nth-child(3) {
+  width: 44vw;
+  height: 44vw;
+  left: 30vw;
+  bottom: -20vw;
+  background: var(--qua-c);
+}
+
+[data-nav="glass"] .field {
+  opacity: 0.9;
+}
+
+[data-nav="glass"] .side,
+[data-nav="glass"] .top {
+  background: color-mix(in oklch, var(--surface) 46%, transparent);
+  backdrop-filter: blur(18px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+    0 18px 40px -20px rgba(0, 0, 0, 0.35);
+}
+
+[data-bs-theme="dark"][data-nav="glass"] .side,
+[data-bs-theme="dark"][data-nav="glass"] .top {
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    0 18px 40px -20px rgba(0, 0, 0, 0.8);
+}
+
+// liquid-glass lens: shell.js adds .lens only where the browser can draw an SVG backdrop filter
+.lens[data-nav="glass"] .side,
+.lens[data-nav="glass"] .top {
+  backdrop-filter: url("#lensf") blur(5px) saturate(1.8);
+}
+
+[data-nav="glass"] .side {
+  top: 12px;
+  height: calc(100dvh - 24px);
+  margin-block: 12px;
+  margin-inline: 12px 0;
+  border-radius: var(--r-card);
+}
+
+// above the customizer tab (35), as the solid bar is (layout/_topbar.scss), so its menus open over it
+[data-nav="glass"] .top {
+  position: sticky;
+  top: 12px;
+  z-index: 36;
+  padding: 0 4px;
+  height: 52px;
+  border-radius: 99px;
+}
+
+[data-nav="glass"] .search {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+[data-bs-theme="dark"][data-nav="glass"] .search {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@include down(lg) {
+  [data-nav="glass"] .side {
+    margin: 0;
+    border-radius: 0 var(--r-card) var(--r-card) 0;
+    height: 100dvh;
+    top: 0;
+  }
+}
+
+html[data-scheme][data-nav="glass"] .fly {
+  background: var(--surface);
+}
+
+html[data-scheme="crimson"][data-nav="glass"] {
+  --nav-strong: var(--ink);
+  --nav-ink: var(--ink-2);
+  --nav-muted: var(--muted);
+  --nav-icon: var(--muted);
+  --nav-line: rgba(74, 0, 20, 0.12);
+  --nav-hover: rgba(74, 0, 20, 0.06);
+  --nav-hover-ink: var(--ink);
+  --nav-hover-icon: var(--pri);
+  --nav-on: #{$white};
+  --nav-on-ink: var(--ink);
+  --nav-on-icon: var(--pri);
+  --nav-on-lift: 0 1px 2px rgba(74, 0, 20, 0.12);
+  --nav-ind: var(--pri);
+  --nav-sub-on: rgba(74, 0, 20, 0.05);
+  --nav-sub-on-ink: var(--ink);
+  --nav-dot: var(--pri);
+  --nav-logo: var(--pri);
+  --nav-logo-ink: #{$white};
+}
+
+html[data-scheme="slate"][data-nav="glass"]:not([data-bs-theme="dark"]) {
+  --nav-strong: var(--ink);
+  --nav-ink: var(--ink-2);
+  --nav-muted: var(--muted);
+  --nav-icon: var(--muted);
+  --nav-line: rgba(15, 23, 42, 0.12);
+  --nav-hover: rgba(15, 23, 42, 0.07);
+  --nav-hover-ink: var(--ink);
+  --nav-hover-icon: oklch(0.5 0.15 var(--h));
+  --nav-on: #{$white};
+  --nav-on-ink: var(--ink);
+  --nav-on-icon: oklch(0.5 0.15 var(--h));
+  --nav-on-lift: 0 1px 2px rgba(15, 23, 42, 0.12);
+  --nav-ind: oklch(0.5 0.15 var(--h));
+  --nav-sub-on: rgba(15, 23, 42, 0.06);
+  --nav-sub-on-ink: var(--ink);
+  --nav-dot: oklch(0.5 0.15 var(--h));
+}
